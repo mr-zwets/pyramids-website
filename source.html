@@ -213,7 +213,7 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}main[hidden]{di
 <div class="p3bar"><p id="p3t" aria-live="polite">Tap a name to fly there.</p><div class="pickrow"><button type="button" id="p3w" aria-pressed="false">Stand on the ground</button><button type="button" id="p3i" aria-pressed="false">See inside the pyramids</button><button type="button" id="p3g" aria-pressed="true">Names</button><button type="button" data-vw="all">Whole plateau</button><button type="button" data-vw="top">From above</button><button type="button" data-vw="nile">From the Nile</button><button type="button" data-vw="desert">From the desert</button></div>
 <p class="fine">Drag to turn. Click the map first to zoom by scrolling, or use + and −. Two fingers, or shift and drag, move the map. Drag the little figure onto the ground to stand there. Use the buttons on the map to go from 2500 BC to today, and to move the sun.</p></div></div>
 <section class="band"><div class="in"><h2>All the places</h2><p>Choose one to fly to it.</p><ul class="places" id="p3l"></ul></div></section>
-<section class="band soft"><div class="in"><h2>What is measured, and what is a guess?</h2><ul><li><b>To scale:</b> the size and place of the three pyramids, and the length and place of the Sphinx.</li><li><b>Roughly in the right place:</b> the stone roads, temples, small pyramids, quarry and cemeteries. The buildings are simplified. All the temples have the same shape here, while Khafre’s valley temple had a roof, and so did his stone road. The number of tombs is not exact, and the lower half of Khufu’s road is known only in part: it lies under today’s houses.</li><li><b>Calculated:</b> the path of the sun over Giza around 2500 BC, by season. The hours are sun time: at 12:00 the sun is due south. “Today” uses the sun of today.</li><li><b>Sketch:</b> the slope of the ground, the course of the water, the workers’ town and the wall around it, the boats and the colours. In “Today”, also the houses of the city, the worn walls and how much skin is left on Khafre’s pyramid. The hollow around the Sphinx follows <a href="https://zenodo.org/records/1203621">a survey by Mark Lehner</a> for the heights of the floor and the walls; the exact line of the north wall and how sharp the rock edges were are guesses. Not drawn: the <a href="https://aeraweb.org/wall-of-the-crow/">Wall of the Crow</a>, a stone wall 200 metres long and 10 metres high beside the workers’ town. It is still there.</li><li><b>Under the ground:</b> only things we found a report of are drawn. Most positions and shapes there are rough, and the grave shafts are only a sample.</li><li><b>The rooms</b> are drawn through the stone, a little thicker than they are. The depths under Khafre’s and Menkaure’s pyramids can be a metre or two out.</li></ul></div></section>
+<section class="band soft"><div class="in"><h2>What is measured, and what is a guess?</h2><ul><li><b>To scale:</b> the size and place of the three pyramids, and the length and place of the Sphinx.</li><li><b>Roughly in the right place:</b> the stone roads, temples, small pyramids, quarry and cemeteries. The buildings are simplified. All the temples have the same shape here, while Khafre’s valley temple had a roof, and so did his stone road. The number of tombs is not exact, and the lower half of Khufu’s road is known only in part: it lies under today’s houses.</li><li><b>Calculated:</b> the path of the sun over Giza around 2500 BC, by season. The hours are sun time: at 12:00 the sun is due south. “Today” uses the sun of today.</li><li><b>Sketch:</b> the course of the water, the workers’ town and the wall around it, the boats and the colours. In “Today”, also the houses of the city, the worn walls and how much skin is left on Khafre’s pyramid. The heights of the ground come from satellite measurements of today’s surface, without the pyramids and houses: in 2500 BC it was partly different. (Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.) The outline of the bare rock at the northern edge, and the steps and blocks in the quarry, are guesses. The hollow around the Sphinx follows <a href="https://zenodo.org/records/1203621">a survey by Mark Lehner</a> for the heights of the floor and the walls; the exact line of the north wall and how sharp the rock edges were are guesses. Not drawn: the <a href="https://aeraweb.org/wall-of-the-crow/">Wall of the Crow</a>, a stone wall 200 metres long and 10 metres high beside the workers’ town. It is still there.</li><li><b>Under the ground:</b> only things we found a report of are drawn. Most positions and shapes there are rough, and the grave shafts are only a sample.</li><li><b>The rooms</b> are drawn through the stone, a little thicker than they are. The depths under Khafre’s and Menkaure’s pyramids can be a metre or two out.</li></ul></div></section>
 <section class="band" id="sphinxhead"><div class="in"><h2>Why is the Sphinx’s head so small?</h2><p><b>Nobody knows for sure.</b> The head really is small for such a long body. That is not a mistake in our model.</p><div class="cards"><article><h3>Perhaps it was once a lion</h3><p>The geologist Colin Reader points out that <a href="https://www.dailygrail.com/?p=7123">the head is less worn than the body</a>, although it stuck out of the sand for much longer. He thinks it was cut again later, into a king’s head. What it was before, he does not say there; others suggest a lion. He thinks the Sphinx is a few hundred years older than usually said, not thousands.</p></article><article><h3>Perhaps it was always a king</h3><p>This is the usual view: <a href="https://www.worldhistory.org/article/236/the-mystery-of-the-great-sphinx/">a lion’s body with the king’s own face</a>. The head is of harder stone, so it wears more slowly. Later repairs may also have changed its shape. The archaeologist Mark Lehner says <a href="https://en.wikipedia.org/wiki/Sphinx_water_erosion_hypothesis">the body was made extra long</a>, because a large crack runs through the rock. So perhaps the body is too long, rather than the head too small.</p></article></div><p>We found no direct proof of a lion’s head, such as an old picture or text. You can see it with “What if?” on the map. Its shape there is our own drawing.</p></div></section>
 </main>
 <main id="building">
@@ -590,14 +590,23 @@ if(/[#&]3d=(\w+)(?:@([\d.]+))?/.test(location.hash)){const k=RegExp.$1,z=+RegExp
 ['Grave shafts',-315,60,10,330,'Grave shafts','Many tombs have their own shaft down to a small room. They are separate graves. The number and the depths here are a sketch.',0,1],
 ['L-shaped structure',-250,-122,10,230,'L-shaped structure','Ground radar found it about 2 metres down, with something deeper under it. Nobody knows yet what it is. Its place here is a guess.',0,1],
 ['Caves?',-190,215,10,330,'Caves in the northern cliff','Disputed. Andrew Collins says he followed caves for 100 to 120 metres; Hawass says there is no cave complex. The course drawn here is a guess.',0,1]];
-// ground heights: rough, from the base of Khufu's pyramid (about 60 m above sea level) down to the valley (about 18 m)
-const GP=[[-150,175,-2],[0,175,-3],[130,175,-6],[-150,240,-26],[0,240,-36],[150,240,-40],[-450,200,0],[-450,330,-20],[300,50,-4],[430,50,-10],[430,-100,-11],[525,60,-38],[525,-100,-40],[430,190,-32],[215,-200,-2],[-215,-170,1],[240,20,-2],[0,-190,-1],[322,-433,-40],[240,-433,-30],[200,-300,-17],[300,-300,-26],[420,-300,-39],[100,-250,-6],[365,-478,-41],[440,-470,-42],[-150,-339,6],[0,-370,-6],[100,-420,-15],[-400,-739,9],[-200,-739,-4],[0,-739,-20],[165,-739,-35],[300,-740,-39],[380,-830,-26],[440,-880,-33],[250,-950,-8],[100,-1100,0],[500,-810,-41],[616,-893,-42],[480,-1050,-34],[-900,0,8],[-900,-400,18],[-900,-900,22],[-600,-1150,18],[-650,100,4],[-200,-550,2],[450,-650,-41],[-1500,-400,24],[-1300,700,-8],[-600,900,-38],[0,900,-42],[400,350,-42],[-300,-1700,12],[500,-1500,-30],...[1000,300,0,-300,-600,-900,-1200,-1700].flatMap(n=>[[720,n,-42],[1100,n,-42],[1700,n,-42]])],
+// ground heights in metres from the base of Khufu's pyramid (about 60 m above sea level), every 50 m from west to east, row by row from north to south.
+// Copernicus satellite heights of today's ground, without pyramids and houses; around the Sphinx from the survey. See terrain-sources.md
+const GA='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%()*+,-./:;=?@',GH=[...'VSRPMJIGEB9656533323321113444643111222222222222VTPOLJHECA9765333332221112223443101222222222222PPNMKIGEBA9754444433321112222332211122222222222NNNLIIGFDBB964545445642222222222232122222222222OMMJGGFDCBAA86544569B73333223222333222222222222MLKIGFEDBA988754458CFC4444433222333322222222222LJIIIHGEB987875558BFKJ6455432222343322222222222LJGFGGFDB988765669EJOPD767642222332111222222222LJGFFEDCBA9876679CINSTMC99A64333210001122222222KJIIGCCCBAAA7778CGMSWYWSMGGFB754201001122222222IJHHFCCCBA99889BEHOWcbZXUPMIA853200000012222222GIIHDCCCB98889CIJJOVcbXVROMHA862111100001222222GHGFDCCCA9879DLTURQWdaVRONMHA764323210001222222HGFEEDCBA989ENWacaXZbXTQONMLIB76641111001222222FEDDDDCBA9BHQYcfgfeddZVVVUQPPNJD965210001222222EDDEDCBBBEMUadfhiihggfdeedZWVVVRLB6432101322222FECCDCBCHQXbefhijjiihklhhfdbZYYYXPF876333432222FGEDDDFKSZdeghijkkklklojigedaaaaaZVLB8454442222GHFEFIMUadfgijkmmmnnmmmkjhfdcaaaabaWPJC75542222FEEGKNSYegiknppqrrqqpoomkifeecabbcZYWUOG8652222FGILNQWeiloswyyyxxutrqpnljgffebadeaZYWRJ9642222ILNPRUckqw$))(%$!ywusrpomkhgfecccbaZZYSI9632222NORWcgnw(,/.,+*($zwutrqonlifedccbaZZYXSG7532222WUYejp!,...-,,+*%!yvtqpnmkhecccdbZXXWUQD6422222cdhnv#+.-------,(#yvsnlkjihedcbaZYWUTRND6422222gjq!,...-,,,,,,*%!yvtqnkjihedcaZXWTRPOLC6532222ov$,.///.,+***)%#zyvtspljijgebZXWTQNLJGA7542222#+--./:;:.+)()%#zywusrqmjjjigcYUROLHEB765322222-.-./:;=;/,*((#zxwvtrqokjijhfaWTPLHC65543222222----/:;;:/.+)(!yvutrpoljihigdYTPNKFC53321222222,---.////..,*(!wusrqoljjiiheZURNLIEB63321222222++,--..--,,,*%!wtqpomkiihgfdVPOMJIEA63222222222)*+,,,+++**)($!xuqonljhgfedbSKIHFFB730243333322(*,-,*)((%%$#!ywtromligedcbaSIFEDA8422444223322*-..,)$$#!!zxwvtsrpmkjfdbZXVQJGEB96233434322222-..-.*!yyxwvutsrqpokkkhdaXURNIHFC95344434310012/.-,,)!xwutsrqponmkiihdbZXUPLGGGFB8667755300001.-,**%!!zuqponllkihghcXVXWSMIFEFEB77AKJA7400001/-,+($!!yvrnljihhggfeaVSTURLIFDCA868GRTJC610001/-,*(%%$zwtqmigfedcbaYXUTTRNKHGDB98AGNUQG810001.-,+)*)((#xurnifdcbaZXWVUTRQOLMLHFFGJNSSK930001..-,++***)$xtsogdcaZYWVUUUUTSRSTRPONNQRTOC40000-.-,,,,++*$zwuqkgecbZXWVVWZYXXXWUSSRQQQSPG82000-.-,-.-+**($zwsokihgdbaZacedbcdZURQPQQSSQH72000--.--.,+*)))%zvrpomjighjkkjhgkmdURPNORUSRJ94101,-...-++*)%%)(xutrolllorrqonnpohWRPMNSWURIA4211,,-.-+++*)(#!#xvtrpponoqqpppookdVRONNSVURKE6421,,--,+*))((!yxvtrqqqqonoonnonmhaURPOOPSTRNIB732,,,-,+*))$#zyyxvtsrrqonnmlmnmljaURPQSUTTRPKC842,++,,,++*($$#!xvtsrqponmlkjjhhgaVSSVZaVSQQKB742++,,---,+*($!ywutsrqqpnmljjjihfdaWWZbbYTPLGA731*++,----++(#zyxvvtsrrqonlkkmnmjfcaaZXZXQMHDA722+++,,,--,*%#!!zxwutssrpnmmmllnmhdbYWTSPMIFB8522*++,,,--+*%##!ywwvttusponmmljijifaWSPNLJFC96521**+,----,*%$#!ywutsssrqpmkjiheeecWROKIHGBA75631'].map(q=>GA.indexOf(q)*1.15385-44),GW=47,GN=55,
+gb=(e,n)=>{const x=Math.max(0,Math.min(GW-1.001,(e+1500)/50)),y=Math.max(0,Math.min(GN-1.001,(1000-n)/50)),i=x|0,j=y|0,c=t=>[(1-t)**3/6,(3*t**3-6*t*t+4)/6,(-3*t**3+3*t*t+3*t+1)/6,t**3/6],a=c(x-i),b=c(y-j);let h=0;for(let r=0;r<4;r++)for(let s=0;s<4;s++)h+=a[s]*b[r]*GH[Math.max(0,Math.min(GN-1,j+r-1))*GW+Math.max(0,Math.min(GW-1,i+s-1))];return h},
 KP=[[0,0,115.2,146.6,0],[-334,-354,107.6,143.5,10],[-574,-739,52.75,65.5,13]],
 sm=(a,b,v)=>{const q=Math.max(0,Math.min(1,(v-a)/(b-a)));return q*q*(3-2*q)},
 river=n=>n>-400?645+(n+400)*.13+Math.max(0,n+250)*.42:n>-640?645+(-400-n)*.33:725+(-640-n)*1.6,
 wet=(e,n)=>now?0:1-sm(32,70,Math.abs(e-river(n))/(1+.7*(1-sm(-800,-560,n)))),
-pit=(e,n)=>{const top=-354-(e+156)*.2267-22,q=(a,b,c,d)=>Math.min(sm(a-7,a+7,e),1-sm(b-7,b+7,e),sm(c-7,c+7,n),1-sm(d-7,d+7,n));return Math.max(q(-20,215,-505,top),q(-20,35,-620,-470),q(155,215,-620,-470))},
-gh=(e,n)=>{let a=0,b=0;for(const q of GP){const d=((e-q[0])**2+(n-q[1])**2)+90,w=1/(d*Math.sqrt(d));a+=w*q[2];b+=w}let h=a/b;for(const k of KP){const d=Math.max(Math.abs(e-k[0]),Math.abs(n-k[1])),w=1-sm(k[2]+22,k[2]+75,d);h+=(k[4]-h)*w}h-=(now?6:13)*pit(e,n);return h+(-50-h)*wet(e,n)};
+// Depth relative to the smoothed survey. Let both arms run out into the valley.
+pit=(e,n,h)=>{
+ if(e<-25||e>220||n>-400||n<-635)return 0;
+ const z=-n,lip=410+.2267*(e+20),w=Math.min(sm(-20,-6,e),sm(215,201,e),sm(lip,lip+15,z),
+  Math.max(sm(35,21,e),sm(155,169,e),sm(510,495,z)));
+ return w*cutDepth(e,z,h)},
+cutDepth=(e,z,h)=>(now?.5:1)*sm(635,558,z)*Math.max(0,h+25+.047*(z-410)+.019*e+
+ (now?.45:1)*(1.12*Math.sin(.11*e+.04*z)*Math.sin(.16*z)+.52*Math.cos(.22*e-.08*z))),
+gh=(e,n)=>{let h=gb(e,n);for(const k of KP){const d=Math.max(Math.abs(e-k[0]),Math.abs(n-k[1])),w=1-sm(k[2]+22,k[2]+75,d);h+=(k[4]-h)*w}h-=pit(e,n,h);return h+(-50-h)*wet(e,n)};
 let now=false,under=false,W=null,busy=false,inner=false,tags=true,yaw3=.72,pit3=.5,dist3=1500,tg=null,fly=null,pd=false;
 const V=(e,n,h)=>new THREE.Vector3(e,h,-n);
 const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,8,9000),C=v=>new THREE.Color(v);
@@ -642,10 +651,25 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
   }
  };
  // ground
- {const x0=-1500,z0=-1000,st=12,nx=268,nz=226,g=new THREE.PlaneGeometry(1,1,nx,nz),p=g.attributes.position,co=new Float32Array(p.count*3),hs=new Float32Array(p.count),c=new THREE.Color(),sand=C('#e2cda0'),high=C('#d2b57f'),green=C(now?'#b8a98d':'#a3bd74'),cut=C('#c39a5a'),mud=C('#8d9a62');
-  for(let j=0,i=0;j<=nz;j++)for(let k=0;k<=nx;k++,i++){const e=x0+k*st,n=-(z0+j*st),h=gh(e,n);p.setXYZ(i,e,h,-n);hs[i]=h;c.copy(sand).lerp(high,sm(-10,20,h));c.lerp(green,(1-sm(-41,-37,h))*sm(530,640,e-(n<-640?(-640-n)*1.1:0)));c.lerp(mud,wet(e,n));c.lerp(cut,pit(e,n)*.8);co.set([c.r,c.g,c.b],i*3)}
+ {const x0=-1500,z0=-1000,st=12,nx=268,nz=226,g=new THREE.PlaneGeometry(1,1,nx,nz),p=g.attributes.position,co=new Float32Array(p.count*3),hs=new Float32Array(p.count),c=new THREE.Color(),sand=C('#e2cda0'),high=C('#d2b57f'),green=C(now?'#b8a98d':'#a3bd74'),mud=C('#8d9a62');
+  for(let j=0,i=0;j<=nz;j++)for(let k=0;k<=nx;k++,i++){const e=x0+k*st,n=-(z0+j*st),h=gh(e,n);p.setXYZ(i,e,h,-n);hs[i]=h;c.copy(sand).lerp(high,sm(-10,20,h));c.lerp(green,(1-sm(-41,-37,h))*sm(530,640,e-(n<-640?(-640-n)*1.1:0)));c.lerp(mud,wet(e,n));co.set([c.r,c.g,c.b],i*3)}
   const uv=g.attributes.uv.clone();for(let i=0;i<p.count;i++)uv.setXY(i,(832+p.getX(i))/1792,1-(576+p.getZ(i))/1792);g.setAttribute('uv2',uv);
   g.setAttribute('color',new THREE.BufferAttribute(co,3));g.computeVertexNormals();const m=put(g,lam(0xffffff,{vertexColors:true,aoMap:ao,map:tex(128,128,x=>{x.fillStyle='#f4f1ea';x.fillRect(0,0,128,128);for(let i=0;i<900;i++){x.fillStyle=`rgba(${rnd(i)>.5?'255,255,255':'120,95,60'},${.04+rnd(i+5000)*.09})`;const r=1+rnd(i+900)*3;x.fillRect(rnd(i+100)*128,rnd(i+300)*128,r,r*.7)}},536,452)}));m.castShadow=false;ground=m;hgt=(e,n)=>{const a=(e-x0)/st,b=(-n-z0)/st,i=Math.max(0,Math.min(nx-1,a|0)),j=Math.max(0,Math.min(nz-1,b|0)),u=a-i,v=b-j,k=j*(nx+1)+i;return(hs[k]*(1-u)+hs[k+1]*u)*(1-v)+(hs[k+nx+1]*(1-u)+hs[k+nx+2]*u)*v}
+  // Blend the bedding into steep ground in the same pass as sand and contact shade.
+  const stone=C(now?'#dbc091':'#efe0bd'),layers=strata(now?82:40);
+  m.material.onBeforeCompile=q=>{
+   q.uniforms.bedding={value:layers};q.uniforms.limestone={value:stone};
+   const v='varying vec4 slopePos;\n';
+   q.vertexShader=v+q.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+    slopePos=vec4(position,length(normal.xz));`);
+   q.fragmentShader=v+'uniform sampler2D bedding; uniform vec3 limestone;\nfloat hs2(vec2 p){return fract(sin(dot(mod(p,97.),vec2(12.99,78.23)))*437.58);}float blot(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs2(i),hs2(i+vec2(1,0)),f.x),mix(hs2(i+vec2(0,1)),hs2(i+1.),f.x),f.y);}\n'+q.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+    vec2 p=slopePos.xz;
+    float patchiness=blot(p/41.)+.55*blot(p.yx/17.+9.)+.25*blot(p/6.)-.9;
+    float bare=.85*smoothstep(.27,.43,slopePos.w+.16*patchiness)*smoothstep(-38.,-33.,slopePos.y);
+    if(p.x>=252. && p.x<=432. && p.y>=368. && p.y<=500.) bare=0.;
+    float level=slopePos.y+${-bed(0,0)}+dot(p,vec2(.038,.036));
+    diffuseColor.rgb=mix(diffuseColor.rgb,limestone*texture2D(bedding,vec2(.5,1.-(16.-level)*23./512.)).rgb,bare);`);
+  };
   // Replace whole grid cells. Keep the outside seam on the original edges.
   const tris=[],edge=(e,n)=>[e,n,hgt(e,n)],south=e=>-466+(338-e)*112/494+4.5*Math.hypot(494,112)/494,
    end=338+4.5*112/Math.hypot(494,112),row=(a,b,f)=>Array.from({length:1+Math.round((b-a)/12)},(_,i)=>f(a+12*i)),
@@ -673,18 +697,88 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
    if(i===2||i===3||i===7){const y=i===2?-32.4:i===3?-35.5:-40,L=[a,S(a),y];
     cliff([a,-398,y],L,U,A,1,0);const J=i===7?mid(a):join(a);cliff(L,J,A,J,1,0,i===7)}
   }
+  // Index the new surfaces in plan so walking samples the actual triangles.
+  const bins=new Map(),cell=x=>Math.floor(x/12),sheet=(a,b,c,rock=true)=>{
+   const [u,v]=a,d=(b[0]-u)*(c[1]-v)-(c[0]-u)*(b[1]-v);
+   if(d<0)return sheet(a,c,b,rock);
+   if(!d)return;
+   if(rock)for(const [e,n,y] of [a,b,c])faces.push(e,y,-n);
+   else tris.push([a,b,c]);
+   const t=[a,b,c,d];
+   for(let i=cell(Math.min(u,b[0],c[0]));i<=cell(Math.max(u,b[0],c[0]));i++)
+    for(let j=cell(Math.min(v,b[1],c[1]));j<=cell(Math.max(v,b[1],c[1]));j++){
+     const k=i*512+j;if(!bins.has(k))bins.set(k,[]);bins.get(k).push(t)}
+  },surface=(e,n,y)=>{
+   const list=bins.get(cell(e)*512+cell(n));if(list)for(const [a,b,c,d] of list){
+    const x=e-a[0],z=n-a[1],u=x*(c[1]-a[1])-z*(c[0]-a[0]),v=z*(b[0]-a[0])-x*(b[1]-a[1]);
+    if(u>=-1e-7&&v>=-1e-7&&u+v<=d+1e-7)y=Math.max(y,a[2]+(u*(b[2]-a[2])+v*(c[2]-a[2]))/d)}
+   return y};
+  const hollow=tris.slice();
+  // Three benches. Paired coordinates mark the head and foot of each cut.
+  {const r=now?3.7:.38,steps=(x,s)=>[0,6,12].flatMap((a,i)=>[[x+s*a,i],[x+s*(a+r),i+1]]),
+   flat=(...xs)=>xs.map(x=>[x,3]),uncut=(...xs)=>xs.map(x=>[x,0]),rev=x=>steps(x,-1).reverse(),
+   cols=[[-30,0],...steps(-20,1),...flat(1,11),...rev(35),...uncut(48,60,72,84,96,108,120,132,144),...steps(155,1),...flat(180,191),...rev(215),[222,0]],
+   grid=cols.map(([x,k],i)=>{
+    const lip=410+.2267*(x+20)+1.4*Math.sin(x*.13),rows=[[398,0],...steps(lip,1),...flat(lip+19,(lip+514)/2,491),...rev(510),...uncut(520,530,540,550,560,570,580,590,600,610,620,630,638)];
+    return rows.map(([z,l],j)=>{
+     const outer=x<0||x>198,back=j<7,
+      depth=Math.min(outer?k:3,back?l:3,Math.max(k,l)),
+      shake=now?1.35:.65,e=x+(i&&i<cols.length-1?shake*Math.sin(.10*z+i*.025):0),
+      t=z+(j&&j<rows.length-1?shake*Math.cos(.14*x+j*.04):0),h=gb(e,-t);
+     return [e,-t,h-depth/3*cutDepth(e,t,h),depth]})}),
+   panel=(a,b,c)=>sheet(a,b,c,Math.min(a[3],b[3],c[3])!==Math.max(a[3],b[3],c[3])&&a[1]>-605);
+   for(let i=1;i<grid.length;i++)for(let j=1;j<grid[i].length;j++){
+    const a=grid[i-1][j-1],b=grid[i][j-1],c=grid[i][j],d=grid[i-1][j];
+    if(a[3]===c[3]){panel(a,b,c);panel(a,c,d)}else{panel(a,b,d);panel(b,c,d)}}
+   // Stitch to every original perimeter vertex.
+   const zip=(A,B,k)=>{let i=0,j=0;while(i+1<A.length||j+1<B.length)
+    sheet(A[i],B[j],j+1===B.length||i+1<A.length&&(k?-1:1)*(A[i+1][k]-B[j+1][k])<0?A[++i]:B[++j],false)};
+   for(const a of [0,-1]){
+    zip(row(-36,228,e=>edge(e,a?-644:-392)),grid.map(c=>c.at(a)),0);
+    zip(row(392,644,z=>edge(a?228:-36,-z)),grid.at(a),1)}
+  }
   const ix=[],extra=[],uv1=[],uv2=[],colors=[];
-  for(let j=0,k=0;j<nz;j++)for(let i=0;i<nx;i++,k+=6)if(i<146||i>=161||j<114||j>=125)for(let l=0;l<6;l++)ix.push(g.index.array[k+l]);
+  for(let j=0,k=0;j<nz;j++)for(let i=0;i<nx;i++,k+=6)if((i<146||i>=161||j<114||j>=125)&&(i<122||i>=144||j<116||j>=137))for(let l=0;l<6;l++)ix.push(g.index.array[k+l]);
   for(const t of tris)for(const [e,n,y] of t){ix.push(p.count+extra.length/3);extra.push(e,y,-n);uv1.push((e-x0)/st/nx,1+(n+z0)/st/nz);uv2.push((832+e)/1792,1-(576-n)/1792);colors.push(sand.r,sand.g,sand.b)}
   for(const [key,data] of Object.entries({position:extra,color:colors,uv:uv1,uv2})){const a=g.attributes[key],v=new Float32Array(a.array.length+data.length);v.set(a.array);v.set(data,a.array.length);g.setAttribute(key,new THREE.BufferAttribute(v,a.itemSize))}
   g.setIndex(ix);g.deleteAttribute('normal');g.computeVertexNormals();
   // the cut-in piece has loose triangles: share the slope between points that lie together, so no creases show
-  {const P=g.attributes.position,Q=g.attributes.normal,M={},key=i=>[P.getX(i),P.getY(i),P.getZ(i)].map(v=>v.toFixed(1)).join(),near=i=>{const e=P.getX(i),n=-P.getZ(i);return e>251&&e<433&&n>-501&&n<-367};
+  {const P=g.attributes.position,Q=g.attributes.normal,M={},key=i=>[P.getX(i),P.getY(i),P.getZ(i)].map(v=>v.toFixed(1)).join(),near=i=>{const e=P.getX(i),n=-P.getZ(i);return e>=-36&&e<=228&&n>=-644&&n<=-392||e>251&&e<433&&n>-501&&n<-367};
    for(let k=0;k<ix.length;k+=3){if(!near(ix[k])&&!near(ix[k+1])&&!near(ix[k+2]))continue;const [a,b,c]=[0,1,2].map(j=>new THREE.Vector3().fromBufferAttribute(P,ix[k+j])),f=b.clone().sub(a).cross(c.clone().sub(a)).normalize();for(let j=0;j<3;j++)if(near(ix[k+j]))(M[key(ix[k+j])]=M[key(ix[k+j])]||new THREE.Vector3()).add(f)}
    for(let i=0;i<P.count;i++)if(near(i)&&M[key(i)]){const v=M[key(i)].clone().normalize();Q.setXYZ(i,v.x,v.y,v.z)}}
-  const base=hgt;hgt=(e,n)=>{if(e>=252&&e<=432&&n>=-500&&n<=-368)for(const [a,b,c] of tris){
+  // Broken scarps. Sink both long seams and taper each end below grade.
+  const base=hgt,grade=(e,n)=>{
+   const x=(e-x0)/st,z=(-n-z0)/st,i=Math.floor(x),j=Math.floor(z),u=x-i,v=z-j,k=j*(nx+1)+i;
+   return hs[k]*(1-u-v)+hs[k+1]*u+hs[k+nx+1]*v+Math.max(0,u+v-1)*(hs[k]+hs[k+nx+2]-hs[k+1]-hs[k+nx+1])};
+  const rim=[[-410,307],[-280,318],[-120,310],[0,290],[60,270],[120,235],[180,165],[240,120],[300,75],[400,50]];
+  for(const [a,b,off,H] of [[-403,-347,-24,3.8],[-321,-242,-28,5],[-228,-158,-21,4],[-372,-281,22,4],[-259,-193,18,3.6],[-177,-94,14,5],[-139,-52,-18,6],[-79,9,16,7],[-34,41,-20,5],[21,96,9,8],[77,136,-26,5],[110,183,16,9],[157,211,-23,6],[193,252,11,7],[263,320,26,4.5],[345,396,47,3.5]]){
+   let prev;const count=Math.ceil((b-a)/3);
+   for(let i=0;i<=count;i++){
+    const x=a+(b-a)*i/count,k=rim.findIndex(p=>p[0]>=x),[u,v]=rim[k-1],[w,t]=rim[k],
+     n=v+(t-v)*(x-u)/(w-u)+off+2.1*Math.sin(x*.21)+1.5*Math.cos(x*.39)+rnd(x),
+     h=grade(x,n),height=H*sm(0,12,Math.min(x-a,b-x))*(.84+.16*Math.cos(.34*x)+.12*rnd(x*2)),
+     point=(d,y)=>[x,n+d,y],col=[point(-16,grade(x,n-16)-1.2),point(-5,h+.74*height-1.3),point(-1,h+height-1)];
+    for(let j=1;j<=6;j++){const y=h+height*(1-j/6)-1;
+     col.push(point(-1+j*.56+.24*Math.sin((y-bed(x,n))*2)+.18*rnd(x+j),y))}
+    col.push(point(4,grade(x,n+4)-1.5));
+    if(!i||i===count)for(const p of col)p[2]=grade(x,p[1])-1.5;
+    if(prev)for(let j=1;j<col.length;j++){sheet(prev[j-1],col[j-1],col[j]);sheet(prev[j-1],col[j],prev[j])}
+    prev=col
+   }
+  }
+  // Channelled remnants on the east lip, with buried bases and bevelled crowns.
+  for(let i=0;i<9;i++){
+   const e=220+i%3*8,n=-476-9*Math.floor(i/3),h=grade(e,n),y=h+(now?1.4:3)+rnd(i)*1.6;
+   const ring=(r,z)=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>[e+u*(3.46-r),n+v*(3.9-r),z+.12*v-.14*u]),
+    A=ring(0,h-2),D=ring(now?.5:.08,y-(now?.62:.18)),T=ring(now?1.1:.25,y);
+   for(const [L,U] of [[A,D],[D,T]])for(let j=0;j<4;j++){const k=(j+1)%4;sheet(L[j],L[k],U[k]);sheet(L[j],U[k],U[j])}
+   sheet(T[0],T[1],T[2]);sheet(T[0],T[2],T[3]);contact(e,n,7,8,2);SOL.push([e,n,4,4.5])
+  }
+  hgt=(e,n)=>{if(e>=252&&e<=432&&n>=-500&&n<=-368)for(const [a,b,c] of hollow){
    const area=(u,v)=>(u[0]-e)*(v[1]-n)-(u[1]-n)*(v[0]-e),x=area(b,c),y=area(c,a),z=area(a,b);
    if(Math.min(x,y,z)>=-1e-7)return (x*a[2]+y*b[2]+z*c[2])/(x+y+z)}
+   if(e>=-36&&e<=228&&n>=-644&&n<=-392)return surface(e,n,-Infinity);
+   if(e>-420&&e<410&&n>40&&n<370)return surface(e,n,grade(e,n));
    return base(e,n)}
  }
  {const n=60,g=new THREE.PlaneGeometry(12000,12000,n,n);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const e=p.getX(i),z=p.getZ(i);p.setY(i,(e>-1500&&e<1716&&z>-1000&&z<1712)?-90:gh(e,-z)-1)}g.computeVertexNormals();const m=put(g,lam(C(now?'#cbb78f':'#d9c394')));m.castShadow=false}
@@ -861,9 +955,10 @@ const setPlay=v=>{playing=v;el('p3y').textContent=v?'Pause':'Play the day';last4
 el('p3s').onclick=()=>setSun(!sunOn);el('p3y').onclick=()=>{if(!playing&&part>=1)part=0;setPlay(!playing)};el('p3h').oninput=()=>{part=el('p3h').value/1000;setPlay(false);light()};
 el('p3sun').addEventListener('click',e=>{const b=e.target.closest('[data-sea]');if(!b)return;season=+b.dataset.sea;el('p3sun').querySelectorAll('[data-sea]').forEach(q=>q.setAttribute('aria-pressed',q===b));light();kick3()});
 // standing and walking on the ground
-const around=(e,n)=>e>225&&e<440&&n>-505&&n<-360,
+const ledges=(e,n)=>e>-420&&e<410&&n>40&&n<370||e>-37&&e<246&&n>-645&&n<-391,
+ around=(e,n)=>e>225&&e<440&&n>-505&&n<-360,
  rockEdge=(e,n)=>around(e,n)&&W.wi.edges.some(([a,b])=>{const x=b[0]-a[0],y=b[1]-a[1],t=Math.max(0,Math.min(1,((e-a[0])*x+(n-a[1])*y)/(x*x+y*y)));return Math.hypot(e-a[0]-x*t,n-a[1]-y*t)<.79}),
- solid=(e,n)=>rockEdge(e,n)||W.SOL.some(q=>Math.abs(e-q[0])<q[2]&&Math.abs(n-q[1])<q[3])||wet(e,n)>.45||e<-1400||e>1600||n>900||n<-1600;
+ solid=(e,n)=>ledges(e,n)&&[[.75,0],[-.75,0],[0,.75],[0,-.75]].some(([x,y])=>Math.abs(W.hgt(e+x,n+y)-W.hgt(e,n))>1.1)||rockEdge(e,n)||W.SOL.some(q=>Math.abs(e-q[0])<q[2]&&Math.abs(n-q[1])<q[3])||wet(e,n)>.45||e<-1400||e>1600||n>900||n<-1600;
 const floorAt=(e,n)=>{let h=W.hgt(e,n);for(const P of W.ROADS){const a=P[0],b=P[P.length-1],L=(b[0]-a[0])**2+(b[1]-a[1])**2,k=((e-a[0])*(b[0]-a[0])+(n-a[1])*(b[1]-a[1]))/L;if(k<0||k>1)continue;if(Math.hypot(e-a[0]-k*(b[0]-a[0]),n-a[1]-k*(b[1]-a[1]))<(around(e,n)?4.5:4.6)){const i=Math.min(P.length-2,Math.floor(k*(P.length-1))),u=k*(P.length-1)-i;h=Math.max(h,P[i][2]*(1-u)+P[i+1][2]*u)}}return h};
 const free=(e,n)=>{if(!solid(e,n))return[e,n];for(let r=4;r<400;r+=4)for(let a=0;a<24;a++){const x=e+r*Math.cos(a*Math.PI/12),y=n+r*Math.sin(a*Math.PI/12);if(!solid(x,y))return[x,y]}return[e,n]};
 const near4=()=>{const q=PL.slice(0,6).map(q=>[Math.hypot(q[1]-walk.e,q[2]-walk.n),q[5]]).sort((a,b)=>a[0]-b[0])[0];return `${Math.max(10,Math.round(q[0]/10)*10)} metres from the middle of ${q[1][0]==='T'?'t'+q[1].slice(1):q[1].startsWith('W')?'the w'+q[1].slice(1):q[1]}`};
@@ -871,7 +966,7 @@ const tell=()=>{info.textContent=`You are standing on the ground, ${near4()}. Dr
 const setArm=v=>{arm=v;box.classList.toggle('arm',v);el('p3w').setAttribute('aria-pressed',v||!!walk);if(v)info.textContent='Now tap the place where you want to stand.'};
 const stand=(e,n,y)=>{if(!W)return;[e,n]=free(e,n);if(y==null){const q=PL.slice(0,4).map(q=>[Math.hypot(q[1]-e,q[2]-n)/(q[3]+20),q]).sort((a,b)=>a[0]-b[0])[0][1];y=Math.atan2(-(q[1]-e),q[2]-n)}fly=null;setPlay(playing);walk={e,n,y,p:.1,fov:62,to:null};setArm(false);box.classList.add('walk');cw.focus({preventScroll:true});if(slim())openIf(false);el('p3w').textContent='Back to the air';tell();light();kick3()};
 const leave=()=>{if(!walk)return;tg.copy(V(walk.e,walk.n,0));yaw3=walk.y;pit3=.45;dist3=700;walk=null;held.clear();box.classList.remove('walk');el('p3w').textContent='Stand on the ground';setArm(false);info.textContent='Tap a name to fly there.';light();kick3()};
-const hit=(x,y)=>{const r=cw.getBoundingClientRect(),q=new THREE.Raycaster();q.setFromCamera({x:(x-r.left)/r.width*2-1,y:1-(y-r.top)/r.height*2},W.cam);const h=q.intersectObject(W.ground)[0];return h?[h.point.x,-h.point.z]:null};
+const hit=(x,y)=>{const r=cw.getBoundingClientRect(),q=new THREE.Raycaster();q.setFromCamera({x:(x-r.left)/r.width*2-1,y:1-(y-r.top)/r.height*2},W.cam);const h=q.intersectObjects([W.ground,W.wi.foot.at(-1)]).find(a=>a.object===W.ground||ledges(a.point.x,-a.point.z));return h?[h.point.x,-h.point.z]:null};
 const standBy=i=>{if(i===3&&W){const aspect=cw.clientWidth/cw.clientHeight;stand(363.4,-408,aspect<1?2.61:2.48);walk.p=.215;walk.fov=Math.max(51,Math.min(85,360/Math.PI*Math.atan((aspect<1?.60:.74)/aspect)));return}const q=PL[i],r=i<3?KP[i][2]*2.1:i===3?75:q[4]*.22,e=q[1]+r*.72,n=q[2]-r*.69,[a,b]=free(e,n);stand(a,b,Math.atan2(-(q[1]-a),q[2]-b))};
 el('p3w').onclick=e=>{if(walk)leave();else if(arm)setArm(false),info.textContent='Tap a name to fly there.';else if(e.detail===0)standBy(1);else setArm(true)};
 info.addEventListener('click',e=>{const b=e.target.closest('[data-stand]');if(b)standBy(+b.dataset.stand)});
@@ -881,7 +976,7 @@ el('p3pad').querySelectorAll('button').forEach(b=>{const k=b.dataset.k,on=e=>{e.
 // Short steps keep running and tap-to-walk on the same side of each cut.
 const stride=(e,n,slide=false)=>{
  const x=e-walk.e,y=n-walk.n,k=Math.max(1,Math.ceil(Math.hypot(x,y)/.55));
- for(let i=0;i<k;i++){const a=walk.e,b=walk.n,local=around(a,b),
+ for(let i=0;i<k;i++){const a=walk.e,b=walk.n,local=around(a,b)||ledges(a,b),
   ok=(u,v)=>(!local&&!slide||!solid(u,v))&&(!local||Math.abs(floorAt(u,v)-floorAt(a,b))<.8);
   if(ok(a+x/k,b+y/k)){walk.e+=x/k;walk.n+=y/k}
   else if(slide&&x&&ok(a+x/k,b))walk.e+=x/k;
@@ -897,7 +992,7 @@ const wide=()=>Math.max(1,1.25/Math.max(.45,cw.clientWidth/cw.clientHeight)),low
 box.parentNode.addEventListener('click',e=>{const b=e.target.closest('[data-vw]');if(b){leave();setArm(false);info.textContent='Tap a name to fly there.';flyTo(...VW[b.dataset.vw]())}});
 el('p3i').onclick=()=>setIn(!inner);el('p3g').onclick=()=>{tags=!tags;el('p3g').setAttribute('aria-pressed',tags);kick3()};
 const top2=document.querySelector('.p3top2');const paint=()=>{const w=cw.clientWidth,h=cw.clientHeight;if(!w)return;if(W.w!==w||W.h!==h){W.w=w;W.h=h;W.r.setSize(w,h,false);W.cam.aspect=w/h;W.cam.updateProjectionMatrix()}
- const c=W.cam,F=walk?walk.fov:38,N=walk?.5:8;if(c.fov!==F||c.near!==N){c.fov=F;c.near=N;c.updateProjectionMatrix()}if(walk){const y=floorAt(walk.e,walk.n)+1.75;walk.h=walk.h==null||around(walk.e,walk.n)?y:walk.h+(y-walk.h)*.35;if(Math.abs(y-walk.h)>.02)kick3();else walk.h=y;c.position.copy(V(walk.e,walk.n,walk.h));c.lookAt(c.position.x-Math.sin(walk.y)*Math.cos(walk.p),c.position.y+Math.sin(walk.p),c.position.z-Math.cos(walk.y)*Math.cos(walk.p))}else{c.position.set(tg.x+Math.sin(yaw3)*Math.cos(pit3)*dist3,tg.y+Math.sin(pit3)*dist3,tg.z+Math.cos(yaw3)*Math.cos(pit3)*dist3);c.position.y=Math.max(c.position.y,gh(c.position.x,-c.position.z)+12);c.lookAt(tg)}shadows();W.r.render(W.s,c);needle.style.transform=`rotate(${walk?walk.y:yaw3}rad)`;
+ const c=W.cam,F=walk?walk.fov:38,N=walk?.5:8;if(c.fov!==F||c.near!==N){c.fov=F;c.near=N;c.updateProjectionMatrix()}if(walk){const y=floorAt(walk.e,walk.n)+1.75;walk.h=walk.h==null||around(walk.e,walk.n)||ledges(walk.e,walk.n)?y:walk.h+(y-walk.h)*.35;if(Math.abs(y-walk.h)>.02)kick3();else walk.h=y;c.position.copy(V(walk.e,walk.n,walk.h));c.lookAt(c.position.x-Math.sin(walk.y)*Math.cos(walk.p),c.position.y+Math.sin(walk.p),c.position.z-Math.cos(walk.y)*Math.cos(walk.p))}else{c.position.set(tg.x+Math.sin(yaw3)*Math.cos(pit3)*dist3,tg.y+Math.sin(pit3)*dist3,tg.z+Math.cos(yaw3)*Math.cos(pit3)*dist3);c.position.y=Math.max(c.position.y,gh(c.position.x,-c.position.z)+12);c.lookAt(tg)}shadows();W.r.render(W.s,c);needle.style.transform=`rotate(${walk?walk.y:yaw3}rad)`;
  const used=[[w-70,0,w,180],[0,0,w<460?w-70:590,top2.getBoundingClientRect().bottom-cw.getBoundingClientRect().top+4],...(sunOn&&!el('p3sun').hidden?[[0,h-el('p3sun').offsetHeight-14,w,h]]:[]),...(walk?[[0,h-130,190,h]]:[])];
  if(walk&&new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse)).intersectsBox(new THREE.Box3(V(328,-426,-32),V(346,-440,-18)))){
   let behind=0;const R=[Infinity,Infinity,-Infinity,-Infinity];for(const e of [328,346])for(const n of [-440,-426])for(const z of [-32,-18]){

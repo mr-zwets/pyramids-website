@@ -34,3 +34,19 @@ The three pyramids appear at the positions used on the map. Examples, in metres 
 - north of Khufu the ground falls from 55 to 32 between 200 and 300 m north of the centre;
 - west of Khafre it climbs to about 100;
 - beside the workers' town a hill rises to about 50 (500 m east, 900 m south).
+
+How the map uses it: the 30 m heights, minus 61.5 m, without pyramids and houses (gaps filled from the ground around them, streets
+used between houses), smoothed and stored every 50 m in `source.html` (`GA`, `GH`). East of the city edge the valley floor is set flat
+at -42. Around the Sphinx (240 to 440 east, 505 to 365 south) the surveyed heights are kept. In 2500 BC the quarry floor lies about
+25 m below the base of Khufu's pyramid in the north, a little lower in the south; today it is drawn about half as deep. The steps are a guess.
+
+## The quarry
+
+[AERA, The Great Pyramid quarry](https://aeraweb.org/great-pyramid-quarry/): horseshoe-shaped, just south of Khufu's pyramid and Khafre's
+causeway, sides in line with the sides of Khufu's pyramid, up to 30 m below the plateau surface, floor uneven and rising to the north, open
+to a sandy valley in the south. Large blocks separated by channels still stand between the quarry and the Sphinx.
+
+## The northern edge
+
+An account from 1841 (Howard Vyse, volume 2) describes a low cliff on the west and north sides, with rock-cut tombs. The satellite
+heights show a fall of about 30 m there. The exact outline of the bare rock is a guess.
