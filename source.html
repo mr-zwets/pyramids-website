@@ -1321,29 +1321,22 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
  {const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(faces,3));layerUV(g);g.computeVertexNormals();
   wi.foot.push(put(g,lam(C(now?'#dbc091':'#efe0bd'),{map:strata(now?82:40),side:THREE.DoubleSide,shadowSide:THREE.FrontSide})))}
  // Sphinx: smooth shapes drawn through a row of cross-sections; painted in 2500 BC, worn and bare today
- {let H;const G=new THREE.Group(),bands=(a,b,n)=>tex(4,128,x=>{for(let i=0;i<n;i++){x.fillStyle=i%2?a:b;x.fillRect(0,i*128/n,4,128/n+1)}},1,1),
-  M=(c,o={})=>lam(C(c),{side:THREE.DoubleSide,...o}),worn=tex(4,256,x=>{for(let i=0;i<32;i++){const v=196+Math.round(rnd(i+60)*59);x.fillStyle=`rgb(${v},${v-4},${v-14})`;x.fillRect(0,i*8,4,8)}},1,1),
-  body=now?M('#d6b67c',{map:worn}):M('#e3c793'),skin=now?M('#c9a76c'):M('#c99671'),cloth=now?M('#cfae74',{map:bands('#ffffff','#dccfb4',26)}):M('#ffffff',{map:bands('#d8bd84','#8fa3a8',26)}),paw=now?M('#dcc391'):body,ink=M('#1d2a30'),eyew=M(now?'#b8945a':'#fbf6ea'),blue=M('#8fa3a8'),gold=M('#d3b06a'),
+ {let H;const G=new THREE.Group(),
+  M=(c,o={})=>lam(C(c),{side:THREE.DoubleSide,...o}),
   mix=(S,t)=>{const u=t*(S.length-1),k=Math.min(S.length-2,u|0),f=u-k,g=a=>S[Math.max(0,Math.min(S.length-1,a))];return S[0].map((_,c)=>{const a=g(k-1)[c],b=g(k)[c],d=g(k+1)[c],e=g(k+2)[c];return .5*(2*b+(d-a)*f+(2*a-5*b+4*d-e)*f*f+(3*b-a-3*d+e)*f*f*f)})},
   skinOver=(S,n,m,pt)=>{const p=[],uv=[],ix=[];for(let a=0;a<=n;a++)for(let b=0;b<=m;b++){p.push(...pt(mix(S,a/n),b/m));uv.push(b/m,a/n)}for(let a=0;a<n;a++)for(let b=0;b<m;b++){const q=a*(m+1)+b;ix.push(q,q+m+1,q+1,q+1,q+m+1,q+m+2)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();return g},
   pw=(v,e)=>Math.sign(v)*Math.abs(v)**e,
-  // lying form: sections [along, half width, height, sideways], open at the bottom
-  lie=(S,m,e=.75,n=44)=>{const g=skinOver(S,n,20,([x,w,h,z],t)=>[x,Math.max(0,h)*Math.abs(Math.sin(t*Math.PI))**e-.6,z+Math.max(0,w)*pw(Math.cos(t*Math.PI),e)]);const v=g.attributes.uv,p=g.attributes.position;for(let i=0;i<v.count;i++)v.setXY(i,.5,p.getY(i)/13);return put(g,m,null,G)},
-  // standing form: sections [height, half width, half depth, centre]
-  rise=(S,m,e=.85)=>put(skinOver(S,40,32,([y,w,d,x],t)=>[x+d*pw(Math.cos(t*2*Math.PI),e),y,w*pw(Math.sin(t*2*Math.PI),e)]),m,null,H),
   ball=new THREE.SphereGeometry(1,28,20),egg=(x,y,z,a,b,c,m,rz=0)=>{const q=put(ball,m,new THREE.Vector3(x,y,z),H);q.scale.set(a,b,c);q.rotation.z=rz;return q};
-  const layered=m=>{for(const q of G.children)if(q.material===m){if(q.geometry===ball)q.geometry=ball.clone();q.updateMatrix();layerUV(q.geometry,q.matrix)}};
-  H=G;if(now){
    // Outward winding matters even with two-sided lighting: r128 offsets shadow
    // receivers along the vertex normal. Build indexed rings, grouped by stone.
    const {sin,cos,abs,exp,PI}=Math, bell=t=>exp(-t*t),
    batch=()=>({p:[],uv:[],ix:[]}),face=batch(),coreStone=batch(),repair=batch(),
-   finish=({p,uv,ix},color,map)=>{
+   finish=({p,uv,ix},color,map,parent=G)=>{
     const g=new THREE.BufferGeometry();
     g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));
     g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
     g.setIndex(ix);g.computeVertexNormals();
-    put(g,lam(C(color),{map,shadowSide:THREE.FrontSide}),null,G)
+    put(g,lam(C(color),{map,shadowSide:THREE.FrontSide}),null,parent)
    },
    // Rows advance upward (or east along the body). Arches end below the floor.
    rows=({p,uv,ix},S,n,m,point,arch=false)=>{
@@ -1384,6 +1377,11 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
     [19.77,1.68,15.01,14.06,2.23,13.51,11.62],
     [20,1,14.22,13.74,1.32,13.46,12.34],
     [20.06,.36,13.72,13.51,.49,13.41,13.04]];
+   if(!now){
+    // Continue the intact wings down into the neck and behind the lappets.
+    for(let i=0;i<4;i++)skull[i].splice(4,3,...[
+     [4.1,13.8,7.44],[4.43,13.82,7.42],[4.86,13.84,7.4],[5.16,13.86,7.38]][i])
+   }
    rows(face,skull,119,132,([y,w,f,h,W,e,b],t,j)=>{
     let x,z;
     if(j<=84){
@@ -1396,6 +1394,19 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
        +.19*bell(q*1.35)*bell(v/.2)+sm(0,.35,lid)*(
         .126*bell((v-top)/.082)+.083*bell((v-low)/.085)-.065*bell((v-top+.1)/.056))
        +.24*bell((a-1.43)/.76)*bell((y-15.91)/.56);
+     if(!now){
+      const base=sm(15.02,15.55,y)**.62,bridge=sm(17.44,16.98,y),
+       width=.32+.15*sm(16.81,15.34,y);
+      d+=base*bridge*((.29+.45*(17.1-y)-.13*bell((y-15.29)/.22))*exp(-((a/width)**2.6))
+        +.49*bell((a-.49)/.21)*bell((y-15.44)/.24))
+       -.13*bell((a-.39)/.12)*bell((y-15.24)/.066);
+      const lip=y-14.43-.02*(a/1.16)**2,span=sm(1.19,.67,a);
+      d+=span*(.285*bell((lip-.16+.05*bell(a/.19))/.17)+.29*bell((lip+.18)/.18)
+       -.14*bell(lip/.056)-.088*bell((lip+.42)/.14))
+       -.086*bell((a-1.08)/.135)*bell(lip/.17)+.096*bell(a/.75)*bell((y-13.48)/.34);
+      d+=.122*bell((y-18.2+.17*r*r)/.22)-.054*bell((y-17.97+.17*r*r)/.06);
+      return [x+mask*d,y,z]
+     }
      // Broken bridge widens towards the base. Leave a chipped rim, no projecting tip.
      const edge=a-.31-.23*sm(16.85,15.32,y)-.04*sin(13*y+z),
       scar=sm(15.05,15.33,y)*sm(17.25,16.78,y);
@@ -1418,13 +1429,15 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
       const angle=(k-8)*PI/32;
       z=s*W*pw(cos(angle),.79);x=e-(e-b)*sin(angle)**.83
      }
+     if(!now)return [x,y,z];
      x+=.014*sin(y*13+.8*z)*sm(0,5,k)
     }
     const chip=sin(5*z+2*x)*sin(8*y+x)+.48*sin(10*z-4*y);
     return [x+.023*chip,y+.095*chip*sm(2.6,4,abs(z))*bell((y-14.25)/.55),z]
    });
    // High ears with a turned outer rim and a recessed bowl.
-   for(const side of [-1,1])rows(face,[[14,.42],[14.45,.95],[14.82,1],[15.03,.82],[14.82,.58],[14.73,.34],[14.78,.09]],18,28,([x,r],t)=>{
+   const ears=now?face:batch();
+   for(const side of [-1,1])rows(ears,[[14,.42],[14.45,.95],[14.82,1],[15.03,.82],[14.82,.58],[14.73,.34],[14.78,.09]],18,28,([x,r],t)=>{
     const c=cos(2*PI*t),s=sin(2*PI*t);
     return [x+.1*c,16.31+.93*r*c,side*(2.78+.11*c+.36*(x-14.5))-.44*r*s]
    });
@@ -1439,24 +1452,38 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
    rows(coreStone,[[-36.5,.4,.32],[-35.5,5.2,6.7],[-32,7.3,9.3],[-25,7.25,9.8],
     [-17,6.55,9.65],[-9,6.1,9.54],[-2,6,9.9],[5,6.34,10.7],[10,6.56,11.86],
     [13.5,6.33,11.96],[16.4,5.96,10.7],[19.1,5.38,8.4],[21.5,4.76,5.6],
-    [22.8,4.1,3.8],[23.36,3.42,.3]],120,72,([x,w,h],t)=>{
-     const c=cos(PI*t),s=sin(PI*t),y=h*s-.52,z=w*pw(c,.53),
-      cut=erosion(x,y,z),slope=sm(13,23,x)-sm(-31,-36,x);
+    [22.8,4.1,3.8],[23.36,3.42,.3]],now?120:88,now?72:48,([x,w,h],t)=>{
+     const c=cos(PI*t),s=sin(PI*t),y=h*s-.52,z=w*pw(c,.53);
+     if(!now){
+      const thigh=bell((x+26-.36*y)/7.6),shoulder=bell((x-13+.24*y)/5.38),
+       ribs=.076*cos(2.42*x-.68*y)*bell((x-2)/5)*bell((y-6)/2.2),
+       muscle=thigh*(3.28-.057*(y-4.4)**2)+shoulder*(1.73-.039*(y-5.8)**2);
+      return [x,y+s*(1.68*thigh+.48*shoulder)*c*c,z+pw(c,.84)*(muscle+ribs+1.31*bell((y-1.3)/3.3))]
+     }
+     const cut=erosion(x,y,z),slope=sm(13,23,x)-sm(-31,-36,x);
      return [x-slope*cut,y+.09*sin(.82*x+z)*s,z-cut*pw(c,.65)]
    },true);
    rows(coreStone,[[4.6,3.6,4,10.4],[6.6,5.6,6.6,10.6],[8.2,6.2,7.4,10.73],[10.4,5.93,6.66,10.69],[11.52,5.31,5.28,10.9],
     [12.4,4.5,4.39,11.16],[13.17,4.12,3.98,11.3],[14.2,4.19,3.9,11.41],
-    [15,3.84,3.54,11.52]],64,72,([y,w,d,c],t)=>{
-     const u=pw(cos(2*PI*t),.78),v=pw(sin(2*PI*t),.78),cut=erosion(c+d*u,y,w*v);
+    [15,3.84,3.54,11.52]],now?64:26,now?72:44,([y,w,d,c],t)=>{
+     const u=pw(cos(2*PI*t),.78),v=pw(sin(2*PI*t),.78),cut=now?erosion(c+d*u,y,w*v):0;
      return [c+(d-cut)*u,y,(w-cut)*v]
    });
    // Small replacement blocks wrap over the paws and the lower courses.
    for(const side of [-1,1]){
-    const casing=(S,n)=>rows(repair,S,n,24,([x,w,h,z],t)=>
-     [x,h*sin(PI*t)**.54-.37,side*z+w*pw(cos(PI*t),.42)],true);
+    const casing=(S,n)=>rows(now?repair:coreStone,S,n,now?24:48,([x,w,h,z],t)=>{
+     if(!now){
+      const v=pw(cos(PI*t),.68),a=abs(v),toes=sm(31.6,35.9,x),
+       groove=bell((a-.5)/.058)+bell(a/.058);
+      return [x-toes*(.43*groove+.42*a*a),
+       (h+1.45*bell((x-15)/5.2))*sin(PI*t)**.54-.37-toes*(.53*groove+.27*a*a),
+       side*z+w*v]
+     }
+     return [x,h*sin(PI*t)**.54-.37,side*z+w*pw(cos(PI*t),.42)]},true);
     casing([[11,.6,.2,5],[13,2.1,3.3,5],[16,2.58,4.14,5.22],[21,2.63,3.96,5.28],
      [27,2.64,3.85,5.28],[32,2.63,3.75,5.28],[35,2.57,3.56,5.28],
      [36.18,2.22,2.93,5.28],[36.5,1.82,.21,5.28]],40);
+    if(!now)continue;
     casing([[-36.45,.64,.2,6],[-35,2.35,4.4,6.4],[-31,3.12,6.28,7.04],
      [-26,3.13,6.38,7.24],[-21,2.69,5.1,7.4],[-18,2.2,2.6,7.46],[-17,1,.2,7.5]],30);
     casing([[-29,.45,.2,9],[-26,1.5,2.3,9.68],[-19,1.66,2.65,9.83],
@@ -1471,6 +1498,7 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
      c.fillRect(rnd(i+5000)*128,rnd(i+10000)*128,1+rnd(i+200)*2,1)
     }
    },1,1);
+  if(now){
    finish(face,'#e6c397',grain);
    finish(coreStone,'#f4dbaf',grain);
    finish(repair,'#f6dfb9',tex(256,128,c=>{
@@ -1483,33 +1511,109 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
    },1,1));
    put(new THREE.BoxGeometry(.7,3.6,2.1),M('#a8705f'),new THREE.Vector3(25.2,1.6,0),G)
   }else{
-  lie([[-36.5,1,2,0],[-35,5,8,0],[-31,7.6,11.2,0],[-25,8,12,0],[-17,6.6,11.2,0],[-7,5.9,10.7,0],[2,6.3,11,0],[9,7,12.2,0],[14,6.4,12.6,0],[17.5,4.8,10.4,0],[19.5,2.4,6,0]],body);
-  for(const a of [-1,1]){
-   egg(-24.5,4.3,a*7,8.6,5.6,3,body,.12);lie([[-28,1.6,3.4,a*8.2],[-22,2,3.4,a*8.8],[-17,1.9,3,a*9.2],[-11,1.9,2.8,a*9.2],[-9,1.7,2.5,a*9.2],[-8.2,.9,1.4,a*9.2]],paw);
-   egg(11,5.6,a*5,6.2,5.6,2.1,body,-.2);lie([[9,2.2,5.6,a*5],[15,2.6,5.3,a*5],[24,2.5,4.5,a*5],[32,2.5,4.2,a*5],[36,2.8,4.2,a*5],[38.3,2.7,3.6,a*5],[39.3,1.7,2.1,a*5]],paw);
-   for(let t=-1.5;t<2;t++)egg(38.6,1.3,a*5+t*1.3,1.5,1.35,.58,paw);
-  }
-  {const c=new THREE.CatmullRomCurve3([[-35.5,3,0],[-36.5,1.6,5],[-33,1.2,10.4],[-26,1.2,11.6],[-18,1.2,11.8],[-13,1.6,11.6]].map(q=>new THREE.Vector3(...q)));put(new THREE.TubeGeometry(c,40,.75,10),body,null,G);egg(-12.6,1.6,11.6,1.7,1,1,body)}
-  body.map=strata(28);layered(body);
-  // head: neck, headcloth with its two front flaps, face
-  H=new THREE.Group();G.add(H);const king=H;
-  rise([[9,3,3,13.6],[11,2.5,2.5,14],[13,2.1,2.2,14.3],[15,2,2.1,14.4]],skin);
-  rise([[9.4,4.4,2.4,11.8],[11,4.9,2.4,12.1],[12.8,5.2,2.3,12.5],[14.8,4.7,2.5,12.8],[17,3.7,2.8,13.2],[18.7,3,2.9,13.7],[19.8,2.2,2.3,13.8],[20.3,1,1.1,13.8],[20.4,.02,.02,13.8]],cloth);
-  for(const a of [-1,1]){const f=rise([[7.6,.05,.05,16.2],[7.7,1,.42,16.2],[9.5,1.12,.5,16],[12,1.2,.6,15.4],[13.6,1.15,.7,14.6],[14.4,.8,.5,14]],cloth);f.position.z=a*3.2;const v=f.geometry.attributes.uv;for(let k=0;k<v.count;k++)v.setY(k,v.getY(k)*.6)}
-  rise([[13,.5,.7,16],[13.25,1.25,1.5,15.7],[14,1.9,2.3,15.2],[15.3,2.35,2.75,14.9],[16.6,2.45,2.8,14.8],[17.8,2.35,2.75,14.7],[18.6,2.1,2.5,14.5],[18.9,1.2,1.5,14.3]],skin);
-  if(!now)rise([[17.95,2.55,2.95,14.75],[18.2,2.6,3,14.75],[18.55,2.5,2.9,14.65],[18.7,2.3,2.7,14.6]],gold);
-  for(const a of [-1,1]){egg(17.18,16.65,a*.98,.32,.24,.52,eyew);if(!now){egg(17.42,16.65,a*.96,.14,.2,.2,ink);egg(17.05,16.95,a*1.02,.42,.07,.66,ink);egg(16.75,16.6,a*1.62,.3,.06,.34,ink);egg(17,17.35,a*1.02,.4,.09,.7,ink)}egg(14.9,16.4,a*2.75,.55,.85,.28,skin)}
-  egg(17.55,14.55,0,.3,.13,.72,now?skin:M('#a4583a'));egg(17.45,14.3,0,.32,.14,.58,now?skin:M('#a4583a'));
-  if(now)egg(17.5,15.5,0,.16,.55,.42,M('#a98655'));else{
-   const n=new THREE.ConeGeometry(.52,1.55,14);n.scale(1.15,1,1);const q=put(n,skin,new THREE.Vector3(17.75,15.75,0),H);q.rotation.z=-.16;egg(17.95,15.15,0,.42,.27,.55,skin);
-   rise([[8.6,.55,.5,18.3],[9.4,.75,.65,18],[11,.68,.6,17.3],[12.6,.58,.55,16.9],[13.3,.5,.5,16.7]],blue);
-   egg(17.6,19.1,0,.3,.95,.36,gold);egg(17.95,19.85,0,.45,.26,.28,gold)}
+   // Flank to folded hind leg. The shoulder and thigh swell out of the torso.
+   for(const side of [-1,1]){
+    rows(coreStone,[[-32,.6,.21,7],[-28,1.9,3.8,8.35],[-23,2,3.94,8.99],
+     [-18,1.97,3.46,9.32],[-12,1.77,3.15,9.53],[-9,1.56,2.77,9.62],[-8.3,1.24,.21,9.62]],
+     32,24,([x,w,h,z],t)=>[x,h*sin(PI*t)**.63-.37,side*z+w*pw(cos(PI*t),.55)],true);
+    for(let i=0;i<4;i++){
+     const z=side*5.28+(i-1.5)*1.24,x=36.32-.21*abs(i-1.5);
+     rows(coreStone,[[x-.94,.18,.21],[x,.32,1.35],[x+.26,.25,1.13],[x+.43,.11,.62],[x+.45,.04,.16]],
+      9,12,([u,w,h],t)=>[u,h*sin(PI*t)-.28,z+w*cos(PI*t)],true)
+    }
+   }
+   // Sweep around the south (right) hindquarter. In plan the normal is
+   // (-dz,dx), so up crossed with the normal points along the path.
+   const tail=new THREE.CatmullRomCurve3([[-34,3,-.6],[-36.52,2.16,2],[-36.3,1.52,6],
+    [-34.2,1.09,9.21],[-28,1.02,10.96],[-21,1.15,11.44],[-15,1.26,11.49],
+    [-12.5,1.65,11.26],[-11.25,1.93,10.03]].map(p=>new THREE.Vector3(...p)));
+   rows(coreStone,[[0],[1]],64,16,([u],t)=>{
+    const p=tail.getPoint(u),v=tail.getTangent(u),r=.69+.32*bell((u-.86)/.083),
+     a=r*cos(2*PI*t)/Math.hypot(v.x,v.z);
+    return [p.x-v.z*a,p.y+r*sin(2*PI*t),p.z+v.x*a]
+   });
+   finish(coreStone,'#e6cc9e',grain);
+   // Paint follows the face coordinates, including the carved lid margins.
+   const king=new THREE.Group();G.add(king);
+   const mantle=tex(1024,2048,c=>{
+    c.setTransform(1,0,0,-128,0,22*128);
+    c.fillStyle='#e6d3ab';c.fillRect(0,6,1024,16);
+    for(let i=0;i<80;i++){
+     const y=6+i*.2;
+     c.fillStyle=i%2?'#cfa962':'#77949c';c.fillRect(0,y,1024,.135);
+     c.fillStyle=i%2?'#ad8c52':'#607981';c.fillRect(0,y,1024,.024)
+    }
+    // One half of the design, reflected through the bridge.
+    for(const side of [-1,1]){
+     c.save();c.translate(512,0);c.scale(side*256,1);
+     const fill=(color,lo,hi)=>{
+      c.beginPath();
+      for(let i=0;i<=100;i++)c.lineTo(i/100,lo(i/100));
+      for(let i=100;i>=0;i--)c.lineTo(i/100,hi(i/100));
+      c.fillStyle=color;c.fill()
+     };
+     fill('#b8795a',()=>12.5,r=>18.03-.17*r*r);
+     fill('#845036',r=>17.96-.17*r*r,r=>18.03-.17*r*r);
+     fill('#d2aa60',r=>18.03-.17*r*r,r=>18.39-.17*r*r);
+     fill('#f1d599',r=>18.31-.17*r*r,r=>18.36-.17*r*r);
+     fill('#9a5c45',r=>14.43-.32*sm(1.13,.46,r*2.46),r=>14.43+(.31-.06*bell(r*14))*sm(1.13,.55,r*2.46));
+     fill('#65372b',r=>14.43-.036*sm(1.16,.85,r*2.46),r=>14.43+.036*sm(1.16,.85,r*2.46));
+     c.scale(1/2.6,1);
+     const almond=(color,pad)=>{
+      c.beginPath();
+      for(let i=-40;i<=40;i++){
+       const q=i/40;c.lineTo(1.11+(.79+pad)*q,16.67+.065*q+(.22+pad)*(1-q*q))
+      }
+      for(let i=40;i>=-40;i--){
+       const q=i/40;c.lineTo(1.11+(.79+pad)*q,16.67+.065*q-(.155+pad*.55)*(1-q*q))
+      }
+      c.fillStyle=color;c.fill()
+     };
+     almond('#302e2a',.074);almond('#e9dbbd',0);
+     c.clip();c.fillStyle='#292724';c.beginPath();c.arc(1.11,16.73,.246,0,2*PI);c.fill();
+     c.restore();
+     c.save();c.translate(512,0);c.scale(side*256/2.56,1);
+     c.fillStyle='#362f28';c.beginPath();c.moveTo(.31,17.14);
+     c.bezierCurveTo(.62,17.42,1.42,17.44,2.19,17.04);
+     c.bezierCurveTo(1.4,17.24,.98,17.29,.34,17.02);c.fill();
+     c.beginPath();c.moveTo(1.75,16.84);c.lineTo(2.21,16.77);c.lineTo(1.78,16.68);c.fill();
+     c.restore()
+    }
+   },1,1);
+   const dress=part=>{
+    for(let i=0;i<part.p.length/3;i++){
+     const j=i%132;
+     part.uv[i*2]=part===face?(j<=84?.5+abs(j-42)/168:.78):.88;
+     part.uv[i*2+1]=(part.p[i*3+1]-6)/16
+    }
+   };
+   dress(face);
+   finish(face,'#ffffff',mantle,king);
+   finish(ears,'#b8795a',null,king);
+   const lappets=batch(),uraeus=batch(),beard=batch(),
+    upright=(part,S,n,m,p,z=0)=>rows(part,S,n,m,([y,w,d,x],t)=>
+     [x+d*pw(cos(2*PI*t),p),y,z+w*pw(sin(2*PI*t),p)]);
+   for(const side of [-1,1]){
+    upright(lappets,[[7.48,1.06,.42,18.56],[7.62,1.14,.55,18.67],
+     [8.6,1.18,.74,17.94],[10,1.21,.86,16.72],[11.5,1.25,1.04,15.46],
+     [13,1.31,1.15,14.54],[14.4,1.25,.84,13.93],[15.44,.84,.42,13.8]],32,24,.52,3.35*side)
+   }
+   dress(lappets);finish(lappets,'#ffffff',mantle,king);
+   upright(uraeus,[[18.04,.12,.19,16.23],[18.26,.15,.23,16.4],[18.7,.32,.34,16.28],
+    [19.08,.29,.39,16.21],[19.25,.2,.43,16.34],[19.41,.2,.38,16.48],[19.54,.08,.17,16.44]],24,20,.82);
+   finish(uraeus,'#d7ad60',null,king);
+   rows(beard,[[7.74,.52,.42,18.77],[8.35,.58,.54,18.47],[10,.55,.49,17.82],
+    [11.6,.5,.46,17.08],[13.31,.45,.43,16.52]],64,24,([y,w,d,x],t)=>{
+     const v=pw(sin(2*PI*t),.47),ridge=.028*cos(2*PI*(y-.18*abs(v))/.32);
+     return [x+(d+ridge)*pw(cos(2*PI*t),.47),y,(w+ridge)*v]
+   });
+   finish(beard,'#657c80',null,king);
   // what if: a lion's head in proportion to the body
   H=new THREE.Group();G.add(H);H.visible=false;wi.lion=[king,H];
-  {const body=M('#e3c793'),mane=M('#c79a5a'),mane2=M('#b98849'),nose=M('#6d4a33'),line=M('#7d5c3c'),amber=M('#d99a2b'),groove=(q,cx,k,a)=>{const p=q.geometry.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)-cx,z=p.getZ(i),y=p.getY(i),f=1+a*Math.sin(Math.atan2(z,x)*k+y*.5);p.setX(i,cx+x*f);p.setZ(i,z*f)}q.geometry.computeVertexNormals()};
+  {const body=M('#e3c793'),mane=M('#c79a5a'),mane2=M('#b98849'),nose=M('#6d4a33'),line=M('#7d5c3c'),amber=M('#bd925b'),groove=(q,cx,k,a)=>{const p=q.geometry.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)-cx,z=p.getZ(i),y=p.getY(i),f=1+a*Math.sin(Math.atan2(z,x)*k+y*.5);p.setX(i,cx+x*f);p.setZ(i,z*f)}q.geometry.computeVertexNormals()};
    const ring=S=>put(skinOver(S,48,132,([y,w,d,x],t)=>[x+d*Math.cos(t*2*Math.PI),y,w*Math.sin(t*2*Math.PI)]),S===A?mane:mane2,null,H),A=[[6.5,3.6,3.4,14.5],[9,6,5,12.8],[12.5,7.3,5.6,11.8],[16.5,7.4,5.3,11.4],[19.8,6,4.4,11.6],[21.8,3.4,2.8,11.9],[22.4,.1,.1,12]],Q=[[10.2,3,2.4,15.2],[12,5,3.2,14.4],[15,5.9,3.4,14],[18,5.5,3.2,13.8],[20.2,3.8,2.6,13.7],[21.2,.2,.2,13.7]];groove(ring(A),11.8,22,.035);groove(ring(Q),14.2,20,.03);
-   egg(15.9,16.4,0,4.1,3.9,3.9,body);egg(19.4,14.9,0,2.9,1.9,2.2,body);egg(18.7,16.5,0,2.9,1.05,1.25,body,-.38);egg(20.3,13.2,0,1.6,.8,1.25,body);egg(21.9,15.75,0,.55,.5,.95,nose);egg(21.6,13.85,0,.95,.09,1.35,line);
-   for(const a of [-1,1]){egg(21,14.6,a*.95,1.35,1,1.05,body);egg(18.85,17.35,a*1.95,.5,.42,.68,amber);egg(19.2,17.35,a*2,.28,.25,.26,nose);egg(18.5,18.05,a*1.95,.85,.3,1.05,body);egg(18.6,16.95,a*2.1,.6,.1,.75,line);egg(13.6,20.5,a*4.5,1,1.6,1.5,mane);egg(14.35,20.5,a*4.55,.5,1.05,.95,line)}}
+   egg(15.9,16.4,0,4.1,3.9,3.9,body);egg(19.4,14.9,0,2.9,1.9,2.2,body);egg(18.7,16.5,0,2.9,1.05,1.25,body,-.38);egg(20.23,13.14,0,1.79,.96,1.51,body);egg(21.9,15.75,0,.55,.5,.95,nose);egg(20.64,13.76,0,1.22,.085,1.23,line);
+   for(const a of [-1,1]){egg(21,14.6,a*.95,1.35,1,1.05,body);egg(19.13,17.35,a*1.95,.51,.28,.7,amber);egg(19.45,17.35,a*1.95,.23,.22,.21,nose);egg(18.83,17.79,a*1.95,.85,.34,1.12,body,-.19);egg(18.81,17.11,a*2.1,.64,.14,.79,body);egg(13.6,19.52,a*4.5,1,1.14,1.38,mane);egg(14.35,19.52,a*4.55,.5,.74,.85,line)}}
   }
   contact(315,-433,56,13,5);for(const a of [-1,1])contact(350,-433+a*5,22,5,3);G.position.copy(V(322,-433,-40));B.add(G);SOL.push([318,-433,33.6,9],[352,-433,10.8,8.8],[300,-438,16,8],[298,-425,10,4])}
  // Khentkaus
