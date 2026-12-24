@@ -81,9 +81,10 @@ const map = async (width, height, touch) => {
     $('[data-go="0"]').click(); await till(() => $('[data-stand]')); $('[data-stand]').click(); await w(300); cov.push(...covered());
     const a = $('#p3t').textContent, n = $('#p3n').style.transform; $('#p3c').dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowLeft', bubbles: true})); o.turn = await till(() => n !== $('#p3n').style.transform); $('#p3c').dispatchEvent(new KeyboardEvent('keyup', {key: 'ArrowLeft', bubbles: true}));
     o.stand = /standing on the ground/.test(a) && document.activeElement.id === 'p3c';
+    const north = async () => { $('#p3r').click(); return till(() => { const a = parseFloat($('#p3n').style.transform.slice(7)); return Math.abs(Math.sin(a / 2)) < .01; }); }; o.north = await north(); $('#p3w').click(); await w(600); $('[data-vw="nile"]').click(); await w(1800); const off = $('#p3n').style.transform; o.north = o.north && await north() && off !== $('#p3n').style.transform;
     const top = () => $('#p3v').getBoundingClientRect().top + scrollY, y0 = top(); $('[data-era="1"]').click(); await w(1500); o.still = Math.abs(top() - y0) < 1; o.today = /today/i.test($('#p3e span:not(.off)').textContent) && $('#p3q').hidden; o.covered = cov; return o;
   });
-  say(r.names && r.menu && r.still && r.under && r.sun && r.stand && r.turn && r.today && !r.covered.length, what + ': names, underground, sun, standing, today', JSON.stringify(r)); clean(p, what); await p.close();
+  say(r.names && r.menu && r.north && r.still && r.under && r.sun && r.stand && r.turn && r.today && !r.covered.length, what + ': names, underground, sun, standing, compass, today', JSON.stringify(r)); clean(p, what); await p.close();
 };
 const broken = async () => {
   const p = await chrome.page({block: ['*three-r128*']}); await p.open(site.url + 'map/'); await wait(800);
