@@ -82,9 +82,14 @@ const map = async (width, height, touch) => {
     const a = $('#p3t').textContent, n = $('#p3n').style.transform; $('#p3c').dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowLeft', bubbles: true})); o.turn = await till(() => n !== $('#p3n').style.transform); $('#p3c').dispatchEvent(new KeyboardEvent('keyup', {key: 'ArrowLeft', bubbles: true}));
     o.stand = /standing on the ground/.test(a) && document.activeElement.id === 'p3c';
     const north = async () => { $('#p3r').click(); return till(() => { const a = parseFloat($('#p3n').style.transform.slice(7)); return Math.abs(Math.sin(a / 2)) < .01; }); }; o.north = await north(); $('#p3d').click(); await w(600); $('[data-vw="nile"]').click(); const away = await till(() => Math.abs(Math.sin(parseFloat($('#p3n').style.transform.slice(7)) / 2)) > .5); o.north = o.north && away && await north();
-    const top = () => $('#p3v').getBoundingClientRect().top + scrollY, y0 = top(); $('[data-era="1"]').click(); await w(1500); o.still = Math.abs(top() - y0) < 1; o.today = /today/i.test($('#p3e span:not(.off)').textContent) && $('#p3q').hidden; o.covered = cov; return o;
+    const top = () => $('#p3v').getBoundingClientRect().top + scrollY, y0 = top(); $('[data-era="1"]').click(); await w(1500); o.still = Math.abs(top() - y0) < 1; o.today = /today/i.test($('#p3e span:not(.off)').textContent) && $('#p3q').hidden; o.covered = cov;
+    // on foot: hidden names behind a building, and switching the time keeps the place; then the tour
+    $('[data-go="11"]').click(); await till(() => $('[data-stand="11"]')); $('[data-stand="11"]').click(); await till(() => pins().length); $('[data-era="0"]').click();
+    o.behind = await till(() => pins().includes('Khafre’s valley temple') && !pins().includes('Quarry') && !pins().includes('Khafre')); o.stay = $('#p3v').classList.contains('walk') && /valley temple/.test($('#p3t').textContent);
+    $('#p3j').click(); $('#p3tr').click(); o.tour = /^1 of 4/.test($('#p3t').textContent) && !$('#p3v').classList.contains('walk'); for (const n of [2, 3, 4]) { $('[data-tour]').click(); o.tour = o.tour && $('#p3t').textContent.startsWith(n + ' of 4'); } $('[data-tour]').click(); o.tour = o.tour && !$('[data-tour]');
+    return o;
   });
-  say(r.names && r.menu && r.north && r.still && r.under && r.sun && r.stand && r.turn && r.today && !r.covered.length, what + ': names, underground, sun, standing, compass, today', JSON.stringify(r)); clean(p, what); await p.close();
+  say(r.names && r.menu && r.north && r.still && r.under && r.sun && r.stand && r.turn && r.today && !r.covered.length, what + ': names, underground, sun, standing, compass, today', JSON.stringify(r)); say(r.behind && r.stay && r.tour, what + ': names behind buildings, same place then and now, tour', JSON.stringify(r)); clean(p, what); await p.close();
 };
 const broken = async () => {
   const p = await chrome.page({block: ['*three-r128*']}); await p.open(site.url + 'map/'); await wait(800);

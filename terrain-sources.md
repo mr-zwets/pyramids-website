@@ -100,3 +100,9 @@ Guesses: walls, roofs and sanctuary of Khufu's temple, which floor slabs are lef
 - Largest core block of Khafre's temple estimated at 400 tonnes: [Wikipedia](https://en.wikipedia.org/wiki/Pyramid_of_Khafre).
 
 Guesses: all heights and roofs, the statues, beams in the Sphinx temple, which blocks still stand today, the inside of Menkaure's temples west of the court (shortened to fit). Khufu's valley temple is still an invented box.
+
+## Shading of the land, the city's street pattern and the short tour
+
+- **Shading of the land:** the ground is drawn a little darker in hollows and a little lighter on ridges, worked out from the same heights as before. No height was changed. How strong the shading is, and how steep a slope must be before bare rock shows, are choices made for the eye. With the sun switched on, the real direction of the light is used.
+- **Modern city:** the edge of the city follows the map; the streets, plots, heights and colours of the houses are invented.
+- **Short tour:** four stops along Khafre's buildings. That the king's body was brought to the valley temple is a common idea, not a known fact, and the text says so.
