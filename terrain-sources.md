@@ -84,3 +84,10 @@ Guesses: heights of the tombs, the course and width of the river, the bank, wher
 - Wall of the Crow: 200 m long, 10 m high, 10 m thick at the base, gate 2.5 to 2.6 m wide and about 7 m high, never finished, western end under a cemetery: [AERA](https://aeraweb.org/wall-of-the-crow/).
 
 Guesses: all heights and roofs in the town, single houses, the single blocks of the wall, its top and ends, the sand against it.
+
+## Khufu's temple, Menkaure's pyramid today, and the city
+
+- Khufu's temple: 52.2 m by 40 m, basalt court, 50 granite pillars about 1.05 m square, stepped bay in the west, double door on a basalt threshold: [ARCE](https://arce.org/?p=2577) and [Wikipedia](https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza). About a quarter of the floor is still in place: [Petrie](https://www.ronaldbirdsall.com/gizeh/petrie/c6.html). Look of the remains: [photo, CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Cheops-TotentempelundKoeniginnenpyramiden.jpg).
+- Menkaure's granite: lowest 16 courses, up to 16.4 m, left rough: [Petrie](https://www.ronaldbirdsall.com/gizeh/petrie/c10.html); seven courses left, entrance about 4 m up, gash of 1196: [Wikipedia](https://en.wikipedia.org/wiki/Pyramid_of_Menkaure). Place and size of the gash (19 to 43 m up, 6 to 7 m wide) read by eye from [a photo, CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Giza_Plateau_-_Pyramid_of_Menkaure.JPG).
+
+Guesses: walls, roofs and sanctuary of Khufu's temple, which floor slabs are left; depth of the gash, granite on the west, south and east, fallen blocks; every single house in the city.
