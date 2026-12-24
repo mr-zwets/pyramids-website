@@ -69,3 +69,10 @@ Shaped by eye from photos, not from measurements; no photo is used on the site i
 - Face from the front, 1916: [Wikimedia Commons, no known restrictions](https://commons.wikimedia.org/wiki/File:The_Great_Sphinx_of_Giza_(12581429363).jpg).
 
 Guesses: depth of the face, exact edges of the headcloth, rock layers and repair stones.
+
+## Tombs, valley temples and the river bank
+
+- Plan of the whole plateau by AERA, frontispiece 1 (PDF page 12) of [Settlement and Cemetery at Giza](https://aeraweb.org/wp-content/uploads/2022/08/AERA_SettlementCemeteryGiza.pdf). Its grid has the middle of Khufu's pyramid at E 500,000 and N 100,000, so east = E - 500,000 and north = N - 100,000 on our map. Read from the drawing, give or take about 10 m: place and size of 138 tombs, Khufu's and Menkaure's valley temples, and the bend in Khufu's stone road.
+- Papyrus and sedges on the banks, ferns and grasses farther away: pollen from cores at Giza, [Sheisha et al. 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9477388).
+
+Guesses: heights of the tombs, the course and width of the river, the bank, where the plants stand, the doors of the simple temples.
