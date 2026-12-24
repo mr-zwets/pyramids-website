@@ -49,7 +49,26 @@ const home = async () => {
 const sliders = async () => {
   const p = await chrome.page(); await p.open(site.url + 'building/');
   const a = await p.run(() => { const t = document.getElementById('what').textContent, d = document.getElementById('d1'); d.value = 7; d.dispatchEvent(new Event('input')); return t !== document.getElementById('what').textContent; });
+  const b = await p.run(() => {
+    const $ = q => document.querySelector(q), red = () => document.querySelectorAll('#turnCrew [fill*=granite]').length, n = () => +/^\d+/.exec($('#turnResult').textContent)?.[0], o = [red() === n() && red() > 40];
+    $('#turnSolve').click(); o.push(red() === 0 && /98 people/.test($('#turnResult').textContent)); return o.every(Boolean);
+  });
+  say(b, 'corner puzzle: starts over the edge, has an answer');
   say(a, 'sliders change the bars'); clean(p, 'sliders'); await p.close();
+};
+const half = async (width, touch) => {
+  const p = await chrome.page({width, height: 844, touch}); await p.open(site.url);
+  const r = await p.run(() => {
+    const $ = q => document.querySelector(q), s = $('#stone'), see = q => getComputedStyle($(q)).visibility === 'visible', o = {}, h = s.offsetHeight, set = v => { $('#hg').value = v; $('#hg').dispatchEvent(new Event('input')); };
+    o.asks = see('#stone .ask') && !see('#stone .tell') && !see('#cut2 .ans'); set(30); $('#hb').click(); o.tells = see('#stone .tell') && see('#cut2 .ans') && !see('#stone .ask'); o.half = $('#ho').textContent === 'Below 30 m: 50%';
+    set(140); o.still = s.offsetHeight === h; o.one = document.querySelectorAll('#cut2 .grab').length === 1; return o;
+  });
+  say(Object.values(r).every(Boolean), `guess where half the stone lies ${width}`, JSON.stringify(r)); clean(p, 'guess'); await p.close();
+};
+const ramp = async () => {
+  const p = await chrome.page({width: 390, height: 844, touch: true}); await p.open(site.url + 'building/');
+  const to = await p.run(() => document.querySelector('#myths a[href*="p3fr"]').href); await p.open(to);
+  say(await p.until(() => /straight ramp.*fails/.test(document.getElementById('p3t').textContent) && document.getElementById('p3fr').checked, 40000), 'link opens the map with the giant ramp'); clean(p, 'giant ramp'); await p.close();
 };
 const plans = async part => {
   const p = await chrome.page({width: 500, height: 600}); await p.open(site.url + 'building/');
@@ -97,7 +116,7 @@ const broken = async () => {
 };
 try {
   await Promise.all([...PAGES.flatMap(q => [[q, 360, false], [q, 1200, false], [q, 1200, true]]).map(a => layout(...a)), links(), ...PAGES.map(noScript), home(), broken()]);
-  await Promise.all([sliders(), plans(0), plans(1), plans(2), map(1200, 900, false), map(390, 800, true), map(360, 640, true)]);
+  await Promise.all([sliders(), half(390, true), half(1200, false), ramp(), plans(0), plans(1), plans(2), map(1200, 900, false), map(390, 800, true), map(360, 640, true)]);
 } catch (e) { bad++; console.log('FAIL', e.message); }
 site.stop(); chrome.stop();
 console.log(bad ? `${bad} problems` : `All ${good} checks passed`);

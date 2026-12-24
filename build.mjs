@@ -68,7 +68,7 @@ const map = swap(part('map'), "document.addEventListener('pageshown',()=>{if(!pg
 const js = {
   home: part('home'),
   map: `{${LIB}const el=q=>document.getElementById(q);let loading=null;\n${one(/\n(const still=.*)\n/, 'still')}\n${load}\n${swap(css, 'dlg.append(p)', 'document.body.append(p)')}\n${map}}\n`,
-  building: `{${LIB}const H=146.6,B=115.2,hw=z=>B*(1-z/H);\n${one(/\n(const prow=.*)\n/, 'prow')}\n${part('sliders')}${building}}\n}\n`,
+  building: `{${LIB}const H=146.6,B=115.2,hw=z=>B*(1-z/H);\n${one(/\n(const prow=.*)\n/, 'prow')}\n${part('corner')}${part('sliders')}${building}}\n}\n`,
 };
 for (const [n, s] of Object.entries(js)) await writeFile(join(OUT, `assets/${n}.js`), s);
 
@@ -77,7 +77,7 @@ const foot = one(/(<footer[\s\S]*?<\/footer>)/, 'footer').replace('About this pa
 const dialog = one(/(<dialog class="v3"[\s\S]*?<\/dialog>)/, 'dialog');
 for (const q of PAGES) q.html = one(new RegExp(`(<main id="${q.id}"[\\s\\S]*?</main>)`), q.id);
 const home = new Map(PAGES.flatMap(q => [...q.html.matchAll(/\sid="([\w-]+)"/g)].map(m => [m[1], q])));
-const NOJS = '[data-in][hidden]{display:block!important}.p3n,.p3view .z,.pad,.p3top2,.p3bar,.dials,[data-v3],.pickrow{display:none!important}';
+const NOJS = '#turnPuzzle[hidden],[data-in][hidden]{display:block!important}.p3n,.p3view .z,.pad,.p3top2,.p3bar,.dials,.grab,#turnHint,#turnAngle,#turnSolve,#turnGrip,[data-v3],.pickrow{display:none!important}';
 for (const q of PAGES) {
   const up = q.path ? '../' : '';
   const links = s => s.replace(/href="#([\w-]+)"/g, (all, i) => {

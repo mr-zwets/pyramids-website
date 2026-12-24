@@ -106,3 +106,7 @@ Guesses: all heights and roofs, the statues, beams in the Sphinx temple, which b
 - **Shading of the land:** the ground is drawn a little darker in hollows and a little lighter on ridges, worked out from the same heights as before. No height was changed. How strong the shading is, and how steep a slope must be before bare rock shows, are choices made for the eye. With the sun switched on, the real direction of the light is used.
 - **Modern city:** the edge of the city follows the map; the streets, plots, heights and colours of the houses are invented.
 - **Short tour:** four stops along Khafre's buildings. That the king's body was brought to the valley temple is a common idea, not a known fact, and the text says so.
+
+## The giant straight ramp (What if?)
+
+Drawn from the simulator's plan `01-straight-ramp-full`: slope 8.5%, road 17.5 m wide (five lanes of 3.5 m), loose sides at 28 degrees (80% of 35), one ramp from the south to the full 146.6 m. The foot is 146.6 / 0.085 = 1,725 m from the middle of the pyramid. Volume in the report: 22.30 million m³, 8.6 times the pyramid. The model uses flat ground; the last 135 m are not drawn, because a low hill hides them.
