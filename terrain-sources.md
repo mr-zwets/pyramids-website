@@ -50,3 +50,12 @@ to a sandy valley in the south. Large blocks separated by channels still stand b
 
 An account from 1841 (Howard Vyse, volume 2) describes a low cliff on the west and north sides, with rock-cut tombs. The satellite
 heights show a fall of about 30 m there. The exact outline of the bare rock is a guess.
+
+## Khafre's valley temple and causeway
+
+- Two doors in the east, a cross hall and a T-shaped hall: [site marker](https://www.hmdb.org/m.asp?m=287914).
+- 16 one-piece granite pillars, about 4.1 m high and 1.1 m wide: [Madain Project](https://madainproject.com/valley_temple_of_khafre).
+- Nearly square, leaning outer walls, causeway traceable over its whole length: [MIT Dome](https://dome.mit.edu/handle/1721.3/116651?show=full).
+- The causeway was walled and roofed; later the walls were taken apart to repair the Sphinx: Lehner's thesis, above.
+
+Guesses: temple height (12 m), room sizes, light openings, corridor size (4.5 m high outside, 4 m wide inside), wear.
