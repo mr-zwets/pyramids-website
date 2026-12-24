@@ -60,7 +60,7 @@ const half = async (width, touch) => {
   const p = await chrome.page({width, height: 844, touch}); await p.open(site.url);
   const r = await p.run(() => {
     const $ = q => document.querySelector(q), s = $('#stone'), see = q => getComputedStyle($(q)).visibility === 'visible', o = {}, h = s.offsetHeight, set = v => { $('#hg').value = v; $('#hg').dispatchEvent(new Event('input')); };
-    o.asks = see('#stone .ask') && !see('#stone .tell') && !see('#cut2 .ans'); set(30); $('#hb').click(); o.tells = see('#stone .tell') && see('#cut2 .ans') && !see('#stone .ask'); o.half = $('#ho').textContent === 'Below 30 m: 50%';
+    o.asks = see('#stone .ask') && !see('#stone .tell') && !see('#cut2 .ans'); o.quiet = !/65/.test($('#cut2').ariaLabel); set(30); $('#hb').click(); o.told = /65 percent/.test($('#cut2').ariaLabel); o.tells = see('#stone .tell') && see('#cut2 .ans') && !see('#stone .ask'); o.half = $('#ho').textContent === 'Below 30 m: 50%';
     const box = q => $(q).getBoundingClientRect(); o.apart = box('#hg').right <= box('#hb').left && box('#ho').bottom <= box('#hg').top + 1; set(140); o.still = s.offsetHeight === h; o.one = document.querySelectorAll('#cut2 .grab').length === 1; return o;
   });
   say(Object.values(r).every(Boolean), `guess where half the stone lies ${width}`, JSON.stringify(r)); clean(p, 'guess'); await p.close();
