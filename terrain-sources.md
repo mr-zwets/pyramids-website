@@ -1,0 +1,35 @@
+# Ground heights and the Sphinx hollow: sources for the 3D map
+
+Heights on the map are metres from the base of Khufu's pyramid, taken as about 60 m above sea level.
+
+## The hollow around the Sphinx
+
+Source: Mark Lehner, *Archaeology of an Image: The Great Sphinx of Giza* (1991 thesis), chapter 4,
+[open copy on Zenodo](https://zenodo.org/records/1203621). His local heights plus 9.331 give metres above sea level (stated in the
+thesis; checked here: 10.62 + 9.331 = 19.951).
+
+| Part | Measured | On the map |
+|---|---|---|
+| Floor around the Sphinx (Terrace II) | 10.62 local, 19.95 above sea level, level within 30 cm | about -40.0 |
+| Floor under the Sphinx temple and valley temple (Terrace I) | 8.00 to 8.50 local; the edge between the two floors was a drop of about 2.62 m | about -42.5 |
+| Surface north of the hollow (Terrace III) | slopes from 22.50 local (31.83 above sea level) in the far north-west to 14.0 (23.33) at the north-east corner of the Sphinx temple | about -28 down to -37 |
+| North Cliff, beyond that surface | rises 7 to 10 m above it | |
+| South wall of the hollow | is the rock foot of Khafre's causeway, at 13 degrees 41 minutes south of east; 11.5 m above the floor in the west, about 3 m in the east, over the last 100 m | |
+| West wall | an unfinished, irregular mass of rock, about 4.5 m high, only 2.60 m behind the rump; a strip 4.6 to 9.3 m wide lies behind it, then a higher ledge | |
+| Lowest hard rock layer, south-west corner | sticks out 1 to 1.6 m from the south wall | |
+
+The thesis describes the hollow as seen today. How the rock edges looked in 2500 BC is a guess.
+
+Rock layers ([AERA](https://aeraweb.org/geology-of-the-sphinx/)): a hard layer at the bottom, about 3.7 m high at the rump and
+under 1 m at the paws; then seven alternating softer and harder layers in the body and the walls; harder stone for the head. The layers
+slope about 3 degrees down from north-west to south-east.
+
+## The plateau
+
+Source: Copernicus DEM GLO-30, tile N29 E031 (European Space Agency, 30 m grid). It measures today's surface, so houses, sand,
+roads and the pyramids themselves are included, and it cannot show the edge of a cliff more sharply than 30 m.
+The three pyramids appear at the positions used on the map. Examples, in metres above sea level:
+
+- north of Khufu the ground falls from 55 to 32 between 200 and 300 m north of the centre;
+- west of Khafre it climbs to about 100;
+- beside the workers' town a hill rises to about 50 (500 m east, 900 m south).
