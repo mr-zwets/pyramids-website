@@ -91,3 +91,12 @@ Guesses: all heights and roofs in the town, single houses, the single blocks of 
 - Menkaure's granite: lowest 16 courses, up to 16.4 m, left rough: [Petrie](https://www.ronaldbirdsall.com/gizeh/petrie/c10.html); seven courses left, entrance about 4 m up, gash of 1196: [Wikipedia](https://en.wikipedia.org/wiki/Pyramid_of_Menkaure). Place and size of the gash (19 to 43 m up, 6 to 7 m wide) read by eye from [a photo, CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Giza_Plateau_-_Pyramid_of_Menkaure.JPG).
 
 Guesses: walls, roofs and sanctuary of Khufu's temple, which floor slabs are left; depth of the gash, granite on the west, south and east, fallen blocks; every single house in the city.
+
+## Temples of Khafre and Menkaure, and the Sphinx temple
+
+- Outlines and positions from the AERA survey (PDF page 12, same grid), read to within about 2 m: Khafre's temple -219.5 to -110.5 east, -330 to -379 north; Sphinx temple corners (360, -414), (404, -413), (404.5, -469), (361, -465); Khafre's valley temple centre (383, -491); Menkaure's temple about -523 to -466 east, -699 to -753 north; his valley temple 187 to 254 east, -715 to -765 north. Khafre's causeway (-110, -363) to (351, -476), Menkaure's (-437, -728) to (187, -741).
+- Rooms of Khafre's temple and of the Sphinx temple: [plan and text by AERA](https://aeraweb.org/khafres-monuments), incl. twelve and ten statue places, granite pillars, and that the Sphinx temple was never finished.
+- Menkaure's temples: [Wikipedia, after Reisner](https://en.wikipedia.org/wiki/Pyramid_of_Menkaure): mud brick with white plaster, niches, four wooden columns on alabaster bases, roofed causeway.
+- Largest core block of Khafre's temple estimated at 400 tonnes: [Wikipedia](https://en.wikipedia.org/wiki/Pyramid_of_Khafre).
+
+Guesses: all heights and roofs, the statues, beams in the Sphinx temple, which blocks still stand today, the inside of Menkaure's temples west of the court (shortened to fit). Khufu's valley temple is still an invented box.
