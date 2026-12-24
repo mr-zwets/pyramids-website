@@ -1,0 +1,97 @@
+// Checks the built website in a real browser: node check.mjs   (run build.mjs first)
+import {join} from 'node:path';
+import {readFile} from 'node:fs/promises';
+import {browser, serve} from './chrome.mjs';
+
+const OUT = join(import.meta.dirname, 'site'), PAGES = ['', 'map/', 'building/'];
+const site = await serve(OUT, '/some/folder/'), chrome = await browser();  // a folder, as on a free GitHub address
+let bad = 0, good = 0;
+const say = (ok, what, more = '') => { if (ok) good++; else { bad++; console.log('FAIL', what, more); } };
+const wait = ms => new Promise(ok => setTimeout(ok, ms));
+const clean = (p, what) => {
+  say(!p.errors.length, what + ': no script errors, nothing missing', p.errors.join(' | '));
+  const out = p.requests.filter(u => !u.startsWith(site.url) && !/^(data|blob):/.test(u) && !u.endsWith('/favicon.ico'));
+  say(!out.length, what + ': nothing loaded from other sites', out.join(' '));
+};
+const ready = () => !!window.THREE && !document.getElementById('p3m').textContent;
+
+const layout = async (path, width, dark) => {
+  const p = await chrome.page({width, height: 800, dark, touch: width < 600}), what = `/${path} at ${width}${dark ? ' dark' : ''}`;
+  await p.open(site.url + path); await wait(500);
+  const r = await p.run(() => {
+    for (const d of document.querySelectorAll('details')) d.open = true;  // folded parts must fit too
+    const ids = [...document.querySelectorAll('[id]')].map(e => e.id);
+    return {over: document.documentElement.scrollWidth - innerWidth, h1: document.querySelectorAll('h1').length, twice: ids.filter((e, i) => ids.indexOf(e) !== i),
+      empty: [...document.querySelectorAll('main svg')].filter(e => !e.innerHTML.trim()).map(e => e.id), font: document.fonts.check('16px Figtree'),
+      mark: document.querySelectorAll('[aria-current=page]').length, skip: !!document.querySelector(document.querySelector('.skip').hash)};
+  });
+  say(r.over <= 0 && r.h1 === 1 && !r.twice.length && !r.empty.length && r.font && r.mark === 1 && r.skip, what + ': layout', JSON.stringify(r));
+  clean(p, what); await p.close();
+};
+const links = async () => {
+  const p = await chrome.page(), all = new Map();
+  for (const q of PAGES) { await p.open(site.url + q); all.set(site.url + q, await p.run(() => ({ids: [...document.querySelectorAll('[id]')].map(e => e.id), to: [...document.querySelectorAll('a[href]')].map(a => a.href)}))); }
+  const own = [...all.values()].flatMap(v => v.to).filter(u => u.startsWith(site.url));
+  const dead = own.filter(u => { const [a, h] = u.split('#'), t = all.get(a); return !t || h && !t.ids.includes(h) && !h.startsWith('3d='); });
+  say(own.length > 30 && !dead.length, `${own.length} links inside the site`, dead.join(' ')); await p.close();
+};
+const noScript = async path => {
+  const p = await chrome.page({js: false}); await p.open(site.url + path);
+  const html = (await readFile(join(OUT, path, 'index.html'), 'utf8')).replace(/<noscript>[\s\S]*?<\/noscript>/g, '');
+  say(!/<svg[^>]*><\/svg>/.test(html) && html.length > 10000, `/${path} without scripts: drawings are in the page`);
+  say(!p.errors.length, `/${path} without scripts: loads`, p.errors.join()); await p.close();
+};
+const home = async () => {
+  const p = await chrome.page(); await p.open(site.url);
+  const r = await p.run(() => ['menkaure', 'khafre', 'khufu'].map(k => { document.querySelector(`[data-see=${k}]`).click(); return [...document.querySelectorAll('[data-in]')].filter(e => !e.hidden).every(e => e.dataset.in === k); }));
+  say(r.every(Boolean), 'inside the pyramids: all three buttons', r.join()); clean(p, 'home buttons'); await p.close();
+};
+const sliders = async () => {
+  const p = await chrome.page(); await p.open(site.url + 'building/');
+  const a = await p.run(() => { const t = document.getElementById('what').textContent, d = document.getElementById('d1'); d.value = 7; d.dispatchEvent(new Event('input')); return t !== document.getElementById('what').textContent; });
+  say(a, 'sliders change the bars'); clean(p, 'sliders'); await p.close();
+};
+const plans = async part => {
+  const p = await chrome.page({width: 500, height: 600}); await p.open(site.url + 'building/');
+  const n = await p.run(async part => {
+    const w = ms => new Promise(ok => setTimeout(ok, ms)), out = [], $ = i => document.getElementById(i), keys = [...new Set([...document.querySelectorAll('article [data-v3]')].map(b => b.dataset.v3))];
+    if (keys.length !== 12) return [['12 plans expected', false, keys.length]];
+    for (const k of keys.slice(part * 4, part * 4 + 4)) {
+      document.querySelector(`article [data-v3=${k}]`).click();
+      for (let i = 0; i < 100 && (!window.THREE || $('v3m').textContent); i++) await w(100);
+      const y = $('v3n').textContent; let grew = false; for (let i = 0; i < 80 && !(grew = y !== $('v3n').textContent); i++) await w(100);
+      out.push([k, $('v3d').open && /^Year/.test(y) && grew, y]); $('v3x').click();
+    }
+    return out;
+  }, part);
+  for (const q of n) say(q[1], `plan ${q[0]} grows in 3D`, q[2]);
+  clean(p, 'plans in 3D'); await p.close();
+};
+const map = async (width, height, touch) => {
+  const p = await chrome.page({width, height, touch}), what = `map ${width}x${height}`; await p.open(site.url + 'map/');
+  say(await p.until(ready), what + ': loads');
+  const r = await p.run(async () => {
+    const w = ms => new Promise(ok => setTimeout(ok, ms)), till = async f => { for (let i = 0; i < 100; i++) { if (f()) return true; await w(100); } return false; }, $ = q => document.querySelector(q), o = {}, pins = () => [...document.querySelectorAll('.pin')].filter(e => e.style.visibility === 'visible').map(e => e.textContent);
+    o.names = await till(() => ['Khufu', 'Khafre', 'Menkaure', 'Sphinx'].every(n => pins().includes(n))); o.first = pins().join();
+    const covered = () => { $('#p3v').scrollIntoView(); return [...document.querySelectorAll('#p3v button:not(.pin),#p3v input')].filter(b => { const r = b.getBoundingClientRect(); if (!r.width || r.y < 0 || r.bottom > innerHeight) return false; const e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return e && e !== b && !b.contains(e) && !e.contains(b); }).map(b => { const r = b.getBoundingClientRect(), e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return (b.id || b.dataset.k || b.textContent) + ' by ' + (e.id || e.className || e.tagName); }); };
+    const cov = []; $('#p3u').click(); o.under = await till(() => ['Osiris Shaft', 'Grave shafts', 'Tomb of Hetepheres', 'Rooms of Khentkaus'].some(n => pins().includes(n))); o.below = pins().join(); $('#p3u').click();
+    $('#p3s').click(); await w(200); cov.push(...covered()); const t = $('#p3z').textContent; $('#p3y').click(); o.sun = await till(() => t !== $('#p3z').textContent);
+    $('#p3q').click(); await w(200); await w(800); cov.push(...covered()); $('#p3fl').click(); $('#p3fg').click(); await w(300);
+    $('[data-go="0"]').click(); await till(() => $('[data-stand]')); $('[data-stand]').click(); await w(300); cov.push(...covered());
+    const a = $('#p3t').textContent, n = $('#p3n').style.transform; $('#p3c').dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowLeft', bubbles: true})); o.turn = await till(() => n !== $('#p3n').style.transform); $('#p3c').dispatchEvent(new KeyboardEvent('keyup', {key: 'ArrowLeft', bubbles: true}));
+    o.stand = /standing on the ground/.test(a) && document.activeElement.id === 'p3c';
+    $('[data-era="1"]').click(); await w(1500); o.today = /today/i.test($('#p3e').textContent) && $('#p3q').hidden; o.covered = cov; return o;
+  });
+  say(r.names && r.under && r.sun && r.stand && r.turn && r.today && !r.covered.length, what + ': names, underground, sun, standing, today', JSON.stringify(r)); clean(p, what); await p.close();
+};
+const broken = async () => {
+  const p = await chrome.page({block: ['*three-r128*']}); await p.open(site.url + 'map/'); await wait(800);
+  say(await p.run(() => /did not load/.test(document.getElementById('p3m').textContent) && document.querySelector('.p3top2').inert), 'map without the 3D file: says so, buttons off'); await p.close();
+};
+try {
+  await Promise.all([...PAGES.flatMap(q => [[q, 360, false], [q, 1200, false], [q, 1200, true]]).map(a => layout(...a)), links(), ...PAGES.map(noScript), home(), broken()]);
+  await Promise.all([sliders(), plans(0), plans(1), plans(2), map(1200, 900, false), map(390, 800, true), map(360, 640, true)]);
+} catch (e) { bad++; console.log('FAIL', e.message); }
+site.stop(); chrome.stop();
+console.log(bad ? `${bad} problems` : `All ${good} checks passed`);
+process.exit(bad ? 1 : 0);
