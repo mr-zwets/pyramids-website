@@ -15,6 +15,7 @@ thesis; checked here: 10.62 + 9.331 = 19.951).
 | Surface north of the hollow (Terrace III) | slopes from 22.50 local (31.83 above sea level) in the far north-west to 14.0 (23.33) at the north-east corner of the Sphinx temple | about -28 down to -37 |
 | North Cliff, beyond that surface | rises 7 to 10 m above it | |
 | South wall of the hollow | is the rock foot of Khafre's causeway, at 13 degrees 41 minutes south of east; 11.5 m above the floor in the west, about 3 m in the east, over the last 100 m | |
+| North wall (North Ledge) | runs straight east to west, in line with the 5.25 m high ledge just north of the Sphinx temple; at the south-east corner of the later mudbrick temple its top is 3.21 m above the floor (a 4 m wide unfinished shelf at 1.10 m, then 2.11 m more) and it rises to the west | about 3.2 m |
 | West wall | an unfinished, irregular mass of rock, about 4.5 m high, only 2.60 m behind the rump; a strip 4.6 to 9.3 m wide lies behind it, then a higher ledge | |
 | Lowest hard rock layer, south-west corner | sticks out 1 to 1.6 m from the south wall | |
 
