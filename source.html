@@ -213,7 +213,7 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}main[hidden]{di
 <div class="p3bar"><p id="p3t" aria-live="polite">Tap a name to fly there.</p><div class="pickrow"><button type="button" id="p3w" aria-pressed="false">Stand on the ground</button><button type="button" id="p3i" aria-pressed="false">See inside the pyramids</button><button type="button" id="p3g" aria-pressed="true">Names</button><button type="button" data-vw="all">Whole plateau</button><button type="button" data-vw="top">From above</button><button type="button" data-vw="nile">From the Nile</button><button type="button" data-vw="desert">From the desert</button></div>
 <p class="fine">Drag to turn. Click the map first to zoom by scrolling, or use + and −. Two fingers, or shift and drag, move the map. Drag the little figure onto the ground to stand there. Use the buttons on the map to go from 2500 BC to today, and to move the sun.</p></div></div>
 <section class="band"><div class="in"><h2>All the places</h2><p>Choose one to fly to it.</p><ul class="places" id="p3l"></ul></div></section>
-<section class="band soft"><div class="in"><h2>What is measured, and what is a guess?</h2><ul><li><b>To scale:</b> the size and place of the three pyramids, and the length and place of the Sphinx.</li><li><b>Roughly in the right place:</b> the stone roads, temples, small pyramids, quarry and cemeteries. The buildings are simplified. All the temples have the same shape here, while Khafre’s valley temple had a roof, and so did his stone road. The number of tombs is not exact, and the lower half of Khufu’s road is known only in part: it lies under today’s houses.</li><li><b>Calculated:</b> the path of the sun over Giza around 2500 BC, by season. The hours are sun time: at 12:00 the sun is due south. “Today” uses the sun of today.</li><li><b>Sketch:</b> the slope of the ground, the course of the water, the workers’ town and the wall around it, the boats and the colours. In “Today”, also the houses of the city, the worn walls and how much skin is left on Khafre’s pyramid. The hollow around the Sphinx is left out: we drew the ground there flat. Also not drawn: the <a href="https://aeraweb.org/wall-of-the-crow/">Wall of the Crow</a>, a stone wall 200 metres long and 10 metres high beside the workers’ town. It is still there.</li><li><b>Under the ground:</b> only things we found a report of are drawn. Most positions and shapes there are rough, and the grave shafts are only a sample.</li><li><b>The rooms</b> are drawn through the stone, a little thicker than they are. The depths under Khafre’s and Menkaure’s pyramids can be a metre or two out.</li></ul></div></section>
+<section class="band soft"><div class="in"><h2>What is measured, and what is a guess?</h2><ul><li><b>To scale:</b> the size and place of the three pyramids, and the length and place of the Sphinx.</li><li><b>Roughly in the right place:</b> the stone roads, temples, small pyramids, quarry and cemeteries. The buildings are simplified. All the temples have the same shape here, while Khafre’s valley temple had a roof, and so did his stone road. The number of tombs is not exact, and the lower half of Khufu’s road is known only in part: it lies under today’s houses.</li><li><b>Calculated:</b> the path of the sun over Giza around 2500 BC, by season. The hours are sun time: at 12:00 the sun is due south. “Today” uses the sun of today.</li><li><b>Sketch:</b> the slope of the ground, the course of the water, the workers’ town and the wall around it, the boats and the colours. In “Today”, also the houses of the city, the worn walls and how much skin is left on Khafre’s pyramid. The hollow around the Sphinx follows <a href="https://zenodo.org/records/1203621">a survey by Mark Lehner</a> for the heights of the floor and the walls; the exact line of the north wall and how sharp the rock edges were are guesses. Not drawn: the <a href="https://aeraweb.org/wall-of-the-crow/">Wall of the Crow</a>, a stone wall 200 metres long and 10 metres high beside the workers’ town. It is still there.</li><li><b>Under the ground:</b> only things we found a report of are drawn. Most positions and shapes there are rough, and the grave shafts are only a sample.</li><li><b>The rooms</b> are drawn through the stone, a little thicker than they are. The depths under Khafre’s and Menkaure’s pyramids can be a metre or two out.</li></ul></div></section>
 <section class="band" id="sphinxhead"><div class="in"><h2>Why is the Sphinx’s head so small?</h2><p><b>Nobody knows for sure.</b> The head really is small for such a long body. That is not a mistake in our model.</p><div class="cards"><article><h3>Perhaps it was once a lion</h3><p>The geologist Colin Reader points out that <a href="https://www.dailygrail.com/?p=7123">the head is less worn than the body</a>, although it stuck out of the sand for much longer. He thinks it was cut again later, into a king’s head. What it was before, he does not say there; others suggest a lion. He thinks the Sphinx is a few hundred years older than usually said, not thousands.</p></article><article><h3>Perhaps it was always a king</h3><p>This is the usual view: <a href="https://www.worldhistory.org/article/236/the-mystery-of-the-great-sphinx/">a lion’s body with the king’s own face</a>. The head is of harder stone, so it wears more slowly. Later repairs may also have changed its shape. The archaeologist Mark Lehner says <a href="https://en.wikipedia.org/wiki/Sphinx_water_erosion_hypothesis">the body was made extra long</a>, because a large crack runs through the rock. So perhaps the body is too long, rather than the head too small.</p></article></div><p>We found no direct proof of a lion’s head, such as an old picture or text. You can see it with “What if?” on the map. Its shape there is our own drawing.</p></div></section>
 </main>
 <main id="building">
@@ -568,7 +568,7 @@ if(/[#&]3d=(\w+)(?:@([\d.]+))?/.test(location.hash)){const k=RegExp.$1,z=+RegExp
 ['Khufu',0,0,150,520,'Khufu’s pyramid','146.6 m high when new. The largest and the oldest of the three.',1],
 ['Khafre',-334,-354,155,500,'Khafre’s pyramid','143.5 m high when new. It looks taller than Khufu’s because it stands on higher ground.',1],
 ['Menkaure',-574,-739,72,330,'Menkaure’s pyramid','About 65 m high. The lower part had a skin of red granite, which was never finished.',1],
-['Sphinx',322,-433,24,190,'The Sphinx','Cut from the living rock, 73 m long and 20 m high. Workers dug a wide hollow in the rock and left this block standing in it. The hollow is not drawn here. It faces east. Usually dated to Khafre’s time. <a href="https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza">Traces of red, yellow and blue paint</a> were found on it; how it was painted here is a guess. Experts disagree about the beard: it may be original, or added about 1,000 years later.',1],
+['Sphinx',322,-433,24,190,'The Sphinx','Cut from the living rock, 73 m long and 20 m high. Workers dug a wide hollow in the rock and left this block standing in it. The heights of the walls here follow a survey; the exact edges are a guess. It faces east. Usually dated to Khafre’s time. <a href="https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza">Traces of red, yellow and blue paint</a> were found on it; how it was painted here is a guess. Experts disagree about the beard: it may be original, or added about 1,000 years later.',1],
 ['Quarry',95,-460,8,420,'Khufu’s quarry','Most of the stone in the pyramid probably came from this pit.',1],
 ['Workers’ town',616,-893,14,420,'Workers’ town','Bakeries, stores and places to sleep. The seals found here name Khafre and Menkaure.',1],
 ['Arm of the Nile',660,-250,6,620,'An arm of the Nile','Water came close to the plateau, so boats could bring stone from Tura and Aswan. Its exact course is a sketch.',1],
@@ -614,11 +614,79 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
  const ao=tex(1024,1024,x=>{x.fillStyle='#fff';x.fillRect(0,0,1024,1024);x.scale(1/1.75,1/1.75);x.translate(832,576);x.globalCompositeOperation='darken';
   contact=(e,n,w,d,r)=>{for(let i=6;i>=0;i--){const a=r*i/6,k=194+i*10;x.fillStyle='rgb('+k+','+k+','+k+')';x.fillRect(e-w/2-a,-n-d/2-a,w+2*a,d+2*a)}}},1,1);
  ao.wrapS=ao.wrapT=THREE.ClampToEdgeWrapping;ao.anisotropy=1;
+ // One bedding datum, dipping SE across the enclosure and the figure.
+ const bed=(e,n)=>-36.3-.038*(e-285)+.036*(n+433),beds=[0,1.35,2.4,4,5.25,7,8.35,10.6],
+ strata=depth=>tex(4,512,x=>{for(let i=0;i<512;i++){const z=16-i/23,k=beds.filter(h=>h<z).length,
+  v=255-Math.round(depth*((k%2?.58:.08)+.12*rnd(i)+.29*Math.exp(-15*Math.min(...beds.map(h=>Math.abs(h-z))))));
+  x.fillStyle='rgb('+v+','+v+','+(v-2)+')';x.fillRect(0,i,4,1)}},1,1),
+ layerUV=(g,m)=>{const p=g.attributes.position,v=new THREE.Vector3(),uv=[];for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);if(m)v.applyMatrix4(m);
+  const z=m?v.y-40-bed(322+v.x,-433-v.z):v.y-bed(v.x,-v.z);uv.push(.5,1-(16-z)*23/512)}g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2))};
+ // Sections from lower to upper edge. Keep both seams fixed as softer beds recede.
+ const faces=[],cliff=(A,B,C,D,dx,dn,block=true)=>{
+  const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),l=Math.hypot(B[0]-A[0],B[1]-A[1]),steps=Math.ceil(l/3);
+  if(block)(wi.edges=wi.edges||[]).push([A,B]);
+  let last;for(let i=0;i<=steps;i++){
+   const [e,n,top]=mix(A,B,i/steps),lo=mix(C,D,i/steps)[2],h=bed(e,n),col=[],rough=rnd(e+3*n);
+   const add=(y,r)=>{y=Math.min(top,Math.max(lo,y));const d=Math.min(1,(top-y)*3,(y-lo)*3)*r;
+    col.push([e+dx*d,y,-n-dn*d])};
+   add(lo,0);
+   // Broken tool faces on the unfinished back wall, even in the basal rock.
+   if(A[0]===283&&B[0]===283)for(let k=1;k<=3;k++)add(lo+Math.max(0,h-.12-lo)*k/4,.04+.24*rnd(n+k));
+   for(let j=0;j<beds.length;j++){const y=h+beds[j],soft=j%2===0;
+    const k=(now?.33:.035)*(.75+.4*rough)+(e===283?.23*rough:0);
+    add(y-.12,k*.84);if(j<7)add((y+h+beds[j+1])/2,k*(soft?.07:1))}
+   add(top,0);
+   if(last)for(let j=1;j<col.length;j++){const a=last[j-1],b=col[j-1],c=last[j],d=col[j];
+    if(a[1]<c[1])faces.push(...a,...b,...c);if(b[1]<d[1])faces.push(...c,...b,...d)}
+   last=col
+  }
+ };
  // ground
  {const x0=-1500,z0=-1000,st=12,nx=268,nz=226,g=new THREE.PlaneGeometry(1,1,nx,nz),p=g.attributes.position,co=new Float32Array(p.count*3),hs=new Float32Array(p.count),c=new THREE.Color(),sand=C('#e2cda0'),high=C('#d2b57f'),green=C(now?'#b8a98d':'#a3bd74'),cut=C('#c39a5a'),mud=C('#8d9a62');
   for(let j=0,i=0;j<=nz;j++)for(let k=0;k<=nx;k++,i++){const e=x0+k*st,n=-(z0+j*st),h=gh(e,n);p.setXYZ(i,e,h,-n);hs[i]=h;c.copy(sand).lerp(high,sm(-10,20,h));c.lerp(green,(1-sm(-41,-37,h))*sm(530,640,e-(n<-640?(-640-n)*1.1:0)));c.lerp(mud,wet(e,n));c.lerp(cut,pit(e,n)*.8);co.set([c.r,c.g,c.b],i*3)}
   const uv=g.attributes.uv.clone();for(let i=0;i<p.count;i++)uv.setXY(i,(832+p.getX(i))/1792,1-(576+p.getZ(i))/1792);g.setAttribute('uv2',uv);
-  g.setAttribute('color',new THREE.BufferAttribute(co,3));g.computeVertexNormals();const m=put(g,lam(0xffffff,{vertexColors:true,aoMap:ao,map:tex(128,128,x=>{x.fillStyle='#f4f1ea';x.fillRect(0,0,128,128);for(let i=0;i<900;i++){x.fillStyle=`rgba(${rnd(i)>.5?'255,255,255':'120,95,60'},${.04+rnd(i+5000)*.09})`;const r=1+rnd(i+900)*3;x.fillRect(rnd(i+100)*128,rnd(i+300)*128,r,r*.7)}},536,452)}));m.castShadow=false;ground=m;hgt=(e,n)=>{const a=(e-x0)/st,b=(-n-z0)/st,i=Math.max(0,Math.min(nx-1,a|0)),j=Math.max(0,Math.min(nz-1,b|0)),u=a-i,v=b-j,k=j*(nx+1)+i;return(hs[k]*(1-u)+hs[k+1]*u)*(1-v)+(hs[k+nx+1]*(1-u)+hs[k+nx+2]*u)*v}}
+  g.setAttribute('color',new THREE.BufferAttribute(co,3));g.computeVertexNormals();const m=put(g,lam(0xffffff,{vertexColors:true,aoMap:ao,map:tex(128,128,x=>{x.fillStyle='#f4f1ea';x.fillRect(0,0,128,128);for(let i=0;i<900;i++){x.fillStyle=`rgba(${rnd(i)>.5?'255,255,255':'120,95,60'},${.04+rnd(i+5000)*.09})`;const r=1+rnd(i+900)*3;x.fillRect(rnd(i+100)*128,rnd(i+300)*128,r,r*.7)}},536,452)}));m.castShadow=false;ground=m;hgt=(e,n)=>{const a=(e-x0)/st,b=(-n-z0)/st,i=Math.max(0,Math.min(nx-1,a|0)),j=Math.max(0,Math.min(nz-1,b|0)),u=a-i,v=b-j,k=j*(nx+1)+i;return(hs[k]*(1-u)+hs[k+1]*u)*(1-v)+(hs[k+nx+1]*(1-u)+hs[k+nx+2]*u)*v}
+  // Replace whole grid cells. Keep the outside seam on the original edges.
+  const tris=[],edge=(e,n)=>[e,n,hgt(e,n)],south=e=>-466+(338-e)*112/494+4.5*Math.hypot(494,112)/494,
+   end=338+4.5*112/Math.hypot(494,112),row=(a,b,f)=>Array.from({length:1+Math.round((b-a)/12)},(_,i)=>f(a+12*i)),
+   tri=(o,a,b)=>{const d=(a[0]-o[0])*(b[1]-o[1])-(b[0]-o[0])*(a[1]-o[1]);if(Math.abs(d)>1e-7)tris.push(d>0?[o,a,b]:[o,b,a])},
+   fan=(o,...r)=>r.forEach((a,i)=>tri(o,a,r[(i+1)%r.length])),
+   quad=(a,b,c,d)=>{tri(a,b,c);tri(a,c,d)}, // two triangles, in perimeter order
+   N=e=>[e,-398,e===252||e===432?hgt(e,-398):e<365?-32.4-4.4*(e-276)/89:-36.8-.2*(e-365)/43],
+   X=[252,276,283,310,end,347,365,408,432],S=e=>e<=end?south(e):-451,
+   mid=e=>[e,-476,e>=347&&e<=408?-41:hgt(e,-476)],
+   side=e=>row(404,464,z=>edge(e,-z)),join=e=>[e,S(e)-7,hgt(e,S(e)-7)];
+  fan([330,-383,-32],...row(252,432,e=>edge(e,-368)),edge(432,-380),edge(432,-392),...X.map(N).reverse(),edge(252,-392),edge(252,-380));
+  fan([335,-488,-40.5],...X.map(mid),edge(432,-488),...row(252,432,e=>edge(e,-500)).reverse(),edge(252,-488));
+  for(let i=1;i<X.length;i++){
+   const a=X[i-1],b=X[i],h=e=>e===252||e===432?hgt(e,S(e)):i===1?-32.4:i===2?-35.5:a>=365?-42.5:-40,
+    A=[a,S(a),h(a)],D=[b,S(b),h(b)],U=[a,-398,i===1?N(a)[2]:h(a)],T=[b,-398,i===8?N(b)[2]:h(b)];
+   if(i===1){fan([264,-430,-31],N(252),T,D,A,...side(252).filter(p=>p[1]>S(a)).reverse());
+    fan([264,-460,-32],A,D,join(b),mid(b),mid(a),...side(252).filter(p=>p[1]<S(a)).reverse())}
+   else if(i===8){fan([419,-426,-41],U,N(432),...side(432).filter(p=>p[1]>S(b)),D,A);
+    fan([419,-463,-41.5],A,D,...side(432).filter(p=>p[1]<S(b)),mid(b),mid(a))}
+   else{quad(U,T,D,A);
+    if(i===2){quad(A,D,join(b),join(a));quad(join(a),join(b),mid(b),mid(a))}
+    else if(i===3)fan([295,-466,-38],A,D,mid(b),mid(a),join(a));
+    else quad(A,D,mid(b),mid(a))}
+   if(i>1)cliff(N(a),N(b),U,T,0,-1);
+   if(i===2||i===3||i===7){const y=i===2?-32.4:i===3?-35.5:-40,L=[a,S(a),y];
+    cliff([a,-398,y],L,U,A,1,0);const J=i===7?mid(a):join(a);cliff(L,J,A,J,1,0,i===7)}
+  }
+  const ix=[],extra=[],uv1=[],uv2=[],colors=[];
+  for(let j=0,k=0;j<nz;j++)for(let i=0;i<nx;i++,k+=6)if(i<146||i>=161||j<114||j>=125)for(let l=0;l<6;l++)ix.push(g.index.array[k+l]);
+  for(const t of tris)for(const [e,n,y] of t){ix.push(p.count+extra.length/3);extra.push(e,y,-n);uv1.push((e-x0)/st/nx,1+(n+z0)/st/nz);uv2.push((832+e)/1792,1-(576-n)/1792);colors.push(sand.r,sand.g,sand.b)}
+  for(const [key,data] of Object.entries({position:extra,color:colors,uv:uv1,uv2})){const a=g.attributes[key],v=new Float32Array(a.array.length+data.length);v.set(a.array);v.set(data,a.array.length);g.setAttribute(key,new THREE.BufferAttribute(v,a.itemSize))}
+  g.setIndex(ix);g.deleteAttribute('normal');g.computeVertexNormals();
+  // the cut-in piece has loose triangles: share the slope between points that lie together, so no creases show
+  {const P=g.attributes.position,Q=g.attributes.normal,M={},key=i=>[P.getX(i),P.getY(i),P.getZ(i)].map(v=>v.toFixed(1)).join(),near=i=>{const e=P.getX(i),n=-P.getZ(i);return e>251&&e<433&&n>-501&&n<-367};
+   for(let k=0;k<ix.length;k+=3){if(!near(ix[k])&&!near(ix[k+1])&&!near(ix[k+2]))continue;const [a,b,c]=[0,1,2].map(j=>new THREE.Vector3().fromBufferAttribute(P,ix[k+j])),f=b.clone().sub(a).cross(c.clone().sub(a)).normalize();for(let j=0;j<3;j++)if(near(ix[k+j]))(M[key(ix[k+j])]=M[key(ix[k+j])]||new THREE.Vector3()).add(f)}
+   for(let i=0;i<P.count;i++)if(near(i)&&M[key(i)]){const v=M[key(i)].clone().normalize();Q.setXYZ(i,v.x,v.y,v.z)}}
+  const base=hgt;hgt=(e,n)=>{if(e>=252&&e<=432&&n>=-500&&n<=-368)for(const [a,b,c] of tris){
+   const area=(u,v)=>(u[0]-e)*(v[1]-n)-(u[1]-n)*(v[0]-e),x=area(b,c),y=area(c,a),z=area(a,b);
+   if(Math.min(x,y,z)>=-1e-7)return (x*a[2]+y*b[2]+z*c[2])/(x+y+z)}
+   return base(e,n)}
+ }
  {const n=60,g=new THREE.PlaneGeometry(12000,12000,n,n);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const e=p.getX(i),z=p.getZ(i);p.setY(i,(e>-1500&&e<1716&&z>-1000&&z<1712)?-90:gh(e,-z)-1)}g.computeVertexNormals();const m=put(g,lam(C(now?'#cbb78f':'#d9c394')));m.castShadow=false}
  if(!now){const g=new THREE.PlaneGeometry(1,2700,1,150);g.rotateX(-Math.PI/2);{const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setX(i,river(350-p.getZ(i)-700)+(p.getX(i)>0?125:-125))}const m=put(g,lam(C('#4fa9c4')),V(0,-350,-44.6));m.castShadow=false}
  const rows=(b,k,gran)=>tex(gran?512:4,256,x=>{for(let i=0;i<16;i++){const v=246+Math.round(rnd(i+b)*9);x.fillStyle='rgb('+v+','+v+','+v+')';x.fillRect(0,i*16,512,16);x.fillStyle=gran?'rgba(70,40,30,.19)':'rgba(80,60,35,.11)';x.fillRect(0,i*16,512,1)}
@@ -638,12 +706,19 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
  if(!now)for(const [e,n,b,,y] of KP){const w=b+(b>60?11:12);for(const a of [-1,1]){bx(e+a*w,n,2.5,2*w,4,lime,y);bx(e,n+a*w,2*w,2.5,4,lime,y)}}
  // temples: a block with an open court
  const temple=(e,n,w,d,h,y=gh(e,n))=>{for(const a of [-1,1]){bx(e+a*(w/2-3),n,6,d,h,lime,y);bx(e,n+a*(d/2-3),w,6,h,lime,y)}bx(e-w*.24,n,w*.5,d-4,h*.8,lime,y)};
- if(now){bx(151,0,42,54,.8,lam(C('#4c4a48')),0);temple(-188,-354,64,50,3);temple(-499,-739,40,46,5,13);temple(370,-478,46,44,11);for(const [e,n,w,d,h] of [[386,-406,42,7,8],[368,-424,7,34,5],[404,-436,7,20,8],[404,-411,7,12,6.5],[373,-442,16,7,7.5],[397,-442,20,7,5.5],[377,-424,4,15,3],[395,-424,4,17,3.6],[386,-415,3.4,3.4,4.6],[386,-424,3.4,3.4,3],[386,-433,3.4,3.4,5]]){contact(e,n,w,d,4);SOL.push([e,n,w/2+1,d/2+1]);wear(put(new THREE.BoxGeometry(w,h,d,Math.ceil(w),Math.ceil(h*2),Math.ceil(d)),ruin,V(e,n,gh(e,n)+h/2-.6)),.45)}temple(165,-739,46,46,1.5)}else{temple(151,0,42,54,8,0);temple(-188,-354,64,50,11);temple(-499,-739,40,46,9,13);temple(370,-478,46,44,12);temple(386,-424,42,44,8);temple(165,-739,46,46,8);temple(836,352,40,40,8);}
+ if(now){bx(151,0,42,54,.8,lam(C('#4c4a48')),0);temple(-188,-354,64,50,3);temple(-499,-739,40,46,5,13);temple(370,-478,46,44,11);for(const [e,n,w,d,h] of [[386,-406,42,7,8],[368,-424,7,34,5],[404,-436,7,20,8],[404,-411,7,12,6.5],[373,-442,16,7,7.5],[397,-442,20,7,5.5],[377,-424,4,15,3],[395,-424,4,17,3.6],[386,-415,3.4,3.4,4.6],[386,-424,3.4,3.4,3],[386,-433,3.4,3.4,5]]){contact(e,n,w,d,4);SOL.push([e,n,w/2+1,d/2+1]);wear(put(new THREE.BoxGeometry(w,h,d,Math.ceil(w),Math.ceil(h*2),Math.ceil(d)),ruin,V(e,n,-42.5+h/2-.6)),.45)}temple(165,-739,46,46,1.5)}else{temple(151,0,42,54,8,0);temple(-188,-354,64,50,11);temple(-499,-739,40,46,9,13);temple(370,-478,46,44,12);temple(386,-424,42,44,8,-42.5);temple(165,-739,46,46,8);temple(836,352,40,40,8);}
  // causeways: straight, on a solid foot
  const road=(a,b)=>{const n=60,P=[];for(let i=0;i<=n;i++){const e=a[0]+(b[0]-a[0])*i/n,m=a[1]+(b[1]-a[1])*i/n;P.push([e,m,Math.max(gh(...a)+(gh(...b)-gh(...a))*i/n,gh(e,m))+3])}for(let k=0;k<12;k++)for(let i=1;i<n;i++)P[i][2]=Math.max((P[i-1][2]+P[i][2]*2+P[i+1][2])/4,gh(P[i][0],P[i][1])+2);
-  ROADS.push(P);const L=Math.hypot(b[0]-a[0],b[1]-a[1]),ox=-(b[1]-a[1])/L*4.5,oy=(b[0]-a[0])/L*4.5,v=[],q=(...s)=>{for(const w of [0,1,2,1,3,2])v.push(s[w].x,s[w].y,s[w].z)};for(let i=1;i<=n;i++){const A=P[i-1],Z=P[i],f=(p,s,d)=>V(p[0]+s*ox,p[1]+s*oy,p[2]-d);q(f(A,1,0),f(A,-1,0),f(Z,1,0),f(Z,-1,0));for(const s of [1,-1])q(f(A,s,0),f(A,s,45),f(Z,s,0),f(Z,s,45))}
+  if(a[0]===-156)for(let i=0;i<=n;i++){const d=(n-i)*Math.hypot(494,112)/n;P[i][2]+=(-37+.085*d-P[i][2])*(1-sm(101,175,d))}
+  ROADS.push(P);const L=Math.hypot(b[0]-a[0],b[1]-a[1]),ox=-(b[1]-a[1])/L*4.5,oy=(b[0]-a[0])/L*4.5,v=[],q=(...s)=>{for(const w of [0,1,2,1,3,2])v.push(s[w].x,s[w].y,s[w].z)};for(let i=1;i<=n;i++){const A=P[i-1],Z=P[i],f=(p,s,d)=>V(p[0]+s*ox,p[1]+s*oy,p[2]-d);q(f(A,1,0),f(A,-1,0),f(Z,1,0),f(Z,-1,0));for(const s of [1,-1])if(a[0]===-156&&s===1&&i>48){
+   const t=p=>[p[0]+ox,p[1]+oy,p[2]],lo=p=>[p[0]+ox,p[1]+oy,-42];
+   cliff(t(A),t(Z),lo(A),lo(Z),ox/4.5,oy/4.5)
+  }else q(f(A,s,0),f(A,s,45),f(Z,s,0),f(Z,s,45))}
+  if(a[0]===-156){const z=P[n];q(fixed(1,0),fixed(-1,0),fixed(1,8),fixed(-1,8));function fixed(s,d){return V(z[0]+s*ox,z[1]+s*oy,z[2]-d)}}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.computeVertexNormals();(wi.foot=wi.foot||[]).push(put(g,lam(C('#efe1ba'),{side:THREE.DoubleSide})))};
  if(!now){road([172,0],[560,75]);road([560,75],[820,338]);road([-479,-739],[142,-739])}road([-156,-354],[338,-466]);
+ {const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(faces,3));layerUV(g);g.computeVertexNormals();
+  wi.foot.push(put(g,lam(C(now?'#dbc091':'#efe0bd'),{map:strata(now?82:40),side:THREE.DoubleSide,shadowSide:THREE.FrontSide})))}
  // Sphinx: smooth shapes drawn through a row of cross-sections; painted in 2500 BC, worn and bare today
  {let H;const G=new THREE.Group(),bands=(a,b,n)=>tex(4,128,x=>{for(let i=0;i<n;i++){x.fillStyle=i%2?a:b;x.fillRect(0,i*128/n,4,128/n+1)}},1,1),
   M=(c,o={})=>lam(C(c),{side:THREE.DoubleSide,...o}),worn=tex(4,256,x=>{for(let i=0;i<32;i++){const v=196+Math.round(rnd(i+60)*59);x.fillStyle=`rgb(${v},${v-4},${v-14})`;x.fillRect(0,i*8,4,8)}},1,1),
@@ -656,10 +731,12 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
   // standing form: sections [height, half width, half depth, centre]
   rise=(S,m,e=.85)=>put(skinOver(S,40,32,([y,w,d,x],t)=>[x+d*pw(Math.cos(t*2*Math.PI),e),y,w*pw(Math.sin(t*2*Math.PI),e)]),m,null,H),
   ball=new THREE.SphereGeometry(1,28,20),egg=(x,y,z,a,b,c,m,rz=0)=>{const q=put(ball,m,new THREE.Vector3(x,y,z),H);q.scale.set(a,b,c);q.rotation.z=rz;return q};
+  const layered=m=>{for(const q of G.children)if(q.material===m){if(q.geometry===ball)q.geometry=ball.clone();q.updateMatrix();layerUV(q.geometry,q.matrix)}};
   H=G;if(now){
    const rock=M('#e4cfa4',{map:worn}),head=M('#d5b58c',{map:tex(4,128,x=>{for(let i=0;i<20;i++){const v=226+Math.round(rnd(i+9)*29);x.fillStyle=`rgb(${v},${v-3},${v-8})`;x.fillRect(0,i*6.4,4,7)}},1,1)}),scar=M('#c2a077'),brick2=M('#ead9b4',{map:tex(128,128,x=>{x.fillStyle='#b9a27a';x.fillRect(0,0,128,128);for(let j=0;j<8;j++)for(let i=-1;i<5;i++){const v=222+Math.round(rnd(j*9+i+40)*33);x.fillStyle=`rgb(${v},${v-5},${v-16})`;x.fillRect(i*32+(j%2)*16+1,j*16+1,30,14)}},1,1)}),
    bricks=q=>{const v=q.geometry.attributes.uv,p=q.geometry.attributes.position;for(let i=0;i<v.count;i++)v.setXY(i,p.getX(i)/7,p.getY(i)/3.2);return q};
-   wear(lie([[-36.2,1.5,3,0],[-35.2,5.8,8.4,0],[-31,7.4,10.6,0],[-24,7.2,11,0],[-12,6.2,10.7,0],[0,6,11,0],[7,6.4,11.7,0],[12,6.3,12.1,0],[16,5.8,10.6,0],[19,5.2,8,0],[21.6,4.4,5,0],[23,2.6,2,0]],rock,.5,130),.55);
+   const torso=M('#e4cfa4',{map:strata(63)});
+   wear(lie([[-36.2,1.5,3,0],[-35.2,5.8,8.4,0],[-31,7.4,10.6,0],[-24,7.2,11,0],[-12,6.2,10.7,0],[0,6,11,0],[7,6.4,11.7,0],[12,6.3,12.1,0],[16,5.8,10.6,0],[19,5.2,8,0],[21.6,4.4,5,0],[23,2.6,2,0]],torso,.5,130),.55);layered(torso);
    for(const a of [-1,1]){
     bricks(lie([[14,2.2,3.4,a*5.3],[17,2.6,3.9,a*5.4],[27,2.6,4,a*5.3],[35,2.7,3.8,a*5.3],[38,2.6,3.3,a*5.3],[39.4,2,2.2,a*5.3],[40,.6,.8,a*5.3]],brick2,.45,50));
     bricks(lie([[-36,1.4,3,a*6.4],[-34,2.6,5.6,a*7.2],[-28,2.9,6.6,a*7.6],[-21,2.6,5.4,a*7.6],[-17,1.8,3,a*7.6],[-15.5,.6,1,a*7.6]],brick2,.6,50));
@@ -680,6 +757,7 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
    for(let t=-1.5;t<2;t++)egg(38.6,1.3,a*5+t*1.3,1.5,1.35,.58,paw);
   }
   {const c=new THREE.CatmullRomCurve3([[-35.5,3,0],[-36.5,1.6,5],[-33,1.2,10.4],[-26,1.2,11.6],[-18,1.2,11.8],[-13,1.6,11.6]].map(q=>new THREE.Vector3(...q)));put(new THREE.TubeGeometry(c,40,.75,10),body,null,G);egg(-12.6,1.6,11.6,1.7,1,1,body)}
+  body.map=strata(28);layered(body);
   // head: neck, headcloth with its two front flaps, face
   H=new THREE.Group();G.add(H);const king=H;
   rise([[9,3,3,13.6],[11,2.5,2.5,14],[13,2.1,2.2,14.3],[15,2,2.1,14.4]],skin);
@@ -695,12 +773,12 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
    egg(17.6,19.1,0,.3,.95,.36,gold);egg(17.95,19.85,0,.45,.26,.28,gold)}
   // what if: a lion's head in proportion to the body
   H=new THREE.Group();G.add(H);H.visible=false;wi.lion=[king,H];
-  {const mane=M('#c79a5a'),mane2=M('#b98849'),nose=M('#6d4a33'),line=M('#7d5c3c'),amber=M('#d99a2b'),groove=(q,cx,k,a)=>{const p=q.geometry.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)-cx,z=p.getZ(i),y=p.getY(i),f=1+a*Math.sin(Math.atan2(z,x)*k+y*.5);p.setX(i,cx+x*f);p.setZ(i,z*f)}q.geometry.computeVertexNormals()};
+  {const body=M('#e3c793'),mane=M('#c79a5a'),mane2=M('#b98849'),nose=M('#6d4a33'),line=M('#7d5c3c'),amber=M('#d99a2b'),groove=(q,cx,k,a)=>{const p=q.geometry.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)-cx,z=p.getZ(i),y=p.getY(i),f=1+a*Math.sin(Math.atan2(z,x)*k+y*.5);p.setX(i,cx+x*f);p.setZ(i,z*f)}q.geometry.computeVertexNormals()};
    const ring=S=>put(skinOver(S,48,132,([y,w,d,x],t)=>[x+d*Math.cos(t*2*Math.PI),y,w*Math.sin(t*2*Math.PI)]),S===A?mane:mane2,null,H),A=[[6.5,3.6,3.4,14.5],[9,6,5,12.8],[12.5,7.3,5.6,11.8],[16.5,7.4,5.3,11.4],[19.8,6,4.4,11.6],[21.8,3.4,2.8,11.9],[22.4,.1,.1,12]],Q=[[10.2,3,2.4,15.2],[12,5,3.2,14.4],[15,5.9,3.4,14],[18,5.5,3.2,13.8],[20.2,3.8,2.6,13.7],[21.2,.2,.2,13.7]];groove(ring(A),11.8,22,.035);groove(ring(Q),14.2,20,.03);
    egg(15.9,16.4,0,4.1,3.9,3.9,body);egg(19.4,14.9,0,2.9,1.9,2.2,body);egg(18.7,16.5,0,2.9,1.05,1.25,body,-.38);egg(20.3,13.2,0,1.6,.8,1.25,body);egg(21.9,15.75,0,.55,.5,.95,nose);egg(21.6,13.85,0,.95,.09,1.35,line);
    for(const a of [-1,1]){egg(21,14.6,a*.95,1.35,1,1.05,body);egg(18.85,17.35,a*1.95,.5,.42,.68,amber);egg(19.2,17.35,a*2,.28,.25,.26,nose);egg(18.5,18.05,a*1.95,.85,.3,1.05,body);egg(18.6,16.95,a*2.1,.6,.1,.75,line);egg(13.6,20.5,a*4.5,1,1.6,1.5,mane);egg(14.35,20.5,a*4.55,.5,1.05,.95,line)}}
   }
-  contact(315,-433,56,13,5);for(const a of [-1,1])contact(350,-433+a*5,22,5,3);G.position.copy(V(322,-433,gh(322,-433)));B.add(G);SOL.push([318,-433,34,9],[352,-433,10,8])}
+  contact(315,-433,56,13,5);for(const a of [-1,1])contact(350,-433+a*5,22,5,3);G.position.copy(V(322,-433,-40));B.add(G);SOL.push([318,-433,33.6,9],[352,-433,10.8,8.8],[300,-438,16,8],[298,-425,10,4])}
  // Khentkaus
  bx(115,-650,46,44,10,now?core:lime);bx(113,-650,28,21,now?15:17,now?core:lime);
  // tombs, houses
@@ -768,8 +846,10 @@ const setPlay=v=>{playing=v;el('p3y').textContent=v?'Pause':'Play the day';last4
 el('p3s').onclick=()=>setSun(!sunOn);el('p3y').onclick=()=>{if(!playing&&part>=1)part=0;setPlay(!playing)};el('p3h').oninput=()=>{part=el('p3h').value/1000;setPlay(false);light()};
 el('p3sun').addEventListener('click',e=>{const b=e.target.closest('[data-sea]');if(!b)return;season=+b.dataset.sea;el('p3sun').querySelectorAll('[data-sea]').forEach(q=>q.setAttribute('aria-pressed',q===b));light();kick3()});
 // standing and walking on the ground
-const solid=(e,n)=>W.SOL.some(q=>Math.abs(e-q[0])<q[2]&&Math.abs(n-q[1])<q[3])||wet(e,n)>.45||e<-1400||e>1600||n>900||n<-1600;
-const floorAt=(e,n)=>{let h=W.hgt(e,n);for(const P of W.ROADS){const a=P[0],b=P[P.length-1],L=(b[0]-a[0])**2+(b[1]-a[1])**2,k=((e-a[0])*(b[0]-a[0])+(n-a[1])*(b[1]-a[1]))/L;if(k<0||k>1)continue;if(Math.hypot(e-a[0]-k*(b[0]-a[0]),n-a[1]-k*(b[1]-a[1]))<4.6){const i=Math.min(P.length-2,Math.floor(k*(P.length-1))),u=k*(P.length-1)-i;h=Math.max(h,P[i][2]*(1-u)+P[i+1][2]*u)}}return h};
+const around=(e,n)=>e>225&&e<440&&n>-505&&n<-360,
+ rockEdge=(e,n)=>around(e,n)&&W.wi.edges.some(([a,b])=>{const x=b[0]-a[0],y=b[1]-a[1],t=Math.max(0,Math.min(1,((e-a[0])*x+(n-a[1])*y)/(x*x+y*y)));return Math.hypot(e-a[0]-x*t,n-a[1]-y*t)<.79}),
+ solid=(e,n)=>rockEdge(e,n)||W.SOL.some(q=>Math.abs(e-q[0])<q[2]&&Math.abs(n-q[1])<q[3])||wet(e,n)>.45||e<-1400||e>1600||n>900||n<-1600;
+const floorAt=(e,n)=>{let h=W.hgt(e,n);for(const P of W.ROADS){const a=P[0],b=P[P.length-1],L=(b[0]-a[0])**2+(b[1]-a[1])**2,k=((e-a[0])*(b[0]-a[0])+(n-a[1])*(b[1]-a[1]))/L;if(k<0||k>1)continue;if(Math.hypot(e-a[0]-k*(b[0]-a[0]),n-a[1]-k*(b[1]-a[1]))<(around(e,n)?4.5:4.6)){const i=Math.min(P.length-2,Math.floor(k*(P.length-1))),u=k*(P.length-1)-i;h=Math.max(h,P[i][2]*(1-u)+P[i+1][2]*u)}}return h};
 const free=(e,n)=>{if(!solid(e,n))return[e,n];for(let r=4;r<400;r+=4)for(let a=0;a<24;a++){const x=e+r*Math.cos(a*Math.PI/12),y=n+r*Math.sin(a*Math.PI/12);if(!solid(x,y))return[x,y]}return[e,n]};
 const near4=()=>{const q=PL.slice(0,6).map(q=>[Math.hypot(q[1]-walk.e,q[2]-walk.n),q[5]]).sort((a,b)=>a[0]-b[0])[0];return `${Math.max(10,Math.round(q[0]/10)*10)} metres from the middle of ${q[1][0]==='T'?'t'+q[1].slice(1):q[1].startsWith('W')?'the w'+q[1].slice(1):q[1]}`};
 const tell=()=>{info.textContent=`You are standing on the ground, ${near4()}. Drag to look around. Walk with the arrows, or tap a spot to go there.`};
@@ -777,13 +857,22 @@ const setArm=v=>{arm=v;box.classList.toggle('arm',v);el('p3w').setAttribute('ari
 const stand=(e,n,y)=>{if(!W)return;[e,n]=free(e,n);if(y==null){const q=PL.slice(0,4).map(q=>[Math.hypot(q[1]-e,q[2]-n)/(q[3]+20),q]).sort((a,b)=>a[0]-b[0])[0][1];y=Math.atan2(-(q[1]-e),q[2]-n)}fly=null;setPlay(playing);walk={e,n,y,p:.1,fov:62,to:null};setArm(false);box.classList.add('walk');cw.focus({preventScroll:true});if(slim())openIf(false);el('p3w').textContent='Back to the air';tell();light();kick3()};
 const leave=()=>{if(!walk)return;tg.copy(V(walk.e,walk.n,0));yaw3=walk.y;pit3=.45;dist3=700;walk=null;held.clear();box.classList.remove('walk');el('p3w').textContent='Stand on the ground';setArm(false);info.textContent='Tap a name to fly there.';light();kick3()};
 const hit=(x,y)=>{const r=cw.getBoundingClientRect(),q=new THREE.Raycaster();q.setFromCamera({x:(x-r.left)/r.width*2-1,y:1-(y-r.top)/r.height*2},W.cam);const h=q.intersectObject(W.ground)[0];return h?[h.point.x,-h.point.z]:null};
-const standBy=i=>{if(i===3)return stand(318,-376,Math.atan2(-22,-57));const q=PL[i],r=i<3?KP[i][2]*2.1:i===3?75:q[4]*.22,e=q[1]+r*.72,n=q[2]-r*.69,[a,b]=free(e,n);stand(a,b,Math.atan2(-(q[1]-a),q[2]-b))};
+const standBy=i=>{if(i===3&&W){const aspect=cw.clientWidth/cw.clientHeight;stand(363.4,-408,aspect<1?2.61:2.48);walk.p=.215;walk.fov=Math.max(51,Math.min(85,360/Math.PI*Math.atan((aspect<1?.60:.74)/aspect)));return}const q=PL[i],r=i<3?KP[i][2]*2.1:i===3?75:q[4]*.22,e=q[1]+r*.72,n=q[2]-r*.69,[a,b]=free(e,n);stand(a,b,Math.atan2(-(q[1]-a),q[2]-b))};
 el('p3w').onclick=e=>{if(walk)leave();else if(arm)setArm(false),info.textContent='Tap a name to fly there.';else if(e.detail===0)standBy(1);else setArm(true)};
 info.addEventListener('click',e=>{const b=e.target.closest('[data-stand]');if(b)standBy(+b.dataset.stand)});
 {const m=el('p3d');let d=null,g=null;m.onpointerdown=e=>{m.setPointerCapture(e.pointerId);d=[e.clientX,e.clientY];g=null};m.onpointermove=e=>{if(!d)return;if(!g&&Math.hypot(e.clientX-d[0],e.clientY-d[1])>8){g=m.cloneNode(true);g.removeAttribute('id');g.className='ghost';box.append(g)}if(g){const r=box.getBoundingClientRect();g.style.transform=`translate(${e.clientX-r.left-23}px,${e.clientY-r.top-44}px)`}};
  m.onpointerup=e=>{if(g){g.remove();const h=W&&hit(e.clientX,e.clientY);if(h)stand(...h);else info.textContent='Drop the figure on the ground, not in the sky.'}d=null};m.onpointercancel=()=>{g?.remove();d=g=null};m.onclick=e=>{if(g){g=null;return}if(walk)leave();else if(e.detail===0)standBy(1);else setArm(!arm)}}
 el('p3pad').querySelectorAll('button').forEach(b=>{const k=b.dataset.k,on=e=>{e.preventDefault();held.add(k);last4=performance.now();kick3();try{b.setPointerCapture(e.pointerId)}catch{}},off=()=>{held.delete(k);if(walk)tell()};b.onpointerdown=on;b.onpointerup=b.onpointercancel=b.onlostpointercapture=off;b.oncontextmenu=e=>e.preventDefault();b.onclick=e=>{if(e.detail===0&&walk){move(k,.6);tell();kick3()}}});
-const move=(k,dt)=>{if(k==='l')walk.y+=1.3*dt;else if(k==='r')walk.y-=1.3*dt;else{const v=(k==='f'?1:-1)*(held.has('run')?45:16)*dt,e=walk.e-Math.sin(walk.y)*v,n=walk.n+Math.cos(walk.y)*v;walk.to=null;if(!solid(e,n)){walk.e=e;walk.n=n}else if(!solid(e,walk.n))walk.e=e;else if(!solid(walk.e,n))walk.n=n}};
+// Short steps keep running and tap-to-walk on the same side of each cut.
+const stride=(e,n,slide=false)=>{
+ const x=e-walk.e,y=n-walk.n,k=Math.max(1,Math.ceil(Math.hypot(x,y)/.55));
+ for(let i=0;i<k;i++){const a=walk.e,b=walk.n,local=around(a,b),
+  ok=(u,v)=>(!local&&!slide||!solid(u,v))&&(!local||Math.abs(floorAt(u,v)-floorAt(a,b))<.8);
+  if(ok(a+x/k,b+y/k)){walk.e+=x/k;walk.n+=y/k}
+  else if(slide&&x&&ok(a+x/k,b))walk.e+=x/k;
+  else if(slide&&y&&ok(a,b+y/k))walk.n+=y/k;else return false}
+ return true};
+const move=(k,dt)=>{if(k==='l')walk.y+=1.3*dt;else if(k==='r')walk.y-=1.3*dt;else{const v=(k==='f'?1:-1)*(held.has('run')?45:16)*dt,e=walk.e-Math.sin(walk.y)*v,n=walk.n+Math.cos(walk.y)*v;walk.to=null;stride(e,n,true)}};
 const pins=PL.map((q,i)=>{const b=document.createElement('button');b.type='button';b.className='pin'+(q[7]?' big':'');b.textContent=q[0];b.tabIndex=-1;b.onclick=()=>goTo(i);box.append(b);return b});
 listing();
 el('p3l').onclick=e=>{const b=e.target.closest('[data-go]');if(b){goTo(+b.dataset.go);box.scrollIntoView({behavior:still?'auto':'smooth',block:'start'})}};
@@ -793,11 +882,17 @@ const wide=()=>Math.max(1,1.25/Math.max(.45,cw.clientWidth/cw.clientHeight)),low
 box.parentNode.addEventListener('click',e=>{const b=e.target.closest('[data-vw]');if(b){leave();setArm(false);info.textContent='Tap a name to fly there.';flyTo(...VW[b.dataset.vw]())}});
 el('p3i').onclick=()=>setIn(!inner);el('p3g').onclick=()=>{tags=!tags;el('p3g').setAttribute('aria-pressed',tags);kick3()};
 const top2=document.querySelector('.p3top2');const paint=()=>{const w=cw.clientWidth,h=cw.clientHeight;if(!w)return;if(W.w!==w||W.h!==h){W.w=w;W.h=h;W.r.setSize(w,h,false);W.cam.aspect=w/h;W.cam.updateProjectionMatrix()}
- const c=W.cam,F=walk?walk.fov:38,N=walk?.5:8;if(c.fov!==F||c.near!==N){c.fov=F;c.near=N;c.updateProjectionMatrix()}if(walk){const y=floorAt(walk.e,walk.n)+1.75;walk.h=walk.h==null?y:walk.h+(y-walk.h)*.35;if(Math.abs(y-walk.h)>.02)kick3();else walk.h=y;c.position.copy(V(walk.e,walk.n,walk.h));c.lookAt(c.position.x-Math.sin(walk.y)*Math.cos(walk.p),c.position.y+Math.sin(walk.p),c.position.z-Math.cos(walk.y)*Math.cos(walk.p))}else{c.position.set(tg.x+Math.sin(yaw3)*Math.cos(pit3)*dist3,tg.y+Math.sin(pit3)*dist3,tg.z+Math.cos(yaw3)*Math.cos(pit3)*dist3);c.position.y=Math.max(c.position.y,gh(c.position.x,-c.position.z)+12);c.lookAt(tg)}shadows();W.r.render(W.s,c);needle.style.transform=`rotate(${walk?walk.y:yaw3}rad)`;
- const used=[[w-70,0,w,180],[0,0,w<460?w-70:590,top2.getBoundingClientRect().bottom-cw.getBoundingClientRect().top+4],...(sunOn&&!el('p3sun').hidden?[[0,h-el('p3sun').offsetHeight-14,w,h]]:[]),...(walk?[[0,h-130,190,h]]:[])];PL.forEach((q,i)=>{const b=pins[i],v=V(q[1],q[2],(i<3?KP[i][4]:gh(q[1],q[2]))+q[3]).project(c),x=(v.x+1)/2*w,y=(1-v.y)/2*h,bw=b.w||(b.w=b.offsetWidth||q[0].length*8+20),R=[x-bw/2,y-34,x+bw/2,y];const ok=tags&&v.z<1&&(walk?Math.hypot(q[1]-walk.e,q[2]-walk.n)<(q[7]?1500:260):q[8]?under&&dist3<2600:q[7]&&(!under||i<4)||dist3<900&&!under)&&(!q[8]||under)&&R[0]>2&&R[2]<w-2&&R[1]>2&&y<h-2&&!used.some(u=>R[0]<u[2]+3&&R[2]>u[0]-3&&R[1]<u[3]+3&&R[3]>u[1]-3);b.style.visibility=ok?'visible':'hidden';if(ok){used.push(R);b.style.transform=`translate(${x-bw/2}px,${y-34}px)`}})};
+ const c=W.cam,F=walk?walk.fov:38,N=walk?.5:8;if(c.fov!==F||c.near!==N){c.fov=F;c.near=N;c.updateProjectionMatrix()}if(walk){const y=floorAt(walk.e,walk.n)+1.75;walk.h=walk.h==null||around(walk.e,walk.n)?y:walk.h+(y-walk.h)*.35;if(Math.abs(y-walk.h)>.02)kick3();else walk.h=y;c.position.copy(V(walk.e,walk.n,walk.h));c.lookAt(c.position.x-Math.sin(walk.y)*Math.cos(walk.p),c.position.y+Math.sin(walk.p),c.position.z-Math.cos(walk.y)*Math.cos(walk.p))}else{c.position.set(tg.x+Math.sin(yaw3)*Math.cos(pit3)*dist3,tg.y+Math.sin(pit3)*dist3,tg.z+Math.cos(yaw3)*Math.cos(pit3)*dist3);c.position.y=Math.max(c.position.y,gh(c.position.x,-c.position.z)+12);c.lookAt(tg)}shadows();W.r.render(W.s,c);needle.style.transform=`rotate(${walk?walk.y:yaw3}rad)`;
+ const used=[[w-70,0,w,180],[0,0,w<460?w-70:590,top2.getBoundingClientRect().bottom-cw.getBoundingClientRect().top+4],...(sunOn&&!el('p3sun').hidden?[[0,h-el('p3sun').offsetHeight-14,w,h]]:[]),...(walk?[[0,h-130,190,h]]:[])];
+ if(walk&&new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse)).intersectsBox(new THREE.Box3(V(328,-426,-32),V(346,-440,-18)))){
+  let behind=0;const R=[Infinity,Infinity,-Infinity,-Infinity];for(const e of [328,346])for(const n of [-440,-426])for(const z of [-32,-18]){
+  const v=V(e,n,z).project(c);if(v.z>=1||v.z< -1){behind++;continue}const x=(1+v.x)*w/2,y=(1-v.y)*h/2;
+  R[0]=Math.min(R[0],x);R[1]=Math.min(R[1],y);R[2]=Math.max(R[2],x);R[3]=Math.max(R[3],y)}
+  used.push(behind&&behind<8?[0,0,w,h]:R)}
+ PL.forEach((q,i)=>{const b=pins[i],v=V(q[1],q[2],(i<3?KP[i][4]:gh(q[1],q[2]))+q[3]).project(c),x=(v.x+1)/2*w,y=(1-v.y)/2*h,bw=b.w||(b.w=b.offsetWidth||q[0].length*8+20),R=[x-bw/2,y-34,x+bw/2,y];const ok=tags&&v.z<1&&(walk?Math.hypot(q[1]-walk.e,q[2]-walk.n)<(q[7]?1500:260):q[8]?under&&dist3<2600:q[7]&&(!under||i<4)||dist3<900&&!under)&&(!q[8]||under)&&R[0]>2&&R[2]<w-2&&R[1]>2&&y<h-2&&!used.some(u=>R[0]<u[2]+3&&R[2]>u[0]-3&&R[1]<u[3]+3&&R[3]>u[1]-3);b.style.visibility=ok?'visible':'hidden';if(ok){used.push(R);b.style.transform=`translate(${x-bw/2}px,${y-34}px)`}})};
 const step=ms=>{pd=false;if(!W||pg.hidden)return;if(fly){fly.k=Math.min(1,fly.k+Math.max(0,Math.min(.12,(ms-last3)/1000))/1.3);last3=ms;const k=sm(0,1,fly.k),{a,b}=fly;tg.copy(a[0]).lerp(b[0],k);[yaw3,pit3,dist3]=[1,2,3].map(i=>a[i]+(b[i]-a[i])*k);if(fly.k>=1)fly=null}
- const dt=Math.max(0,Math.min(.1,(ms-last4)/1000));last4=ms;if(walk){for(const k of held)if(k!=='run'){walk.north=false;move(k,dt)}if(walk.north){const d=Math.atan2(Math.sin(walk.y),Math.cos(walk.y));walk.y=Math.abs(d)<.004?0:d*Math.exp(-6*dt);walk.north=walk.y!==0}if(walk.to){const d=Math.hypot(walk.to[0]-walk.e,walk.to[1]-walk.n),q=Math.min(1,Math.max(60,d*2)*dt/Math.max(d,.01));walk.e+=(walk.to[0]-walk.e)*q;walk.n+=(walk.to[1]-walk.n)*q;if(q>=1||d<.5){walk.to=null;tell()}}}
- if(playing){part=Math.min(1,part+dt/14);el('p3h').value=part*1000;if(part>=1)setPlay(false)}if(playing||walk)light();paint();if(fly||playing||walk&&(held.size||walk.to||walk.north))kick3()};
+ const dt=Math.max(0,Math.min(.1,(ms-last4)/1000));last4=ms;if(walk){for(const k of held)if(k!=='run'){walk.north=false;move(k,dt)}if(walk.north){const d=Math.atan2(Math.sin(walk.y),Math.cos(walk.y));walk.y=Math.abs(d)<.004?0:d*Math.exp(-6*dt);walk.north=walk.y!==0}if(walk.to){const d=Math.hypot(walk.to[0]-walk.e,walk.to[1]-walk.n),q=Math.min(1,Math.max(60,d*2)*dt/Math.max(d,.01));if(!stride(walk.e+(walk.to[0]-walk.e)*q,walk.n+(walk.to[1]-walk.n)*q)||q>=1||d<.5){walk.to=null;tell()}}}
+ if(playing){part=Math.min(1,part+dt/14);el('p3h').value=part*1000;if(part>=1)setPlay(false)}if(playing||walk)light();paint();if(fly||playing||walk&&(held.size||walk.to))kick3()};
 const kick3=()=>{if(!pd){pd=true;requestAnimationFrame(step)}};
 const ctl=v=>document.querySelectorAll('#p3v .z,#p3r,.p3top2,#p3sun,.p3bar .pickrow').forEach(q=>q.inert=!v),start3=()=>{if(W||busy)return kick3();busy=true;note.textContent='Loading the plateau…';load().then(()=>{tg=new THREE.Vector3();W=mk3();[tg,yaw3,pit3,dist3]=VW.all();note.textContent='';ctl(true);dig();setIn(inner);light();kick3()}).catch(()=>{note.textContent='The 3D view did not load. Check your connection and open this page again. The map on the first page shows the same places.'}).finally(()=>busy=false)};
 const f3=new Map();let gap=0,mid=null,tap=null;cw.onpointerdown=e=>{cw.setPointerCapture(e.pointerId);f3.set(e.pointerId,[e.clientX,e.clientY]);gap=0;mid=null;fly=null;if(walk)walk.north=false;tap=[e.clientX,e.clientY,e.timeStamp]};cw.onpointerup=e=>{f3.delete(e.pointerId);gap=0;mid=null;if(W&&(arm||walk)&&tap&&Math.hypot(e.clientX-tap[0],e.clientY-tap[1])<7&&(arm||e.timeStamp-tap[2]<450)){const h=hit(e.clientX,e.clientY);if(arm){if(h)stand(...h);else info.textContent='That is the sky. Tap a spot on the ground.'}else if(h&&Math.hypot(h[0]-walk.e,h[1]-walk.n)<900){walk.to=free(...h);last4=performance.now();kick3()}}};cw.onpointercancel=e=>{f3.delete(e.pointerId);gap=0;mid=null};cw.oncontextmenu=e=>e.preventDefault();
