@@ -16,7 +16,7 @@ p{margin:.6em 0 0;max-width:66ch}
 svg{display:block;width:100%;height:auto}
 svg text{font-family:Figtree,system-ui,sans-serif;font-weight:600;fill:var(--ink)}
 .fams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:44px 36px;margin-top:30px}
-.fams svg{background:light-dark(#8fd3e3,#2f6f86);--path:light-dark(#0b5a72,#04202b)}#cut,#cutf,#cutm{--ink:light-dark(#10262e,#0a2530);--sky:light-dark(#8fd3e3,#5f9fb3);--ramp:light-dark(#8a5a22,#5b2f10);--granite:light-dark(#c4263a,#a5162b)}article h3{margin-top:16px}
+.fams svg,.plan article>svg{background:light-dark(#8fd3e3,#2f6f86);--path:light-dark(#0b5a72,#04202b)}#cut,#cutf,#cutm{--ink:light-dark(#10262e,#0a2530);--sky:light-dark(#8fd3e3,#5f9fb3);--ramp:light-dark(#8a5a22,#5b2f10);--granite:light-dark(#c4263a,#a5162b)}article h3{margin-top:16px}
 dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:16px 0 0}
 dt{font-size:14px}dd{margin:0;font:800 24px/1.1 Gabarito,system-ui,sans-serif}
 .fail dd.v{color:var(--granite)}
@@ -37,15 +37,19 @@ ul{padding-left:1.1em;max-width:70ch}li{margin:.5em 0}
 @media(max-width:640px){.teams>div,.bars>div{grid-template-columns:1fr}}
 .tools svg{background:var(--sky)}.tools h3{font-size:21px;margin-top:14px}
 @media(max-width:640px){#three text:nth-of-type(even){display:none}#three text:nth-of-type(odd){font-size:20px}}@media(min-width:861px){.nav.nav{flex-wrap:wrap;column-gap:15px}}
-.nav{display:flex;gap:4px 20px;overflow-x:auto;padding:0 max(5vw,16px);background:var(--ink)}.nav a{flex:none;color:var(--bg);text-decoration:none;font-weight:600;font-size:16px;padding:12px 0}.nav a:hover,.nav a:focus-visible{text-decoration:underline}
-.plans{margin:24px 0 8px}.plans h3{font-size:21px;margin:26px 0 8px}.plans>div{display:grid;grid-template-columns:minmax(0,310px) minmax(0,1fr) 108px;gap:2px 16px;align-items:center;padding:5px 0}.plans b{white-space:nowrap}.plans small{display:block;font-size:14px;line-height:1.3}
+.nav{background:var(--ink);padding:0 max(5vw,16px);display:flex;flex-wrap:wrap;gap:0 28px}.nav a,.nav summary{color:var(--bg);text-decoration:none;font-weight:600;font-size:16px;padding:12px 0;min-height:44px;box-sizing:border-box;display:block}.nav a:hover,.nav a:focus-visible,.nav summary:hover{text-decoration:underline}
+.nav .four{display:flex;flex-wrap:wrap;gap:0 28px}.nav details{margin:0;border:0}.nav{position:relative}.nav details>div{position:absolute;z-index:6;left:0;right:0;top:100%;padding:0 max(5vw,16px);background:var(--ink);box-shadow:0 8px 16px #0004;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 20px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+#giantcut{display:block;width:100%;margin-top:16px}@media(max-width:640px){#giantcut text{font-size:38px}}
+@media(max-width:640px){.nav .four{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:0 16px}.nav details{width:100%}.nav a,.nav summary{padding:10px 0}}
+.plans{margin:24px 0 8px}.plans h3{font-size:21px;margin:26px 0 8px}.plans>div,.plan>summary>div{display:grid;grid-template-columns:minmax(0,310px) minmax(0,1fr) 108px;gap:2px 16px;align-items:center;padding:5px 0}.plans b{white-space:nowrap}.plans small{display:block;font-size:14px;line-height:1.3}
 .track{position:relative;height:34px}.track::before{content:"";position:absolute;inset:-6px auto -6px var(--a);width:var(--w);background:linear-gradient(90deg,var(--stone) 54%,transparent);opacity:.55}.track::after{content:"";position:absolute;top:-6px;bottom:-6px;left:var(--l);width:3px;margin-left:-1px;background:var(--granite);opacity:.45}
 .track i{position:absolute;top:4px;height:26px;left:0;background:var(--c);z-index:1}.track i.s{opacity:.38}
 .heed{border-left:6px solid var(--miss);padding:4px 0 4px 20px;margin:20px 0 26px;max-width:760px}.heed ul{margin:8px 0;padding-left:20px}.heed li{margin:6px 0}
 .key{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px;margin-top:14px}.key span::before{content:"";display:inline-block;width:18px;height:14px;margin-right:8px;vertical-align:-1px;background:var(--k)}
 .dials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 40px;margin:18px 0 6px}.dials label{display:block;font-weight:600}.swap{display:grid}.swap>*{grid-area:1/1}.swap .ask{visibility:hidden}.asking .swap .ask{visibility:visible}.asking .swap .tell,.asking #cut2 .ans{visibility:hidden}.guess{display:flex;gap:16px;align-items:end;margin:8px 0 10px}.guess label{flex:1;min-width:0;white-space:nowrap}.guess label span{display:block}.guess.pickrow{flex-wrap:nowrap;margin-top:8px}.guess.pickrow button{flex:none;width:172px;padding:10px 8px}#cut2{touch-action:pan-y}#cut2 .grab{cursor:ns-resize;touch-action:none}
 .dials output{font:800 24px/1.2 Gabarito,system-ui,sans-serif;display:block}.dials input{width:100%;height:44px;margin:0;accent-color:var(--track);cursor:pointer}
-@media(max-width:640px){.plans>div{grid-template-columns:minmax(0,1fr) 92px}.plans span{grid-column:1/-1}.track::before,.track::after{top:0;bottom:0}}
+.plan{margin:0;border:0}.plan>summary{list-style:none;padding:5px 0;font-weight:400;border-radius:6px}.plan>summary::-webkit-details-marker{display:none}.plan>summary>div>span{position:relative;padding-left:18px}.plan>summary>div>span::before{content:"";position:absolute;left:0;top:7px;width:0;height:0;border:6px solid transparent;border-left:9px solid var(--track);border-right:0;}.plan[open]>summary>div>span::before{transform:rotate(90deg)}.plan>summary:hover span{text-decoration:underline}.plan article{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 34px;padding:4px 0 26px}.plan article>svg{grid-row:1/span 6;width:100%}.plan article>*{min-width:0}.plan article h3{margin-top:0}.plan article .go{justify-self:start}.plan .from{font-size:15px;margin:10px 0 12px}
+@media(max-width:640px){.plans>div,.plan>summary>div{grid-template-columns:minmax(0,1fr) 92px}.plans span{grid-column:1/-1}.track::before,.track::after{top:0;bottom:0}}
 .go,.v3 button{font:600 16px/1.2 Figtree,system-ui,sans-serif;min-height:44px;padding:10px 16px;border:0;border-radius:8px;background:var(--track);color:var(--bg);cursor:pointer}.go{margin-top:14px}.go:hover,.v3 button:hover{filter:brightness(1.18)}:focus-visible{outline:3px solid var(--granite);outline-offset:2px}
 .more{max-width:760px;margin-top:22px}.more summary{font-size:18px}.more+p{margin-top:18px}
 details{margin-top:14px;border-top:2px solid var(--stone3)}summary{font-weight:600;cursor:pointer;min-height:44px;padding:10px 0}
@@ -74,6 +78,21 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}main[hidden]{di
 .p3top2{z-index:2}#p3j{display:flex;position:relative;width:46px;justify-content:center;padding:0}#p3j svg{fill:currentColor;stroke:none}.p3top2:has(#p3k [aria-pressed=true]) #p3j::after{content:"";position:absolute;right:5px;top:5px;width:9px;height:9px;border-radius:50%;background:#c4263a}#p3k{display:none}#p3k.on{display:grid;gap:6px;order:1}.p3top2 #p3k .sunb{padding:0 14px;font-size:16px}#p3k.on~#p3f{order:2}@media(max-width:380px){.p3top2 .seg button,.p3top2 .sunb{padding:0 8px;font-size:14px}}
 .places{list-style:none;padding:0;max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 36px}.places li{margin:0}.places p{margin:0}.places button{font:800 20px/1.2 Gabarito,system-ui,sans-serif;min-height:44px;padding:8px 0;border:0;background:none;color:inherit;text-align:left;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:26px 32px;margin-top:22px;align-items:end}figure{margin:0}figcaption{font-size:15px;margin-top:8px}
 .end{background:var(--stone);color:light-dark(#10262e,#17120a)}
+.key-picture{position:relative;overflow:clip;user-select:none}
+@media(max-width:640px){.key-picture{min-width:600px}}
+.key-spot{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:0;padding:0;background:none;cursor:pointer;border-radius:50%}
+.key-spot:focus-visible{outline:3px solid var(--ink);outline-offset:-4px;box-shadow:inset 0 0 0 6px var(--bg)}
+.key-chosen{fill:var(--linen);stroke:var(--hair);stroke-width:3px}
+.key-chosen + text{fill:var(--hair)!important}
+.key-note{display:grid;margin-top:12px;padding:8px 12px;border-left:4px solid var(--track);font-size:16px;line-height:1.42}
+.key-note>*{grid-area:1/1}
+.key-note>[inert]{visibility:hidden}
+.leg.key-list{padding-left:44px;list-style:none}
+.key-list li{position:relative;min-height:32px;padding:2px 6px;border-radius:4px}
+.key-list button{position:absolute;left:-44px;top:-6px;width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--track);font:inherit;font-weight:700;cursor:pointer}
+.key-list button:hover{text-decoration:underline}
+.key-list .key-current{background:var(--bg);box-shadow:inset 0 0 0 2px var(--track)}
+.key-current button{background:var(--track);color:var(--bg)}
 </style></head><body>
 <a class="skip" href="#basics">Skip to content</a>
 <noscript><p style="padding:12px 16px;margin:0">The drawings, 3D views and sliders on this page need JavaScript.</p></noscript>
@@ -82,7 +101,7 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}main[hidden]{di
 <header class="band hero"><div class="in"><h1>The pyramids of Giza</h1>
 <p>Three kings of one family built them about 4,500 years ago: Khufu, his son Khafre and his grandson Menkaure. They were almost certainly built as royal tombs, on a rocky plateau at the edge of the desert near Cairo.</p>
 <svg viewBox="0 0 640 178" id="three" role="img" aria-label="The three pyramids side by side at the same scale. Menkaure’s was 65 metres high, Khafre’s 143.5 metres and Khufu’s 146.6 metres."></svg></div></header>
-<nav class="nav" aria-label="Sections"><a href="#basics">The basics</a><a href="#dating">Who and when</a><a href="#plateau">Map</a><a href="#inside">Inside</a><a href="#found">Discoveries</a><a href="#quarries">Quarries</a><a href="#stone">The stone</a><a href="#tools-s">Tools</a><a href="#slaves">Slaves?</a><a href="#tombs">Tombs?</a><a href="#stars">Stars and numbers</a><a href="#below">Underground</a><a href="#later">Later</a></nav>
+<nav class="nav" aria-label="Sections"><div class="four"><a href="#basics">Meet the pyramids</a><a href="#inside">Look inside</a><a href="#quarries">Stone and people</a><a href="#tombs">Mysteries</a></div><details onclick="if(event.target.tagName==='A')this.open=false"><summary>All topics</summary><div><a href="#basics">The basics</a><a href="#dating">Who and when</a><a href="#plateau">Map</a><a href="#inside">Inside</a><a href="#found">Discoveries</a><a href="#quarries">Quarries</a><a href="#stone">The stone</a><a href="#tools-s">Tools</a><a href="#slaves">Slaves?</a><a href="#tombs">Tombs?</a><a href="#stars">Stars and numbers</a><a href="#below">Underground</a><a href="#later">Later</a></div></details></nav>
 <section class="band" id="basics"><div class="in"><h2>The three at a glance</h2><div class="cards"><article><h3>Khufu</h3><p><small>The Great Pyramid; Cheops in Greek</small></p><p><b>Old name:</b> Horizon of Khufu</p><p><b>Height when new:</b> 146.6 m</p><p><b>Height today:</b> <a href="https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza">138.5 m</a></p><p><b>Entrances:</b> the original one, about 17 m up the north side, and a tunnel cut later, about 7 m up. Visitors use the later tunnel.</p><p><b>Inside:</b> three main rooms, one of them high up in the pyramid.</p></article><article><h3>Khafre</h3><p><small>Chephren in Greek</small></p><p><b>Old name:</b> <a href="https://en.wikipedia.org/wiki/Pyramid_of_Khafre">Khafre is Great</a></p><p><b>Height when new:</b> 143.5 m</p><p><b>Height today:</b> <a href="https://en.wikipedia.org/wiki/Pyramid_of_Khafre">136.4 m</a></p><p><b>Entrances:</b> two, both on the north side: one about 11.5 m up and one at ground level.</p><p><b>Inside:</b> a burial room cut into the rock at ground level, and a smaller side room. It stands on higher ground, so it can look like the tallest.</p></article><article><h3>Menkaure</h3><p><small>Mycerinus in Greek</small></p><p><b>Old name:</b> <a href="https://en.wikipedia.org/wiki/Pyramid_of_Menkaure">Menkaure is Divine</a></p><p><b>Height when new:</b> about 65 m</p><p><b>Height today:</b> <a href="https://en.wikipedia.org/wiki/Pyramid_of_Menkaure">61 m</a></p><p><b>Entrances:</b> one, about 4 m up the north side.</p><p><b>Inside:</b> several rooms below ground, one of them lined with granite.</p></article></div></div></section>
 <section class="band soft" id="dating"><div class="in"><h2>How do we know who built them, and when?</h2>
 <div class="cards"><article><h3>Names</h3><p>Work crews painted Khufu’s names on blocks in the low rooms above the King’s Chamber. Some marks <a href="https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza">run behind other blocks or stand upside down</a>, so they were made before the stones were laid. His family and officials lie buried around the pyramid.</p></article>
@@ -223,50 +242,17 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}main[hidden]{di
 <p><b>The short answer:</b> nobody knows exactly. Ramps were used at the time. In our computer model, one straight ramp to the top does not work. The plans that come closest use a big ramp for the lower part, where most of the stone is, and another method higher up. None of them is proven.</p><p><b>What is “the model”?</b> A set of calculations, written by AI and not yet checked by an engineer. It gets a plan: the ramps, the crews and the working hours. It then checks whether the ramps hold, the ropes are strong enough, the crews have room and the quarry can keep up, and how long the work takes. In tests against real jobs it was <a href="#trust">often wrong about time</a>, so read the years as a rough sketch.</p>
 <p><button type="button" class="go" data-v3="steep">▶ Watch a plan being built in 3D</button></p>
 <svg viewBox="0 0 640 190" id="site" role="img" aria-label="Side view of the pyramid half built. Crews pull blocks up a long steep ramp to the flat top."></svg></div></header>
-<nav class="nav" aria-label="Sections"><a href="#traces">What was found</a><a href="#methods">Four methods</a><a href="#compare">All plans compared</a><a href="#people">The people</a><a href="#corner">The corner problem</a><a href="#pulling">Pulling a block</a><a href="#animals">Animals</a><a href="#others">Other buildings</a><a href="#myths">Popular picture</a><a href="#trust">How sure is this?</a></nav>
+<nav class="nav" aria-label="Sections"><div class="four"><a href="#corner">Try the corner</a><a href="#compare">Twelve plans</a><a href="#people">The people</a><a href="#trust">How sure is this?</a></div><details onclick="if(event.target.tagName==='A')this.open=false"><summary>All topics</summary><div><a href="#traces">What was found</a><a href="#giant">One giant ramp</a><a href="#corner">The corner problem</a><a href="#compare">Twelve plans</a><a href="#answer">What changes the answer</a><a href="#people">The people</a><a href="#pulling">Pulling a block</a><a href="#animals">Animals</a><a href="#others">Other buildings</a><a href="#myths">Popular picture</a><a href="#failed">Other ideas</a><a href="#trust">How sure is this?</a></div></details></nav>
 <section class="band" id="traces"><div class="in"><h2>What has actually been found?</h2>
 <p><b>Ramps were used in Khufu’s time. How they were used on his pyramid is not known.</b></p>
 <ul><li>At Hatnub, a quarry used in his time, archaeologists found <a href="https://www.scientificamerican.com/article/a-ramp-contraption-may-have-been-used-to-build-egypts-great-pyramid/">a steep ramp</a> that climbs 20 metres or more in every 100. It has stairs and post holes on both sides. Ropes round the posts may have helped to pull up the stone.</li>
 <li>At Giza, <a href="https://en.wikipedia.org/wiki/Egyptian_pyramid_construction_techniques">traces of ramps</a> are known, but none that shows how the upper part was built.</li>
 <li>No text from the time explains how the blocks were raised. The logbook of Merer is only about transport.</li></ul>
-<p>So the plans below are compared on physics and time, not on finds.</p></div></section>
-<section class="band soft" id="methods"><div class="in"><h2>Four families of methods</h2>
-<p>How do you get millions of blocks up a pyramid that gets narrower as you climb? Most known ideas fall into four families. Here is one plan from each, with the point where it runs into trouble.</p>
-<p><b>Press “Watch it being built in 3D” on any card</b> to see that plan grow year by year. You can turn the pyramid and move through time.</p>
-<p>In the drawings you look from the side, with south and the main quarry on the left. Heights and slopes are to scale; ramps run off the left edge. Red marks the granite beams in their final place. In some drawings a red line also shows how they get up.</p>
-<p><b>What does “too slow” mean?</b> We use a limit of 27 years, because Khufu probably ruled for about 23 to 29 years. The limit is an estimate too.</p>
-<p><b>None of these four plans works as drawn.</b> That says something is wrong with these plans, not that the method is impossible.</p>
-<div class="fams" id="fams"></div>
-<details class="more"><summary>A newer idea that is not drawn here</summary><p>In 2025 Simon Scheuring proposed that <a href="https://doi.org/10.1038/s40494-025-02018-w">weights sliding down slopes inside the pyramid</a> pulled up the ordinary blocks too. Our own rough version took about 41 years, and its tracks were too wide for the tip. It is not his exact design, so this does not rule out his idea.</p></details></div></section>
-<section class="band" id="compare"><div class="in"><h2>Twelve plans, side by side</h2>
-<div class="heed"><p><b>First: do not trust these years too much.</b> We tested our model on real jobs that people had measured. It got most of the times wrong, and in both directions:</p>
-<ul><li>In India, a crowd pulled a heavy stone on a sledge for 3 km. We predicted about an hour and a half. <b>It took three hours.</b></li><li>In Colorado, volunteers levered a stone up a short, steep ramp. We predicted more than four and a half hours. <b>It took two.</b></li></ul>
-<p>So look at the big differences, not at single years. <a href="#trust">More about how sure we are</a></p></div>
-<p>AI agents then designed new plans. Here they stand next to the four above. The full bar is the building time in our model. The pale part adds setbacks: nine out of ten runs finish by then. In a separate test, without setbacks, we changed our own guesses, such as how fast people work. The four ramp plans that come closest then passed all checks in only 40 to 68% of the tries. The percentages in the plans further down are about setbacks only. The numbers on the right are years.</p>
-<p><b>There is no sharp line.</b> Nobody knows exactly how long Khufu reigned, and our times are rough. So a plan of 27.7 years is not really worse than one of 25.5. A plan of 43 years is in real trouble.</p>
-<div class="key"><span style="--k:linear-gradient(90deg,var(--stone) 54%,transparent)">How long Khufu may have reigned: usually put at 23 to 29 years, by a few scholars at 32 or 34</span><span style="--k:var(--granite)">27 years, the number we use in our sums</span></div>
-<div class="plans" id="plans"></div>
-<p><b>Do not read this as a ranking.</b> The plans do not all use the same quarry. Some cut stone on five levels at once, others on two or three. Two plans, Ramp inside and Human counterweights, also work two shifts a day. With the same quarry, the order changes:</p><div class="scroll"><table class="eq"><thead><tr><th>Years, by levels in the quarry</th><th>2</th><th>3</th><th>5</th></tr></thead><tbody><tr><td>One steep ramp</td><td>29.1</td><td>23.2</td><td><b>20.9</b></td></tr><tr><td>One rubble ramp, open channel</td><td>29.0</td><td>25.2</td><td><b>22.1</b></td></tr><tr><td>Stone ramp, leaning ramp, channel</td><td>29.9</td><td><b>25.5</b></td><td>22.4</td></tr><tr><td>Steep ramp, then ledge ramps</td><td><b>27.7</b></td><td>23.4</td><td>19.8</td></tr></tbody></table></div><p style="font-size:15px">Bold: the plan as drawn, and as shown in the chart.</p>
-<p>A bigger quarry helps the older plans too. With three levels, Ramp outside takes 26.4 years instead of 30, just inside the limit. The ramp would still slide, so it still fails as drawn.</p>
-<p><b>What this shows.</b> With two levels none of these four ramp plans fits in 27 years; with three or more, all four do. Four plans in the chart stay under 27 years. That does not mean they would work: each still has 10 to 18 open questions, and the chart names only the biggest. Three of them stay under it only after a repair: as first drawn, their open roads cut into themselves higher up. A fifth takes 0.7 years longer than 27, and that is far less than the uncertainty in our times. Most others are far too slow. Two look fast enough but fail for another reason: their channels run into each other. Those two, and one slower plan with the same kind of fault, were not repaired. Each has other problems too.</p>
-<p><b>Not in these times:</b> wooden scaffolding for the tip (0.6 to 0.8 years) and the queens’ pyramids, stone road and temple (about two years if the same crews build them afterwards). With both, the plan of 25.5 years would take about 28. But parts of the site may have been finished after Khufu’s death.</p>
-<p><b>The limit is an estimate too.</b> Khufu’s reign is <a href="https://en.wikipedia.org/wiki/Khufu">usually put at about 23 to 29 years</a>; a few scholars argue for <a href="https://www.encyclopedia.com/people/history/ancient-history-egypt-biographies/khufu">32</a>, <a href="https://en.wikipedia.org/wiki/Cattle_count">34 or even 46</a>. The steep ramp with ledge ramps is done in time in 3% of our runs for 27 years, 35% for 30 and 88% for 34.</p>
-<p><b>Nobody knows well how fast people cut stone</b> with copper tools. We use 0.19 m³ per person per day, based on two trials. Between 0.13 and 0.35, that same plan takes 35 to 21 years.</p>
-<h3 style="margin-top:52px">Four plans with ramps that come closest</h3>
-<p>Several of these leave a road open in the outer layers. Near the top the sides get short, and as first drawn those roads cut into themselves. We repaired them by one fixed rule: there, the road becomes a single narrow lane.</p>
-<div class="fams" id="near"></div>
-<details class="more" style="margin-top:44px;max-width:none"><summary>Four more plans: three that are too slow, and one invention</summary>
-<div class="fams" id="far"></div></details>
-<p style="margin-top:32px;font-size:15px">Some other designs are not shown because they cannot work as drawn. One took its lower ramp apart while still using it, one relied on timber swings that probably cannot swing high enough, one needed more oxen than it kept, and one lifted blocks near the top on steps too narrow to hold them. All plans with levers at the tip also need timber scaffolding there: about 120 to 160 m³ of wood and 0.6 to 0.8 years, not counted in these times.</p></div></section>
-<section class="band soft" id="people"><div class="in"><h2>What does the number of people mean?</h2>
-<p><b>It is how many people must be on site at the same moment, in the busiest stretch of the work.</b> It is not the most the site could hold, and not everyone who ever helped.</p>
-<div class="cards"><article><h3>Counted</h3><p>Everyone who works or serves on site: quarry and hauling crews, builders, boat crews, cooks, water carriers and guards.</p></article>
-<article><h3>Not counted</h3><p>The farmers who grew the food, families, and people who were at home between two turns of work.</p></article>
-<article><h3>Quieter years</h3><p>Most of the time fewer are needed. In the “one steep ramp” plan about 10,700 people cut, haul, build ramps and lay stone at the busiest point, but about 6,500 on average.</p></article></div>
-<h3 style="margin-top:36px">One example: the 17,500 people of “one steep ramp”</h3><div id="who1" style="max-width:820px;margin-top:16px"></div>
-<p>Every plan above has its own list under “Who are these people?”. The numbers are rounded.</p>
-<p><b>How many different people took part?</b> Many more, if crews took turns. Suppose half of the 17,500 places changed hands every three months. Then about 44,000 people would have served in one year. That is only an example: nobody knows the real share.</p>
-<p><b>How sure are these numbers?</b> Egyptologists such as Mark Lehner and Zahi Hawass usually estimate about 20,000 to 30,000 people. Most of ours come out lower, but do not read much into that. The share for camp and guards is our own guess, and we once raised it after comparing with such an estimate.</p></div></section>
+<p>So the plans on this page are compared on physics and time, not on finds.</p></div></section>
+<section class="band soft" id="giant"><div class="in"><h2>Why not one giant ramp?</h2>
+<p><b>Because the ramp would be a far bigger job than the pyramid.</b> A gentle straight ramp to the top would be 1.7 km long. It would need about 22 million m³ of loose fill in our version, more than eight times the pyramid itself.</p>
+<svg viewBox="0 0 1000 170" id="giantcut" role="img" aria-label="Side view to scale. A thin wedge of a ramp, 1.7 kilometres long, climbs from the left to the tip of the pyramid on the right. The quarry lies underneath it."></svg>
+<p style="margin-top:14px">It would also bury most of the quarry that the stone came from. That is why workable plans change method partway up. <a href="#p3fr">See how big it would be, on the 3D map</a></p></div></section>
 <section class="band" id="corner"><div class="in"><h2>The corner problem</h2>
 <p>A sledge has reached a square corner. Can you get everyone onto the next road? In our plan we put 56 people in rows of three, with two in front. Nobody knows how the Egyptians took corners.</p>
 <div class="inside">
@@ -281,17 +267,50 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}main[hidden]{di
 <button type="button" id="turnSolve" style="background:none;border:0;padding:0;min-height:44px;color:var(--track);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer">Show how the crew fits</button>
 </div>
 <div><p><b>Seen from above, to scale.</b> This is the open road of the “one steep ramp” plan. Crew, rope and sledge are 24 metres long. The corner is 6.4 metres wide.</p><p><b>Three ways might work:</b> the crew walks ahead on the next road and pulls round a post; people push the sledge round with levers; or they swing it with ropes from the side.</p><p><b>Pulling round a post is hard.</b> The rope rubs against the post. A block that 56 people can pull on the straight road then needs about 98. The drawing shows only the normal crew of 56, and the extra people are not in our numbers.</p><p><b>How long does one turn take?</b> We found no measurement. We assume 2 minutes; published guesses run from half a minute to 4. While one sledge turns, the next one waits.</p></div></div>
-<h3 style="margin-top:44px">Try it: how much does it matter?</h3>
+
+<p><b>This can be tested.</b> We wrote a plan for it: about 60 volunteers, one 2-tonne sledge, one slope and one corner. A smaller version needs 1 tonne and about 35 people. It takes one or two days for the corner and three for the working day. What each result would mean is written down beforehand. Nobody has done it yet, and someone used to moving heavy loads must check it first.</p></div></section>
+<section class="band soft" id="compare"><div class="in"><h2>Twelve ways to build it</h2>
+<p>How do you get millions of blocks up a pyramid that gets narrower as you climb? Here are twelve plans. <b>Tap one</b> to see how it works, where it runs into trouble, and to watch it being built in 3D.</p>
+<div class="heed"><p><b>First: do not trust these years too much.</b> We tested our model on real jobs that people had measured. It got most of the times wrong, and in both directions:</p>
+<ul><li>In India, a crowd pulled a heavy stone on a sledge for 3 km. We predicted about an hour and a half. <b>It took three hours.</b></li><li>In Colorado, volunteers levered a stone up a short, steep ramp. We predicted more than four and a half hours. <b>It took two.</b></li></ul>
+<p>So look at the big differences, not at single years. <a href="#trust">More about how sure we are</a></p></div>
+<p>Four of the plans stand for the four families that most known ideas fall into. AI agents designed most of the others. The full bar is the building time in our model. The pale part adds setbacks: nine out of ten runs finish by then. The numbers on the right are years.</p>
+<p><b>There is no sharp line.</b> Nobody knows exactly how long Khufu reigned, and our times are rough. So a plan of 27.7 years is not really worse than one of 25.5. A plan of 43 years is in real trouble.</p>
+<div class="key"><span style="--k:linear-gradient(90deg,var(--stone) 54%,transparent)">How long Khufu may have reigned: usually put at 23 to 29 years, by a few scholars at 32 or 34</span><span style="--k:var(--granite)">27 years, the number we use in our sums</span></div>
+<div class="plans" id="plans"></div>
+<details class="more"><summary>How to read the drawings</summary><p>In the drawings you look from the side, with south and the main quarry on the left. Heights and slopes are to scale; ramps run off the left edge. Red marks the granite beams in their final place. In some drawings a red line also shows how they get up.</p></details></div></section>
+<section class="band" id="answer"><div class="in"><h2>What changes the answer?</h2>
+<p><b>Almost everything.</b> The years depend on guesses: how big the quarry was, how fast a sledge turns, how long people really worked.</p>
+<h3 style="margin-top:30px">Try it yourself</h3>
 <p>Move the sliders. The bars show the building time of four plans in our model.</p>
 <div class="dials"><label for="d1">Time to turn one corner<output id="o1" for="d1">2 minutes</output><input type="range" id="d1" min="0" max="9" step="1" value="3"></label><label for="d2">Share of the day really spent working<output id="o2" for="d2">85%</output><input type="range" id="d2" min="0" max="7" step="1" value="4"></label></div>
 <p id="verdict" aria-live="polite" style="font-weight:600"></p>
 <div class="plans" id="what"></div>
-<p><b>This can be tested.</b> We wrote a plan for it: about 60 volunteers, one 2-tonne sledge, one slope and one corner. A smaller version needs 1 tonne and about 35 people. It takes one or two days for the corner and three for the working day. What each result would mean is written down beforehand. Nobody has done it yet, and someone used to moving heavy loads must check it first.</p></div></section>
-<section class="band soft" id="pulling"><div class="in"><h2>What pulling a block looked like</h2>
+<h3 style="margin-top:44px">The size of the quarry</h3>
+<p><b>Do not read this as a ranking.</b> The plans do not all use the same quarry. Some cut stone on five levels at once, others on two or three. Two plans, Ramp inside and Human counterweights, also work two shifts a day. With the same quarry, the order changes:</p><div class="scroll"><table class="eq"><thead><tr><th>Years, by levels in the quarry</th><th>2</th><th>3</th><th>5</th></tr></thead><tbody><tr><td>One steep ramp</td><td>29.1</td><td>23.2</td><td><b>20.9</b></td></tr><tr><td>One rubble ramp, open channel</td><td>29.0</td><td>25.2</td><td><b>22.1</b></td></tr><tr><td>Stone ramp, leaning ramp, channel</td><td>29.9</td><td><b>25.5</b></td><td>22.4</td></tr><tr><td>Steep ramp, then ledge ramps</td><td><b>27.7</b></td><td>23.4</td><td>19.8</td></tr></tbody></table></div><p style="font-size:15px">Bold: the plan as drawn, and as shown in the chart.</p>
+<p>A bigger quarry helps the older plans too. With three levels, Ramp outside takes 26.4 years instead of 30, just inside the limit. The ramp would still slide, so it still fails as drawn.</p>
+<p><b>What this shows.</b> With two levels none of the four ramp plans in this table fits in 27 years; with three or more, all four do. Four plans in the chart stay under 27 years and pass our other checks. That does not mean they would work: each still has 10 to 18 open questions, and the chart names only the biggest. Three of them stay under it only after a repair: as first drawn, their open roads cut into themselves higher up. A fifth takes 0.7 years longer than 27, and that is far less than the uncertainty in our times. Most others are far too slow. Two look fast enough but fail for another reason: their channels run into each other. Those two, and one slower plan with the same kind of fault, were not repaired. Each has other problems too.</p>
+<h3 style="margin-top:34px">Other things that count</h3>
+<p><b>Nobody knows well how fast people cut stone</b> with copper tools. We use 0.19 m³ per person per day, based on two trials. Between 0.13 and 0.35, that same plan takes 35 to 21 years.</p>
+<p><b>The limit is an estimate too.</b> Khufu’s reign is <a href="https://en.wikipedia.org/wiki/Khufu">usually put at about 23 to 29 years</a>; a few scholars argue for <a href="https://www.encyclopedia.com/people/history/ancient-history-egypt-biographies/khufu">32</a>, <a href="https://en.wikipedia.org/wiki/Cattle_count">34 or even 46</a>. The steep ramp with ledge ramps is done in time in 3% of our runs for 27 years, 35% for 30 and 88% for 34.</p>
+<p><b>Not in these times:</b> wooden scaffolding for the tip (0.6 to 0.8 years) and the queens’ pyramids, stone road and temple (about two years if the same crews build them afterwards). With both, the plan of 25.5 years would take about 28. But parts of the site may have been finished after Khufu’s death.</p>
+<p><b>Repaired roads.</b> Several plans leave a road open in the outer layers. Near the top the sides get short, and as first drawn those roads cut into themselves. We repaired them by one fixed rule: there, the road becomes a single narrow lane.</p>
+<p><b>How often do they pass?</b> In a separate test, without setbacks, we changed our own guesses, such as how fast people work. The four ramp plans that come closest then passed all checks in only 40 to 68% of the tries. The percentages in the plans above are about setbacks only.</p>
+<p><b>None of the four plans from the known families works as drawn.</b> That says something is wrong with our versions, not that the method is impossible.</p></div></section>
+<section class="band soft" id="people"><div class="in"><h2>What does the number of people mean?</h2>
+<p><b>It is how many people must be on site at the same moment, in the busiest stretch of the work.</b> It is not the most the site could hold, and not everyone who ever helped.</p>
+<div class="cards"><article><h3>Counted</h3><p>Everyone who works or serves on site: quarry and hauling crews, builders, boat crews, cooks, water carriers and guards.</p></article>
+<article><h3>Not counted</h3><p>The farmers who grew the food, families, and people who were at home between two turns of work.</p></article>
+<article><h3>Quieter years</h3><p>Most of the time fewer are needed. In the “one steep ramp” plan about 10,700 people cut, haul, build ramps and lay stone at the busiest point, but about 6,500 on average.</p></article></div>
+<h3 style="margin-top:36px">One example: the 17,500 people of “one steep ramp”</h3><div id="who1" style="max-width:820px;margin-top:16px"></div>
+<p>Every plan has its own list under “Who are these people?”. The numbers are rounded.</p>
+<p><b>How many different people took part?</b> Many more, if crews took turns. Suppose half of the 17,500 places changed hands every three months. Then about 44,000 people would have served in one year. That is only an example: nobody knows the real share.</p>
+<p><b>How sure are these numbers?</b> Egyptologists such as Mark Lehner and Zahi Hawass usually estimate about 20,000 to 30,000 people. Most of ours come out lower, but do not read much into that. The share for camp and guards is our own guess, and we once raised it after comparing with such an estimate.</p></div></section>
+<section class="band" id="pulling"><div class="in"><h2>What pulling a block looked like</h2>
 <p><b>In most of our new plans, people do nearly all the pulling.</b> This is one ordinary block of 2.5 tonnes on a gentle ramp that climbs 11.5 metres in every 100. The people, the block and the slope are drawn to the same scale.</p>
 <figure style="margin:26px 0 0"><div class="wide"><svg id="haul" viewBox="0 70 1180 350" role="img" aria-label="Sixty people in fifteen rows of four lean forward and pull a stone block on a wooden sledge up a gentle ramp. One person pours water on the track in front of the sledge. An unfinished pyramid stands behind them."></svg></div></figure>
 <p>The Egyptians drew a scene like this themselves. In a tomb painted more than 600 years after Khufu, <a href="https://en.wikipedia.org/wiki/Egyptian_pyramid_construction_techniques">172 men pull a huge statue</a> on a sledge, while someone pours water in front of it. In lab tests, <a href="https://iop.uva.nl/content/news/2014/00/prl-egyptian-pyramids.html">damp sand halved the force needed</a>. Closer in time is a carving for <a href="https://en.wikipedia.org/wiki/Pyramid_of_Sahure">King Sahure</a>, one dynasty after Khufu. It shows men with a rope pulling the top stone of his pyramid on a sledge. No picture of people hauling blocks for the Great Pyramid itself is known to us, so the rows and the ropes here are our guess.</p></div></section>
-<section class="band" id="animals"><div class="in"><h2>Did they need animals?</h2>
+<section class="band soft" id="animals"><div class="in"><h2>Did they need animals?</h2>
 <p><b>Probably not for pulling, but it is an open question.</b> The drawing shows who it would take to pull one ordinary 2.5-tonne block up that same gentle ramp.</p>
 <div class="teams" id="teams"></div>
 <p><b>Oxen would have been the best animals for the job.</b> With 200 to 1,000 oxen on the lower ramp of the plan “Stone ramp, then a long open channel”, our model needs about 1,500 fewer people. With 3,000 it saves only about 400, because the herd needs so much care and fodder. It hardly finishes sooner, because low down the quarry sets the pace. Oxen suit long, gentle roads. Steep ramps, stairs, narrow lanes and tight turns are for people.</p>
@@ -302,7 +321,7 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}main[hidden]{di
 <div><p class="pop">Camels and horses: too late</p><p>The one-humped camel was probably tamed <a href="https://doi.org/10.1073/pnas.1519508113">in Arabia about 3,000 years ago</a>, more than a thousand years after Khufu. Some date it earlier. A few older camel finds in Egypt are disputed. Horses are usually dated to around 1700 to 1550 BCE.</p></div>
 </div>
 <p style="margin-top:22px">Animals eat every day of the year, also when there is no work. The 60 people and the 11 oxen in the drawing drink about the same amount of water: roughly 500 litres a day.</p></div></section>
-<section class="band soft" id="others"><div class="in"><h2>Was this a one-off way of building?</h2>
+<section class="band" id="others"><div class="in"><h2>Was this a one-off way of building?</h2>
 <p><b>No. The best comparison is the pyramid built just before it.</b> Most of the Great Pyramid is not megalithic either: apart from the 43 granite beams and the heavy roof blocks above them, it is mostly ordinary stacking of blocks of about 2.5 tonnes, on an enormous scale.</p>
 <h3 style="margin-top:30px">Stone stacked per year</h3><div class="bars" id="pace"></div>
 <p>Khufu’s father built the Red Pyramid. Workers wrote dates on its blocks, and from those experts estimate <a href="https://en.wikipedia.org/wiki/Red_Pyramid">about 17 years, or only 10 to 11</a>. The two plans in the chart are slower than that: 6 to 25% by the long reading, and about half as fast by the short one. The three ramp plans that can fit within 27 years reach 102,000 to 124,000 m³ a year. The Red Pyramid is lower and less steep, so the comparison is rough.</p><details class="more"><summary>We also built the Red Pyramid in our model</summary><p> With one stone ramp it takes 13 years with about 17,300 people, or 17 years with 12,200. That fits the longer reading of the dates, if the quarry was as large as the one at Giza. It does not reach the shorter one. This is no proof that the model is right: nobody knows how many people worked there or how big the quarry was. The agents that made the plan also remembered the published dates.</p></details>
@@ -310,20 +329,22 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}main[hidden]{di
 <p>Our numbers include about 4,000 people for the camp, guards, water and animals. Without them, ours are about 8,000 to 9,400. The number for Rome covers making materials, building and transport.</p>
 <details class="more"><summary>More about these comparisons, and why cathedrals are a poor yardstick</summary><p>The best records are medieval wage accounts, which list who was paid. For Rome and Egypt the totals are modern estimates. Salisbury Cathedral used <a href="https://en.wikipedia.org/wiki/Salisbury_Cathedral">about 70,000 tons of stone in 38 years</a>. The Great Pyramid holds roughly 65 to 85 times as much. The number depends on how much natural rock and how many gaps are inside it.</p>
 <p><b>Cathedrals are a poor yardstick for time.</b> They needed vaults, towers and carving, and often waited for money. They are better for checking single jobs, such as how much stone a crew quarries, carts or lays in a day.</p></details></div></section>
-<section class="band" id="myths"><div class="in"><h2>How this differs from the popular picture</h2>
+<section class="band soft" id="myths"><div class="in"><h2>How this differs from the popular picture</h2>
 <div class="vs">
 <div><p class="pop">“It was white, with a golden tip.”</p><p>White is right: a few blocks of the smooth white limestone skin are still in place, and it is included here. Gold is a guess. The tips we have from Khufu’s dynasty are plain limestone, and gold on a tip is <a href="https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza">first mentioned one dynasty later</a>.</p></div>
-<div><p class="pop">“They dragged everything up one giant ramp.”</p><p>A straight ramp to the top would need about 22 million m³ of loose fill in our version, more than eight times the pyramid itself, and would overrun the plateau. Workable plans change method partway up. <a href="#p3fr">See how big it would be, on the 3D map</a><small>Long known to specialists; recalculated here.</small></p></div>
+<div><p class="pop">“They dragged everything up one giant ramp.”</p><p>That ramp would need more than eight times as much material as the pyramid, and would overrun the plateau. <a href="#giant">See the ramp</a><small>Long known to specialists; recalculated here.</small></p></div>
 <div><p class="pop">“The mystery is how they lifted 2.3 million blocks.”</p><p>In our model, ordinary blocks of about 2.5 tonnes need around 55 to 60 haulers each on a gentle ramp. We assume a light pull that people can keep up all day. Vicente Luis Rosell Roig assumes a harder pull and needs about 24. In a short modern trial, <a href="https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids">12 to 20 men</a> towed a two-ton stone on wooden tracks. A 60-tonne beam needs around 1,300 on a gentle ramp. Our plans with a steep granite ramp use short, hard heaves by about 700 to 900 people instead.<small>Known in outline; the project applies it as a test to every theory.</small></p></div>
 <div><p class="pop">“More workers would have built it faster.”</p><p>In the two plans we tried it on, going past 20,000 people saves no time: only so many fit along the rock and on the ramps. What helps is cutting stone on more levels of the quarry at once. The “ramp outside” plan takes about 38 years with one level, 30 with two (as drawn) and 26 with three. Its other problems remain.<small>This rests on how many workers fit along the rock face, for which we found only rough figures.</small></p></div>
 <div><p class="pop">“The Nile set the pace.”</p><p>About 96% of the masonry came from beside the site. Year-round boat access changes the outside-ramp plan’s base schedule by nothing at all.<small>A project result.</small></p></div>
 <div><p class="pop">“One theory must be right and the rest are wrong.”</p><p>Each method has a different weak spot: grip on the face, speed in a tunnel, or space near the top. Physics shows what to look for and what to redesign. It does not pick a winner.<small>The project’s most useful conclusion.</small></p></div>
 </div></div></section>
-<section class="band soft"><div class="in"><h2>What did not work in the model</h2>
+<section class="band" id="failed"><div class="in"><h2>Other ideas we tested</h2>
 <p>Five ideas failed: one straight ramp to the top, thin ropes in the Grand Gallery, levers alone, floating blocks up water shafts, and casting the blocks like concrete.</p>
 <details class="more"><summary>Why each of them failed</summary><ul><li><b>One straight ramp to the top:</b> about 129 years. The ramp needs more than eight times as much material as the pyramid, and all of it must come up the ramp too.</li><li><b>Thin ropes in the Grand Gallery:</b> the thickest Egyptian rope reported is given as 6.4 or about 8 cm, and it is some 2,000 years younger than the pyramid. At 6.5 cm the counterweight ropes in the Grand Gallery fall short of a normal safety margin; at 8 cm they hold.</li><li><b>Levers alone:</b> the heaviest beams would need 4,086 people in a corridor where they cannot even stand. With a separate ramp for the granite, levers could finish within 27 years if raising a block one step takes under about 17 minutes. Timed trials range from 4 to 90. That would take about 31,000 people, and scaffolding too, because on 140 of the 210 steps a block would tip off. We have not designed that, so the plan fails as drawn.</li><li><b>Floating blocks up water shafts:</b> about 66 years with hand-lifted water, and the masonry could not hold the pressure.</li><li><b>Casting the blocks like concrete:</b> about 28.5 years in our version, and its stairs do not fit at the tip. It would also need about 65% more fuel than we think a dry Egypt could supply, and the granite still has to be lifted.</li></ul>
-<p>Some of the rules behind these failures have no published source yet, the step-width rule for levers in particular.</p></details></div></section>
-<section class="band" id="trust"><div class="in"><h2>How sure is this?</h2>
+<p>Some of the rules behind these failures have no published source yet, the step-width rule for levers in particular.</p></details>
+<details class="more"><summary>A newer idea that is not among the twelve</summary><p>In 2025 Simon Scheuring proposed that <a href="https://doi.org/10.1038/s40494-025-02018-w">weights sliding down slopes inside the pyramid</a> pulled up the ordinary blocks too. Our own rough version took about 41 years, and its tracks were too wide for the tip. It is not his exact design, so this does not rule out his idea.</p></details>
+<details class="more"><summary>Our own designs that broke</summary><p>Some other designs are not shown because they cannot work as drawn. One took its lower ramp apart while still using it, one relied on timber swings that probably cannot swing high enough, one needed more oxen than it kept, and one lifted blocks near the top on steps too narrow to hold them. All plans with levers at the tip also need timber scaffolding there: about 120 to 160 m³ of wood and 0.6 to 0.8 years, not counted in these times.</p></details></div></section>
+<section class="band soft" id="trust"><div class="in"><h2>How sure is this?</h2>
 <p><b>Not very. Treat every number of years on this page as a rough sketch.</b> We tested the model twice, with the predictions written down first, and it did badly on time.</p>
 <div class="cards"><article><h3>Against real jobs</h3><p>We collected 24 real hauling and building jobs that were measured: 16 to practise on and 8 for a final test. Three of them, one from the final test, could not be scored, because our model has no rule for them. For most jobs we predicted more than one thing, such as the number of people and the time. A hit means the prediction was close enough by a rule we had set. In the practice jobs we had 4 hits and 17 misses. In the final test we had <b>6 hits and 9 misses</b>, and 5 predictions too vague to count. In that test the crew sizes were not always too high or always too low, but single cases were off by up to four times. Times and speeds were mostly wrong: four of five. The test was not fully blind: we had seen the source of one job, the stone in Colorado, before.</p></article>
 <article><h3>Against another model</h3><p>We compared our times once with another researcher’s computer model of ramps along the pyramid’s edges. <b>Ours were 13 to 28% longer, which failed the test.</b> We also got wrong how the pace changes with height.</p></article>
@@ -399,7 +420,7 @@ const FA=[
 {k:'hide',n:'Air cushions made of ox hide',d:'A free invention. People pump up leather cushions under a block, slide supports in, and so lift it step by step up all sides.',
  y:'17 years',p:'21,800',r:'62,000 m³',l:'Biggest open question',v:'Would the cushions work?',q:'We only took over how the cushions should work; we did not simulate the motion. It would take about 145,000 cushions, and no trace of one has been found.',
  g:()=>pyr()+cush()+T(40,118,'Cushion stairs')}];
-who1.innerHTML=crewRows('steep');near.innerHTML=NE.map(card).join('');far.innerHTML=FA.map(card).join('');fams.innerHTML=F.map(card).join('');
+who1.innerHTML=crewRows('steep');
 const man=(x,y)=>`<circle cx="${x+5}" cy="${y+4}" r="3.6"/><path d="M${x+2} ${y+9}h6l1 9h-2l-1 9h-2l-1-9h-2z"/>`;
 const ox=(x,y)=>`<path d="M${x+3} ${y+13}q2-5 9-5h18q5-5 10 0l6 1 9 1 7 9-3 4-7-1-5 3-2 5-1 10h-5l-1-9h-17l-1 9h-5l-1-10-3-6-1 9h-2l-1-14z"/><path d="M${x+49} ${y+9}q-6-5-2-10m4 10q8-2 7-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`;
 const ele=(x,y)=>`<path d="M${x+6} ${y+34}q-4-28 24-32 24-4 36 5 8-8 22-3 12 5 11 20l2 22q1 8 7 7l1 5q-12 2-13-10l-3-15-9 5-2 34h-13l-1-22h-26l-1 22h-14l-2-22q-6-5-7-13z"/>`;
@@ -431,10 +452,11 @@ share.innerHTML=[['Giza','the core',96,'about 96%',1],['Tura','the white skin',4
 tunnels.innerHTML=[['Khufu, known tunnels','passage and shaft in the rock',140,'about 140 m',1],['Serapeum, Saqqara','many centuries after Khufu',350,'about 350 m'],['Eupalinos tunnel, Greece','dug from both ends',1036,'1,036 m'],['Djoser, Saqqara','about a century before Khufu',5900,'nearly 6,000 m']].map(r=>bar(r[0],r[1],0,r[2],5900,r[3],r[4])).join('');
 two.innerHTML=bar('Rosell Roig’s model','published by him',0,13.7,20,'13.7 years')+bar('Our model','the same design',0,15.8,20,'15.8 years',1);
 const prow=(n,s,a,b,max,c,l)=>`<div><span>${n}<small>${s}</small></span><div class="track" style="--l:${27/max*100}%;--a:${23/max*100}%;--w:${11/max*100}%;--c:var(--${c})"><i style="width:${a/max*100}%"></i>${b?`<i class="s" style="left:${a/max*100}%;width:${(b-a)/max*100}%"></i>`:''}</div><b>${l}</b></div>`;
-plans.innerHTML=[['Close to the likely time, but with big questions open','track',[['Air cushions made of ox hide','if the cushions work',17.4,21.8,'17 to 22'],['One steep ramp','if a 101-metre stone ramp stands',20.9,28.6,'21 to 29'],['One rubble ramp, then one open channel','if sledges turn quickly',22.1,29.7,'22 to 30'],['Stone ramp, leaning ramp, open channel','if four sledges can turn at once',25.5,32,'25.5 to 32'],['Steep ramp, then ledge ramps','if the ledges hold',27.7,34.3,'27.7 to 34']]],
+const KIND={outside:'Known family: a ramp around the outside. This is our version of it.',inside:'Known family: a ramp inside the pyramid. This is our version of it.',edge:'Known family: channels in the outer layers. This is our version of it.',riders:'Known family: weights that pull the blocks up. This version was designed by an AI agent.',hide:'<b>Imagined method.</b> Nothing like it is known from Egypt.'};
+plans.innerHTML=[['Close to the likely time, but with big questions open','track',[['Air cushions made of ox hide','an imagined method',17.4,21.8,'17 to 22'],['One steep ramp','if a 101-metre stone ramp stands',20.9,28.6,'21 to 29'],['One rubble ramp, then one open channel','if sledges turn quickly',22.1,29.7,'22 to 30'],['Stone ramp, leaning ramp, open channel','if four sledges can turn at once',25.5,32,'25.5 to 32'],['Steep ramp, then ledge ramps','if the ledges hold',27.7,34.3,'27.7 to 34']]],
 ['Too slow in our model','miss',[['Roads of missing stone','only one narrow lane higher up',32.7,44.3,'33 to 44'],['Two stone ramps','levers near the top are slow',32.9,41,'33 to 41'],['Ramp inside','only one tunnel',43.5,61.2,'43 to 61']]],
 ['Stopped by something else, however long it may take','dol',[['Human counterweights','channels overlap, too many people',19.8,25.9,'20 to 26'],['Ramp in the edge','channels overlap',24.1,29.7,'24 to 30'],['Ramp outside','ramp slides off the face; also slow',29.9,37.1,'30 to 37'],['Stone ramp, then a long open channel','its road overlaps; also slow',34.8,43.8,'35 to 44']]]
-].map(g=>`<h3>${g[0]}</h3>`+g[2].map(r=>prow(r[0],r[1],r[2],r[3],62,g[1],r[4])).join('')).join('');
+].map(g=>`<h3>${g[0]}</h3>`+g[2].map(r=>{const f=[...F,...NE,...FA].find(f=>f.n===r[0]);return`<details class="plan" id="plan-${f.k}"><summary>${prow(r[0],r[1],r[2],r[3],62,g[1],r[4])}</summary><p class="from">${KIND[f.k]||'A new plan, designed by AI agents.'}</p>${card(f)}</details>`}).join('')).join('');
 //@part sliders
 {const G=[[[24.4,24.6,25.5,26.4,27.4,28.4,29.4,30.4,31.3,32.3],[22.9,23.0,23.9,24.8,25.6,26.6,27.5,28.4,29.3,30.2],[21.6,21.7,22.4,23.3,24.1,24.9,25.8,26.7,27.5,28.4],[20.4,20.5,21.2,22.0,22.8,23.6,24.4,25.2,26.0,26.8],[19.4,19.4,20.1,20.9,21.6,22.4,23.1,23.8,24.6,25.4],[18.4,18.5,19.1,19.8,20.6,21.3,22.0,22.7,23.4,24.1],[17.6,17.7,18.3,18.9,19.6,20.3,21.0,21.6,22.3,23.0],[16.9,16.9,17.5,18.1,18.8,19.4,20.1,20.7,21.3,21.9]],[[21.6,21.6,24.2,27.0,29.9,32.7,35.5,38.4,41.2,44.1],[20.3,20.3,22.6,25.3,27.9,30.6,33.2,35.8,38.5,41.1],[19.3,19.3,21.5,24.0,26.4,28.9,31.3,33.8,36.3,38.7],[18.5,18.5,20.6,22.9,25.2,27.5,29.9,32.2,34.5,36.8],[17.9,17.9,19.9,22.1,24.2,26.4,28.6,30.8,32.9,35.1],[17.4,17.4,19.3,21.3,23.4,25.4,27.5,29.5,31.6,33.6],[16.9,16.9,18.7,20.6,22.6,24.5,26.5,28.4,30.4,32.3],[16.5,16.5,18.2,20.0,21.9,23.7,25.6,27.4,29.3,31.1]],[[24.9,25.4,27.2,29.1,31.1,33.0,34.9,36.8,38.8,40.7],[24.1,24.5,26.2,28.0,29.8,31.6,33.4,35.2,36.9,38.8],[23.4,23.8,25.4,27.0,28.7,30.4,32.0,33.7,35.4,37.1],[22.8,23.1,24.6,26.2,27.8,29.3,30.9,32.5,34.0,35.6],[22.3,22.6,24.0,25.5,26.9,28.4,29.9,31.4,32.8,34.3],[21.8,22.1,23.4,24.8,26.2,27.6,29.0,30.4,31.8,33.2],[21.4,21.7,23.0,24.3,25.6,26.9,28.2,29.6,30.9,32.2],[21.1,21.4,22.6,23.9,25.1,26.4,27.6,28.9,30.1,31.4]],[[24.5,26.2,28.3,30.5,32.6,34.8,36.9,39.0,41.2,43.4],[24.0,25.6,27.6,29.6,31.6,33.6,35.6,37.6,39.6,41.6],[23.7,25.2,27.0,28.9,30.8,32.6,34.5,36.3,38.2,40.1],[23.4,24.8,26.5,28.2,30.0,31.7,33.5,35.2,37.0,38.7],[23.1,24.4,26.0,27.7,29.3,30.9,32.6,34.2,35.9,37.5],[22.9,24.1,25.6,27.0,28.7,30.3,31.9,33.4,34.9,36.5],[22.8,23.8,25.3,26.7,28.2,29.7,31.1,32.6,34.1,35.6],[22.8,23.6,24.9,26.3,27.7,29.1,30.5,31.9,33.3,34.7]]],names=['One steep ramp','One rubble ramp, then one open channel','Stone ramp, leaning ramp, open channel','Steep ramp, then ledge ramps'];
 const show=()=>{const i=+d1.value,j=+d2.value,m=(i+1)/2,y=G.map(q=>q[j][i]),n=y.filter(v=>v<=27).length;
@@ -443,6 +465,9 @@ verdict.textContent=(n?n===4?'All four plans fit':n===1?'One of the four plans f
 what.innerHTML=y.map((v,k)=>prow(names[k],'',v,0,45,v<=27?'track':'dol',v.toFixed(1)+' years')).join('')};
 d1.oninput=d2.oninput=show;show()}
 //@end
+{const k=.5,x=m=>930-(-m)*k,y=z=>120-z*k,t=(X,Y,m,a='middle')=>`<text x="${X}" y="${Y}" font-size="19" text-anchor="${a}">${m}</text>`,g=document.getElementById('giantcut');
+// to scale: 1 m is half a unit; the ramp climbs 8.5 m in every 100
+g.innerHTML=`<rect width="1000" height="170" fill="var(--sky)"/><path d="M${x(-1725)} ${y(0)}L${x(0)} ${y(146.6)}V${y(0)}Z" fill="#e8702a"/><path d="M${x(-115.2)} ${y(0)}L${x(0)} ${y(146.6)}L${x(115.2)} ${y(0)}Z" fill="var(--stone)"/><rect y="${y(0)}" width="1000" height="50" fill="var(--ground)"/><path d="M${x(-600)} ${y(0)}L${x(-580)} ${y(-25)}H${x(-320)}L${x(-300)} ${y(0)}Z" fill="var(--stone3)"/>`+t(x(-450),158,'Quarry')+t(100,62,'The ramp: 1.7 km','start')+t(x(0)-12,34,'146.6 m','end')+t(14,158,'← South','start')}
 //@part corner
 {
 const turn=document.getElementById('turn')
@@ -3216,6 +3241,111 @@ mkcut('cutm',5.4,16.4,52.75,65.5,({pl,bx,pg,mk})=>pl([[49.4,4.2],[22.5,-9.1],[21
  line.onpointerdown=e=>{line.setPointerCapture(e.pointerId);line.onpointermove=drag};line.onpointerup=line.onpointercancel=()=>{line.onpointermove=null};
  set(true)}
 {const P=[...document.querySelectorAll('[data-in]')],B=[...document.querySelectorAll('[data-see]')],see=k=>{P.forEach(p=>p.hidden=p.dataset.in!==k);B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.see===k))};B.forEach(b=>b.onclick=()=>see(b.dataset.see));see('khufu')}
+//@end
+//@part keys
+for(const id of ['map','cut','cutf','cutm']){
+  const svg=document.getElementById(id), swipe=svg.parentElement;
+  const list=swipe.nextElementSibling;
+  const make=tag=>document.createElement(tag);
+  const panel=make('div'), picture=make('div'), note=make('div'), live=make('div');
+  swipe.before(panel);
+  panel.append(swipe,note);
+  picture.className='key-picture';
+  svg.before(picture);
+  picture.append(svg);
+  note.className='key-note';
+  live.textContent='Tap a number to see what it is.';
+  live.setAttribute('role','status');
+  live.setAttribute('aria-atomic','true');
+  note.append(live);
+  list.classList.add('key-list');
+  list.setAttribute('role','list');
+
+  // Stack inert copies in one grid cell to reserve the longest answer at any width.
+  const entries=Array.from(list.children,(row,i)=>{
+    const answer=make('div');
+    answer.append((i+1)+'. ',...row.cloneNode(true).childNodes);
+    answer.setAttribute('inert','');
+    note.append(answer);
+    const label=(i+1)+'. '+row.querySelector('b').textContent;
+    const button=make('button');
+    button.type='button';
+    button.textContent=i+1;
+    button.setAttribute('aria-label','Find '+label);
+    row.prepend(button);
+    return {row,button,label,answer,spots:[]};
+  });
+  const spots=[];
+  const {width,height}=svg.viewBox.baseVal;
+  for(const circle of svg.children){
+    if(circle.localName!=='circle')continue;
+    const entry=entries[Number(circle.nextElementSibling?.textContent)-1];
+    if(!entry)continue;
+    const hit=make(entry.spots.length?'span':'button');
+    hit.className='key-spot';
+    hit.style.left=100*circle.cx.baseVal.value/width+'%';
+    hit.style.top=100*circle.cy.baseVal.value/height+'%';
+    const spot={circle,hit,entry};
+    entry.spots.push(spot);
+    spots.push(spot);
+  }
+
+  let current;
+  function choose(entry){
+    if(current===entry)return;
+    current=entry;
+    for(const item of entries){
+      const active=item===entry;
+      item.control.tabIndex=active?0:-1;
+      item.row.classList.toggle('key-current',active);
+      item.button.setAttribute('aria-pressed',active);
+      item.control.setAttribute('aria-pressed',active);
+      for(const spot of item.spots)spot.circle.classList.toggle('key-chosen',active);
+    }
+    live.replaceChildren(...entry.answer.cloneNode(true).childNodes);
+  }
+
+  // One keyboard control per number, in list order, even for repeated places.
+  picture.setAttribute('role','toolbar');
+  picture.setAttribute('aria-label','Drawing numbers');
+  for(const entry of entries){
+    const control=entry.control=entry.spots[0].hit;
+    control.type='button';
+    control.tabIndex=entry===entries[0]?0:-1;
+    control.onkeydown=e=>{
+      const step={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.key];
+      if(!step)return;
+      e.preventDefault();
+      const next=entries[(entries.indexOf(entry)+step+entries.length)%entries.length];
+      for(const item of entries)item.control.tabIndex=item===next?0:-1;
+      next.control.focus();
+    };
+    control.setAttribute('aria-label',entry.label);
+    control.setAttribute('aria-pressed','false');
+    entry.button.setAttribute('aria-pressed','false');
+    for(const spot of entry.spots)picture.append(spot.hit);
+    entry.button.onclick=()=>{
+      choose(entry);
+      const left=swipe.getBoundingClientRect().left;
+      const offsets=entry.spots.map(s=>s.hit.getBoundingClientRect().left-left+22);
+      if(!offsets.some(x=>x>=22 && x<=swipe.clientWidth-22))
+        swipe.scrollLeft+=offsets[0]-swipe.clientWidth/2;
+    };
+    control.onclick=e=>{if(!e.detail)choose(entry)};
+  }
+
+  // Resolve overlapping targets in CSS pixels. Leave touch scrolling to the browser.
+  picture.onclick=e=>{
+    if(!e.detail)return;
+    let nearest, distance=Infinity;
+    for(const spot of spots){
+      const box=spot.hit.getBoundingClientRect();
+      const d=Math.hypot(e.clientX-box.left-box.width/2,e.clientY-box.top-box.height/2);
+      if(d<distance){nearest=spot;distance=d}
+    }
+    if(distance<=22 || e.target.classList.contains('key-spot'))choose(nearest.entry);
+  };
+}
 //@end
 {const t=(x,y,m,a='middle',z=22,e='')=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="${a}" ${e}>${m}</text>`,r=(x,y,w,h,f,e='')=>`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${f}" ${e}/>`,ln=(d,e='')=>`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.5" ${e}/>`,LAY=[[48.86,9,1.25,1.9,60],[53,8,1.25,1.6,45],[56,9,1.2,1.6,45],[59,9,1.2,1.5,42],[61.5,8,1.25,1.5,42]];
 {const k=2.5,x=q=>335+q*k,y=z=>400-z*k,band=(a,b,f)=>`<polygon points="${x(-hw(a))},${y(a)} ${x(-hw(b))},${y(b)} ${x(hw(b))},${y(b)} ${x(hw(a))},${y(a)}" fill="${f}"/>`;

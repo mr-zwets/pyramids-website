@@ -65,9 +65,34 @@ const half = async (width, touch) => {
   });
   say(Object.values(r).every(Boolean), `guess where half the stone lies ${width}`, JSON.stringify(r)); clean(p, 'guess'); await p.close();
 };
+const keys = async width => {
+  const p = await chrome.page({width, height: 844, touch: width < 600}); await p.open(site.url);
+  const r = await p.run(() => {
+    const out = [], $ = i => document.getElementById(i);
+    for (const [id, see] of [['map'], ['cut', 'khufu'], ['cutf', 'khafre'], ['cutm', 'menkaure']]) {
+      if (see) document.querySelector(`[data-see=${see}]`).click();
+      const pic = $(id).parentElement, panel = pic.parentElement.parentElement, note = panel.querySelector('.key-note'), rows = [...panel.nextElementSibling.children], h = document.body.offsetHeight, spots = [...pic.querySelectorAll('.key-spot')];
+      const bad = spots.filter(b => { const q = b.getBoundingClientRect(); pic.dispatchEvent(new MouseEvent('click', {detail: 1, clientX: q.x + q.width / 2, clientY: q.y + q.height / 2}));
+        const on = rows.filter(l => l.classList.contains('key-current')), said = note.querySelector('[role=status]').textContent; return on.length !== 1 || !said.endsWith(on[0].textContent.replace(/^\d+/, '')) || b.ariaLabel && !said.startsWith(b.ariaLabel) || document.body.offsetHeight !== h; });
+      if (spots.length < rows.length || bad.length || note.offsetWidth > innerWidth) out.push(id + ' ' + spots.length + ' ' + bad.map(b => b.ariaLabel));
+    }
+    return out;
+  });
+  say(!r.length, `numbers in the drawings explain themselves ${width}`, r.join(' | ')); clean(p, 'numbers'); await p.close();
+};
+const rows = async width => {
+  const p = await chrome.page({width, height: 844, touch: width < 600}); await p.open(site.url + 'building/');
+  const r = await p.run(() => {
+    const $ = q => document.querySelector(q), all = [...document.querySelectorAll('.plan')], o = {}; o.twelve = all.length === 12 && all.every(d => !d.open && d.querySelectorAll('article').length === 1);
+    o.opens = all.every(d => { d.querySelector('summary').click(); const b = d.querySelector('article').getBoundingClientRect(), g = d.querySelector('.go').getBoundingClientRect(); return d.open && b.height > 200 && g.width > 50 && b.right <= innerWidth && d.querySelector('h3').textContent === d.querySelector('summary span').firstChild.textContent; });
+    const top = $('#traces').getBoundingClientRect().top, m = $('.nav details'); $('.nav summary').click(); o.menu = m.open && $('#traces').getBoundingClientRect().top === top; m.querySelector('a').click(); o.shut = !m.open;
+    o.topics = [...document.querySelectorAll('main section[id]')].every(q => m.querySelector(`a[href$="#${q.id}"]`)); return o;
+  });
+  say(Object.values(r).every(Boolean), `twelve plans open, menu ${width}`, JSON.stringify(r)); clean(p, 'plans list'); await p.close();
+};
 const ramp = async () => {
   const p = await chrome.page({width: 390, height: 844, touch: true}); await p.open(site.url + 'building/');
-  const to = await p.run(() => document.querySelector('#myths a[href*="p3fr"]').href); await p.open(to);
+  const to = await p.run(() => document.querySelector('#giant a[href*="p3fr"]').href); await p.open(to);
   say(await p.until(() => /straight ramp.*fails/.test(document.getElementById('p3t').textContent) && document.getElementById('p3fr').checked && document.querySelector('.pin.fail').style.visibility === 'visible', 40000), 'link opens the map with the giant ramp'); clean(p, 'giant ramp'); await p.close();
 };
 const plans = async part => {
@@ -116,7 +141,7 @@ const broken = async () => {
 };
 try {
   await Promise.all([...PAGES.flatMap(q => [[q, 360, false], [q, 1200, false], [q, 1200, true]]).map(a => layout(...a)), links(), ...PAGES.map(noScript), home(), broken()]);
-  await Promise.all([sliders(), half(390, true), half(1200, false), ramp(), plans(0), plans(1), plans(2), map(1200, 900, false), map(390, 800, true), map(360, 640, true)]);
+  await Promise.all([sliders(), half(390, true), half(1200, false), rows(390), rows(1200), keys(390), keys(1200), ramp(), plans(0), plans(1), plans(2), map(1200, 900, false), map(390, 800, true), map(360, 640, true)]);
 } catch (e) { bad++; console.log('FAIL', e.message); }
 site.stop(); chrome.stop();
 console.log(bad ? `${bad} problems` : `All ${good} checks passed`);

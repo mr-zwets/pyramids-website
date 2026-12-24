@@ -66,7 +66,7 @@ let building = swap(part('building'), one(/\n(const load=.*)\n/, 'load'), load);
 building = swap(building, 'const names={};for(const f of [...F,...NE,...FA])names[f.k]=f.n;', `const names=${JSON.stringify(names)};`);
 const map = swap(part('map'), "document.addEventListener('pageshown',()=>{if(!pg.hidden)start3()});", 'start3();');
 const js = {
-  home: part('home'),
+  home: part('home') + part('keys'),
   map: `{${LIB}const el=q=>document.getElementById(q);let loading=null;\n${one(/\n(const still=.*)\n/, 'still')}\n${load}\n${swap(css, 'dlg.append(p)', 'document.body.append(p)')}\n${map}}\n`,
   building: `{${LIB}const H=146.6,B=115.2,hw=z=>B*(1-z/H);\n${one(/\n(const prow=.*)\n/, 'prow')}\n${part('corner')}${part('sliders')}${building}}\n}\n`,
 };
