@@ -76,3 +76,11 @@ Guesses: depth of the face, exact edges of the headcloth, rock layers and repair
 - Papyrus and sedges on the banks, ferns and grasses farther away: pollen from cores at Giza, [Sheisha et al. 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9477388).
 
 Guesses: heights of the tombs, the course and width of the river, the bank, where the plants stand, the doors of the simple temples.
+
+## Workers' town and Wall of the Crow
+
+- Plan of the town (Heit el-Ghurab) by AERA, frontispiece 2 (PDF page 13) of [Settlement and Cemetery at Giza](https://aeraweb.org/wp-content/uploads/2022/08/AERA_SettlementCemeteryGiza.pdf), same grid as above; read from the drawing, give or take about 5 m: enclosure wall, four gallery sets, streets, the royal building with its silos, eastern and western town, and today's football field.
+- Main Street 5.2 m wide, galleries about seven times as long as wide: [AERAgram](https://aeraweb.org/?p=1161). Perhaps barrel-vaulted roofs: [Lost City](https://www.aeraweb.org/lost-city/).
+- Wall of the Crow: 200 m long, 10 m high, 10 m thick at the base, gate 2.5 to 2.6 m wide and about 7 m high, never finished, western end under a cemetery: [AERA](https://aeraweb.org/wall-of-the-crow/).
+
+Guesses: all heights and roofs in the town, single houses, the single blocks of the wall, its top and ends, the sand against it.
