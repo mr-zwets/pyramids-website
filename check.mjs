@@ -61,14 +61,14 @@ const half = async (width, touch) => {
   const r = await p.run(() => {
     const $ = q => document.querySelector(q), s = $('#stone'), see = q => getComputedStyle($(q)).visibility === 'visible', o = {}, h = s.offsetHeight, set = v => { $('#hg').value = v; $('#hg').dispatchEvent(new Event('input')); };
     o.asks = see('#stone .ask') && !see('#stone .tell') && !see('#cut2 .ans'); set(30); $('#hb').click(); o.tells = see('#stone .tell') && see('#cut2 .ans') && !see('#stone .ask'); o.half = $('#ho').textContent === 'Below 30 m: 50%';
-    set(140); o.still = s.offsetHeight === h; o.one = document.querySelectorAll('#cut2 .grab').length === 1; return o;
+    const box = q => $(q).getBoundingClientRect(); o.apart = box('#hg').right <= box('#hb').left && box('#ho').bottom <= box('#hg').top + 1; set(140); o.still = s.offsetHeight === h; o.one = document.querySelectorAll('#cut2 .grab').length === 1; return o;
   });
   say(Object.values(r).every(Boolean), `guess where half the stone lies ${width}`, JSON.stringify(r)); clean(p, 'guess'); await p.close();
 };
 const ramp = async () => {
   const p = await chrome.page({width: 390, height: 844, touch: true}); await p.open(site.url + 'building/');
   const to = await p.run(() => document.querySelector('#myths a[href*="p3fr"]').href); await p.open(to);
-  say(await p.until(() => /straight ramp.*fails/.test(document.getElementById('p3t').textContent) && document.getElementById('p3fr').checked, 40000), 'link opens the map with the giant ramp'); clean(p, 'giant ramp'); await p.close();
+  say(await p.until(() => /straight ramp.*fails/.test(document.getElementById('p3t').textContent) && document.getElementById('p3fr').checked && document.querySelector('.pin.fail').style.visibility === 'visible', 40000), 'link opens the map with the giant ramp'); clean(p, 'giant ramp'); await p.close();
 };
 const plans = async part => {
   const p = await chrome.page({width: 500, height: 600}); await p.open(site.url + 'building/');
