@@ -59,3 +59,13 @@ heights show a fall of about 30 m there. The exact outline of the bare rock is a
 - The causeway was walled and roofed; later the walls were taken apart to repair the Sphinx: Lehner's thesis, above.
 
 Guesses: temple height (12 m), room sizes, light openings, corridor size (4.5 m high outside, 4 m wide inside), wear.
+
+## The Sphinx today
+
+Shaped by eye from photos, not from measurements; no photo is used on the site itself.
+
+- Whole body from the south: [Wikimedia Commons, CC BY 2.0](https://commons.wikimedia.org/wiki/File:The_Great_Sphinx_of_Giza_(14802854902).jpg).
+- Head from its right side: [Wikimedia Commons, CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Profile_Sphinx.jpg).
+- Face from the front, 1916: [Wikimedia Commons, no known restrictions](https://commons.wikimedia.org/wiki/File:The_Great_Sphinx_of_Giza_(12581429363).jpg).
+
+Guesses: depth of the face, exact edges of the headcloth, rock layers and repair stones.
