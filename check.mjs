@@ -74,15 +74,16 @@ const map = async (width, height, touch) => {
     const w = ms => new Promise(ok => setTimeout(ok, ms)), till = async f => { for (let i = 0; i < 100; i++) { if (f()) return true; await w(100); } return false; }, $ = q => document.querySelector(q), o = {}, pins = () => [...document.querySelectorAll('.pin')].filter(e => e.style.visibility === 'visible').map(e => e.textContent);
     o.names = await till(() => ['Khufu', 'Khafre', 'Menkaure', 'Sphinx'].every(n => pins().includes(n))); o.first = pins().join();
     const covered = () => { $('#p3v').scrollIntoView(); return [...document.querySelectorAll('#p3v button:not(.pin),#p3v input')].filter(b => { const r = b.getBoundingClientRect(); if (!r.width || r.y < 0 || r.bottom > innerHeight) return false; const e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return e && e !== b && !b.contains(e) && !e.contains(b); }).map(b => { const r = b.getBoundingClientRect(), e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return (b.id || b.dataset.k || b.textContent) + ' by ' + (e.id || e.className || e.tagName); }); };
-    const cov = []; $('#p3u').click(); o.under = await till(() => ['Osiris Shaft', 'Grave shafts', 'Tomb of Hetepheres', 'Rooms of Khentkaus'].some(n => pins().includes(n))); o.below = pins().join(); $('#p3u').click();
-    $('#p3s').click(); await w(200); cov.push(...covered()); const t = $('#p3z').textContent; $('#p3y').click(); o.sun = await till(() => t !== $('#p3z').textContent);
-    $('#p3q').click(); await w(200); await w(800); cov.push(...covered()); $('#p3fl').click(); $('#p3fg').click(); await w(300);
+    const cov = [], seen = q => $(q).getBoundingClientRect().width > 0, opt = q => { if (seen('#p3j')) { if (seen(q)) o.menu = false; if (!$('#p3f').hidden) $('#p3j').click(); $('#p3j').click(); cov.push(...covered()); if (!seen(q)) o.menu = false; } $(q).click(); if (seen('#p3j') && seen(q)) o.menu = false; };
+    o.menu = seen('#p3j') === innerWidth <= 640; opt('#p3u'); o.under = await till(() => ['Osiris Shaft', 'Grave shafts', 'Tomb of Hetepheres', 'Rooms of Khentkaus'].some(n => pins().includes(n))); o.below = pins().join(); opt('#p3u');
+    opt('#p3s'); await w(200); cov.push(...covered()); const t = $('#p3z').textContent; $('#p3y').click(); o.sun = await till(() => t !== $('#p3z').textContent);
+    opt('#p3q'); await w(200); await w(800); cov.push(...covered()); $('#p3fl').click(); $('#p3fg').click(); await w(300);
     $('[data-go="0"]').click(); await till(() => $('[data-stand]')); $('[data-stand]').click(); await w(300); cov.push(...covered());
     const a = $('#p3t').textContent, n = $('#p3n').style.transform; $('#p3c').dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowLeft', bubbles: true})); o.turn = await till(() => n !== $('#p3n').style.transform); $('#p3c').dispatchEvent(new KeyboardEvent('keyup', {key: 'ArrowLeft', bubbles: true}));
     o.stand = /standing on the ground/.test(a) && document.activeElement.id === 'p3c';
     $('[data-era="1"]').click(); await w(1500); o.today = /today/i.test($('#p3e').textContent) && $('#p3q').hidden; o.covered = cov; return o;
   });
-  say(r.names && r.under && r.sun && r.stand && r.turn && r.today && !r.covered.length, what + ': names, underground, sun, standing, today', JSON.stringify(r)); clean(p, what); await p.close();
+  say(r.names && r.menu && r.under && r.sun && r.stand && r.turn && r.today && !r.covered.length, what + ': names, underground, sun, standing, today', JSON.stringify(r)); clean(p, what); await p.close();
 };
 const broken = async () => {
   const p = await chrome.page({block: ['*three-r128*']}); await p.open(site.url + 'map/'); await wait(800);
