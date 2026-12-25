@@ -57,7 +57,7 @@ details{margin-top:14px;border-top:2px solid var(--stone3)}summary{font-weight:6
 @media(max-width:640px){.crew>div{grid-template-columns:minmax(0,130px) minmax(0,1fr) 54px}}
 .mark{display:inline-block;font:600 15px/1.2 Figtree,system-ui,sans-serif;padding:4px 10px;border-radius:6px;background:var(--path);color:#fff;margin-top:8px}.mark.no{background:var(--dol);color:light-dark(#fff,#10262e)}.mark.half{background:var(--stone3);color:light-dark(#10262e,#fff)}
 .map{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:26px 40px;align-items:start;margin-top:22px}@media(max-width:860px){.map{grid-template-columns:minmax(0,1fr)}}.map svg{border-radius:6px}.leg b.k{color:var(--ink)}
-.v3{border:0;padding:0;width:min(1240px,100vw);max-width:100vw;height:min(900px,100dvh);max-height:100dvh;background:var(--bg);color:var(--ink);--v-road:light-dark(#ecd9a6,#cdb983);--v-dark:light-dark(#7d5a22,#4d3712);--v-ramp:light-dark(#b58c5e,#8a6a48);--v-solid:light-dark(#c9a26a,#a07f50);--v-block:light-dark(#fff6da,#fff0c4);--v-red:light-dark(#c4263a,#ff5a6b);--v-crew:light-dark(#5e2f16,#4a2410);--v-sand:light-dark(#cfc3a4,#5a4c37)}
+.v3{border:0;padding:0;width:min(1240px,100vw);max-width:100vw;height:min(900px,100dvh);max-height:100dvh;background:var(--bg);color:var(--ink);--v-road:light-dark(#ecd9a6,#cdb983);--v-dark:light-dark(#7d5a22,#4d3712);--v-ramp:light-dark(#977f5f,#7a6549);--v-solid:light-dark(#b89c6c,#957b51);--v-block:light-dark(#fff6da,#fff0c4);--v-red:light-dark(#c4263a,#ff5a6b);--v-crew:light-dark(#5e2f16,#4a2410);--v-sand:light-dark(#cfc3a4,#5a4c37)}
 .v3[open]{display:flex;flex-direction:column}.v3::backdrop{background:rgb(0 0 0/.6)}.v3 .top,.v3 .bot{padding:12px 16px}.v3 .top{display:flex;gap:12px;align-items:center}.v3 .top label{flex:1;font-weight:600;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.v3 select{font:600 17px/1.2 Figtree,system-ui,sans-serif;min-height:44px;max-width:100%;padding:8px 10px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
 .v3 .view{position:relative;flex:1;min-height:180px}.v3 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}.v3 canvas:active{cursor:grabbing}.v3 .z{position:absolute;right:12px;top:12px;display:grid;gap:8px}.v3 .z button{width:44px;padding:0;font-size:24px}#v3m{position:absolute;inset:auto 16px 16px;margin:0;font-weight:600}
 .v3l{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:baseline;justify-content:space-between}#v3p2{margin:0;font-size:16px}#v3p2 b{font-weight:700}#v3p2.bad b{color:var(--granite)}#v3f{position:absolute;left:12px;top:12px}#v3f[aria-pressed=true]{background:#fff8e6;color:#10262e}#v3w{position:absolute;inset:0;overflow:auto;background:var(--bg);padding:16px max(16px,3vw);z-index:3}.v3 .aslink{all:unset;cursor:pointer;color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600;padding:6px 0}.v3 .aslink:focus-visible{outline:3px solid var(--granite)}
@@ -706,9 +706,43 @@ const strip=(S,indices,landings=[])=>{
  g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.computeVertexNormals();return g};
 const wedge=(x,W,bat)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(45),3));return{g,set(z,gr){const n=-1,i=hw(z),F=i+z/gr,w=W/2,b=w+z*bat,V=(X,d,h)=>[x+X,h,d],TL=V(-w,i,z),TR=V(w,i,z),FL=V(-w,F,.3),FR=V(w,F,.3),GL=V(-b,i,0),GR=V(b,i,0);g.attributes.position.array.set([...TL,...FL,...TR,...TR,...FL,...FR,...TL,...GL,...FL,...TR,...FR,...GR,...TL,...TR,...GR]);g.attributes.position.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere()}}};
 // Joints between the blocks, drawn by the material: they fade out where they would be thinner than a pixel.
-const joints=m=>{m.onBeforeCompile=q=>{q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vJ;varying vec3 vN;varying float vC;').replace('#include <begin_vertex>','#include <begin_vertex>\nvC=float(gl_InstanceID);vJ=(instanceMatrix*vec4(position,1.)).xyz;vN=normal;');
+const joints=m=>{
+ m.userData.course={value:0};
+ m.onBeforeCompile=q=>{
+ q.uniforms.topCourse=m.userData.course;
+ q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vJ;varying vec3 vN;varying float vC;').replace('#include <begin_vertex>','#include <begin_vertex>\nvC=float(gl_InstanceID);vJ=(instanceMatrix*vec4(position,1.)).xyz;vN=normal;');
  q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vJ;varying vec3 vN;varying float vC;\nfloat jl(float x,float w){float d=abs(fract(x/w)-.5)*w,p=fwidth(x);return (1.-smoothstep(.06,.06+p,.5*w-d))*clamp(1.2-p*1.6,0.,1.);}')
- .replace('#include <color_fragment>','#include <color_fragment>\n{float j;if(abs(vN.y)>.5)j=max(jl(vJ.x+3.*floor(vJ.z/2.6)*.37,3.),jl(vJ.z,2.6));else{float u=abs(vN.x)>.5?vJ.z:vJ.x,r=floor(vC+.5);j=jl(u+fract(sin(r*12.9)*437.5)*9.,2.6);}diffuseColor.rgb*=1.-.3*j;}')};return m};
+ .replace('#include <common>','#include <common>\nuniform float topCourse;')
+ .replace('#include <color_fragment>',`#include <color_fragment>
+  float farWall=smoothstep(105.,365.,1./gl_FragCoord.w);
+  float j;
+  if(abs(vN.y)>.5){
+   j=max(jl(vJ.x+3.*floor(vJ.z/2.6)*.37,3.),jl(vJ.z,2.6));
+  }else{
+   float u=abs(vN.x)>.5?vJ.z:vJ.x,r=floor(vC+.5);
+   j=jl(u+fract(sin(r*12.9)*437.5)*9.,2.6);
+  }
+  diffuseColor.rgb*=1.-.3*j*(1.-farWall);
+  // Average the lighting of narrow treads and risers, keeping the deck flat.
+  float blend=farWall*.94;
+  if(vC>topCourse-.5 && vN.y>.5)blend=0.;
+  vec3 face=abs(vJ.x)>abs(vJ.z)?vec3(sign(vJ.x),0.,0.):vec3(0.,0.,sign(vJ.z));
+  vec3 avgNormal=mat3(viewMatrix)*(face*.68+vec3(0.,.32,0.));
+  diffuseColor.rgb=mix(diffuseColor.rgb,diffuse*mix(stoneA,stoneB,.29),blend);`)
+ .replace('#include <common>','#include <common>\nuniform vec3 stoneA,stoneB;')
+ .replace('#include <lightmap_fragment>',`#include <lightmap_fragment>
+  HemisphereLight skyLight=hemisphereLights[0];
+  vec3 fill=mix(skyLight.groundColor,skyLight.skyColor,.66);
+  reflectedLight.indirectDiffuse=mix(reflectedLight.indirectDiffuse,PI*fill,blend);`)
+ .replace('reflectedLight.directDiffuse *=',`
+  DirectionalLight sunLight=directionalLights[0];
+  float incidence=max(0.,dot(avgNormal,sunLight.direction));
+  reflectedLight.directDiffuse=mix(reflectedLight.directDiffuse,PI*sunLight.color*incidence,blend);
+  reflectedLight.directDiffuse *=`);
+ q.uniforms.stoneA={value:R.c.stone};q.uniforms.stoneB={value:R.c.stone2}
+ };
+ return m
+};
 // The mitres use u / hw(y) as their angular coordinate. Solve for the
 // floor height on that ray and cut the same notch in the depth pass.
 const cutCourses=(o,box)=>{
@@ -764,6 +798,7 @@ const masonry=(m,kind,x=0,width=1)=>{
     a+=dot(a,a.yzx+33.33);
     return fract((a.x+a.y)*a.z);
    }
+   float soft(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(grain(i),grain(i+vec2(1.,0.)),f.x),mix(grain(i+vec2(0.,1.)),grain(i+1.),f.x),f.y);}
    float seam(float x,float w,float pixel){
     return (1.-smoothstep(w,w+pixel,abs(fract(x+.5)-.5)))*(1.-smoothstep(.15,.85,pixel));
    }`)
@@ -772,13 +807,24 @@ const masonry=(m,kind,x=0,width=1)=>{
     vec3 p=siteP;
     float u=abs(siteN.x)>abs(siteN.z)?p.z:p.x;
     vec2 st=${ramp?'vec2((p.x-roadSpan.x)/roadSpan.y+.5,p.z)':'siteUV'};
-    if(${ramp?'abs(siteN.y)>.9':kind==='floor'?'true':'false'}){
+    float fine=1.-smoothstep(100.,410.,1./gl_FragCoord.w);
+    if(${kind==='boarding'||kind==='stairs'?'true':'false'}){
+     float boards=st.x*${kind==='stairs'?'3.':'5.'};
+     float cross=st.y/3.2;
+     float joint=max(seam(boards,.026,fwidth(boards)),seam(cross,.013,fwidth(cross)));
+     float fiber=grain(floor(st*vec2(65.,1.7)));
+     float tone=grain(floor(vec2(boards,cross)));
+     vec3 timber=mix(vec3(.71,.51,.31),vec3(.78,.61,.39),tone);
+     timber*=.95+.1*fiber-.31*joint;
+     diffuseColor.rgb=mix(vec3(.74,.55,.34),timber,fine);
+    }else if(${ramp?'abs(siteN.y)>.9':kind==='floor'?'true':'false'}){
      float across=abs(st.x-.5);
      float wear=1.-smoothstep(.3,.48,across);
      float grit=grain(floor(p.xz*vec2(4.,2.)));
      float wood=seam(st.y/${steps?'1.1':'3.6'},.09,fwidth(st.y)/${steps?'1.1':'3.6'});
      vec3 clay=mix(vec3(.84,.68,.46),vec3(.68,.51,.33),wear);
-     clay*=.93+.09*grit+.08*grain(floor(st*vec2(42.,.17)));
+     clay*=1.+fine*(-.07+.09*grit+.08*grain(floor(st*vec2(42.,.17))));
+     wood*=.16+.84*fine;
      diffuseColor.rgb=mix(clay,vec3(.38,.21,.115),wood*${steps?'1.':'0.68'});
     }else{
      vec2 wall=vec2(u,p.y);
@@ -786,14 +832,15 @@ const masonry=(m,kind,x=0,width=1)=>{
      vec2 b=wall*vec2(.67,1.);
      vec2 cell=floor(b+vec2(.26*sin(b.y*3.),.19*sin(b.x*4.)));
      float chips=grain(floor(b*3.));
-     diffuseColor.rgb*=.64+.46*grain(cell)+.19*chips+.14*grain(floor(b*.23));
+     float detail=.46*grain(cell)+.19*chips;
+     diffuseColor.rgb*=.64+mix(.325,detail,fine)+.05+.1*soft(b*.23)+.07*soft(b*.09);
      `:`
      vec2 b=wall/vec2(2.85,1.08);
      vec2 px=fwidth(b);
      b.x+=grain(vec2(floor(b.y),3.));
      float joint=max(seam(b.x,.018,px.x),seam(b.y,.035,px.y));
      float lip=seam(b.y+.098,.03,px.y);
-     diffuseColor.rgb*=.93+.17*grain(floor(b))-.45*joint+.16*lip;
+     diffuseColor.rgb*=1.+fine*(-.07+.17*grain(floor(b))-.45*joint+.16*lip);
      `}
     }
    }`)
@@ -805,6 +852,7 @@ const make=()=>{const c=R.c,G=new THREE.Group(),p=D.p[key],down=new THREE.Plane(
  masonry(floor,'floor');masonry(back,'back');masonry(ledge,'ledge');
  back.color.lerp(c.stone,.32);
  const stair=mat('road',{clippingPlanes:[down]}),lanes=[];
+ masonry(stair,key==='hide'?'stairs':'boarding');
  const o={G,down,hid:down.clone(),ramps:[],ways:[],grow:[],cuts:[]};
  const plan=RP[key],gone=plan.gone;
  const register=(kind,z0,z1,f,width,pts)=>{
@@ -862,7 +910,21 @@ const make=()=>{const c=R.c,G=new THREE.Group(),p=D.p[key],down=new THREE.Plane(
   }
  }
  // The shared clipping plane can reveal all lanes in one pass.
- if(lanes.length)add(strip(lanes[0],0,lanes.slice(1)),stair);
+ if(lanes.length){
+  const g=strip(lanes[0],0,lanes.slice(1));
+  if(key==='hide'){
+   // Bounce light off the neighbouring tread without changing the lift geometry.
+   const {position,normal}=g.attributes;
+   const n=new THREE.Vector3(),slope=new THREE.Vector3();
+   for(let i=0;i<position.count;i++){
+    const x=position.getX(i),z=position.getZ(i);
+    slope.set(Math.abs(x)>Math.abs(z)?Math.sign(x):0,B/H,Math.abs(z)>=Math.abs(x)?Math.sign(z):0);
+    n.fromBufferAttribute(normal,i).lerp(slope.normalize(),.58).normalize();
+    normal.setXYZ(i,n.x,n.y,n.z)
+   }
+  }
+  add(g,stair)
+ }
  const n=D.all.length,box=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),joints(mat('white')),n),d=new THREE.Object3D(),col=new THREE.Color();for(let i=0;i<n;i++){const a=i?D.all[i-1]:0,b=D.all[i],s=2*hw(a);d.position.set(0,(a+b)/2,0);d.scale.set(s,b-a,s);d.updateMatrix();box.setMatrixAt(i,d.matrix);box.setColorAt(i,col.copy(c.stone).lerp(c.stone2,i%2*.3+(i*7%5)*.07))}box.castShadow=box.receiveShadow=true;G.add(box);o.box=box;
  if(o.cuts.length)cutCourses(o,box);
  o.up=new THREE.Plane(new THREE.Vector3(0,1,0),-H);let skin=new THREE.ConeGeometry((B+1)*Math.SQRT2,H*(B+1)/B,4,1).toNonIndexed();skin.computeVertexNormals();skin.rotateY(Math.PI/4);skin.translate(0,H*(B+1)/B/2,0);o.skin=add(skin,new THREE.MeshLambertMaterial({color:c.white,clipShadows:true,clippingPlanes:[o.up]}));
@@ -889,12 +951,135 @@ const make=()=>{const c=R.c,G=new THREE.Group(),p=D.p[key],down=new THREE.Plane(
  const reserve=o.ways.reduce((n,w)=>n+(w.kind==='lever'?4:w.kind==='track'?1:0),0);
  o.quota=Math.floor((160-reserve)/Math.max(2,o.ways.filter(wantsDeck).length));
  makeCrews(o,c);
+ const stock=new THREE.InstancedMesh(new THREE.BoxGeometry(),mat('white'),96);
+ stock.frustumCulled=false;stock.castShadow=stock.receiveShadow=true;
+ stock.setColorAt(0,c.stone);G.add(stock);o.stock=stock;
+ o.dressed=c.stone.clone().lerp(c.block,.65);
+ quarry(o,R.sand);
  if(gone)o.gone=timeAt(gone);return o};
 const sandy=col=>{const k=document.createElement('canvas');k.width=k.height=256;const g=k.getContext('2d');g.fillStyle='#'+col.getHexString();g.fillRect(0,0,256,256);for(let i=0;i<900;i++){const x=(i*97.3)%256,y=(i*i*.317)%256,q=1+i%4;g.fillStyle=i%2?'rgba(255,240,205,.09)':'rgba(80,50,20,.06)';for(const a of [0,-256])for(const b of [0,-256])g.fillRect(x+a,y+b,q*3,q)}const t=new THREE.CanvasTexture(k);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(90,90);t.anisotropy=4;return t};
-// Khufu's quarry, in the place it has on the map. Only its outline is known well; the steps in it are a sketch.
-const quarry=(s,col)=>{const O=[[-20,390],[215,390],[215,620],[165,620],[150,470],[40,470],[25,620],[-20,620]],face=col.clone().lerp(new THREE.Color('#a87c42'),.5);
- for(const [k,y] of [[0,-.25],[9,-.15],[20,-.05]]){const q=new THREE.Shape(),cx=97,cz=430;O.forEach(([x,z],i)=>{const a=x<30?1:x>160?-1:0,b=z===390?1:z===620?-1:i===4||i===5?-1:0,c=i===3||i===4?1:i===5||i===6?-1:0;q[i?'lineTo':'moveTo'](x+a*k*(c&&a?0:1)+(c?c*k*.6:0),-(z+b*k))});q.closePath();
-  const m=new THREE.Mesh(new THREE.ShapeGeometry(q),new THREE.MeshLambertMaterial({color:face.clone().multiplyScalar(1-k*.012)}));m.rotation.x=-Math.PI/2;m.position.y=y;m.receiveShadow=true;s.add(m)}};
+// The surveyed outline bounds an illustrative cut. Leave a spine of rock
+// under approaches which extend into the western arm of the quarry.
+const quarry=(o,map)=>{
+ const v=[],uv=[],rgb=[];
+ const quad=(a,b,c,d,k)=>{
+  for(const p of [a,b,c,a,c,d]){
+   v.push(...p);uv.push(p[0]/9400,p[2]/9400);
+   rgb.push(k,k*k**.35,k*k**.8)
+  }
+ };
+ const noise=(i,j)=>Math.sin(i*134.7+j*81.3)*Math.cos(i*13.8-j*47);
+ const range=(x,n,step)=>Array.from({length:n},(_,i)=>x+i*step);
+ const xs=[-5000,...range(-1200,19,50),-220,-160,-125,...range(-20,48,5),...range(250,20,50),5000];
+ const zs=[-5000,...range(-1200,21,50),-150,-125,0,125,200,300,360,...range(390,47,5),680,...range(750,12,50),5000];
+ const reach=Math.max(0,...o.ramps.map(r=>hw(r.to)+r.to/r.gr));
+ const point=(x,z)=>{
+  const t=Math.max(0,Math.min(1,(z-470)/150));
+  if(x>=-20&&x<=215&&z<=620){
+   if(x<=40)x-=15*t*(x+20)/60;
+   else if(x>=150)x+=15*t*(215-x)/65;
+   else x+=15*t*(x-95)/55
+  }
+  const f=Math.min(1,Math.max(0,Math.abs(x)-145,-z-145,z-700)/270);
+  return [x,-.4+f*(5*Math.sin(x*.0074+z*.0031)+3.5*Math.cos(z*.0088-x*.0036)+1.4*Math.sin(x*.017-z*.013)),z]
+ };
+ const grid=xs.map(x=>zs.map(z=>point(x,z)));
+ for(let i=1;i<xs.length;i++)for(let j=1;j<zs.length;j++){
+  const x=xs[i],z=zs[j];
+  if(x>-20&&x<=215&&z>390&&z<=620)continue;
+  const a=grid[i-1][j-1],b=grid[i-1][j],c=grid[i][j],d=grid[i][j-1];
+  quad(a,b,c,d,1+.006*noise(i,j))
+ }
+ const cells=[];
+ for(let i=0;i<47;i++){
+  cells[i]=[];
+  for(let j=0;j<46;j++){
+   const x=-20+i*5,z=390+j*5;
+   let depth=Math.min(i,46-i,j,45-j,Math.max(15-j,11-i,i-34));
+   // Hauling incline out of the floor, and a level turning area.
+   const bank=(x<45&&z<Math.max(460,reach+55))||(x<60&&z<450);
+   if(bank)depth=-1;
+   const bench=Math.min(4,Math.ceil((depth+1)/2));
+   const h=bench>0?-3.6*bench+.36*noise(i,j):0;
+   const corner=(u,w)=>{
+    const p=point(u,w);
+    const ramp=Math.max(0,Math.min(1,(u-60)/80));
+    if(w>=410&&w<=450&&u>=45&&u<=140)p[1]+=-14.4*ramp;
+    else p[1]+=h;
+    return p
+   };
+   const a=corner(x,z),b=corner(x,z+5),c=corner(x+5,z+5),d=corner(x+5,z);
+   cells[i][j]=[a,b,c,d];
+   quad(a,b,c,d,a[1]<-1?.89+.035*noise(i,j):1+.006*noise(i,j));
+   // Grooves between unfreed blocks on the benches.
+   if(h<0&&x>155&&x<210&&j%9<4&&i%6<4){
+    const Y=a[1]+1.25;
+    const P=(u,w)=>[a[0]+(b[0]-a[0])*w/5+u*(d[0]-a[0])/5,Y,z+w];
+    for(const u of [.22,2.52]){
+     const A=P(u,.18),B=P(u,4.72),C=P(u+2.03,4.72),D=P(u+2.03,.18);
+     quad(A,B,C,D,.98+.04*noise(i+u,j));
+     for(const [l,r] of [[A,B],[B,C],[C,D],[D,A]])
+      quad(l,r,[r[0],Y-1.6,r[2]],[l[0],Y-1.6,l[2]],.84)
+    }
+   }
+  }
+ }
+ for(let i=0;i<47;i++)for(let j=0;j<46;j++){
+  const [a,b,c,d]=cells[i][j],west=cells[i-1]?.[j],north=cells[i][j-1];
+  const wall=(p,q,r,t)=>{
+   if(!r){r=[...p];t=[...q];r[1]=t[1]=-.4}
+   if(p[1]!==r[1]||q[1]!==t[1])quad(p,q,t,r,.82+.055*noise(i,j))
+  };
+  wall(a,b,west?.[3],west?.[2]);wall(a,d,north?.[1],north?.[2]);
+  if(i===46)wall(d,c);
+  if(j===45)wall(b,c)
+ }
+ const g=new THREE.BufferGeometry();
+ for(const [name,data,size] of [['position',v,3],['color',rgb,3],['uv',uv,2]])
+  g.setAttribute(name,new THREE.Float32BufferAttribute(data,size));
+ g.computeVertexNormals();
+ const land=new THREE.Mesh(g,new THREE.MeshLambertMaterial({map,vertexColors:true,side:THREE.DoubleSide}));
+ land.receiveShadow=true;o.G.add(land);
+ // A feathered dusty centre and paired drag marks in a single ribbon.
+ const road=new THREE.BufferGeometry(),pos=[],tones=[],idx=[];
+ const bands=[-1,-.72,-.44,-.31,-.2,0,.2,.31,.44,.72,1];
+ for(let i=0;i<=48;i++)for(let j=0;j<bands.length;j++){
+  const k=pos.length/3,alpha=[0,.23,.31,.53,.35,.27,.35,.53,.31,.23,0][j];
+  pos.push(0,0,0);tones.push(.59,.38,.22,alpha);
+  if(i&&j)idx.push(k-12,k-11,k,k-12,k,k-1)
+ }
+ road.setIndex(idx);
+ const attr=new THREE.Float32BufferAttribute(pos,3);
+ road.setAttribute('position',attr);
+ road.setAttribute('color',new THREE.Float32BufferAttribute(tones,4));
+ const m=new THREE.Mesh(road,new THREE.MeshBasicMaterial({
+  vertexColors:true,transparent:true,depthWrite:false,side:THREE.DoubleSide,
+  polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2
+ }));
+ m.frustumCulled=false;o.G.add(m);
+ let lastX,lastZ;
+ o.approach=deck=>{
+  const r=o.ramps.find(q=>q.m.visible&&!q.granite&&deck>q.start&&deck<=q.until);
+  const w=o.ways.find(q=>q.z0<2&&q.kind!=='lever'&&deck<=q.until);
+  const x=r?r.x:w?.kind==='track'?0:w?.pts[0].x||0;
+  const z=r?hw(r.z)+r.z/r.gr:B;
+  if(x===lastX&&z===lastZ)return;
+  lastX=x;lastZ=z;
+  const path=z>404?new THREE.CatmullRomCurve3(
+   [[60,430],[39,430],[32,z+25],[x,z+21],[x,z]].map(([u,v])=>new THREE.Vector3(u,0,v))
+  ):new THREE.CubicBezierCurve3(
+   new THREE.Vector3(60,0,430),new THREE.Vector3(x>60?-14:12,0,430),
+   new THREE.Vector3(x,0,z+Math.min(50,Math.max(17,(430-z)*.32))),new THREE.Vector3(x,0,z));
+  for(let i=0;i<=48;i++){
+   const p=i<16?new THREE.Vector3(140-i*5,0,430):path.getPoint((i-16)/32);
+   const d=i<16?new THREE.Vector3(-1,0,0):path.getTangent((i-16)/32);
+   const width=(7+noise(i,5))*(i<16?Math.min(1,i/4):1);
+   const y=i<16?-.34-(16-i)*.9:-.34+.65*Math.max(0,(i-46)/2);
+   bands.forEach((b,j)=>attr.setXYZ(i*11+j,p.x+d.z*b*width,y,p.z-d.x*b*width))
+  }
+  attr.needsUpdate=true
+ }
+};
 const build=()=>{if(R.o){R.s.remove(R.o.G);R.o.G.traverse(m=>{m.geometry?.dispose();m.material?.dispose()})}R.o=make();R.s.add(R.o.G);const p=D.p[key];
  yr.max=Math.round(p.y*100);const st=[[0,'Start'],...RP[key].say.map((q,i)=>[i?timeAt(q[0]):p.h,q[1]]),[p.e[p.e.length-1],'Clean up']];steps.innerHTML=st.map((q,i)=>`<button type="button" data-t="${q[0].toFixed(2)}" aria-label="${i+1}. ${q[1]}">${i+1}<span>. ${q[1]}</span></button>`).join('');R.st=st};
 // Distance along a route, including the current partial segment at the deck.
@@ -1122,6 +1307,12 @@ const haul=(o,a,s,k,tm,serial)=>{
  const {p,d,last}=o.tmp;
  o.fade=Math.min(1,(a.length-s-10.5*k)/(4*k));
  sampleRoute(a,s,p,d);
+ // Thin alternating deliveries only on the high turns. Keep a followed team.
+ if((serial&1)&&(a.kind==='channel'||a.first==='channel'||a.second==='channel'||a.kind==='ledge'||a.kind==='zig')&&
+    !(o.owner===a.id&&o.serial===serial)){
+  o.fade*=Math.max(0,Math.min(1,(114-p.y)/15));
+  if(!o.fade){o.fade=1;return}
+ }
  stamp(o,o.sled,p,d,k,k,k);
  const granite=a.kind==='granite';
  const height=k*(granite?1.85:2.17),horiz=Math.hypot(d.x,d.z);
@@ -1234,9 +1425,52 @@ const counterweight=(o,a,tm,i)=>{
  edge.y-=.34;
  stamp(o,o.beam,edge,axis,2.85,.67,.67,R.c.wood)
 };
+// Part-laid runs and loose stones. Keep the delivery paths and beam bay clear.
+const worksite=(o,deck,tm,fin,paths)=>{
+ const stock=o.stock,b=hw(deck),c=R.c;
+ stock.count=0;
+ if(fin>0&&fin<1){
+  const y=H*(1-fin),edge=hw(y)+1;
+  for(let f=0;f<4&&edge>8;f++){
+   const u=edge*[.63,-.52,.47,-.58][f],inward=at(f,0,-1,0);
+   if(!f&&o.ramps.some(r=>r.m.visible&&r.z>=y-.5&&Math.abs(u-r.x)<r.W/2+6))continue;
+   stamp(o,stock,at(f,u,edge+.72,y-.38),inward,10,.78,2.7,c.stone);
+   for(let j=0;j<4;j++){
+    const p=at(f,u+j*2.15-3.25,edge+.68,y+.01);
+    const stroke=Math.sin(tm*5+f*7+j*2);
+    stamp(o,o.helper,p,inward,.83,.76+.07*stroke,.82,o.tones[(j+f)&3]);
+    p.addScaledVector(inward,1.08);p.y+=.8+.1*stroke;
+    stamp(o,stock,p,inward,.59,.32,.4,c.stone2)
+   }
+  }
+ }else if(!fin&&deck>1&&b>20){
+  const ends=paths.filter(wantsDeck).map(a=>new THREE.Line3(a.pts.at(-2),a.pts.at(-1)));
+  const test=o.tmp.last;
+  for(let f=0;f<4;f++){
+   const dir=at(f,0,1,0);
+   for(let row=0;row<3;row++){
+    const n=[9,5,3][row]-(f+row*2)%3,side=f%2?1:-1;
+    const inset=row===2?b*.49:(o.cuts.length?15:3)+row*2.66;
+    if(inset>b*.63)continue;
+    for(let i=0;i<n;i++){
+     const u=(i-(n-1)/2)*3.05+side*b*(row===2?-.31:.42-.055*f)+row*.8;
+     if(Math.abs(u)>b-inset-3)continue;
+     const h=Math.min(1,(b-20)/7)*(row===2?2.45:1.04+.14*((f+i)%3));
+     const p=at(f,u,b-inset,deck);
+     if(Math.abs(p.x)<10&&Math.abs(p.z-11)<7)continue;
+     if(ends.some(line=>line.closestPointToPoint(p,true,test).distanceToSquared(p)<81))continue;
+     p.y+=h/2;
+     stamp(o,stock,p,dir,2.98,h,2.58,row===2?o.dressed:i%3?c.stone:c.stone2)
+    }
+   }
+  }
+ }
+ stock.visible=stock.count>0;stock.instanceMatrix.needsUpdate=stock.instanceColor.needsUpdate=true
+};
 const travel=(o,deck,tm,fin)=>{
  // Keep the growing course flush with the road and the working deck.
  const index=o.box.count-1;
+ o.box.material.userData.course.value=fin?1e4:index;
  if((fin||index!==o.partial)&&o.partial!=null){
   const j=o.partial,lo=D.all[j-1]||0;
   const data=o.box.instanceMatrix.array;
@@ -1250,7 +1484,7 @@ const travel=(o,deck,tm,fin)=>{
  }
  o.box.instanceMatrix.needsUpdate=true;
  if(o.tunnel){
-  const active=deck>RP[key].ramps[0][2];
+  const active=!fin&&deck>RP[key].ramps[0][2];
   o.tunnel.visible=active&&fin<1;o.tunnel.material.opacity=.35*(1-fin);
   for(const m of o.batches){
    m.material.depthTest=m.material.depthWrite=!active;m.material.opacity=active?.84:1
@@ -1302,6 +1536,7 @@ const travel=(o,deck,tm,fin)=>{
   let serial=-Math.floor(clock/gap);
   for(let u=clock%gap;u<span;u+=gap,serial++)haul(o,a,margin+u,k,tm,serial)
  }
+ worksite(o,deck,tm,fin,paths);
  o.owner=o.nextOwner;o.serial=o.nextSerial;R.follow=o.owner==null?null:o.focus;
  for(const m of o.batches){
   m.visible=m.count>0;m.instanceMatrix.needsUpdate=true;
@@ -1311,7 +1546,10 @@ const travel=(o,deck,tm,fin)=>{
 };
 // The camera fits the pyramid and every ramp that is standing; "Follow a block" rides along with one team.
 const FIT=[],fitP=(x,y,z)=>{FIT.push([x,y,z])};
-const frame=(o,deck,asp)=>{const c=R.cam,cp=Math.cos(pit),sp=Math.sin(pit),sy=Math.sin(yaw),cy=Math.cos(yaw),dir=[-sy*cp,sp,cy*cp],rt=[cy,0,sy],up=[sy*sp,cp,-cy*sp],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],ty=Math.tan(14*Math.PI/180),tx=ty*asp,f=R.near&&R.follow;let g;
+// Riding along, the camera stays on the side of the pyramid where the team is, and swings round the corner with it.
+const sideOf=f=>{if(!f){R.side=null;return 0}const x=f.p.x,z=f.p.z,was=R.side,flip=was==null?1:1.12,ew=was==null?Math.abs(x)>Math.abs(z):was%2?Math.abs(z)<Math.abs(x)*flip:Math.abs(x)>Math.abs(z)*flip;
+ R.side=ew?(x>0?1:3):(z>0?0:2);const want=[0,-Math.PI/2,Math.PI,Math.PI/2][R.side];if(was==null||!run)R.swing=want;else R.swing+=Math.atan2(Math.sin(want-R.swing),Math.cos(want-R.swing))*.05;return R.swing};
+const frame=(o,deck,asp)=>{const look=yaw+sideOf(R.near&&R.follow);const c=R.cam,cp=Math.cos(pit),sp=Math.sin(pit),sy=Math.sin(look),cy=Math.cos(look),dir=[-sy*cp,sp,cy*cp],rt=[cy,0,sy],up=[sy*sp,cp,-cy*sp],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],ty=Math.tan(14*Math.PI/180),tx=ty*asp,f=R.near&&R.follow;let g;
  if(f){const d=(/hide|riders|lever/.test(f.kind)?46:80)/Math.min(1,asp)*zoom;g=[f.p.x,f.p.y+3,f.p.z,d]}
  else{FIT.length=0;const top=Math.max(deck,55);for(const x of [-B,B])for(const z of [-B,B])fitP(x,0,z);const q=hw(Math.min(top,H-1));for(const x of [-q,q])for(const z of [-q,q])fitP(x,top,z);
   for(const r of o.ramps)if(r.z>.6){const z=hw(r.z)+r.z/r.gr;fitP(r.x-r.W/2,0,z);fitP(r.x+r.W/2,0,z)}
@@ -1334,6 +1572,7 @@ const draw=()=>{if(!R)return;const o=R.o,p=D.p[key],end=p.e[p.e.length-1],deck=d
   b.g.position.y=deck;
   b.g.count=Math.max(1,Math.min(9,1+Math.floor((deck-b.z+.3)*7)))
  }
+ o.approach(deck);
  travel(o,deck,R.clock,fin);
  const w=cv.clientWidth,h=cv.clientHeight;if(R.w!==w||R.h!==h){R.w=w;R.h=h;R.r.setSize(w,h,false);R.cam.aspect=w/h;R.cam.updateProjectionMatrix()}
  if(!w||!h)return;frame(o,deck,w/h);const c=R.cam;R.r.render(R.s,c);cv.dataset.year=Math.round(t*100);cv.dataset.film=key;cv.dataset.load=R.r.info.render.triangles+' '+R.r.info.render.calls;
@@ -1349,8 +1588,7 @@ const open3d=k=>{key=k;cv.hidden=false;pick.value=k;msg.textContent='Loading the
    s.background=haze;s.fog=new THREE.Fog(haze,2000,4600);s.add(new THREE.HemisphereLight(0xf4f8ff,0xb08a55,.56));const sun=new THREE.DirectionalLight(0xffedc8,.84);sun.position.set(520,500,390);
    {const g=new THREE.SphereGeometry(4800,24,12),q=g.attributes.position,k=[];for(let i=0;i<q.count;i++){const v=haze.clone().lerp(sky,Math.max(0,Math.min(1,q.getY(i)/1300)));k.push(v.r,v.g,v.b)}g.setAttribute('color',new THREE.Float32BufferAttribute(k,3));s.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,fog:false,depthWrite:false})))}
    sun.castShadow=true;sun.shadow.mapSize.set(lite?1024:2048,lite?1024:2048);sun.target.position.set(0,0,170);s.add(sun.target);Object.assign(sun.shadow.camera,{left:-560,right:320,top:340,bottom:-340,near:50,far:1700});sun.shadow.bias=-.0008;sun.shadow.normalBias=1.2;s.add(sun);
-   const g=new THREE.Mesh(new THREE.CircleGeometry(4700,48),new THREE.MeshLambertMaterial({map:sandy(css('v-sand')),color:0xffffff}));g.rotation.x=-Math.PI/2;g.position.y=-.4;g.receiveShadow=true;s.add(g);
-   quarry(s,css('v-sand'));R={r,s,cam,c,clock:0,far:1}}
+   R={r,s,cam,c,clock:0,far:1,sand:sandy(css('v-sand'))}}
   msg.textContent='';build();R.w=0;R.i=-1;{const [bad,v]=weak[key],q=el('v3p2'),b=document.createElement('b');b.textContent=bad?'Fails in our model: ':'Biggest open question: ';q.replaceChildren(b,v);q.className=bad?'bad':''}t=still?timeAt(80):0;draw();setRun(!still)}).catch(e=>{console.error(e);run=false;cv.hidden=true;msg.textContent='The 3D view did not load. Check your connection, then close this and try again. The drawing on the card shows the same plan from the side.'})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-v3]');if(b)open3d(b.dataset.v3)});
 pick.onchange=()=>open3d(pick.value);yr.oninput=()=>{t=yr.value/100;setRun(false)};play.onclick=()=>{if(!R)return;if(!run&&t>=D.p[key].y)t=0;setRun(!run)};
