@@ -94,6 +94,9 @@ const films = async half => {
         const q = $('v3c').dataset; if (f < .8 && !(+q.teams > 0)) bad.push(`${k} ${f}: nobody at work`); if (!/^(Fails in our model|Biggest open question): ./.test($('v3p2').textContent)) bad.push(k + ': weak point missing'); if (+q.out > 0) bad.push(`${k} ${f}: ${q.out} outside the picture`);
       }
     }
+    let boat = false; // the moment differs per plan
+    for (let f = .1; f < .6 && !boat; f += .05) { $('v3y').value = $('v3y').max * f; $('v3y').dispatchEvent(new Event('input')); await w(150); boat = /Granite arrives by boat/.test($('v3s').textContent); }
+    if (!boat) bad.push('no granite boat');
     $('v3y').value = $('v3y').max * .4; $('v3y').dispatchEvent(new Event('input')); const h = $('v3d').scrollHeight; $('v3f').click(); for (let i = 0; i < 40 && !$('v3c').dataset.near; i++) await w(100); if (!$('v3c').dataset.near) bad.push('no close-up'); $('v3f').click(); $('v3q').click(); if ($('v3w').hidden || !/Not counted/.test($('v3w').textContent)) bad.push('no scope'); $('v3q').click(); if ($('v3d').scrollHeight !== h) bad.push('window shifts');
     return bad;
   }, half);
