@@ -80,6 +80,25 @@ const keys = async width => {
   });
   say(!r.length, `numbers in the drawings explain themselves ${width}`, r.join(' | ')); clean(p, 'numbers'); await p.close();
 };
+// Every film at eight moments: something moves on it, everything is inside the picture, and no ramp a road starts from is gone.
+const films = async half => {
+  const p = await chrome.page({width: 900, height: 760}); await p.open(site.url + 'building/');
+  const r = await p.run(async half => {
+    const $ = i => document.getElementById(i), w = ms => new Promise(ok => setTimeout(ok, ms)), bad = [];
+    document.querySelector('[data-v3]').click(); for (let i = 0; i < 150 && (!window.THREE || $('v3m').textContent); i++) await w(100);
+    const keys = [...$('v3p').options].map(o => o.value).filter((_, i) => i % 2 === half);
+    for (const k of keys) {
+      $('v3p').value = k; $('v3p').dispatchEvent(new Event('change')); await w(150);
+      for (const f of [.1, .3, .5, .7, .85, .97]) {
+        $('v3y').value = Math.round($('v3y').max * f); $('v3y').dispatchEvent(new Event('input')); await w(60);
+        const q = $('v3c').dataset; if (f < .8 && !(+q.teams > 0)) bad.push(`${k} ${f}: nobody at work`); if (+q.out > 0) bad.push(`${k} ${f}: ${q.out} outside the picture`);
+      }
+    }
+    $('v3y').value = $('v3y').max * .4; $('v3y').dispatchEvent(new Event('input')); const h = $('v3d').scrollHeight; $('v3f').click(); for (let i = 0; i < 40 && !$('v3c').dataset.near; i++) await w(100); if (!$('v3c').dataset.near) bad.push('no close-up'); $('v3f').click(); $('v3q').click(); if ($('v3w').hidden || !/Not counted/.test($('v3w').textContent)) bad.push('no scope'); $('v3q').click(); if ($('v3d').scrollHeight !== h) bad.push('window shifts');
+    return bad;
+  }, half);
+  say(!r.length, `building films ${half + 1}`, r.join(' | ')); clean(p, 'films'); await p.close();
+};
 const rows = async width => {
   const p = await chrome.page({width, height: 844, touch: width < 600}); await p.open(site.url + 'building/');
   const r = await p.run(() => {
@@ -141,7 +160,7 @@ const broken = async () => {
 };
 try {
   await Promise.all([...PAGES.flatMap(q => [[q, 360, false], [q, 1200, false], [q, 1200, true]]).map(a => layout(...a)), links(), ...PAGES.map(noScript), home(), broken()]);
-  await Promise.all([sliders(), half(390, true), half(1200, false), rows(390), rows(1200), keys(390), keys(1200), ramp(), plans(0), plans(1), plans(2), map(1200, 900, false), map(390, 800, true), map(360, 640, true)]);
+  await Promise.all([sliders(), half(390, true), half(1200, false), rows(390), rows(1200), keys(390), keys(1200), films(0), films(1), ramp(), plans(0), plans(1), plans(2), map(1200, 900, false), map(390, 800, true), map(360, 640, true)]);
 } catch (e) { bad++; console.log('FAIL', e.message); }
 site.stop(); chrome.stop();
 console.log(bad ? `${bad} problems` : `All ${good} checks passed`);

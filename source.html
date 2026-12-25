@@ -57,11 +57,13 @@ details{margin-top:14px;border-top:2px solid var(--stone3)}summary{font-weight:6
 @media(max-width:640px){.crew>div{grid-template-columns:minmax(0,130px) minmax(0,1fr) 54px}}
 .mark{display:inline-block;font:600 15px/1.2 Figtree,system-ui,sans-serif;padding:4px 10px;border-radius:6px;background:var(--path);color:#fff;margin-top:8px}.mark.no{background:var(--dol);color:light-dark(#fff,#10262e)}.mark.half{background:var(--stone3);color:light-dark(#10262e,#fff)}
 .map{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:26px 40px;align-items:start;margin-top:22px}@media(max-width:860px){.map{grid-template-columns:minmax(0,1fr)}}.map svg{border-radius:6px}.leg b.k{color:var(--ink)}
-.v3{border:0;padding:0;width:min(1240px,100vw);max-width:100vw;height:min(900px,100dvh);max-height:100dvh;background:var(--bg);color:var(--ink);--v-road:light-dark(#fff3cf,#ead9a8);--v-dark:light-dark(#7d5a22,#4d3712);--v-ramp:light-dark(#a0673a,#8a5d36);--v-solid:light-dark(#c07f3c,#a9763b);--v-block:light-dark(#fff6da,#fff0c4);--v-red:light-dark(#c4263a,#ff5a6b);--v-crew:light-dark(#5e2f16,#4a2410);--v-sand:light-dark(#cfc3a4,#5a4c37)}
+.v3{border:0;padding:0;width:min(1240px,100vw);max-width:100vw;height:min(900px,100dvh);max-height:100dvh;background:var(--bg);color:var(--ink);--v-road:light-dark(#ecd9a6,#cdb983);--v-dark:light-dark(#7d5a22,#4d3712);--v-ramp:light-dark(#a0673a,#8a5d36);--v-solid:light-dark(#c07f3c,#a9763b);--v-block:light-dark(#fff6da,#fff0c4);--v-red:light-dark(#c4263a,#ff5a6b);--v-crew:light-dark(#5e2f16,#4a2410);--v-sand:light-dark(#cfc3a4,#5a4c37)}
 .v3[open]{display:flex;flex-direction:column}.v3::backdrop{background:rgb(0 0 0/.6)}.v3 .top,.v3 .bot{padding:12px 16px}.v3 .top{display:flex;gap:12px;align-items:center}.v3 .top label{flex:1;font-weight:600;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.v3 select{font:600 17px/1.2 Figtree,system-ui,sans-serif;min-height:44px;max-width:100%;padding:8px 10px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
 .v3 .view{position:relative;flex:1;min-height:180px}.v3 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}.v3 canvas:active{cursor:grabbing}.v3 .z{position:absolute;right:12px;top:12px;display:grid;gap:8px}.v3 .z button{width:44px;padding:0;font-size:24px}#v3m{position:absolute;inset:auto 16px 16px;margin:0;font-weight:600}
-.v3 .run{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}.v3 input{width:100%;height:44px;margin:0;accent-color:var(--track);cursor:pointer}#v3n{font:800 22px/1.2 Gabarito,system-ui,sans-serif;margin:0}#v3s{margin:2px 0 0;min-height:3.1em}#v3k{display:flex;gap:8px;overflow-x:auto;padding:4px 2px}#v3k button{flex:none;background:var(--soft);color:var(--ink)}#v3k button[aria-current=step]{background:var(--track);color:var(--bg)}.v3 .fine{font-size:14px;margin:8px 0 0;max-width:none}
-@media(max-width:640px){.v3 .fine{line-height:1.35}#v3s{min-height:4.6em;font-size:16px}.v3 .top,.v3 .bot{padding:8px 12px}}
+#v3f{position:absolute;left:12px;top:12px}#v3f[aria-pressed=true]{background:#fff8e6;color:#10262e}#v3w{position:absolute;inset:0;overflow:auto;background:var(--bg);padding:16px max(16px,3vw);z-index:3}.v3 .aslink{all:unset;cursor:pointer;color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600;padding:6px 0}.v3 .aslink:focus-visible{outline:3px solid var(--granite)}
+.scope{margin:22px 0}.scope .lead{margin:0 0 4px}.scopein{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 32px;align-items:start}.scopemap svg{display:block;width:100%;border-radius:8px}.scopein dl{display:block;margin:0}.scopein dl div{margin:0 0 14px;padding:0;border:0}.scopein dt{font:700 17px/1.4 Figtree,system-ui,sans-serif;color:var(--ink)}.scopein dt::before{content:"";display:inline-block;box-sizing:border-box;width:14px;height:14px;margin-right:8px;border:2px solid var(--ink);vertical-align:-1px}.scopein dt.yes::before{background:var(--stone3)}.scopein dt.not::before{border-style:dashed}.scopein dt.no::before{border-color:transparent;background:var(--dol,#7f959c)}.scopein dd{margin:2px 0 0;font:400 17px/1.5 Figtree,system-ui,sans-serif;color:var(--ink)}#scope details,#scope .scopein{max-width:1000px}@media(max-width:760px){.scopein{grid-template-columns:minmax(0,1fr)}}
+.v3 .run{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}.v3 input{width:100%;height:44px;margin:0;accent-color:var(--track);cursor:pointer}#v3n{font:800 22px/1.2 Gabarito,system-ui,sans-serif;margin:0}#v3s{margin:2px 0 0;min-height:3.1em}#v3k{display:flex;gap:8px;padding:4px 0}#v3k button{flex:1 1 0;min-width:0;padding:6px 8px;font-size:14px;background:var(--soft);color:var(--ink)}#v3k button[aria-current=step]{background:var(--track);color:var(--bg)}.v3 .fine{font-size:14px;margin:8px 0 0;max-width:none}
+@media(max-width:640px){#v3k button span{display:none}.v3 .fine{line-height:1.35}#v3s{min-height:4.6em;font-size:16px}.v3 .top,.v3 .bot{padding:8px 12px}}
 .pages{display:flex;background:var(--bg);padding:0 max(5vw,16px)}.pages a{flex:0 1 auto;min-height:52px;display:flex;align-items:center;padding:8px 20px;font:600 18px/1.15 Gabarito,system-ui,sans-serif;text-decoration:none}.pages a:first-child{margin-left:-20px}.pages a:hover{text-decoration:underline}.pages a[aria-current]{background:var(--sky)}
 @media(max-width:640px){.pages{padding:0}.pages a,.pages a:first-child{flex:1;margin:0;justify-content:center;text-align:center;padding:8px 6px;font-size:16px}}
 a.go{display:inline-flex;align-items:center;text-decoration:none}main[hidden]{display:none}.next{background:var(--sky)}.eq{border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}.eq th,.eq td{text-align:right;padding:8px 14px;border-bottom:1px solid var(--stone3)}.eq th:first-child,.eq td:first-child{text-align:left;padding-left:0}.scroll{overflow-x:auto}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;z-index:9;background:var(--bg);padding:12px}@media(max-width:640px){.swipe{overflow-x:auto}.swipe::before,.wide::before{content:"Swipe the drawing sideways to see all of it";display:block;position:sticky;left:0;width:max-content;font-size:14px;padding-bottom:6px}.swipe svg{min-width:600px}}
@@ -277,6 +279,13 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}main[hidden]{di
 <p><b>This can be tested.</b> We wrote a plan for it: about 60 volunteers, one 2-tonne sledge, one slope and one corner. A smaller version needs 1 tonne and about 35 people. It takes one or two days for the corner and three for the working day. What each result would mean is written down beforehand. Nobody has done it yet, and someone used to moving heavy loads must check it first.</p></div></section>
 <section class="band soft" id="compare"><div class="in"><h2>Twelve ways to build it</h2>
 <p>How do you get millions of blocks up a pyramid that gets narrower as you climb? Here are twelve plans. <b>Tap one</b> to see how it works, where it runs into trouble, and to watch it being built in 3D.</p>
+<div class="scope" id="scope"><p class="lead"><b>These years cover Khufu’s pyramid only,</b> with its white skin and its granite.</p>
+<details class="more"><summary>What else was built, and what would it add?</summary><div class="scopein"><div class="scopemap"><svg viewBox="-190 -190 620 400" id="scopesvg" role="img" aria-label="Plan from above, north at the top. Counted: Khufu’s pyramid. Not counted, drawn as outlines: the wall around it, the temple on its east side, the stone road running east, three queens’ pyramids and the boat pits."></svg></div>
+<dl><div><dt class="yes">Counted</dt><dd>Khufu’s pyramid: all its layers, the white skin and the granite for the rooms.</dd></div>
+<div><dt class="not">Not counted, about 2 years more</dt><dd>His three queens’ pyramids and a fourth small one, his temple, stone road, court, wall and boat pits. Together that is 4 to 11% of the pyramid’s stone. The same crews could do it afterwards in about two years. Or roughly 500 to 1,500 extra people could do it at the same time.</dd></div>
+<div><dt class="not">Not worked out</dt><dd>His temple in the valley, the harbour and the workers’ town. Too little of them has been dug up to say how much work they were.</dd></div>
+<div><dt class="no">Not part of this</dt><dd>The pyramids, temples and stone roads of Khafre and Menkaure. They were built later, for other kings. The Sphinx is usually dated to Khafre’s time too.</dd></div></dl></div>
+<p>So it matters, but not hugely: a plan of 25 years becomes one of about 27. Parts of it may have been finished only after Khufu’s death.</p></details></div>
 <div class="heed"><p><b>First: do not trust these years too much.</b> We tested our model on real jobs that people had measured. It got most of the times wrong, and in both directions:</p>
 <ul><li>In India, a crowd pulled a heavy stone on a sledge for 3 km. We predicted about an hour and a half. <b>It took three hours.</b></li><li>In Colorado, volunteers levered a stone up a short, steep ramp. We predicted more than four and a half hours. <b>It took two.</b></li></ul>
 <p>So look at the big differences, not at single years. <a href="#trust">More about how sure we are</a></p></div>
@@ -364,9 +373,9 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}main[hidden]{di
 <p>The text, the drawings and the computer model were made with AI (Claude). Many facts link to a source. Where we guess or calculate ourselves, we try to say so. No Egyptologist or engineer has checked it yet.</p>
 <p>The building times come from our own simplified model. It can show that a plan breaks, or what it would need. It cannot show how the pyramid was built. Last updated: 24 December 2026.</p></div></footer>
 <dialog class="v3" id="v3d" aria-labelledby="v3h"><div class="top"><label for="v3p"><span id="v3h">Building the pyramid</span><select id="v3p"></select></label><button type="button" id="v3x">Close</button></div>
-<div class="view"><canvas id="v3c" tabindex="0" role="application" aria-roledescription="3D view" aria-label="3D view of the pyramid under construction. Drag or use the arrow keys to turn it, plus and minus to zoom."></canvas><div class="z"><button type="button" id="v3i" aria-label="Zoom in">+</button><button type="button" id="v3o" aria-label="Zoom out">−</button></div><p id="v3m" role="status"></p></div>
+<div class="view"><canvas id="v3c" tabindex="0" role="application" aria-roledescription="3D view" aria-label="3D view of the pyramid under construction. Drag or use the arrow keys to turn it, plus and minus to zoom."></canvas><div class="z"><button type="button" id="v3i" aria-label="Zoom in">+</button><button type="button" id="v3o" aria-label="Zoom out">−</button></div><button type="button" id="v3f" aria-pressed="false">Follow a block</button><p id="v3m" role="status"></p><div id="v3w" hidden></div></div>
 <div class="bot"><p id="v3n"></p><p id="v3s"></p><div class="run"><button type="button" id="v3b">Play</button><input type="range" id="v3y" min="0" max="2000" value="0" aria-label="Year of construction"></div><div id="v3k" role="group" aria-label="Stages"></div>
-<p class="fine">Drag to turn. The timing of the layers comes from our model. The ramps are simplified, and crews are drawn larger than life. The white skin was really laid with each layer; here it appears when it is smoothed at the end.</p></div></dialog>
+<p class="fine"><b>Only Khufu’s pyramid is counted.</b> <button type="button" class="aslink" id="v3q" aria-expanded="false" aria-controls="v3w">What about the rest?</button> Drag to turn. The timing of the layers comes from our model. The ramps are simplified, and crews are drawn larger than life. The white skin was really laid with each layer; here it appears when it is smoothed at the end.</p></div></dialog>
 <script>{
 const H=146.6,B=115.2,S=2,X0=-190,W=630,TOP=162,Ht=350;
 const X=x=>((x-X0)*S).toFixed(1),Y=z=>((TOP-z)*S).toFixed(1),hw=z=>B*(1-z/H);
@@ -387,7 +396,7 @@ const F=[
 {k:'outside',n:'Ramp outside',d:'A wide straight ramp does the lowest 43 metres. A narrower ramp then wraps around the outside, and levers finish the tip. A separate, steeper ramp takes the granite straight up.',
  fail:1,y:'30 years',p:'13,500',r:'630,000 m³',v:'Ramp slides, and too slow',q:'By friction alone, a ramp resting on the sloping face slides off. It holds if its stones are locked or mortared firmly into the pyramid, but the plan does not say how. Even then, with the two-level quarry drawn here, it is about three years too slow. With three levels it would just fit, if nothing went wrong. Its levers at the top need scaffolding that the plan does not have. One of its ropes is also slightly thicker than any reported Egyptian find.',
  g:()=>ramp(.2,65,'var(--stone3)')+ramp(.12,43,'var(--ramp)')+pyr()+wrap(.12,43,132,0,8)+L([[X0,65-.2*(-hw(65)-X0)],[-hw(65),65],[-6,65]],'stroke="var(--granite)" stroke-width="4"')+T(-184,72,'Granite ramp')+T(36,122,'Wrapping ramp','textLength=""'.slice(0,0))},
-{k:'inside',n:'Ramp inside',d:'An outside ramp builds the lowest 43 metres. Above that, blocks climb a gently rising tunnel that spirals just behind the faces. A heavy weight sliding down in the Grand Gallery (a counterweight) pulls the granite up. Proposed by Jean-Pierre Houdin.',
+{k:'inside',n:'Ramp inside',d:'An outside ramp builds the lowest 50 metres. Above that, blocks climb a gently rising tunnel that spirals just behind the faces. A heavy weight sliding down in the Grand Gallery (a counterweight) pulls the granite up. Proposed by Jean-Pierre Houdin.',
  fail:1,y:'43 years',p:'15,400',r:'280,000 m³',v:'Too slow',q:'With one tunnel, as drawn, the work takes about 43 years against a limit of 27, even with two shifts a day. As drawn, the tunnel also runs up into a tip narrower than itself; levers there would solve that. It would also need about 80% more fuel than we think a dry Egypt could supply, mostly for cooking over so many years. Scans have not confirmed a spiral tunnel.',
  g:()=>ramp(.085,49.6,'var(--ramp)')+pyr()+wrap(.07,49.6,138,0,5)+gal()+T(38,118,'Spiral tunnel')+T(-184,72,'Lower ramp')+T(50,14,'Grand Gallery')},
 {k:'edge',n:'Ramp in the edge',d:'Builders leave four sloping channels open in the outer layers and haul blocks up them. They fill the channels from the top down at the end. Our version of <a href="https://arxiv.org/abs/2511.06112">an idea by Vicente Luis Rosell Roig</a>. The counterweight for the granite is not his: we borrowed it from Houdin. Rosell Roig moves the granite up step by step on short ramps.',
@@ -601,6 +610,7 @@ sq=(e,n,w,c)=>{const h=w/2,o=[e,n],A=[e-h,n+h],B=[e+h,n+h],C=[e+h,n-h],D=[e-h,n-
 road=(a,c)=>`<polyline points="${pt(a)}" fill="none" stroke="${c}" stroke-width="5"/>`,rc=(e,n,w,h,f,x='')=>poly([[e-w/2,n+h/2],[e+w/2,n+h/2],[e+w/2,n-h/2],[e-w/2,n-h/2]],f,x),
 m=(e,n,q,z=20,a='middle')=>`<text x="${mx(e)}" y="${my(n)}" font-size="${z}" text-anchor="${a}">${q}</text>`,no=(i,e,n)=>`<circle cx="${mx(e)}" cy="${my(n)}" r="14" fill="var(--path)" stroke="var(--stone)" stroke-width="1.5"/><text x="${mx(e)}" y="${my(n)+6}" font-size="17" text-anchor="middle" style="fill:#fff">${i}</text>`,
 tombs=(e0,n0,c,r,dx,dy)=>Array.from({length:c*r},(_,i)=>rc(e0+i%c*dx,n0-(i/c|0)*dy,26,13,'var(--stone3)')).join('');
+{const q=(e,n,w,h,x)=>`<rect x="${e-w/2}" y="${-n-h/2}" width="${w}" height="${h}" ${x}/>`,o='fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="7 5"',t=(x,y,m,a='middle')=>`<text x="${x}" y="${y}" font-size="17" text-anchor="${a}">${m}</text>`;document.getElementById('scopesvg').innerHTML=`<rect x="-190" y="-190" width="620" height="400" fill="light-dark(#f7e9c6,#3a3222)"/>`+q(0,0,230,230,'fill="var(--stone3)" stroke="var(--ink)" stroke-width="3"')+`<path d="M-115-115L115 115M115-115L-115 115" stroke="var(--ink)" stroke-width="1" opacity=".5"/>`+q(0,0,254,254,o)+q(152,0,42,54,o)+`<path d="M173-5L430-68M173 9L430-54" ${o}/>`+[[195,-37],[190,-93],[195,-146]].map(a=>q(a[0],a[1],47,47,o)).join('')+q(-45,-143,46,9,o)+q(45,-143,46,9,o)+t(0,-20,'Khufu’s pyramid')+t(0,4,'counted')+t(182,-36,'Temple','start')+t(330,-74,'Stone road')+t(226,97,'Three queens’ pyramids','start')+t(0,175,'Boat pits')+`<path d="M-160-120v-45m-8 12l8-12 8 12" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`+t(-160,-100,'North')}
 map.innerHTML=`<rect width="800" height="640" fill="light-dark(#f7e9c6,#3a3222)"/><path d="M${mx(545)} 0Q${mx(560)} ${my(-150)} ${mx(470)} ${my(-330)}T${mx(490)} ${my(-640)}Q${mx(560)} ${my(-730)} ${mx(745)} ${my(-760)}L${mx(745)} 640H800V0Z" fill="light-dark(#bfdca6,#2f5a3a)"/>`
 +`<path d="M${mx(768)} 0Q${mx(690)} ${my(-120)} ${mx(610)} ${my(-400)}T${mx(690)} ${my(-640)}L800 ${my(-690)}V0Z" fill="light-dark(#8fd3e3,#1b6078)" opacity=".85"/>`
 +poly([[-20,-390],[215,-390],[215,-620],[165,-620],[150,-470],[40,-470],[25,-620],[-20,-620]],'light-dark(#d5ae78,#8a6432)')
@@ -618,11 +628,11 @@ map.innerHTML=`<rect width="800" height="640" fill="light-dark(#f7e9c6,#3a3222)"
 +`<path d="M34 ${640-28}v8H${34+200*k}v-8" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="34" y="${640-38}" font-size="18">200 metres</text>`;
 }
 //@part building
-{const D={"t":[2.67,4.91,7.0,8.94,10.75,12.44,14.01,15.49,16.97,18.83,20.53,22.11,23.59,24.96,26.27,27.58,28.89,31.18,33.14,34.97,36.67,38.52,40.04,41.52,43.0,44.84,46.56,48.16,49.65,51.03,52.32,53.52,54.65,56.28,57.81,59.23,60.72,62.28,63.73,65.09,66.35,67.52,68.63,69.73,71.08,72.59,74.0,75.31,76.72,78.2,79.59,80.88,82.08,83.42,84.88,86.24,87.5,88.68,89.99,91.42,92.75,93.99,95.14,96.25,97.35,98.45,99.56,100.66,101.76,102.87,103.97,105.24,106.59,107.85,109.15,110.48,111.72,112.88,113.98,115.09,116.19,117.29,118.4,119.5,120.6,121.71,123.05,124.3,125.47,126.71,128.0,129.21,130.34,131.44,132.54,133.65,134.75,135.85,136.96,138.06,139.73,141.59,143.32,144.96,146.59],"all":[1.49,2.67,3.81,4.91,5.97,7.0,7.99,8.94,9.86,10.75,11.61,12.44,13.24,14.01,14.75,15.49,16.23,16.97,17.93,18.83,19.69,20.53,21.33,22.11,22.86,23.59,24.29,24.96,25.61,26.27,26.92,27.58,28.23,28.89,30.15,31.18,32.18,33.14,34.07,34.97,35.83,36.67,37.47,38.52,39.29,40.04,40.78,41.52,42.26,43.0,43.94,44.84,45.72,46.56,47.37,48.16,48.92,49.65,50.35,51.03,51.69,52.32,52.93,53.52,54.09,54.65,55.48,56.28,57.06,57.81,58.53,59.23,59.9,60.72,61.52,62.28,63.02,63.73,64.42,65.09,65.73,66.35,66.94,67.52,68.07,68.63,69.18,69.73,70.28,71.08,71.85,72.59,73.31,74.0,74.67,75.31,75.93,76.72,77.47,78.2,78.91,79.59,80.25,80.88,81.49,82.08,82.65,83.42,84.16,84.88,85.57,86.24,86.88,87.5,88.1,88.68,89.24,89.99,90.72,91.42,92.1,92.75,93.38,93.99,94.58,95.14,95.69,96.25,96.8,97.35,97.9,98.45,99.01,99.56,100.11,100.66,101.21,101.76,102.32,102.87,103.42,103.97,104.52,105.24,105.92,106.59,107.23,107.85,108.44,109.15,109.82,110.48,111.11,111.72,112.31,112.88,113.43,113.98,114.53,115.09,115.64,116.19,116.74,117.29,117.84,118.4,118.95,119.5,120.05,120.6,121.16,121.71,122.39,123.05,123.69,124.3,124.9,125.47,126.02,126.71,127.37,128.0,128.62,129.21,129.78,130.34,130.89,131.44,131.99,132.54,133.1,133.65,134.2,134.75,135.3,135.85,136.41,136.96,137.51,138.06,138.75,139.73,140.67,141.59,142.47,143.32,144.14,144.96,145.77,146.59],"p":{"outside":{"y":29.89,"h":0.41,"e":[0.64,1.17,1.65,2.1,2.51,2.9,3.36,3.89,4.42,5.08,5.67,6.21,6.71,7.17,7.6,8.03,8.45,9.18,9.8,10.36,10.88,11.44,11.9,12.33,12.76,13.5,13.86,14.21,14.54,14.98,15.29,15.59,15.96,16.29,16.59,16.97,17.27,17.67,17.95,18.29,18.54,18.77,19.2,19.41,19.67,19.94,20.19,20.41,20.61,20.81,20.99,21.17,21.34,21.51,21.68,21.84,21.99,22.13,22.28,22.42,22.55,22.68,22.8,22.92,23.03,23.14,23.25,23.35,23.45,23.55,23.98,24.2,24.42,24.62,24.81,24.99,25.16,25.32,25.47,25.61,25.74,25.86,25.98,26.09,26.19,26.28,26.37,26.46,26.53,26.6,26.66,26.72,26.77,26.81,26.85,27.59,27.92,28.2,28.43,28.61,28.75,28.83,28.87,28.89,28.89]},"inside":{"y":43.47,"h":0.55,"e":[0.7,0.84,1.15,1.47,1.75,2.02,2.34,2.72,3.09,3.54,3.96,4.33,4.68,5.0,5.3,5.6,5.9,6.41,6.84,7.24,7.61,8.03,8.38,8.72,9.07,9.49,9.88,10.24,10.59,12.13,13.21,14.26,15.34,16.39,17.4,18.45,19.4,20.41,21.31,22.24,23.07,23.88,24.83,25.59,26.36,27.11,27.83,28.52,29.19,29.85,30.48,31.08,31.66,32.23,32.78,33.31,33.81,34.3,34.77,35.23,35.66,36.07,36.47,36.85,37.21,37.56,37.9,38.22,38.53,38.83,39.12,39.39,39.66,39.9,40.14,40.35,40.56,40.75,40.93,41.1,41.26,41.41,41.55,41.67,41.79,41.91,42.01,42.1,42.19,42.26,42.33,42.39,42.44,42.49,42.53,42.56,42.59,42.61,42.63,42.65,42.67,42.69,42.71,42.71,42.71]},"edge":{"y":24.06,"h":0.32,"e":[0.63,1.14,1.6,2.02,2.4,2.74,3.16,3.65,4.13,4.72,5.24,5.72,6.15,6.54,6.91,7.26,7.61,8.21,8.7,9.14,9.54,9.95,10.29,10.6,10.91,11.28,11.61,11.91,12.18,12.45,12.65,12.85,13.08,13.29,13.52,13.77,13.94,14.21,14.37,14.59,14.73,14.88,15.18,15.32,15.46,15.6,15.73,15.85,15.98,16.11,16.23,16.34,16.44,16.55,16.66,16.76,16.85,16.94,17.03,17.13,17.22,17.3,17.37,17.43,17.5,17.56,17.62,17.68,17.74,17.79,17.84,17.9,17.95,17.99,18.03,18.07,18.1,18.13,18.17,18.2,18.22,18.25,18.28,18.3,18.33,18.37,18.4,18.44,18.48,18.53,18.58,18.65,18.72,18.81,18.96,19.13,19.27,19.39,19.49,19.57,19.63,19.66,19.68,19.69,19.69]},"riders":{"y":19.77,"h":0.46,"e":[0.59,0.71,0.83,0.94,1.09,1.25,1.45,1.68,1.91,2.19,2.45,2.68,2.9,3.1,3.28,3.47,3.65,3.97,4.23,4.48,4.71,4.97,5.19,5.41,5.63,6.57,6.92,7.26,7.59,8.0,8.33,8.66,9.06,9.39,9.72,10.13,10.46,10.86,11.18,11.57,11.88,12.18,12.7,13.0,13.3,13.98,14.06,14.14,14.21,14.28,14.35,14.42,14.48,14.54,14.6,14.66,14.71,14.76,14.81,14.86,14.91,14.96,15.0,15.04,15.08,15.11,15.15,15.18,15.22,15.25,15.28,15.31,15.34,15.36,15.39,15.41,15.43,15.45,15.47,15.49,15.51,15.52,15.54,15.55,15.57,15.59,15.61,15.63,15.65,15.67,15.7,15.73,15.76,15.81,15.86,15.94,16.02,16.1,16.16,16.2,16.24,16.26,16.27,16.28,16.28]},"steep":{"y":20.87,"h":1.22,"e":[1.53,1.8,2.05,2.27,2.48,2.68,2.93,3.22,3.5,3.83,4.12,4.4,4.67,4.91,5.15,5.38,5.6,5.93,6.21,6.47,6.71,6.96,7.18,7.39,7.6,7.83,8.04,8.24,8.43,8.73,8.9,9.06,9.29,9.5,9.69,9.96,10.14,10.42,10.6,10.84,10.99,11.14,11.47,11.6,11.73,11.87,12.01,12.13,12.26,12.39,12.51,12.63,12.74,12.86,12.98,13.09,13.2,13.3,13.41,13.52,13.63,13.73,13.83,13.93,14.03,14.13,14.23,14.33,14.84,15.08,15.3,15.52,15.73,15.92,16.1,16.28,16.44,16.59,16.73,16.86,16.98,17.1,17.2,17.3,17.39,17.48,17.56,17.63,17.7,17.75,17.81,17.88,17.95,18.01,18.06,18.1,18.14,18.17,18.21,18.28,18.76,18.85,18.89,18.9,18.91]},"rubble":{"y":22.07,"h":0.64,"e":[0.79,0.93,1.06,1.18,1.3,1.42,1.56,1.73,1.92,2.19,2.44,2.66,2.86,3.05,3.22,3.39,3.56,3.85,4.08,4.3,4.49,4.69,4.86,5.02,5.17,5.35,5.52,5.68,5.83,6.1,6.23,6.36,6.58,6.75,6.91,7.15,7.31,7.57,7.72,7.95,8.53,8.74,9.16,9.36,9.57,9.77,9.97,10.16,10.34,10.52,10.69,10.85,11.01,11.16,11.31,11.45,11.59,11.72,11.85,11.97,12.09,12.2,12.3,12.4,12.5,12.59,12.68,12.77,12.85,12.93,13.36,13.75,14.11,14.46,14.78,15.09,15.37,15.63,15.88,16.11,16.33,16.53,16.72,16.9,17.06,17.22,17.36,17.49,17.6,17.71,17.8,17.88,17.95,18.01,18.07,18.11,18.15,18.19,18.23,18.32,18.79,18.87,18.91,18.92,18.92]},"leaning":{"y":25.46,"h":0.94,"e":[1.13,1.31,1.48,1.64,1.84,2.12,2.45,2.84,3.23,3.7,4.13,4.52,4.88,5.21,5.52,5.83,6.13,6.66,7.09,7.5,7.86,8.26,8.58,8.89,9.19,9.56,9.9,10.22,10.5,10.86,11.1,11.33,11.64,11.93,12.21,12.57,12.85,13.24,13.52,13.86,14.4,14.59,14.97,15.15,15.33,15.51,15.68,15.85,16.01,16.17,16.33,16.48,16.62,16.77,16.91,17.05,17.61,17.81,18.0,18.2,18.37,18.54,18.7,18.86,19.0,19.14,19.28,19.41,19.53,19.65,19.76,19.87,19.98,20.08,20.18,20.27,20.35,20.42,20.49,20.56,20.62,20.68,20.74,20.79,21.14,21.29,21.42,21.54,21.65,21.75,21.84,21.92,21.98,22.04,22.1,22.14,22.18,22.21,22.26,22.79,22.93,23.01,23.06,23.07,23.07]},"ledge":{"y":27.69,"h":0.53,"e":[0.72,1.15,1.62,2.05,2.45,2.8,3.24,3.75,4.25,4.87,5.42,5.92,6.38,6.8,7.19,7.58,7.96,8.61,9.15,9.64,10.09,10.57,10.95,11.31,11.67,12.11,12.51,12.87,13.2,13.57,13.81,14.04,14.34,14.64,14.92,15.28,15.56,15.93,16.2,16.53,17.17,17.45,17.93,18.19,18.46,18.73,18.98,19.22,19.46,19.7,19.92,20.13,20.33,20.53,20.73,20.92,21.1,21.26,21.43,21.6,21.75,21.9,22.04,22.17,22.3,22.43,22.54,22.66,22.77,22.88,22.98,23.08,23.18,23.27,23.35,23.91,24.1,24.27,24.44,24.59,24.74,24.87,25.0,25.12,25.23,25.33,25.43,25.52,25.6,25.67,25.73,25.79,25.84,25.89,25.93,25.97,26.0,26.02,26.05,26.07,26.09,26.53,26.57,26.58,26.59]},"channel":{"y":34.78,"h":0.99,"e":[1.14,1.28,1.42,1.54,1.85,2.12,2.46,2.85,3.24,3.72,4.15,4.54,4.91,5.24,5.55,5.86,6.17,6.7,7.15,7.55,7.93,8.33,8.65,8.97,9.28,9.66,10.0,10.33,10.62,10.98,11.21,11.42,11.71,11.99,12.25,12.6,12.87,13.23,13.49,13.81,14.8,15.4,16.19,16.76,17.34,17.91,18.46,18.98,19.49,20.0,20.47,20.93,21.36,21.79,22.21,22.61,22.99,23.34,23.7,24.04,24.37,24.68,24.97,25.25,25.52,25.78,26.03,26.26,26.49,26.71,26.92,27.13,27.32,27.51,27.68,27.84,27.99,28.13,28.27,28.39,28.51,28.61,28.72,28.81,28.9,29.17,29.24,29.3,29.35,29.4,29.44,29.48,29.52,29.54,29.57,29.59,29.61,29.64,29.68,29.74,30.23,30.31,30.35,30.37,30.37]},"roads":{"y":32.72,"h":0.26,"e":[0.45,0.67,0.94,1.18,1.4,1.6,1.85,2.14,2.42,2.76,3.07,3.34,3.6,3.83,4.04,4.25,4.45,4.8,5.09,5.34,5.58,5.82,6.02,6.2,6.38,6.6,6.79,6.97,7.12,7.53,7.66,7.78,8.09,8.25,8.39,8.75,8.89,9.24,9.37,9.68,9.8,9.9,10.45,10.55,10.64,10.73,10.81,10.89,10.97,11.05,11.44,11.58,11.71,12.75,13.58,14.35,15.1,15.81,16.5,17.18,17.82,18.43,19.01,19.56,20.09,20.59,21.08,21.55,22.0,22.43,22.85,23.25,23.63,23.99,24.33,24.65,24.95,25.23,25.49,25.73,25.96,26.17,26.37,26.56,26.73,26.89,27.04,27.17,27.29,27.4,27.5,27.59,27.66,27.73,27.79,27.83,27.88,27.91,27.97,28.5,28.64,28.72,28.76,28.78,28.78]},"two":{"y":32.93,"h":1.42,"e":[1.81,2.15,2.46,2.76,3.03,3.29,3.61,4.0,4.38,4.92,5.48,5.99,6.46,6.89,7.29,7.69,8.08,8.75,9.31,9.82,10.28,10.78,11.18,11.56,11.94,12.4,12.82,13.2,13.55,13.91,14.17,14.44,14.76,15.05,15.38,15.69,15.99,16.36,16.61,16.92,17.13,17.35,17.74,17.93,18.13,18.34,18.54,18.72,18.91,19.32,19.54,19.74,19.92,20.12,20.33,20.52,20.7,20.87,21.05,21.24,21.41,21.57,21.72,21.86,22.0,22.13,22.26,22.39,22.52,22.64,22.76,22.89,23.02,23.14,23.26,23.39,23.5,23.61,23.72,23.82,23.93,24.03,24.13,24.23,24.33,24.43,25.35,25.87,26.33,26.96,27.71,28.37,28.96,29.47,29.92,30.31,30.64,30.92,31.15,31.33,31.47,31.55,31.59,31.61,31.61]},"hide":{"y":17.36,"h":0.32,"e":[0.47,0.84,1.18,1.49,1.77,2.02,2.33,2.7,3.05,3.48,3.87,4.22,4.54,4.83,5.1,5.36,5.62,6.06,6.42,6.74,7.04,7.35,7.59,7.82,8.05,8.32,8.57,8.79,8.99,9.2,9.34,9.48,9.67,9.81,9.98,10.16,10.29,10.49,10.61,10.78,10.88,10.98,11.21,11.31,11.42,11.53,11.64,11.73,11.83,11.94,12.03,12.12,12.2,12.29,12.38,12.68,12.78,12.88,12.98,13.07,13.16,13.25,13.33,13.42,13.5,13.58,13.66,13.73,13.81,13.88,13.94,14.01,14.07,14.13,14.19,14.25,14.3,14.35,14.39,14.44,14.48,14.52,14.78,14.85,14.92,14.98,15.04,15.09,15.14,15.18,15.22,15.26,15.29,15.31,15.34,15.36,15.38,16.02,16.09,16.15,16.21,16.25,16.29,16.3,16.31]}}},H=146.6,B=115.2,hw=z=>B*(1-z/H),RP={"steep":{"ramps":[[0,25.8,101.2,0.2275,0.1,"solid"]],"roads":[["channel",101.2,138.1,0,0.155,[[0,6.4],[128,4.2]],"mid"],["track",138.1,146,0,1,1,2.4,1]],"say":[[0,"Everything goes up the steep ramp"],[101.2,"One open road winds on"],[138.1,"Levers lift the last stones"]]},"rubble":{"ramps":[[0,34.1,65.1,0.18,0.75,"ramp"]],"roads":[["channel",65.1,138.1,0,0.145,[[0,12.8],[103.4,4.2]],"mid"],["track",138.1,146,0,1,1,2.4,1],["track",138.1,146,1,1,1,2.4,1],["track",138.1,146,2,1,1,2.4,1],["track",138.1,146,3,1,1,2.4,1]],"say":[[0,"A wide ramp of rubble and clay"],[65.1,"One open road winds on"],[103.4,"The road narrows to one lane"],[138.1,"Levers lift the last stones"]]},"leaning":{"ramps":[[0,39.2,65.1,0.22,0.1,"solid"]],"roads":[["lean",65.1,86.2,0,0.14,18,"mid"],["channel",86.2,137,1,0.12,[[0,6.6],[119.5,4.2]],"mid"],["track",137,146,0,1,1,2.4,1],["track",137,146,1,1,1,2.4,1],["track",137,146,2,1,1,2.4,1],["track",137,146,3,1,1,2.4,1]],"say":[[0,"A straight stone ramp"],[65.1,"A rubble ramp leans on two sides"],[86.2,"One open road winds on"],[137,"Levers lift the last stones"]]},"ledge":{"ramps":[[0,39.2,65.1,0.22,0.1,"solid"]],"roads":[["zig",65.1,109.1,0,0.13,4.4],["zig",65.1,109.1,1,0.13,4.4],["zig",65.1,109.1,2,0.13,4.4],["zig",65.1,109.1,3,0.13,4.4],["ledge",109.1,139.7,0,0.14,4.4],["track",139.7,146,0,1,1,2.4,1],["track",139.7,146,1,1,1,2.4,1],["track",139.7,146,2,1,1,2.4,1],["track",139.7,146,3,1,1,2.4,1]],"say":[[0,"A steep stone ramp"],[65.1,"Narrow ramps zigzag up each side"],[109.1,"One ramp wraps round the top"],[139.7,"Levers lift the last stones"]],"end":"The ramps come down, from the top down."},"hide":{"ramps":[],"roads":[["track",0,84.9,0,3.4,9,2.6],["track",84.9,117.8,0,3.4,7,2.6],["track",117.8,135.3,0,3.4,4,2.6],["track",0,84.9,1,3.4,9,2.6],["track",84.9,117.8,1,3.4,7,2.6],["track",117.8,135.3,1,3.4,4,2.6],["track",0,84.9,2,3.4,9,2.6],["track",84.9,117.8,2,3.4,7,2.6],["track",117.8,135.3,2,3.4,4,2.6],["track",0,84.9,3,3.4,9,2.6],["track",84.9,117.8,3,3.4,7,2.6],["track",117.8,135.3,3,3.4,4,2.6],["track",135.3,146,0,1,1,2.4,1],["track",135.3,146,1,1,1,2.4,1],["track",135.3,146,2,1,1,2.4,1],["track",135.3,146,3,1,1,2.4,1]],"say":[[0,"Cushions lift blocks up all four sides"],[84.9,"Fewer stairs fit as the sides get shorter"],[135.3,"Levers lift the last stones"]],"end":"The cushion stairs are cleared away."},"outside":{"ramps":[[22,41.4,43,0.12,0.1,"solid"],[-36,19,65,0.2,0.1,"solid"]],"roads":[["ledge",43,132.5,0,0.12,[[0,15],[102.9,6]],"mid"],["track",132.5,146,0,1,1,2.4,1],["track",132.5,146,1,1,1,2.4,1],["track",132.5,146,2,1,1,2.4,1],["track",132.5,146,3,1,1,2.4,1]],"say":[[0,"A wide ramp, and a steeper one for granite"],[43,"One ramp wraps round the pyramid"],[132.5,"Levers lift the last stones"]],"main":0,"gone":103.6,"stay":1,"end":"The ramps come down, from the top down."},"inside":{"ramps":[[0,17.5,49.6,0.085,0.1,"solid"]],"roads":[["tunnel",0,138,1,0.07,4.4]],"say":[[0,"An outside ramp for the lower third"],[49.6,"Blocks climb a tunnel behind the faces"]],"gone":50.2,"long":1,"end":"The tunnel, drawn in red, stays hidden inside."},"edge":{"ramps":[],"roads":[["channel",0,138,0,0.12,7.2],["channel",0,138,1,0.12,7.2],["channel",0,138,2,0.12,7.2],["channel",0,138,3,0.12,7.2]],"say":[[0,"Blocks climb four open roads, one from each corner"]],"end":"The open roads are filled, from the top down."},"riders":{"ramps":[[0,34.2,43,0.094,0.1,"solid"]],"roads":[["track",1,71.1,0,5.6,8,3.4],["track",1,71.1,1,5.6,8,3.4],["channel",71.1,138,0,0.105,6.4],["channel",71.1,138,1,0.105,6.4],["channel",71.1,138,2,0.105,6.4],["channel",71.1,138,3,0.105,6.4]],"say":[[0,"An outside ramp for the lower third"],[43,"People ride down, blocks go up"],[71.1,"Four open roads for the top"]],"gone":43.6,"long":1},"channel":{"ramps":[[0,26.6,65.1,0.115,0.1,"solid"]],"roads":[["channel",0,138.1,1,0.115,[[0,8.1],[120.6,5.4],[129.8,4]]],["track",138.1,146,1,1,1,2.4,1],["track",138.1,146,3,1,1,2.4,1]],"say":[[0,"A straight stone ramp"],[65.1,"The ramp goes, one open road takes over"],[138.1,"Levers lift the last stones"]],"gone":65.6,"long":1},"roads":{"ramps":[],"roads":[["channel",0,137,0,0.12,[[0,14],[82.1,4.2]]],["channel",0,78.2,2,0.12,14],["track",137,146,0,1,1,2.4,1],["track",137,146,1,1,1,2.4,1],["track",137,146,2,1,1,2.4,1],["track",137,146,3,1,1,2.4,1]],"say":[[0,"Two wide open roads"],[78.2,"One road is left"],[82.1,"The road narrows to one lane"],[137,"Levers lift the last stones"]],"end":"The open roads are filled, from the top down."},"two":{"ramps":[[-33,17,68.1,0.24,0.1,"solid"],[0,17,121.7,0.285,0.1,"solid"]],"roads":[["track",121.7,146,0,1,1,2.4,1]],"say":[[0,"The first ramp carries the stone"],[68.1,"The second ramp takes over"],[121.7,"Levers lift the last stones"]],"gone":68.6,"stay":1,"end":"The last ramp comes down."}};
+{const D={"t":[2.67,4.91,7.0,8.94,10.75,12.44,14.01,15.49,16.97,18.83,20.53,22.11,23.59,24.96,26.27,27.58,28.89,31.18,33.14,34.97,36.67,38.52,40.04,41.52,43.0,44.84,46.56,48.16,49.65,51.03,52.32,53.52,54.65,56.28,57.81,59.23,60.72,62.28,63.73,65.09,66.35,67.52,68.63,69.73,71.08,72.59,74.0,75.31,76.72,78.2,79.59,80.88,82.08,83.42,84.88,86.24,87.5,88.68,89.99,91.42,92.75,93.99,95.14,96.25,97.35,98.45,99.56,100.66,101.76,102.87,103.97,105.24,106.59,107.85,109.15,110.48,111.72,112.88,113.98,115.09,116.19,117.29,118.4,119.5,120.6,121.71,123.05,124.3,125.47,126.71,128.0,129.21,130.34,131.44,132.54,133.65,134.75,135.85,136.96,138.06,139.73,141.59,143.32,144.96,146.59],"all":[1.49,2.67,3.81,4.91,5.97,7.0,7.99,8.94,9.86,10.75,11.61,12.44,13.24,14.01,14.75,15.49,16.23,16.97,17.93,18.83,19.69,20.53,21.33,22.11,22.86,23.59,24.29,24.96,25.61,26.27,26.92,27.58,28.23,28.89,30.15,31.18,32.18,33.14,34.07,34.97,35.83,36.67,37.47,38.52,39.29,40.04,40.78,41.52,42.26,43.0,43.94,44.84,45.72,46.56,47.37,48.16,48.92,49.65,50.35,51.03,51.69,52.32,52.93,53.52,54.09,54.65,55.48,56.28,57.06,57.81,58.53,59.23,59.9,60.72,61.52,62.28,63.02,63.73,64.42,65.09,65.73,66.35,66.94,67.52,68.07,68.63,69.18,69.73,70.28,71.08,71.85,72.59,73.31,74.0,74.67,75.31,75.93,76.72,77.47,78.2,78.91,79.59,80.25,80.88,81.49,82.08,82.65,83.42,84.16,84.88,85.57,86.24,86.88,87.5,88.1,88.68,89.24,89.99,90.72,91.42,92.1,92.75,93.38,93.99,94.58,95.14,95.69,96.25,96.8,97.35,97.9,98.45,99.01,99.56,100.11,100.66,101.21,101.76,102.32,102.87,103.42,103.97,104.52,105.24,105.92,106.59,107.23,107.85,108.44,109.15,109.82,110.48,111.11,111.72,112.31,112.88,113.43,113.98,114.53,115.09,115.64,116.19,116.74,117.29,117.84,118.4,118.95,119.5,120.05,120.6,121.16,121.71,122.39,123.05,123.69,124.3,124.9,125.47,126.02,126.71,127.37,128.0,128.62,129.21,129.78,130.34,130.89,131.44,131.99,132.54,133.1,133.65,134.2,134.75,135.3,135.85,136.41,136.96,137.51,138.06,138.75,139.73,140.67,141.59,142.47,143.32,144.14,144.96,145.77,146.59],"p":{"outside":{"y":29.89,"h":0.41,"e":[0.64,1.17,1.65,2.1,2.51,2.9,3.36,3.89,4.42,5.08,5.67,6.21,6.71,7.17,7.6,8.03,8.45,9.18,9.8,10.36,10.88,11.44,11.9,12.33,12.76,13.5,13.86,14.21,14.54,14.98,15.29,15.59,15.96,16.29,16.59,16.97,17.27,17.67,17.95,18.29,18.54,18.77,19.2,19.41,19.67,19.94,20.19,20.41,20.61,20.81,20.99,21.17,21.34,21.51,21.68,21.84,21.99,22.13,22.28,22.42,22.55,22.68,22.8,22.92,23.03,23.14,23.25,23.35,23.45,23.55,23.98,24.2,24.42,24.62,24.81,24.99,25.16,25.32,25.47,25.61,25.74,25.86,25.98,26.09,26.19,26.28,26.37,26.46,26.53,26.6,26.66,26.72,26.77,26.81,26.85,27.59,27.92,28.2,28.43,28.61,28.75,28.83,28.87,28.89,28.89]},"inside":{"y":43.47,"h":0.55,"e":[0.7,0.84,1.15,1.47,1.75,2.02,2.34,2.72,3.09,3.54,3.96,4.33,4.68,5.0,5.3,5.6,5.9,6.41,6.84,7.24,7.61,8.03,8.38,8.72,9.07,9.49,9.88,10.24,10.59,12.13,13.21,14.26,15.34,16.39,17.4,18.45,19.4,20.41,21.31,22.24,23.07,23.88,24.83,25.59,26.36,27.11,27.83,28.52,29.19,29.85,30.48,31.08,31.66,32.23,32.78,33.31,33.81,34.3,34.77,35.23,35.66,36.07,36.47,36.85,37.21,37.56,37.9,38.22,38.53,38.83,39.12,39.39,39.66,39.9,40.14,40.35,40.56,40.75,40.93,41.1,41.26,41.41,41.55,41.67,41.79,41.91,42.01,42.1,42.19,42.26,42.33,42.39,42.44,42.49,42.53,42.56,42.59,42.61,42.63,42.65,42.67,42.69,42.71,42.71,42.71]},"edge":{"y":24.06,"h":0.32,"e":[0.63,1.14,1.6,2.02,2.4,2.74,3.16,3.65,4.13,4.72,5.24,5.72,6.15,6.54,6.91,7.26,7.61,8.21,8.7,9.14,9.54,9.95,10.29,10.6,10.91,11.28,11.61,11.91,12.18,12.45,12.65,12.85,13.08,13.29,13.52,13.77,13.94,14.21,14.37,14.59,14.73,14.88,15.18,15.32,15.46,15.6,15.73,15.85,15.98,16.11,16.23,16.34,16.44,16.55,16.66,16.76,16.85,16.94,17.03,17.13,17.22,17.3,17.37,17.43,17.5,17.56,17.62,17.68,17.74,17.79,17.84,17.9,17.95,17.99,18.03,18.07,18.1,18.13,18.17,18.2,18.22,18.25,18.28,18.3,18.33,18.37,18.4,18.44,18.48,18.53,18.58,18.65,18.72,18.81,18.96,19.13,19.27,19.39,19.49,19.57,19.63,19.66,19.68,19.69,19.69]},"riders":{"y":19.77,"h":0.46,"e":[0.59,0.71,0.83,0.94,1.09,1.25,1.45,1.68,1.91,2.19,2.45,2.68,2.9,3.1,3.28,3.47,3.65,3.97,4.23,4.48,4.71,4.97,5.19,5.41,5.63,6.57,6.92,7.26,7.59,8.0,8.33,8.66,9.06,9.39,9.72,10.13,10.46,10.86,11.18,11.57,11.88,12.18,12.7,13.0,13.3,13.98,14.06,14.14,14.21,14.28,14.35,14.42,14.48,14.54,14.6,14.66,14.71,14.76,14.81,14.86,14.91,14.96,15.0,15.04,15.08,15.11,15.15,15.18,15.22,15.25,15.28,15.31,15.34,15.36,15.39,15.41,15.43,15.45,15.47,15.49,15.51,15.52,15.54,15.55,15.57,15.59,15.61,15.63,15.65,15.67,15.7,15.73,15.76,15.81,15.86,15.94,16.02,16.1,16.16,16.2,16.24,16.26,16.27,16.28,16.28]},"steep":{"y":20.87,"h":1.22,"e":[1.53,1.8,2.05,2.27,2.48,2.68,2.93,3.22,3.5,3.83,4.12,4.4,4.67,4.91,5.15,5.38,5.6,5.93,6.21,6.47,6.71,6.96,7.18,7.39,7.6,7.83,8.04,8.24,8.43,8.73,8.9,9.06,9.29,9.5,9.69,9.96,10.14,10.42,10.6,10.84,10.99,11.14,11.47,11.6,11.73,11.87,12.01,12.13,12.26,12.39,12.51,12.63,12.74,12.86,12.98,13.09,13.2,13.3,13.41,13.52,13.63,13.73,13.83,13.93,14.03,14.13,14.23,14.33,14.84,15.08,15.3,15.52,15.73,15.92,16.1,16.28,16.44,16.59,16.73,16.86,16.98,17.1,17.2,17.3,17.39,17.48,17.56,17.63,17.7,17.75,17.81,17.88,17.95,18.01,18.06,18.1,18.14,18.17,18.21,18.28,18.76,18.85,18.89,18.9,18.91]},"rubble":{"y":22.07,"h":0.64,"e":[0.79,0.93,1.06,1.18,1.3,1.42,1.56,1.73,1.92,2.19,2.44,2.66,2.86,3.05,3.22,3.39,3.56,3.85,4.08,4.3,4.49,4.69,4.86,5.02,5.17,5.35,5.52,5.68,5.83,6.1,6.23,6.36,6.58,6.75,6.91,7.15,7.31,7.57,7.72,7.95,8.53,8.74,9.16,9.36,9.57,9.77,9.97,10.16,10.34,10.52,10.69,10.85,11.01,11.16,11.31,11.45,11.59,11.72,11.85,11.97,12.09,12.2,12.3,12.4,12.5,12.59,12.68,12.77,12.85,12.93,13.36,13.75,14.11,14.46,14.78,15.09,15.37,15.63,15.88,16.11,16.33,16.53,16.72,16.9,17.06,17.22,17.36,17.49,17.6,17.71,17.8,17.88,17.95,18.01,18.07,18.11,18.15,18.19,18.23,18.32,18.79,18.87,18.91,18.92,18.92]},"leaning":{"y":25.46,"h":0.94,"e":[1.13,1.31,1.48,1.64,1.84,2.12,2.45,2.84,3.23,3.7,4.13,4.52,4.88,5.21,5.52,5.83,6.13,6.66,7.09,7.5,7.86,8.26,8.58,8.89,9.19,9.56,9.9,10.22,10.5,10.86,11.1,11.33,11.64,11.93,12.21,12.57,12.85,13.24,13.52,13.86,14.4,14.59,14.97,15.15,15.33,15.51,15.68,15.85,16.01,16.17,16.33,16.48,16.62,16.77,16.91,17.05,17.61,17.81,18.0,18.2,18.37,18.54,18.7,18.86,19.0,19.14,19.28,19.41,19.53,19.65,19.76,19.87,19.98,20.08,20.18,20.27,20.35,20.42,20.49,20.56,20.62,20.68,20.74,20.79,21.14,21.29,21.42,21.54,21.65,21.75,21.84,21.92,21.98,22.04,22.1,22.14,22.18,22.21,22.26,22.79,22.93,23.01,23.06,23.07,23.07]},"ledge":{"y":27.69,"h":0.53,"e":[0.72,1.15,1.62,2.05,2.45,2.8,3.24,3.75,4.25,4.87,5.42,5.92,6.38,6.8,7.19,7.58,7.96,8.61,9.15,9.64,10.09,10.57,10.95,11.31,11.67,12.11,12.51,12.87,13.2,13.57,13.81,14.04,14.34,14.64,14.92,15.28,15.56,15.93,16.2,16.53,17.17,17.45,17.93,18.19,18.46,18.73,18.98,19.22,19.46,19.7,19.92,20.13,20.33,20.53,20.73,20.92,21.1,21.26,21.43,21.6,21.75,21.9,22.04,22.17,22.3,22.43,22.54,22.66,22.77,22.88,22.98,23.08,23.18,23.27,23.35,23.91,24.1,24.27,24.44,24.59,24.74,24.87,25.0,25.12,25.23,25.33,25.43,25.52,25.6,25.67,25.73,25.79,25.84,25.89,25.93,25.97,26.0,26.02,26.05,26.07,26.09,26.53,26.57,26.58,26.59]},"channel":{"y":34.78,"h":0.99,"e":[1.14,1.28,1.42,1.54,1.85,2.12,2.46,2.85,3.24,3.72,4.15,4.54,4.91,5.24,5.55,5.86,6.17,6.7,7.15,7.55,7.93,8.33,8.65,8.97,9.28,9.66,10.0,10.33,10.62,10.98,11.21,11.42,11.71,11.99,12.25,12.6,12.87,13.23,13.49,13.81,14.8,15.4,16.19,16.76,17.34,17.91,18.46,18.98,19.49,20.0,20.47,20.93,21.36,21.79,22.21,22.61,22.99,23.34,23.7,24.04,24.37,24.68,24.97,25.25,25.52,25.78,26.03,26.26,26.49,26.71,26.92,27.13,27.32,27.51,27.68,27.84,27.99,28.13,28.27,28.39,28.51,28.61,28.72,28.81,28.9,29.17,29.24,29.3,29.35,29.4,29.44,29.48,29.52,29.54,29.57,29.59,29.61,29.64,29.68,29.74,30.23,30.31,30.35,30.37,30.37]},"roads":{"y":32.72,"h":0.26,"e":[0.45,0.67,0.94,1.18,1.4,1.6,1.85,2.14,2.42,2.76,3.07,3.34,3.6,3.83,4.04,4.25,4.45,4.8,5.09,5.34,5.58,5.82,6.02,6.2,6.38,6.6,6.79,6.97,7.12,7.53,7.66,7.78,8.09,8.25,8.39,8.75,8.89,9.24,9.37,9.68,9.8,9.9,10.45,10.55,10.64,10.73,10.81,10.89,10.97,11.05,11.44,11.58,11.71,12.75,13.58,14.35,15.1,15.81,16.5,17.18,17.82,18.43,19.01,19.56,20.09,20.59,21.08,21.55,22.0,22.43,22.85,23.25,23.63,23.99,24.33,24.65,24.95,25.23,25.49,25.73,25.96,26.17,26.37,26.56,26.73,26.89,27.04,27.17,27.29,27.4,27.5,27.59,27.66,27.73,27.79,27.83,27.88,27.91,27.97,28.5,28.64,28.72,28.76,28.78,28.78]},"two":{"y":32.93,"h":1.42,"e":[1.81,2.15,2.46,2.76,3.03,3.29,3.61,4.0,4.38,4.92,5.48,5.99,6.46,6.89,7.29,7.69,8.08,8.75,9.31,9.82,10.28,10.78,11.18,11.56,11.94,12.4,12.82,13.2,13.55,13.91,14.17,14.44,14.76,15.05,15.38,15.69,15.99,16.36,16.61,16.92,17.13,17.35,17.74,17.93,18.13,18.34,18.54,18.72,18.91,19.32,19.54,19.74,19.92,20.12,20.33,20.52,20.7,20.87,21.05,21.24,21.41,21.57,21.72,21.86,22.0,22.13,22.26,22.39,22.52,22.64,22.76,22.89,23.02,23.14,23.26,23.39,23.5,23.61,23.72,23.82,23.93,24.03,24.13,24.23,24.33,24.43,25.35,25.87,26.33,26.96,27.71,28.37,28.96,29.47,29.92,30.31,30.64,30.92,31.15,31.33,31.47,31.55,31.59,31.61,31.61]},"hide":{"y":17.36,"h":0.32,"e":[0.47,0.84,1.18,1.49,1.77,2.02,2.33,2.7,3.05,3.48,3.87,4.22,4.54,4.83,5.1,5.36,5.62,6.06,6.42,6.74,7.04,7.35,7.59,7.82,8.05,8.32,8.57,8.79,8.99,9.2,9.34,9.48,9.67,9.81,9.98,10.16,10.29,10.49,10.61,10.78,10.88,10.98,11.21,11.31,11.42,11.53,11.64,11.73,11.83,11.94,12.03,12.12,12.2,12.29,12.38,12.68,12.78,12.88,12.98,13.07,13.16,13.25,13.33,13.42,13.5,13.58,13.66,13.73,13.81,13.88,13.94,14.01,14.07,14.13,14.19,14.25,14.3,14.35,14.39,14.44,14.48,14.52,14.78,14.85,14.92,14.98,15.04,15.09,15.14,15.18,15.22,15.26,15.29,15.31,15.34,15.36,15.38,16.02,16.09,16.15,16.21,16.25,16.29,16.3,16.31]}}},H=146.6,B=115.2,hw=z=>B*(1-z/H),RP={"steep":{"ramps":[[0,25.8,101.2,0.2275,0.1,"solid"]],"roads":[["channel",101.2,138.1,0,0.155,[[0,6.4],[128,4.2]],"mid"],["track",138.1,146,0,1,1,2.4,1]],"say":[[0,"Everything goes up the steep ramp"],[101.2,"One open road winds on"],[138.1,"Levers lift the last stones"]]},"rubble":{"ramps":[[0,34.1,65.1,0.18,0.75,"ramp"]],"roads":[["channel",65.1,138.1,0,0.145,[[0,12.8],[103.4,4.2]],"mid"],["track",138.1,146,0,1,1,2.4,1],["track",138.1,146,1,1,1,2.4,1],["track",138.1,146,2,1,1,2.4,1],["track",138.1,146,3,1,1,2.4,1]],"say":[[0,"A wide ramp of rubble and clay"],[65.1,"One open road winds on"],[103.4,"The road narrows to one lane"],[138.1,"Levers lift the last stones"]]},"leaning":{"ramps":[[0,39.2,65.1,0.22,0.1,"solid"]],"roads":[["lean",65.1,86.2,0,0.14,18,"mid"],["channel",86.2,137,1,0.12,[[0,6.6],[119.5,4.2]],"mid"],["track",137,146,0,1,1,2.4,1],["track",137,146,1,1,1,2.4,1],["track",137,146,2,1,1,2.4,1],["track",137,146,3,1,1,2.4,1]],"say":[[0,"A straight stone ramp"],[65.1,"A rubble ramp leans on two sides"],[86.2,"One open road winds on"],[137,"Levers lift the last stones"]]},"ledge":{"ramps":[[0,39.2,65.1,0.22,0.1,"solid"]],"roads":[["zig",65.1,109.1,0,0.13,4.4],["zig",65.1,109.1,1,0.13,4.4],["zig",65.1,109.1,2,0.13,4.4],["zig",65.1,109.1,3,0.13,4.4],["ledge",109.1,139.7,0,0.14,4.4],["track",139.7,146,0,1,1,2.4,1],["track",139.7,146,1,1,1,2.4,1],["track",139.7,146,2,1,1,2.4,1],["track",139.7,146,3,1,1,2.4,1]],"say":[[0,"A steep stone ramp"],[65.1,"Narrow ramps zigzag up each side"],[109.1,"One ramp wraps round the top"],[139.7,"Levers lift the last stones"]],"end":"The ramps come down, from the top down."},"hide":{"ramps":[],"roads":[["track",0,84.9,0,3.4,9,2.6],["track",84.9,117.8,0,3.4,7,2.6],["track",117.8,135.3,0,3.4,4,2.6],["track",0,84.9,1,3.4,9,2.6],["track",84.9,117.8,1,3.4,7,2.6],["track",117.8,135.3,1,3.4,4,2.6],["track",0,84.9,2,3.4,9,2.6],["track",84.9,117.8,2,3.4,7,2.6],["track",117.8,135.3,2,3.4,4,2.6],["track",0,84.9,3,3.4,9,2.6],["track",84.9,117.8,3,3.4,7,2.6],["track",117.8,135.3,3,3.4,4,2.6],["track",135.3,146,0,1,1,2.4,1],["track",135.3,146,1,1,1,2.4,1],["track",135.3,146,2,1,1,2.4,1],["track",135.3,146,3,1,1,2.4,1]],"say":[[0,"Cushions lift blocks up all four sides"],[84.9,"Fewer stairs fit as the sides get shorter"],[135.3,"Levers lift the last stones"]],"end":"The cushion stairs are cleared away."},"outside":{"ramps":[[22,41.4,43,0.12,0.1,"solid"],[-36,19,65,0.2,0.1,"solid"]],"roads":[["ledge",43,132.5,0,0.12,[[0,15],[102.9,6]],"mid"],["track",132.5,146,0,1,1,2.4,1],["track",132.5,146,1,1,1,2.4,1],["track",132.5,146,2,1,1,2.4,1],["track",132.5,146,3,1,1,2.4,1]],"say":[[0,"A wide ramp, and a steeper one for granite"],[43,"One ramp wraps round the pyramid"],[132.5,"Levers lift the last stones"]],"main":0,"end":"The ramps come down, from the top down."},"inside":{"ramps":[[0,17.5,49.6,0.085,0.1,"solid"]],"roads":[["tunnel",0,138,1,0.07,4.4]],"say":[[0,"An outside ramp for the lowest 50 metres"],[49.6,"Blocks climb a tunnel behind the faces"]],"gone":50.2,"long":1,"end":"The tunnel, drawn in red, stays hidden inside."},"edge":{"ramps":[],"roads":[["channel",0,138,0,0.12,7.2],["channel",0,138,1,0.12,7.2],["channel",0,138,2,0.12,7.2],["channel",0,138,3,0.12,7.2]],"say":[[0,"Blocks climb four open roads, one from each corner"]],"end":"The open roads are filled, from the top down."},"riders":{"ramps":[[0,34.2,43,0.094,0.1,"solid"]],"roads":[["track",1,71.1,0,5.6,8,3.4],["track",1,71.1,1,5.6,8,3.4],["channel",71.1,138,0,0.105,6.4],["channel",71.1,138,1,0.105,6.4],["channel",71.1,138,2,0.105,6.4],["channel",71.1,138,3,0.105,6.4]],"say":[[0,"An outside ramp for the lowest 43 metres"],[43,"People ride down, blocks go up"],[71.1,"Four open roads for the top"]],"gone":43.6,"long":1},"channel":{"ramps":[[0,26.6,65.1,0.115,0.1,"solid"]],"roads":[["channel",0,138.1,1,0.115,[[0,8.1],[120.6,5.4],[129.8,4]]],["track",138.1,146,1,1,1,2.4,1],["track",138.1,146,3,1,1,2.4,1]],"say":[[0,"A straight stone ramp"],[65.1,"The ramp goes, one open road takes over"],[138.1,"Levers lift the last stones"]],"gone":65.6,"long":1},"roads":{"ramps":[],"roads":[["channel",0,137,0,0.12,[[0,14],[82.1,4.2]]],["channel",0,78.2,2,0.12,14],["track",137,146,0,1,1,2.4,1],["track",137,146,1,1,1,2.4,1],["track",137,146,2,1,1,2.4,1],["track",137,146,3,1,1,2.4,1]],"say":[[0,"Two wide open roads"],[78.2,"One road is left"],[82.1,"The road narrows to one lane"],[137,"Levers lift the last stones"]],"end":"The open roads are filled, from the top down."},"two":{"ramps":[[-33,17,68.1,0.24,0.1,"solid"],[0,17,121.7,0.285,0.1,"solid"]],"roads":[["track",121.7,146,0,1,1,2.4,1]],"say":[[0,"The first ramp carries the stone"],[68.1,"The second ramp takes over"],[121.7,"Levers lift the last stones"]],"gone":68.6,"stay":1,"end":"The last ramp comes down."}};
 const el=q=>document.getElementById(q),dlg=el('v3d'),cv=el('v3c'),pick=el('v3p'),yr=el('v3y'),say=el('v3s'),now=el('v3n'),play=el('v3b'),steps=el('v3k'),msg=el('v3m');
 const names={};for(const f of [...F,...NE,...FA])names[f.k]=f.n;
 pick.innerHTML=['steep','rubble','leaning','ledge','hide','outside','inside','edge','riders','channel','roads','two'].map(k=>`<option value="${k}">${names[k]}</option>`).join('');
-const T=[0,...D.t];let R=null,key='steep',t=0,run=false,last=0,loading=null,yaw=-.62,pit=.36,zoom=1,spin=0;
+const T=[0,...D.t];let R=null,key='steep',t=0,run=false,last=0,loading=null,yaw=-.66,pit=.29,zoom=1,spin=0;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const load=()=>loading||(loading=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.integrity='sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==';s.crossOrigin='anonymous';s.onload=ok;s.onerror=()=>{loading=null;no()};document.head.append(s)}));
 const css=v=>{const p=document.createElement('i');p.style.color=`var(--${v})`;dlg.append(p);const c=getComputedStyle(p).color;p.remove();return new THREE.Color(c)};
@@ -632,36 +642,481 @@ const timeAt=z=>{const p=D.p[key],e=[p.h,...p.e];for(let i=1;i<T.length;i++)if(z
 const FACE=[[0,-1,1,0],[1,0,0,1],[0,1,-1,0],[-1,0,0,-1]],SIDE={s:0,e:1,n:2,w:3};
 const at=(f,u,d,h)=>{const q=FACE[f%4];return new THREE.Vector3(q[0]*d+q[2]*u,h,-(q[1]*d+q[3]*u))};
 // a road round the pyramid: profile(h) gives [distance out, height] pairs; corners are mitred
-const windy=(z0,z1,f,u,g,prof)=>{const S=[],Z=[];let z=z0;const put=(m)=>{S.push(prof(z).map(q=>at(f,m?m*q[0]:u,q[0],q[1])));Z.push(z)};put(u<=-hw(z0)?-1:0);
- for(let i=0;i<4000&&z<z1;i++){const a=hw(z),st=Math.min(4,a/6+.4);if(u+st>=a){u=a;put(1);f++;u=-hw(z)}else{u+=st;z=Math.min(z1,z+g*st);put(0)}if(a<1.5)break}return{S,Z}};
-const zig=(z0,z1,f,g,prof)=>{const S=[],Z=[];let z=z0,s=1,u=-hw(z0)*.88;while(z<z1){const a=hw(z)*.88;S.push(prof(z).map(q=>at(f,u,q[0],q[1])));Z.push(z);u+=s*3;z+=g*3;if(s*u>a)s=-s}return{S,Z}};
+const windy=(z0,z1,f,u,g,prof,cuts,widths)=>{
+ const S=[],Z=[];let z=z0;
+ // Spread the mitre over the approach, so even the inner edge runs forward.
+ const put=()=>{const a=hw(z);S.push(prof(z).map(([d,y])=>at(f,u+(d-a)*u/a,d,y)));Z.push(z)};
+ put();
+ while(z<z1&&hw(z)>1.5){
+  if(cuts)cuts.push({f:f%4,z,u,g,end:Math.min(z1,z+g*(hw(z)-u)/(1+g*B/H))});
+  const run=(hw(z)-u)/(1+g*B/H),n=Math.ceil(run/3);
+  for(let i=0;i<n&&z<z1;i++){
+   const step=Math.min(run/n,(z1-z)/g),end=Math.min(z1,z+step*g);
+   if(Array.isArray(widths))for(const [h] of widths){
+    if(h>z&&h<=end){
+     const dt=h-z;u+=dt/g;z=h;
+     // Keep the change of section at the simulated height.
+     if(dt>.001){u-=.001/g;z-=.001;put();u+=.001/g;z=h}
+     put()
+    }
+   }
+   if(end>z){u+=(end-z)/g;z=end;put()}
+  }
+  f++;u=-hw(z)
+ }
+ return{S,Z}
+};
+const zig=(z0,z1,f,g,prof)=>{
+ const S=[],Z=[];let z=z0,s=1,u=f?-hw(z)*.88:0;
+ while(z<z1){
+  const run=Math.min((hw(z)*.88-s*u)/(1+.88*g*B/H),(z1-z)/g);
+  S.push(prof(z).map(([d,y])=>at(f,u,d,y)));Z.push(z);
+  u+=s*run;z=Math.min(z1,z+run*g);s=-s;
+  if(z1-z<1e-7)break
+ }
+ S.push(prof(z1).map(([d,y])=>at(f,u,d,y)));Z.push(z1);
+ return{S,Z}
+};
 const track=(z0,z1,f,u,w)=>Array.from({length:25},(_,i)=>[z0+(z1-z0)*i/24,u]).map(q=>[-1,1].map(s=>{const m=Math.min(1,(hw(q[0])+.6)/(Math.abs(u)+w/2));return at(f,(q[1]+s*w/2)*m,hw(q[0])+1.4,q[0])}));
-const strip=(S,j)=>{const v=[];for(let i=1;i<S.length;i++){const a=S[i-1][j],b=S[i-1][j+1],c=S[i][j],d=S[i][j+1];for(const p of [a,b,c,b,d,c])v.push(p.x,p.y,p.z)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.computeVertexNormals();return g};
+const strip=(S,indices,landings=[])=>{
+ const v=[];
+ for(const j of [].concat(indices))for(const rows of [S,...landings])for(let i=1;i<rows.length;i++){const a=rows[i-1][j],b=rows[i-1][j+1],c=rows[i][j],d=rows[i][j+1];for(const p of [a,b,c,b,d,c])v.push(p.x,p.y,p.z)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.computeVertexNormals();return g};
 const wedge=(x,W,bat)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(45),3));return{g,set(z,gr){const n=-1,i=hw(z),F=i+z/gr,w=W/2,b=w+z*bat,V=(X,d,h)=>[x+X,h,d],TL=V(-w,i,z),TR=V(w,i,z),FL=V(-w,F,.3),FR=V(w,F,.3),GL=V(-b,i,0),GR=V(b,i,0);g.attributes.position.array.set([...TL,...FL,...TR,...TR,...FL,...FR,...TL,...GL,...FL,...TR,...FR,...GR,...TL,...TR,...GR]);g.attributes.position.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere()}}};
+// Joints between the blocks, drawn by the material: they fade out where they would be thinner than a pixel.
+const joints=m=>{m.onBeforeCompile=q=>{q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vJ;varying vec3 vN;varying float vC;').replace('#include <begin_vertex>','#include <begin_vertex>\nvC=float(gl_InstanceID);vJ=(instanceMatrix*vec4(position,1.)).xyz;vN=normal;');
+ q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vJ;varying vec3 vN;varying float vC;\nfloat jl(float x,float w){float d=abs(fract(x/w)-.5)*w,p=fwidth(x);return (1.-smoothstep(.06,.06+p,.5*w-d))*clamp(1.2-p*1.6,0.,1.);}')
+ .replace('#include <color_fragment>','#include <color_fragment>\n{float j;if(abs(vN.y)>.5)j=max(jl(vJ.x+3.*floor(vJ.z/2.6)*.37,3.),jl(vJ.z,2.6));else{float u=abs(vN.x)>.5?vJ.z:vJ.x,r=floor(vC+.5);j=jl(u+fract(sin(r*12.9)*437.5)*9.,2.6);}diffuseColor.rgb*=1.-.3*j;}')};return m};
+// The mitres use u / hw(y) as their angular coordinate. Solve for the
+// floor height on that ray and cut the same notch in the depth pass.
+const cutCourses=(o,box)=>{
+ const num=x=>x.toFixed(7);
+ const faces=['vCut.x','-vCut.z','-vCut.x','vCut.z'];
+ const code=faces.map((along,f)=>{
+  const spans=o.cuts.filter(a=>a.f===f);
+  if(!spans.length)return '';
+  return `if(${faces[(f+3)%4]}==radius){
+   float u=${along}/radius;
+   ${spans.map(a=>{
+    const width=Array.isArray(a.w)?a.w.reduce((s,[z,w])=>`(y>=${num(z)}?${num(w)}:${s})`,num(a.w[0][1])):num(a.w);
+    return `if(vCut.y>=${num(a.z-.08)} && vCut.y<=${num(a.end+22)}){
+     float y=(${num(a.z-a.g*a.u)}+u*${num(a.g*B)})/(1.0+u*${num(a.g*B/H)});
+     if(y>=${num(a.z-.001)} && y<=${num(a.end+.001)} && vCut.y>y-.08 &&
+      radius>max(.45,${num(B+.55)}-y*${num(B/H)}-${width})-.06)discard;
+    }`
+   }).join('\n')}
+  }`
+ }).join('\n');
+ const depth=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});
+ box.customDepthMaterial=depth;
+ box.material.addEventListener('dispose',()=>depth.dispose());
+ for(const m of [depth,box.material]){
+  m.customProgramCacheKey=()=>code;
+  const before=m.onBeforeCompile;m.onBeforeCompile=shader=>{before.call(m,shader);
+   const decl='varying vec3 vCut;\n';
+   shader.vertexShader=decl+shader.vertexShader.replace('#include <project_vertex>',
+    'vCut=(instanceMatrix*vec4(transformed,1.0)).xyz;\n#include <project_vertex>');
+   shader.fragmentShader=decl+shader.fragmentShader.replace('#include <clipping_planes_fragment>',
+    `#include <clipping_planes_fragment>
+     float radius=max(abs(vCut.x),abs(vCut.z));
+     if(radius>.3){${code}}`)
+  }
+ }
+};
 const make=()=>{const c=R.c,G=new THREE.Group(),p=D.p[key],down=new THREE.Plane(new THREE.Vector3(0,-1,0),0),mat=(col,o={})=>new THREE.MeshLambertMaterial({color:c[col],side:THREE.DoubleSide,clipShadows:!!o.clippingPlanes,...o}),add=(g,m)=>{const q=new THREE.Mesh(g,m);q.castShadow=q.receiveShadow=true;G.add(q);return q};
  const floor=mat('road',{clippingPlanes:[down]}),back=mat('dark',{clippingPlanes:[down]}),ledge=mat('ramp',{clippingPlanes:[down]}),wood=mat('wood',{clippingPlanes:[down]});
- const o={G,down,hid:down.clone(),ramps:[],ways:[],grow:[],levers:[]};
- const gone=RP[key].gone;
- for(const q of RP[key].ramps){const [x,W,to,gr,bat,col]=q,w=wedge(x,W,bat);add(w.g,mat(col));const m=G.children[G.children.length-1];o.ramps.push({x,W,to,gr,w,m})}
- for(const q of RP[key].roads){const [kind,z0,z1,f,g,w]=q,u0=q[6]==='mid'?0:-hw(z0),ws=z=>Array.isArray(w)?w.reduce((a,x)=>z>=x[0]?x[1]:a,w[0][1]):w;
-  if(kind==='channel'||kind==='tunnel'){const t=kind==='tunnel';if(t){const r=windy(z0,z1,f,-hw(z0),g,z=>[[Math.max(hw(z)-6,.5),z],[Math.max(hw(z)-6,.5),z+5]]);const m=add(strip(r.S,0),new THREE.MeshBasicMaterial({color:c.gran,side:THREE.DoubleSide,transparent:true,opacity:.62,depthTest:false,clippingPlanes:[o.hid]}));m.castShadow=false;m.renderOrder=5;continue}
-   const r=windy(z0,z1,f,u0,g,z=>[0,.34,1].map(k=>{const y=Math.min(z+k*1.273*ws(z),H);return[hw(y)+1.7,y]}));for(const [j,m] of [[0,floor],[1,back]]){const q=add(strip(r.S,j),m);q.castShadow=q.receiveShadow=false}o.ways.push({z0,pts:r.S.map(s=>{const v=s[0].clone(),e=Math.hypot(v.x,v.z);return v.multiplyScalar((e-1.6)/e).setY(s[0].y+1.6)})})}
-  if(kind==='ledge'||kind==='zig'){const pr=z=>{const W=ws(z);return[[hw(z)-1,z],[hw(z)+W,z],[hw(z)+W,Math.max(0,z-1.273*W)]]},r=kind==='zig'?zig(z0,z1,f,g,pr):windy(z0,z1,f,u0,g,pr);add(strip(r.S,0),floor);add(strip(r.S,1),ledge);o.ways.push({z0,pts:r.S.map(s=>s[0].clone().lerp(s[1],.55).setY(s[0].y+1.6))})}
-  if(kind==='lean'){const r=windy(z0,z1,f,u0,g,z=>[[hw(z)-1,z],[hw(z)+w,z],[hw(z)+w+.85*z,0]]);for(const j of [0,1]){const m=add(strip(r.S,j),mat(j?'ramp':'road'));o.grow.push({m,Z:r.Z})}o.ways.push({z0,pts:r.S.map(s=>s[0].clone().lerp(s[1],.5).setY(s[0].y+1.6))})}
-  if(kind==='track'){for(let i=0;i<w;i++){const u=(i-(w-1)/2)*g,r=track(z0,z1,f,u,q[6]);add(strip(r,0),q[7]?wood:floor);if(!q[7])o.ways.push({z0,pts:r.map(s=>s[0].clone().lerp(s[1],.5))})}}}
- const n=D.all.length,box=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mat('white'),n),d=new THREE.Object3D(),col=new THREE.Color();for(let i=0;i<n;i++){const a=i?D.all[i-1]:0,b=D.all[i],s=2*hw(a);d.position.set(0,(a+b)/2,0);d.scale.set(s,b-a,s);d.updateMatrix();box.setMatrixAt(i,d.matrix);box.setColorAt(i,col.copy(c.stone).lerp(c.stone2,i%2*.75+(i*7%5)*.05))}box.castShadow=box.receiveShadow=true;G.add(box);o.box=box;
+ const o={G,down,hid:down.clone(),ramps:[],ways:[],grow:[],cuts:[]};
+ const plan=RP[key],gone=plan.gone;
+ const register=(kind,z0,z1,f,width,pts)=>{
+  const start=plan.ramps.length&&(z0===0||kind==='track'&&key==='riders')?plan.ramps[0][2]:z0;
+  const until=key==='roads'&&kind==='channel'&&z1===plan.say[1][0]?z1:H;
+  let length=0;
+  for(let i=1;i<pts.length;i++)length+=pts[i].distanceTo(pts[i-1]);
+  o.ways.push({kind,z0,z1,f,width,pts,start,until,length,id:o.ways.length+4})
+ };
+ for(const q of RP[key].ramps){const [x,W,to,gr,bat,col]=q,w=wedge(x,W,bat);add(w.g,mat(col));const m=G.children[G.children.length-1];const i=o.ramps.length,granite=key==='outside'&&i!==plan.main;
+  const start=key==='two'&&i?plan.ramps[0][2]:0;
+  const until=granite?to:gone&&(!plan.stay||i<plan.stay)?to:H;
+  o.ramps.push({x,W,to,gr,w,m,start,until,granite,id:-3*i})}
+ for(const q of plan.roads){
+  const [kind,z0,z1,f,g,w]=q;
+  const prior=o.ways.find(a=>a.z1===z0&&a.f===0);
+  let u0=q[6]==='mid'?0:-hw(z0);
+  if(prior&&kind==='ledge')u0=prior.pts.at(-1).x;
+  if(prior&&prior.kind==='lean'&&kind==='channel')u0=-prior.pts.at(-1).z;
+  if(key==='outside'&&kind==='ledge')u0=plan.ramps[plan.main][0];
+  const ws=z=>Array.isArray(w)?w.reduce((a,x)=>z>=x[0]?x[1]:a,w[0][1]):w;
+  if(kind==='tunnel'){const r=windy(z0,z1,f,-hw(z0),g,z=>[[Math.max(hw(z)-6,.5),z],[Math.max(hw(z)-6,.5),z+5]]);const m=add(strip(r.S,0),new THREE.MeshBasicMaterial({color:c.gran,side:THREE.DoubleSide,transparent:true,opacity:.62,depthTest:false,clippingPlanes:[o.hid]}));m.castShadow=false;m.renderOrder=5;o.tunnel=m;register(kind,z0,z1,f,w,r.S.map(s=>s[0]));continue}
+  if(kind==='channel'){
+   const cuts=[];
+   const r=windy(z0,z1,f,u0,g,z=>{
+    const outer=hw(z)+.55,inner=Math.max(.45,outer-ws(z));
+    return [[outer,z-.52],[outer,z],[inner,z],[inner,Math.min(H,z+ws(z)*H/B+1)]]
+   },cuts,w);
+   for(const a of cuts)o.cuts.push({...a,w});
+   for(const [j,m] of [[[0,2],back],[1,floor]]){
+    const part=add(strip(r.S,j),m);part.castShadow=part.receiveShadow=false
+   }
+   register(kind,z0,z1,f,ws(z1),r.S.map(s=>s[1].clone().lerp(s[2],.48)))
+  }
+  if(kind==='ledge'||kind==='zig'){
+   const pr=z=>{
+    const W=ws(z);
+    return [[hw(z)-1,z],[hw(z)+W,z],[hw(z)+W,Math.max(0,z-1.273*W)]]
+   };
+   const r=kind==='zig'?zig(z0,z1,f,g,pr):windy(z0,z1,f,u0,g,pr,null,w);
+   const landings=[];
+   if(kind==='zig')for(let j=1;j<r.S.length-1;j++){
+    const offset=at(f,j%2?3:-3,0,0),turn=r.S[j];
+    landings.push([turn,turn.map(p=>p.clone().add(offset))])
+   }
+   add(strip(r.S,0,landings),floor);add(strip(r.S,1,landings),ledge);
+   register(kind,z0,z1,f,ws(z1),r.S.map(s=>s[0].clone().lerp(s[1],.62)))
+  }
+  if(kind==='lean'){const r=windy(z0,z1,f,u0,g,z=>[[hw(z)-1,z],[hw(z)+w,z],[hw(z)+w+.85*z,0]]);add(strip(r.S,0),floor);{const m=add(strip(r.S,1),mat('ramp'));o.grow.push({m,Z:r.Z})}register(kind,z0,z1,f,ws(z1),r.S.map(s=>s[0].clone().lerp(s[1],.62)))}
+  if(kind==='track'){for(let i=0;i<w;i++){const u=(i-(w-1)/2)*g,r=track(z0,z1,f,u,q[6]);add(strip(r,0),q[7]?wood:floor);register(q[7]?'lever':'track',z0,z1,f,q[6],r.map(s=>s[0].clone().lerp(s[1],.5)))}}}
+ const n=D.all.length,box=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),joints(mat('white')),n),d=new THREE.Object3D(),col=new THREE.Color();for(let i=0;i<n;i++){const a=i?D.all[i-1]:0,b=D.all[i],s=2*hw(a);d.position.set(0,(a+b)/2,0);d.scale.set(s,b-a,s);d.updateMatrix();box.setMatrixAt(i,d.matrix);box.setColorAt(i,col.copy(c.stone).lerp(c.stone2,i%2*.3+(i*7%5)*.07))}box.castShadow=box.receiveShadow=true;G.add(box);o.box=box;
+ if(o.cuts.length)cutCourses(o,box);
  o.up=new THREE.Plane(new THREE.Vector3(0,1,0),-H);let skin=new THREE.ConeGeometry((B+1)*Math.SQRT2,H*(B+1)/B,4,1).toNonIndexed();skin.computeVertexNormals();skin.rotateY(Math.PI/4);skin.translate(0,H*(B+1)/B/2,0);o.skin=add(skin,new THREE.MeshLambertMaterial({color:c.white,clipShadows:true,clippingPlanes:[o.up]}));
  o.beams=[49,52.5,56,59,61.5].map(z=>{const g=new THREE.Group();for(let i=0;i<9;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(1.1,1.5,7),mat('gran'));m.position.set((i-4)*1.5,z+.75,11);g.add(m)}G.add(g);return{z,g}});
  {const b=add(new THREE.BoxGeometry(2*B+8,.5,2*B+8),mat("stone2"));b.castShadow=false}
- const N=160;o.blk=new THREE.InstancedMesh(new THREE.BoxGeometry(4,3.4,5),mat('block'),N);o.men=new THREE.InstancedMesh(new THREE.BoxGeometry(3,2.6,15),mat('skin'),N);for(const m of [o.blk,o.men]){m.frustumCulled=false;m.castShadow=true;G.add(m)}
+ // Reserve one pair per counterweight and up to four levers per face.
+ const reserve=o.ways.reduce((n,w)=>n+(w.kind==='lever'?4:w.kind==='track'?1:0),0);
+ o.quota=Math.floor((160-reserve)/Math.max(2,o.ways.filter(wantsDeck).length));
+ makeCrews(o,c);
  if(gone)o.gone=timeAt(gone);return o};
+const sandy=col=>{const k=document.createElement('canvas');k.width=k.height=256;const g=k.getContext('2d');g.fillStyle='#'+col.getHexString();g.fillRect(0,0,256,256);for(let i=0;i<900;i++){const x=(i*97.3)%256,y=(i*i*.317)%256,q=1+i%4;g.fillStyle=i%2?'rgba(255,240,205,.09)':'rgba(80,50,20,.06)';for(const a of [0,-256])for(const b of [0,-256])g.fillRect(x+a,y+b,q*3,q)}const t=new THREE.CanvasTexture(k);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(90,90);t.anisotropy=4;return t};
+// Khufu's quarry, in the place it has on the map. Only its outline is known well; the steps in it are a sketch.
+const quarry=(s,col)=>{const O=[[-20,390],[215,390],[215,620],[165,620],[150,470],[40,470],[25,620],[-20,620]],face=col.clone().lerp(new THREE.Color('#a87c42'),.5);
+ for(const [k,y] of [[0,-.25],[9,-.15],[20,-.05]]){const q=new THREE.Shape(),cx=97,cz=430;O.forEach(([x,z],i)=>{const a=x<30?1:x>160?-1:0,b=z===390?1:z===620?-1:i===4||i===5?-1:0,c=i===3||i===4?1:i===5||i===6?-1:0;q[i?'lineTo':'moveTo'](x+a*k*(c&&a?0:1)+(c?c*k*.6:0),-(z+b*k))});q.closePath();
+  const m=new THREE.Mesh(new THREE.ShapeGeometry(q),new THREE.MeshLambertMaterial({color:face.clone().multiplyScalar(1-k*.012)}));m.rotation.x=-Math.PI/2;m.position.y=y;m.receiveShadow=true;s.add(m)}};
 const build=()=>{if(R.o){R.s.remove(R.o.G);R.o.G.traverse(m=>{m.geometry?.dispose();m.material?.dispose()})}R.o=make();R.s.add(R.o.G);const p=D.p[key];
- yr.max=Math.round(p.y*100);const st=[[0,'Start'],...RP[key].say.map((q,i)=>[i?timeAt(q[0]):p.h,q[1]]),[p.e[p.e.length-1],'Clean up']];steps.innerHTML=st.map((q,i)=>`<button type="button" data-t="${q[0].toFixed(2)}">${i+1}. ${q[1]}</button>`).join('');R.st=st};
-const travel=(o,deck,tm,fin)=>{let n=0;const d=new THREE.Object3D(),b=new THREE.Vector3();if(!fin&&deck>1){const live=o.ramps.filter(r=>r.z>1),use=live.filter(r=>deck<=r.to+.5),ramp=RP[key].main!=null?live.find(r=>r===o.ramps[RP[key].main]):(use.length?use[0]:live[live.length-1]),z=ramp?Math.min(ramp.to,deck):0,paths=[];
-  const head=ramp?[-1,1].map(s=>[new THREE.Vector3(ramp.x+s*ramp.W*.22,1.7,hw(z)+z/ramp.gr),new THREE.Vector3(ramp.x+s*ramp.W*.22,z+1.7,hw(z))]):[];
-  const ways=o.ways.filter(w=>w.z0<=deck-1&&(w.z0>1||!ramp||deck>ramp.to));if(!ramp||deck>ramp.to+1){for(const w of ways){const q=w.pts.filter(v=>v.y<=deck+1.6);if(q.length>1)paths.push(q)}for(const h of head)paths.push([...h,h[1].clone().multiplyScalar(.6).setY(z+1.7)])}else for(const h of head)paths.push([...h,new THREE.Vector3(h[1].x*.5,deck+1.7,0)]);
-  for(const [w,q] of paths.slice(0,14).entries()){const L=[0];for(let i=1;i<q.length;i++)L.push(L[i-1]+q[i].distanceTo(q[i-1]));const all=L[L.length-1],gap=Math.max(48,all/22);let i=1;for(let s=(tm*26+w*w*7)%gap;s<all&&n<160;s+=gap){while(L[i]<s)i++;const k=(s-L[i-1])/(L[i]-L[i-1]);d.position.copy(q[i-1]).lerp(q[i],k);b.copy(q[i]);if(b.distanceToSquared(d.position)<.01)b.copy(q[Math.min(i+1,q.length-1)]);if(b.distanceToSquared(d.position)<.01)continue;d.scale.set(1,1,1);d.lookAt(b);d.updateMatrix();o.blk.setMatrixAt(n,d.matrix);d.translateZ(12.5);d.updateMatrix();o.men.setMatrixAt(n,d.matrix);n++}}}
- o.blk.count=o.men.count=n;o.blk.instanceMatrix.needsUpdate=o.men.instanceMatrix.needsUpdate=true};
+ yr.max=Math.round(p.y*100);const st=[[0,'Start'],...RP[key].say.map((q,i)=>[i?timeAt(q[0]):p.h,q[1]]),[p.e[p.e.length-1],'Clean up']];steps.innerHTML=st.map((q,i)=>`<button type="button" data-t="${q[0].toFixed(2)}" aria-label="${i+1}. ${q[1]}">${i+1}<span>. ${q[1]}</span></button>`).join('');R.st=st};
+// Distance along a route, including the current partial segment at the deck.
+const route=(kind,width,id)=>({kind,width,id,pts:[],L:[],length:0,max:0,head:0});
+const appendPoint=(a,p)=>{
+ const prev=a.pts[a.pts.length-1],len=prev?p.distanceTo(prev):0;
+ if(prev&&len<1e-5)return;
+ a.length+=len;a.pts.push(p);a.L.push(a.length)
+};
+const sampleRoute=(a,s,p,d)=>{
+ let lo=1,hi=a.L.length-1;
+ while(lo<hi){const j=(lo+hi)>>1;if(a.L[j]<s)lo=j+1;else hi=j}
+ const v=a.pts[lo-1],b=a.pts[lo];
+ p.copy(v).lerp(b,(s-a.L[lo-1])/(a.L[lo]-a.L[lo-1]));
+ d.subVectors(b,v).normalize()
+};
+const wantsDeck=a=>a.kind!=='lever'&&a.kind!=='track';
+const routesAt=(o,deck)=>{
+ const paths=[],V=THREE.Vector3;
+ const finish=a=>{
+  const p=a.pts[a.pts.length-1];
+  if(p.y>=deck-.001&&wantsDeck(a)){
+   // Carry the shelf across the last gap to the current course.
+   const reach=Math.max(Math.abs(p.x),Math.abs(p.z))-hw(deck);
+   if(reach>.1&&a.shelf){
+    const {end,along}=o.tmp;
+    along.set(-p.x,0,-p.z).normalize();
+    const length=(reach+1)*Math.hypot(p.x,p.z)/(reach+hw(deck));
+    end.copy(p).addScaledVector(along,length/2);end.y-=.28;
+    stamp(o,o.line,end,along,Math.min(7,a.width),.54,length,R.c.road)
+   }
+   const r=Math.max(Math.abs(p.x),Math.abs(p.z));
+   const u=Math.min(.62,hw(deck)*.72/r);
+   appendPoint(a,new V(p.x*u,deck,p.z*u))
+  }
+  if(a.length>1)paths.push(a)
+ };
+ const road=(a,w)=>{
+  if(a.kind==='ramp'){
+   if(!a.first){a.first=w.kind;a.join=a.length}
+   else{a.second=w.kind;a.turn=a.length}
+  }
+  a.shelf=w.kind==='ledge'||w.kind==='lean'||w.kind==='zig';
+  a.max+=w.length;
+  let prev;
+  // Approach a projecting road from its inner edge.
+  const crest=a.head&&a.shelf&&a.pts.length===2;
+  for(const p of w.pts){
+   if(crest&&!prev){
+    prev=p;
+    if(w.kind==='zig'){
+     const entry=a.pts[1].clone().lerp(p,.65);
+     entry.x+=1.4;appendPoint(a,entry)
+    }
+    continue
+   }
+   if(p.y>deck){
+    if(prev)appendPoint(a,prev.clone().lerp(p,(deck-prev.y)/(p.y-prev.y)));
+    break
+   }
+   appendPoint(a,p);prev=p
+  }
+  a.width=Math.min(a.width,w.width)
+ };
+ const live=o.ways.filter(w=>deck>w.start&&deck<=w.until);
+ const ramp=o.ramps.find(r=>!r.granite&&deck>r.start&&deck<=r.until&&r.m.visible);
+ const feeds=ramp&&live.find(w=>w.z0===ramp.to&&w.f===0&&w.kind!=='lever');
+ for(const r of o.ramps){
+  if(r!==ramp&&!(r.granite&&r.m.visible&&deck<=r.until))continue;
+  const z=r.z,b=hw(z);
+  for(const side of r.granite||feeds?[0]:[-1,1]){
+   const x=r.x+side*r.W*.22,a=route(r.granite?'granite':'ramp',r.W*.42,r.id+side+1);
+   appendPoint(a,new V(x,.3,b+z/r.gr));
+   // Recessed roads start behind the crest at the same level.
+   appendPoint(a,new V(x,z,b));
+   a.head=a.length;a.max=Math.hypot(r.to,r.to/r.gr);
+   if(feeds){
+    road(a,feeds);
+    if(feeds.kind==='lean'||feeds.kind==='zig'){
+     const next=live.find(w=>w.z0===feeds.z1);
+     if(next)road(a,next)
+    }
+   }
+   finish(a)
+  }
+ }
+ for(const w of live){
+  if(w===feeds||(feeds?.kind==='lean'||feeds?.kind==='zig')&&w.z0===feeds.z1)continue;
+  const a=route(w.kind,w.width,w.id);road(a,w);finish(a)
+ }
+ return paths
+};
+// Merge coloured parts once per plan. Local +Z points uphill and Y=0 is the road.
+const makeCrews=(o,c)=>{
+ const batch=(n,g,vertexColors=false)=>{
+  const m=new THREE.InstancedMesh(g,new THREE.MeshLambertMaterial({vertexColors}),n);
+  m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.frustumCulled=false;
+  if(!vertexColors)m.setColorAt(0,c.white);
+  m.count=0;
+  o.G.add(m);o.batches.push(m);return m
+ };
+ const merged=parts=>{
+  const v=[],colors=[];
+  for(const [color,x,y,z,w,h,l,angle=0,round=false] of parts){
+   const g=round?new THREE.OctahedronGeometry(.6):new THREE.BoxGeometry().toNonIndexed();
+   g.scale(w,h,l);g.rotateX(angle);g.translate(x,y,z);
+   v.push(...g.attributes.position.array);
+   for(let i=0;i<g.attributes.position.count;i++)colors.push(color.r,color.g,color.b)
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));
+  g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.computeVertexNormals();return g
+ };
+ o.batches=[];o.pose=new THREE.Object3D();
+ const vec=()=>new THREE.Vector3();
+ o.tmp={p:vec(),d:vec(),target:vec(),last:vec(),end:vec(),along:vec()};
+ const timber=new THREE.Color(0x743c1c),skin=new THREE.Color(0x884323);
+ o.sled=batch(180,merged([[c.wood,0,.49,0,3.8,.36,5],
+  ...[-1,1].flatMap(s=>[[timber,s*1.35,.17,0,.45,.34,5.6],[timber,s*1.35,.37,3,.44,.36,.95,-.5]])]),true);
+ o.person=batch(1000,merged([[skin,0,2.95,.32,.88,.94,.88,0,true],[skin,0,2.04,.13,1.05,1.18,.66,.23],
+  [c.white,0,1.27,0,1.16,.65,.84],
+  ...[-1,1].flatMap(s=>[[skin,s*.27,.54,s*.14,.34,1.11,.36,-s*.25],[skin,s*.54,1.98,.52,.25,.27,1,.48]])]),true);
+ o.load=batch(160,new THREE.BoxGeometry());
+ const wedge=new THREE.BoxGeometry(),v=wedge.attributes.position;
+ for(let i=0;i<v.count;i++)if(v.getZ(i)>.4&&v.getY(i)>0)v.setY(i,-.48);
+ wedge.computeVertexNormals();o.chock=batch(320,wedge);
+ o.bag=batch(160,new THREE.SphereGeometry(.5,8,5));
+ o.hideColor=new THREE.Color(0x9c4924);
+ o.axis=new THREE.Vector3();o.pivot=new THREE.Vector3();
+ o.line=batch(1280,new THREE.BoxGeometry());
+ o.focus={p:vec(),d:vec(),kind:null};
+ if(o.tunnel)for(const m of o.batches){
+  m.material.transparent=true;m.renderOrder=6+o.batches.indexOf(m)
+ }
+
+};
+const stamp=(o,m,p,d,x,y,z,color,roll=0)=>{
+ const b=o.pose;b.position.copy(p);b.scale.set(x,y,z);b.lookAt(o.tmp.target.copy(p).add(d));
+ if(roll)b.rotateX(roll);
+ b.updateMatrix();if(color)m.setColorAt(m.count,color);m.setMatrixAt(m.count++,b.matrix)
+};
+const link=(o,a,b,size,color)=>{
+ const {end,along}=o.tmp;
+ end.copy(a).lerp(b,.5);along.subVectors(b,a);
+ const length=along.length();if(length>.001)stamp(o,o.line,end,along.normalize(),size,size,length,color)
+};
+// Track the same arrival, even when a new crew enters before it in the batch.
+const followLoad=(o,a,p,d,serial,score,s=0)=>{
+ const same=o.owner===a.id&&o.serial===serial;
+ if(same)score=Infinity;
+ if(score<=o.best)return;
+ o.best=score;o.nextOwner=a.id;o.nextSerial=serial;
+ const target=o.focus;
+ target.p.copy(p);target.d.copy(d);
+ target.kind=a.kind==='track'?key:a.kind;
+ if(a.first&&s>=a.join)target.kind=a.first;
+ if(a.second&&s>=a.turn)target.kind=a.second
+};
+const haul=(o,a,s,k,tm,serial)=>{
+
+ const {p,d,last}=o.tmp;
+ sampleRoute(a,s,p,d);
+ stamp(o,o.sled,p,d,k,k,k);
+ const granite=a.kind==='granite';
+ p.y+=k*(granite?1.85:2.17);
+ followLoad(o,a,p,d,serial,-Math.abs(s/a.length-.68),s);
+ stamp(o,o.load,p,d,3.55*k,(granite?2.36:3)*k,(granite?6:4.5)*k,granite?R.c.gran:R.c.block);
+ for(const side of [-1,1]){
+  for(let j=0;j<=3;j++){
+   const dist=s+(j?2.8+j*2.35:2.4)*k;
+   if(dist>a.length)break;
+   sampleRoute(a,dist,p,d);
+   const shift=side*k*(j?.98:1.35)/Math.hypot(d.x,d.z);
+   p.x+=d.z*shift;p.z-=d.x*shift;
+   if(j){
+    stamp(o,o.person,p,d,k,k,k,null,.045*Math.sin(tm*11+j+side));
+    p.y+=1.75*k;link(o,last,p,.15*k,R.c.wood)
+   }else p.y+=.55*k;
+   last.copy(p)
+  }
+ }
+};
+// The tracks describe the slope. Each lift first clears a riser, then slides in.
+const liftStep=(o,a,s,lever,serial,pitch=2)=>{
+ const {p,d,last}=o.tmp,axis=o.axis;
+ const base=Math.floor(s/pitch)*pitch,phase=s/pitch%1;
+ const up=Math.min(1,phase*1.55),slide=Math.max(0,(phase-.645)/.355);
+ sampleRoute(a,base,p,d);axis.set(d.x,0,d.z).normalize();
+ const rise=d.y*pitch*up;
+ p.x+=d.x*pitch*slide;p.z+=d.z*pitch*slide;p.y+=.15;
+ const k=Math.min(1,a.width/2.5);
+ last.copy(p);last.y+=rise+1.29;
+ followLoad(o,a,last,d,serial,lever?2:1);
+ stamp(o,o.load,last,axis,2.1*k,1.9,1.75,R.c.block,lever?-.21*Math.sin(Math.PI*phase):0);
+ if(lever){
+  const pivot=o.pivot.copy(p).addScaledVector(d,-pitch*slide).addScaledVector(axis,-1.25);
+  pivot.y=p.y;
+  pivot.y+=.88;
+  stamp(o,o.chock,pivot,axis,1.6,1.45,1.3,R.c.wood);
+  const tilt=Math.atan2(rise-.72,1.25);
+  d.copy(axis).multiplyScalar(Math.cos(tilt));d.y=Math.sin(tilt);
+  last.copy(pivot).addScaledVector(d,-.72);last.y+=.08;
+  stamp(o,o.line,last,d,.55,.34,4.95,R.c.wood)
+ }else{
+  const inflate=.32+rise*(1-slide);
+  last.copy(p);last.y+=rise+.34-inflate/2;
+  stamp(o,o.bag,last,axis,1.85*k,inflate,1.65,o.hideColor);
+  for(const side of [-1,1]){
+   last.copy(p).addScaledVector(axis,-.9+up*.82);
+   last.x+=side*.87*axis.z;last.z-=side*.87*axis.x;last.y+=rise*.5;
+   stamp(o,o.chock,last,axis,.43,.58+rise,1.68,R.c.wood)
+  }
+ }
+};
+const counterweight=(o,a,tm,i)=>{
+ const {p,d,last}=o.tmp,axis=o.axis,edge=o.pivot;
+ const phase=(tm*.23+i*.381966)%1,k=.36;
+ sampleRoute(a,a.length,edge,d);edge.y+=.75;
+ axis.set(d.x,0,d.z).normalize();
+ for(const side of [-1,1]){
+  const dist=1.2+(a.length-2.4)*(side<0?phase:1-phase);
+  sampleRoute(a,dist,p,d);
+  p.x+=side*.84*axis.z;p.z-=side*.84*axis.x;p.y+=.14;
+  stamp(o,o.sled,p,d,k,k,k);
+  if(side<0){
+   last.copy(p).addScaledVector(axis,-d.y*.8);last.y+=Math.hypot(d.x,d.z)*.8;
+   followLoad(o,a,last,d,Math.floor(tm*.23+i*.381966),.5);
+   stamp(o,o.load,last,d,1.28,1.12,1.56,R.c.block)
+  }else{
+   for(let j=-1;j<=1;j++){
+    last.copy(p).addScaledVector(d,j*.67);last.y+=.18;
+    stamp(o,o.person,last,axis,.55,.55,.55)
+   }
+  }
+  p.y+=.32;last.copy(edge);last.x+=side*.84*axis.z;last.z-=side*.84*axis.x;
+  link(o,p,last,.12,R.c.wood)
+ }
+ stamp(o,o.line,edge,axis,1.8,.13,.13,R.c.wood);
+ edge.y-=.24;
+ stamp(o,o.line,edge,axis,2.15,.39,.39,R.c.wood)
+};
+const travel=(o,deck,tm,fin)=>{
+ // Keep the growing course flush with the road and the working deck.
+ const index=o.box.count-1;
+ if((fin||index!==o.partial)&&o.partial!=null){
+  const j=o.partial,lo=D.all[j-1]||0;
+  const data=o.box.instanceMatrix.array;
+  data[j*16+5]=D.all[j]-lo;data[j*16+13]=(D.all[j]+lo)/2
+ }
+ o.partial=index>=0&&!fin?index:null;
+ if(o.partial!=null){
+  const lo=D.all[index-1]||0;
+  const data=o.box.instanceMatrix.array;
+  data[index*16+5]=Math.max(.001,deck-lo);data[index*16+13]=(deck+lo)/2
+ }
+ o.box.instanceMatrix.needsUpdate=true;
+ if(o.tunnel){
+  const active=deck>RP[key].ramps[0][2];
+  o.tunnel.visible=active&&fin<1;o.tunnel.material.opacity=.35*(1-fin);
+  for(const m of o.batches){
+   m.material.depthTest=m.material.depthWrite=!active;m.material.opacity=active?.84:1
+  }
+ }
+ o.best=-Infinity;o.nextOwner=null;
+ for(const m of o.batches)m.count=0;
+ const paths=!fin&&deck>1?routesAt(o,deck):[];
+ // Fixed spacing keeps the procession moving at constant speed as the deck grows.
+ const quota=o.quota;
+ for(const a of paths){
+  const i=a.id;
+  if(!wantsDeck(a)){
+   if(a.kind==='track'&&key==='riders'){
+    if(a.length>2.4)counterweight(o,a,tm,i);
+    continue
+   }
+   const lever=a.kind==='lever',pitch=lever?2.45:2;
+   if(lever){
+    // Repeat at short intervals even when only one course is exposed.
+    if(a.length>.35){
+     const step=Math.min(pitch,a.length),cycle=tm*1.3+i*.37;
+     const stations=Math.min(4,Math.max(1,Math.floor(a.length/(step*2))));
+     for(let j=0;j<stations;j++){
+      const phase=cycle+j*.41;
+      liftStep(o,a,(Math.floor(j*a.length/stations/step)+phase%1)*step,true,j+4*Math.floor(phase),step)
+     }
+    }
+    continue
+   }
+   // Eighty cushion lanes at full height. Keep sixteen places for levers.
+   const gap=(a.max+.01)/(a.max<30?1:2);
+   const clock=tm*3.2+(i*.381966%1)*gap;
+   let serial=-Math.floor(clock/gap);
+   for(let s=clock%gap;s<a.length;s+=gap,serial++){
+    if((Math.floor(s/pitch)+1)*pitch<=a.length)liftStep(o,a,s,lever,serial)
+   }
+   continue
+  }
+  const k=Math.min(1.48,a.width/5.5),margin=3*k;
+  const span=a.length-2*margin;if(span<=0)continue;
+  const gap=Math.max(26*k,(a.max+80)/quota);
+  if(a.kind==='granite'){
+   const clock=tm*.17+.31;
+   haul(o,a,margin+span*(clock%1),k,tm,Math.floor(clock));continue
+  }
+  const clock=tm*26+i*13+a.head;
+  let serial=-Math.floor(clock/gap);
+  for(let u=clock%gap;u<span;u+=gap,serial++)haul(o,a,margin+u,k,tm,serial)
+ }
+ o.owner=o.nextOwner;o.serial=o.nextSerial;R.follow=o.owner==null?null:o.focus;
+ for(const m of o.batches){
+  m.visible=m.count>0;m.instanceMatrix.needsUpdate=true;
+  if(m.instanceColor)m.instanceColor.needsUpdate=true
+ }
+};
+// The camera fits the pyramid and every ramp that is standing; "Follow a block" rides along with one team.
+const FIT=[],fitP=(x,y,z)=>{FIT.push([x,y,z])};
+const frame=(o,deck,asp)=>{const c=R.cam,cp=Math.cos(pit),sp=Math.sin(pit),sy=Math.sin(yaw),cy=Math.cos(yaw),dir=[-sy*cp,sp,cy*cp],rt=[cy,0,sy],up=[sy*sp,cp,-cy*sp],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],ty=Math.tan(14*Math.PI/180),tx=ty*asp,f=R.near&&R.follow;let g;
+ if(f){const d=86/Math.min(1,asp)*zoom;g=[f.p.x,f.p.y+3,f.p.z,d]}
+ else{FIT.length=0;const top=Math.max(deck,55);for(const x of [-B,B])for(const z of [-B,B])fitP(x,0,z);const q=hw(Math.min(top,H-1));for(const x of [-q,q])for(const z of [-q,q])fitP(x,top,z);
+  for(const r of o.ramps)if(r.z>.6){const z=hw(r.z)+r.z/r.gr;fitP(r.x-r.W/2,0,z);fitP(r.x+r.W/2,0,z)}
+  let l=1e9,h=-1e9,lo=1e9,hi=-1e9;for(const v of FIT){const a=dot(v,rt),b=dot(v,up);l=Math.min(l,a);h=Math.max(h,a);lo=Math.min(lo,b);hi=Math.max(hi,b)}
+  let a=(l+h)/2,b=(lo+hi)/2,D=0;for(let k=0;k<3;k++){D=0;let xl=0,xh=0,yl=0,yh=0;for(const v of FIT){const n=dot(v,dir),x=dot(v,rt)-a,y=dot(v,up)-b;xh=Math.max(xh,x/tx+n);xl=Math.max(xl,-x/tx+n);yh=Math.max(yh,y/ty+n);yl=Math.max(yl,-y/ty+n)}a+=(xh-xl)*tx/2;b+=(yh-yl)*ty/2;D=Math.max((xh+xl)/2,(yh+yl)/2)}
+  g=[rt[0]*a+up[0]*b,up[1]*b,rt[2]*a+up[2]*b,D*1.13*zoom]}
+ // ease while the film runs, jump when somebody pulls the slider
+ const v=R.view,k=v&&run?.07:1;R.view=v?v.map((q,i)=>q+(g[i]-q)*k):g;const e=R.view,y=Math.max(e[1]+dir[1]*e[3],4);
+ c.near=f?1:5;c.updateProjectionMatrix();c.position.set(e[0]+dir[0]*e[3],y,e[2]+dir[2]*e[3]);c.lookAt(e[0],e[1],e[2]);
+ // read by check.mjs
+ cv.dataset.teams=o.load?.count??0;cv.dataset.near=f?1:'';if(!f&&!run&&zoom===1){c.updateMatrixWorld();const q=new THREE.Vector3();cv.dataset.out=FIT.filter(v=>{q.set(...v).project(c);return Math.abs(q.x)>1.01||Math.abs(q.y)>1.01}).length}};
 const draw=()=>{if(!R)return;const o=R.o,p=D.p[key],end=p.e[p.e.length-1],deck=deckAt(t),fin=t>end?(t-end)/(p.y-end):0,left=H*(1-fin);
  let n=0;while(n<D.all.length&&D.all[n]<=deck+.01)n++;o.box.count=fin?D.all.length:Math.min(D.all.length,n+(deck>0?1:0));o.box.visible=o.box.count>0&&fin<1;
  o.down.constant=fin?left:deck+.05;o.up.constant=-left;o.hid.constant=fin?H:deck+.05;o.skin.visible=fin>0;
@@ -669,23 +1124,29 @@ const draw=()=>{if(!R)return;const o=R.o,p=D.p[key],end=p.e[p.e.length-1],deck=d
  const near1=fin||o.gone&&t>o.gone?Math.max(0,...o.ramps.map(r=>r.z/r.to)):o.ramps.length?1:0;R.far=1+(RP[key].long?.22:0)*near1;
  for(const g of o.grow){let k=0;const lim=fin?left:deck;while(k<g.Z.length&&g.Z[k]<=lim)k++;g.m.geometry.setDrawRange(0,Math.max(0,k-1)*6);g.m.visible=k>1}
  for(const b of o.beams)b.g.visible=!fin&&deck>=b.z-.3&&deck<b.z+1.6;
- travel(o,deck,R.clock,fin>0);
+ travel(o,deck,R.clock,fin);
  const w=cv.clientWidth,h=cv.clientHeight;if(R.w!==w||R.h!==h){R.w=w;R.h=h;R.r.setSize(w,h,false);R.cam.aspect=w/h;R.cam.updateProjectionMatrix()}
- const dist=Math.max(470,500/Math.min(1,w/h))*R.far*zoom,c=R.cam;const tz=70*R.far*near1;c.position.set(-Math.sin(yaw)*Math.cos(pit)*dist,40+Math.sin(pit)*dist,Math.cos(yaw)*Math.cos(pit)*dist+tz);c.lookAt(0,40,tz);R.r.render(R.s,c);
+ frame(o,deck,w/h);const c=R.cam;R.r.render(R.s,c);
  const share=deck>H-.5?100:Math.min(99,Math.round(100*(1-(1-deck/H)**3))),i=R.st.reduce((a,q,j)=>t>=q[0]-.005?j:a,0);yr.value=Math.round(t*100);yr.setAttribute('aria-valuetext',`Year ${t.toFixed(1)} of ${p.y.toFixed(1)}`);
  now.textContent=`Year ${t.toFixed(1)} of ${p.y.toFixed(1)}`;const txt=(fin?(fin>=1?'Finished. ':'')+(RP[key].end||'The ramps come down and the open roads are filled, from the top down.'):t<p.h?'The quarry opens and the site is prepared.':R.st[i][1]+'.')+` ${Math.round(deck)} metres high, ${share}% of the stone in place.`;if(say.textContent!==txt)say.textContent=txt;
- if(R.i!==i){R.i=i;[...steps.children].forEach((b,j)=>{b.setAttribute('aria-current',j===i?'step':'false');if(j===i)steps.scrollLeft=b.offsetLeft-steps.offsetLeft-20})}};
+ if(R.i!==i){R.i=i;[...steps.children].forEach((b,j)=>{b.setAttribute('aria-current',j===i?'step':'false');})}};
 let pend=false;const kick=()=>{if(!pend){pend=true;requestAnimationFrame(loop)}};
 const loop=ms=>{pend=false;if(!dlg.open||!R)return;const dt=Math.max(0,Math.min(.05,(ms-last)/1000));last=ms;if(run){R.clock+=dt;t=Math.min(D.p[key].y,t+dt*D.p[key].y/30);if(t>=D.p[key].y)setRun(false)}draw();if(run)kick()};
 const setRun=v=>{run=v;play.textContent=v?'Pause':t>=D.p[key].y?'Play again':'Play';if(v)last=performance.now();kick()};
-const open3d=k=>{key=k;cv.hidden=false;pick.value=k;msg.textContent='Loading the 3D view…';if(!dlg.open)dlg.showModal();load().then(()=>{if(!R){const r=new THREE.WebGLRenderer({canvas:cv,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.localClippingEnabled=true;r.shadowMap.enabled=true;const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,5,4000);
+const open3d=k=>{key=k;cv.hidden=false;pick.value=k;msg.textContent='Loading the 3D view…';if(!dlg.open)dlg.showModal();load().then(()=>{if(!R){const r=new THREE.WebGLRenderer({canvas:cv,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.localClippingEnabled=true;r.shadowMap.enabled=true;const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,5,7000);
    const c={stone:css('stone'),stone2:css('stone3'),road:css('v-road'),dark:css('v-dark'),ramp:css('v-ramp'),block:css('v-block'),wood:css('wood'),gran:css('v-red'),skin:css('v-crew'),white:new THREE.Color('#e6dfcd'),solid:css('v-solid')};
-   s.background=css('sky');s.fog=new THREE.Fog(s.background,1300,2600);s.add(new THREE.HemisphereLight(0xffffff,0xb08a55,.62));const sun=new THREE.DirectionalLight(0xfff3d6,.72);sun.position.set(420,520,360);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-420,right:420,top:420,bottom:-420,near:50,far:1500});sun.shadow.bias=-.0008;sun.shadow.normalBias=1.2;s.add(sun);
-   const g=new THREE.Mesh(new THREE.CircleGeometry(2600,48),new THREE.MeshLambertMaterial({color:css('v-sand')}));g.rotation.x=-Math.PI/2;g.position.y=-.4;g.receiveShadow=true;s.add(g);R={r,s,cam,c,clock:0,far:1}}
+   const lite=innerWidth<700,sky=css('sky'),haze=sky.clone().lerp(new THREE.Color('#fff1d2'),.55);r.setPixelRatio(Math.min(devicePixelRatio||1,lite?1.5:2));
+   s.background=haze;s.fog=new THREE.Fog(haze,2000,4600);s.add(new THREE.HemisphereLight(0xf4f8ff,0xb08a55,.56));const sun=new THREE.DirectionalLight(0xffedc8,.84);sun.position.set(520,500,390);
+   {const g=new THREE.SphereGeometry(4800,24,12),q=g.attributes.position,k=[];for(let i=0;i<q.count;i++){const v=haze.clone().lerp(sky,Math.max(0,Math.min(1,q.getY(i)/1300)));k.push(v.r,v.g,v.b)}g.setAttribute('color',new THREE.Float32BufferAttribute(k,3));s.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,fog:false,depthWrite:false})))}
+   sun.castShadow=true;sun.shadow.mapSize.set(lite?1024:2048,lite?1024:2048);sun.target.position.set(0,0,170);s.add(sun.target);Object.assign(sun.shadow.camera,{left:-560,right:320,top:340,bottom:-340,near:50,far:1700});sun.shadow.bias=-.0008;sun.shadow.normalBias=1.2;s.add(sun);
+   const g=new THREE.Mesh(new THREE.CircleGeometry(4700,48),new THREE.MeshLambertMaterial({map:sandy(css('v-sand')),color:0xffffff}));g.rotation.x=-Math.PI/2;g.position.y=-.4;g.receiveShadow=true;s.add(g);
+   quarry(s,css('v-sand'));R={r,s,cam,c,clock:0,far:1}}
   msg.textContent='';build();R.w=0;R.i=-1;t=still?timeAt(80):0;draw();setRun(!still)}).catch(()=>{run=false;cv.hidden=true;msg.textContent='The 3D view did not load. Check your connection, then close this and try again. The drawing on the card shows the same plan from the side.'})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-v3]');if(b)open3d(b.dataset.v3)});
 pick.onchange=()=>open3d(pick.value);yr.oninput=()=>{t=yr.value/100;setRun(false)};play.onclick=()=>{if(!R)return;if(!run&&t>=D.p[key].y)t=0;setRun(!run)};
-steps.onclick=e=>{const b=e.target.closest('button');if(b){t=+b.dataset.t+.01;setRun(run)}};el('v3x').onclick=()=>dlg.close();dlg.onclose=()=>{if(!dlg.open)run=false};
+el('v3f').onclick=()=>{if(!R)return;R.near=!R.near;zoom=1;el('v3f').setAttribute('aria-pressed',R.near);el('v3f').textContent=R.near?'Whole site':'Follow a block';if(R.near&&!run&&t<D.p[key].y)setRun(true);kick()};
+el('v3q').onclick=()=>{const w=el('v3w'),v=w.hidden;if(!w.firstChild){w.append(document.querySelector('.scopein').cloneNode(true));w.querySelector('[id]')?.removeAttribute('id')}w.hidden=!v;el('v3q').setAttribute('aria-expanded',v);el('v3q').textContent=v?'Back to the film':'What about the rest?';if(v)setRun(false)};
+steps.onclick=e=>{const b=e.target.closest('button');if(b){t=+b.dataset.t+.01;setRun(run)}};el('v3x').onclick=()=>dlg.close();dlg.onclose=()=>{if(!dlg.open){run=false;if(!el('v3w').hidden)el('v3q').click()}};
 const fing=new Map();let pin=0;cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);fing.set(e.pointerId,[e.clientX,e.clientY]);pin=0};cv.onpointerup=cv.onpointercancel=e=>{fing.delete(e.pointerId);pin=0};
 const turn=(a,b)=>{yaw+=a;pit=Math.max(.06,Math.min(1.45,pit+b));kick()},near=k=>{zoom=Math.max(.35,Math.min(2,zoom*k));kick()};
 cv.onpointermove=e=>{const o=fing.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];fing.set(e.pointerId,n);if(fing.size===1)turn((n[0]-o[0])*.006,(n[1]-o[1])*.005);else{const [a,b]=[...fing.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pin)near(pin/d);pin=d}};
