@@ -33,6 +33,7 @@ const p = await chrome.page({width: 1600, height: 1000});
 await p.open(files.url + 'site/draw.html');
 const empty = [...src.matchAll(/<(\w+)[^>]*\sid="([\w-]+)"[^>]*><\/\1>/g)].map(m => m[2]).filter(i => !/^(p3(?!l$)|v3)/.test(i));
 const drawn = await p.run(ids => Object.fromEntries(ids.map(i => [i, document.getElementById(i).innerHTML])), empty);
+const weak = await p.run(() => Object.fromEntries([...document.querySelectorAll('#v3p option')].map(o => { const [bad, v] = o.dataset.weak.split('|'); return [o.value, [+bad, v]]; })));
 const names = await p.run(() => Object.fromEntries([...document.querySelectorAll('#v3p option')].map(o => [o.value, o.textContent])));
 if (p.errors.length) throw new Error(p.errors.join('\n'));
 for (const i of empty) if (!drawn[i]) throw new Error('Nothing was drawn in #' + i);
@@ -64,6 +65,7 @@ const css = one(/\n(const css=v=>.*)\n/, 'css');
 const LIB = "const LIB=new URL('three-r128.min.js',document.currentScript.src).href;\n";
 let building = swap(part('building'), one(/\n(const load=.*)\n/, 'load'), load);
 building = swap(building, 'const names={};for(const f of [...F,...NE,...FA])names[f.k]=f.n;', `const names=${JSON.stringify(names)};`);
+building = swap(building, 'const weak={};for(const f of [...F,...NE,...FA])weak[f.k]=[f.fail?1:0,f.v];', `const weak=${JSON.stringify(weak)};`);
 const map = swap(part('map'), "document.addEventListener('pageshown',()=>{if(!pg.hidden)start3()});", 'start3();');
 const js = {
   home: part('home') + part('keys'),

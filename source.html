@@ -57,13 +57,13 @@ details{margin-top:14px;border-top:2px solid var(--stone3)}summary{font-weight:6
 @media(max-width:640px){.crew>div{grid-template-columns:minmax(0,130px) minmax(0,1fr) 54px}}
 .mark{display:inline-block;font:600 15px/1.2 Figtree,system-ui,sans-serif;padding:4px 10px;border-radius:6px;background:var(--path);color:#fff;margin-top:8px}.mark.no{background:var(--dol);color:light-dark(#fff,#10262e)}.mark.half{background:var(--stone3);color:light-dark(#10262e,#fff)}
 .map{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:26px 40px;align-items:start;margin-top:22px}@media(max-width:860px){.map{grid-template-columns:minmax(0,1fr)}}.map svg{border-radius:6px}.leg b.k{color:var(--ink)}
-.v3{border:0;padding:0;width:min(1240px,100vw);max-width:100vw;height:min(900px,100dvh);max-height:100dvh;background:var(--bg);color:var(--ink);--v-road:light-dark(#ecd9a6,#cdb983);--v-dark:light-dark(#7d5a22,#4d3712);--v-ramp:light-dark(#a0673a,#8a5d36);--v-solid:light-dark(#c07f3c,#a9763b);--v-block:light-dark(#fff6da,#fff0c4);--v-red:light-dark(#c4263a,#ff5a6b);--v-crew:light-dark(#5e2f16,#4a2410);--v-sand:light-dark(#cfc3a4,#5a4c37)}
+.v3{border:0;padding:0;width:min(1240px,100vw);max-width:100vw;height:min(900px,100dvh);max-height:100dvh;background:var(--bg);color:var(--ink);--v-road:light-dark(#ecd9a6,#cdb983);--v-dark:light-dark(#7d5a22,#4d3712);--v-ramp:light-dark(#b58c5e,#8a6a48);--v-solid:light-dark(#c9a26a,#a07f50);--v-block:light-dark(#fff6da,#fff0c4);--v-red:light-dark(#c4263a,#ff5a6b);--v-crew:light-dark(#5e2f16,#4a2410);--v-sand:light-dark(#cfc3a4,#5a4c37)}
 .v3[open]{display:flex;flex-direction:column}.v3::backdrop{background:rgb(0 0 0/.6)}.v3 .top,.v3 .bot{padding:12px 16px}.v3 .top{display:flex;gap:12px;align-items:center}.v3 .top label{flex:1;font-weight:600;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.v3 select{font:600 17px/1.2 Figtree,system-ui,sans-serif;min-height:44px;max-width:100%;padding:8px 10px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
 .v3 .view{position:relative;flex:1;min-height:180px}.v3 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}.v3 canvas:active{cursor:grabbing}.v3 .z{position:absolute;right:12px;top:12px;display:grid;gap:8px}.v3 .z button{width:44px;padding:0;font-size:24px}#v3m{position:absolute;inset:auto 16px 16px;margin:0;font-weight:600}
-#v3f{position:absolute;left:12px;top:12px}#v3f[aria-pressed=true]{background:#fff8e6;color:#10262e}#v3w{position:absolute;inset:0;overflow:auto;background:var(--bg);padding:16px max(16px,3vw);z-index:3}.v3 .aslink{all:unset;cursor:pointer;color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600;padding:6px 0}.v3 .aslink:focus-visible{outline:3px solid var(--granite)}
+.v3l{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:baseline;justify-content:space-between}#v3p2{margin:0;font-size:16px}#v3p2 b{font-weight:700}#v3p2.bad b{color:var(--granite)}#v3f{position:absolute;left:12px;top:12px}#v3f[aria-pressed=true]{background:#fff8e6;color:#10262e}#v3w{position:absolute;inset:0;overflow:auto;background:var(--bg);padding:16px max(16px,3vw);z-index:3}.v3 .aslink{all:unset;cursor:pointer;color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600;padding:6px 0}.v3 .aslink:focus-visible{outline:3px solid var(--granite)}
 .scope{margin:22px 0}.scope .lead{margin:0 0 4px}.scopein{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 32px;align-items:start}.scopemap svg{display:block;width:100%;border-radius:8px}.scopein dl{display:block;margin:0}.scopein dl div{margin:0 0 14px;padding:0;border:0}.scopein dt{font:700 17px/1.4 Figtree,system-ui,sans-serif;color:var(--ink)}.scopein dt::before{content:"";display:inline-block;box-sizing:border-box;width:14px;height:14px;margin-right:8px;border:2px solid var(--ink);vertical-align:-1px}.scopein dt.yes::before{background:var(--stone3)}.scopein dt.not::before{border-style:dashed}.scopein dt.no::before{border-color:transparent;background:var(--dol,#7f959c)}.scopein dd{margin:2px 0 0;font:400 17px/1.5 Figtree,system-ui,sans-serif;color:var(--ink)}#scope details,#scope .scopein{max-width:1000px}@media(max-width:760px){.scopein{grid-template-columns:minmax(0,1fr)}}
 .v3 .run{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}.v3 input{width:100%;height:44px;margin:0;accent-color:var(--track);cursor:pointer}#v3n{font:800 22px/1.2 Gabarito,system-ui,sans-serif;margin:0}#v3s{margin:2px 0 0;min-height:3.1em}#v3k{display:flex;gap:8px;padding:4px 0}#v3k button{flex:1 1 0;min-width:0;padding:6px 8px;font-size:14px;background:var(--soft);color:var(--ink)}#v3k button[aria-current=step]{background:var(--track);color:var(--bg)}.v3 .fine{font-size:14px;margin:8px 0 0;max-width:none}
-@media(max-width:640px){#v3k button span{display:none}.v3 .fine{line-height:1.35}#v3s{min-height:4.6em;font-size:16px}.v3 .top,.v3 .bot{padding:8px 12px}}
+@media(max-width:640px){#v3k button span{display:none}.v3 .fine{line-height:1.35}#v3t{display:none}.v3 .fine{margin:2px 0 0}#v3s{min-height:3.2em;line-height:1.45;font-size:16px}.v3 .top,.v3 .bot{padding:8px 12px}}
 .pages{display:flex;background:var(--bg);padding:0 max(5vw,16px)}.pages a{flex:0 1 auto;min-height:52px;display:flex;align-items:center;padding:8px 20px;font:600 18px/1.15 Gabarito,system-ui,sans-serif;text-decoration:none}.pages a:first-child{margin-left:-20px}.pages a:hover{text-decoration:underline}.pages a[aria-current]{background:var(--sky)}
 @media(max-width:640px){.pages{padding:0}.pages a,.pages a:first-child{flex:1;margin:0;justify-content:center;text-align:center;padding:8px 6px;font-size:16px}}
 a.go{display:inline-flex;align-items:center;text-decoration:none}main[hidden]{display:none}.next{background:var(--sky)}.eq{border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}.eq th,.eq td{text-align:right;padding:8px 14px;border-bottom:1px solid var(--stone3)}.eq th:first-child,.eq td:first-child{text-align:left;padding-left:0}.scroll{overflow-x:auto}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;z-index:9;background:var(--bg);padding:12px}@media(max-width:640px){.swipe{overflow-x:auto}.swipe::before,.wide::before{content:"Swipe the drawing sideways to see all of it";display:block;position:sticky;left:0;width:max-content;font-size:14px;padding-bottom:6px}.swipe svg{min-width:600px}}
@@ -374,8 +374,8 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}main[hidden]{di
 <p>The building times come from our own simplified model. It can show that a plan breaks, or what it would need. It cannot show how the pyramid was built. Last updated: 24 December 2026.</p></div></footer>
 <dialog class="v3" id="v3d" aria-labelledby="v3h"><div class="top"><label for="v3p"><span id="v3h">Building the pyramid</span><select id="v3p"></select></label><button type="button" id="v3x">Close</button></div>
 <div class="view"><canvas id="v3c" tabindex="0" role="application" aria-roledescription="3D view" aria-label="3D view of the pyramid under construction. Drag or use the arrow keys to turn it, plus and minus to zoom."></canvas><div class="z"><button type="button" id="v3i" aria-label="Zoom in">+</button><button type="button" id="v3o" aria-label="Zoom out">−</button></div><button type="button" id="v3f" aria-pressed="false">Follow a block</button><p id="v3m" role="status"></p><div id="v3w" hidden></div></div>
-<div class="bot"><p id="v3n"></p><p id="v3s"></p><div class="run"><button type="button" id="v3b">Play</button><input type="range" id="v3y" min="0" max="2000" value="0" aria-label="Year of construction"></div><div id="v3k" role="group" aria-label="Stages"></div>
-<p class="fine"><b>Only Khufu’s pyramid is counted.</b> <button type="button" class="aslink" id="v3q" aria-expanded="false" aria-controls="v3w">What about the rest?</button> Drag to turn. The timing of the layers comes from our model. The ramps are simplified, and crews are drawn larger than life. The white skin was really laid with each layer; here it appears when it is smoothed at the end.</p></div></dialog>
+<div class="bot"><div class="v3l"><p id="v3n"></p><p id="v3p2"></p></div><p id="v3s"></p><div class="run"><button type="button" id="v3b">Play</button><input type="range" id="v3y" min="0" max="2000" value="0" aria-label="Year of construction"></div><div id="v3k" role="group" aria-label="Stages"></div>
+<p class="fine"><b>Only Khufu’s pyramid is counted.</b> <button type="button" class="aslink" id="v3q" aria-expanded="false" aria-controls="v3w">What about the rest?</button> <span id="v3t">Drag to turn. The timing of the layers comes from our model. The ramps are simplified, and crews are drawn larger than life. The white skin was really laid with each layer; here it appears when it is smoothed at the end.</span></p></div></dialog>
 <script>{
 const H=146.6,B=115.2,S=2,X0=-190,W=630,TOP=162,Ht=350;
 const X=x=>((x-X0)*S).toFixed(1),Y=z=>((TOP-z)*S).toFixed(1),hw=z=>B*(1-z/H);
@@ -631,7 +631,8 @@ map.innerHTML=`<rect width="800" height="640" fill="light-dark(#f7e9c6,#3a3222)"
 {const D={"t":[2.67,4.91,7.0,8.94,10.75,12.44,14.01,15.49,16.97,18.83,20.53,22.11,23.59,24.96,26.27,27.58,28.89,31.18,33.14,34.97,36.67,38.52,40.04,41.52,43.0,44.84,46.56,48.16,49.65,51.03,52.32,53.52,54.65,56.28,57.81,59.23,60.72,62.28,63.73,65.09,66.35,67.52,68.63,69.73,71.08,72.59,74.0,75.31,76.72,78.2,79.59,80.88,82.08,83.42,84.88,86.24,87.5,88.68,89.99,91.42,92.75,93.99,95.14,96.25,97.35,98.45,99.56,100.66,101.76,102.87,103.97,105.24,106.59,107.85,109.15,110.48,111.72,112.88,113.98,115.09,116.19,117.29,118.4,119.5,120.6,121.71,123.05,124.3,125.47,126.71,128.0,129.21,130.34,131.44,132.54,133.65,134.75,135.85,136.96,138.06,139.73,141.59,143.32,144.96,146.59],"all":[1.49,2.67,3.81,4.91,5.97,7.0,7.99,8.94,9.86,10.75,11.61,12.44,13.24,14.01,14.75,15.49,16.23,16.97,17.93,18.83,19.69,20.53,21.33,22.11,22.86,23.59,24.29,24.96,25.61,26.27,26.92,27.58,28.23,28.89,30.15,31.18,32.18,33.14,34.07,34.97,35.83,36.67,37.47,38.52,39.29,40.04,40.78,41.52,42.26,43.0,43.94,44.84,45.72,46.56,47.37,48.16,48.92,49.65,50.35,51.03,51.69,52.32,52.93,53.52,54.09,54.65,55.48,56.28,57.06,57.81,58.53,59.23,59.9,60.72,61.52,62.28,63.02,63.73,64.42,65.09,65.73,66.35,66.94,67.52,68.07,68.63,69.18,69.73,70.28,71.08,71.85,72.59,73.31,74.0,74.67,75.31,75.93,76.72,77.47,78.2,78.91,79.59,80.25,80.88,81.49,82.08,82.65,83.42,84.16,84.88,85.57,86.24,86.88,87.5,88.1,88.68,89.24,89.99,90.72,91.42,92.1,92.75,93.38,93.99,94.58,95.14,95.69,96.25,96.8,97.35,97.9,98.45,99.01,99.56,100.11,100.66,101.21,101.76,102.32,102.87,103.42,103.97,104.52,105.24,105.92,106.59,107.23,107.85,108.44,109.15,109.82,110.48,111.11,111.72,112.31,112.88,113.43,113.98,114.53,115.09,115.64,116.19,116.74,117.29,117.84,118.4,118.95,119.5,120.05,120.6,121.16,121.71,122.39,123.05,123.69,124.3,124.9,125.47,126.02,126.71,127.37,128.0,128.62,129.21,129.78,130.34,130.89,131.44,131.99,132.54,133.1,133.65,134.2,134.75,135.3,135.85,136.41,136.96,137.51,138.06,138.75,139.73,140.67,141.59,142.47,143.32,144.14,144.96,145.77,146.59],"p":{"outside":{"y":29.89,"h":0.41,"e":[0.64,1.17,1.65,2.1,2.51,2.9,3.36,3.89,4.42,5.08,5.67,6.21,6.71,7.17,7.6,8.03,8.45,9.18,9.8,10.36,10.88,11.44,11.9,12.33,12.76,13.5,13.86,14.21,14.54,14.98,15.29,15.59,15.96,16.29,16.59,16.97,17.27,17.67,17.95,18.29,18.54,18.77,19.2,19.41,19.67,19.94,20.19,20.41,20.61,20.81,20.99,21.17,21.34,21.51,21.68,21.84,21.99,22.13,22.28,22.42,22.55,22.68,22.8,22.92,23.03,23.14,23.25,23.35,23.45,23.55,23.98,24.2,24.42,24.62,24.81,24.99,25.16,25.32,25.47,25.61,25.74,25.86,25.98,26.09,26.19,26.28,26.37,26.46,26.53,26.6,26.66,26.72,26.77,26.81,26.85,27.59,27.92,28.2,28.43,28.61,28.75,28.83,28.87,28.89,28.89]},"inside":{"y":43.47,"h":0.55,"e":[0.7,0.84,1.15,1.47,1.75,2.02,2.34,2.72,3.09,3.54,3.96,4.33,4.68,5.0,5.3,5.6,5.9,6.41,6.84,7.24,7.61,8.03,8.38,8.72,9.07,9.49,9.88,10.24,10.59,12.13,13.21,14.26,15.34,16.39,17.4,18.45,19.4,20.41,21.31,22.24,23.07,23.88,24.83,25.59,26.36,27.11,27.83,28.52,29.19,29.85,30.48,31.08,31.66,32.23,32.78,33.31,33.81,34.3,34.77,35.23,35.66,36.07,36.47,36.85,37.21,37.56,37.9,38.22,38.53,38.83,39.12,39.39,39.66,39.9,40.14,40.35,40.56,40.75,40.93,41.1,41.26,41.41,41.55,41.67,41.79,41.91,42.01,42.1,42.19,42.26,42.33,42.39,42.44,42.49,42.53,42.56,42.59,42.61,42.63,42.65,42.67,42.69,42.71,42.71,42.71]},"edge":{"y":24.06,"h":0.32,"e":[0.63,1.14,1.6,2.02,2.4,2.74,3.16,3.65,4.13,4.72,5.24,5.72,6.15,6.54,6.91,7.26,7.61,8.21,8.7,9.14,9.54,9.95,10.29,10.6,10.91,11.28,11.61,11.91,12.18,12.45,12.65,12.85,13.08,13.29,13.52,13.77,13.94,14.21,14.37,14.59,14.73,14.88,15.18,15.32,15.46,15.6,15.73,15.85,15.98,16.11,16.23,16.34,16.44,16.55,16.66,16.76,16.85,16.94,17.03,17.13,17.22,17.3,17.37,17.43,17.5,17.56,17.62,17.68,17.74,17.79,17.84,17.9,17.95,17.99,18.03,18.07,18.1,18.13,18.17,18.2,18.22,18.25,18.28,18.3,18.33,18.37,18.4,18.44,18.48,18.53,18.58,18.65,18.72,18.81,18.96,19.13,19.27,19.39,19.49,19.57,19.63,19.66,19.68,19.69,19.69]},"riders":{"y":19.77,"h":0.46,"e":[0.59,0.71,0.83,0.94,1.09,1.25,1.45,1.68,1.91,2.19,2.45,2.68,2.9,3.1,3.28,3.47,3.65,3.97,4.23,4.48,4.71,4.97,5.19,5.41,5.63,6.57,6.92,7.26,7.59,8.0,8.33,8.66,9.06,9.39,9.72,10.13,10.46,10.86,11.18,11.57,11.88,12.18,12.7,13.0,13.3,13.98,14.06,14.14,14.21,14.28,14.35,14.42,14.48,14.54,14.6,14.66,14.71,14.76,14.81,14.86,14.91,14.96,15.0,15.04,15.08,15.11,15.15,15.18,15.22,15.25,15.28,15.31,15.34,15.36,15.39,15.41,15.43,15.45,15.47,15.49,15.51,15.52,15.54,15.55,15.57,15.59,15.61,15.63,15.65,15.67,15.7,15.73,15.76,15.81,15.86,15.94,16.02,16.1,16.16,16.2,16.24,16.26,16.27,16.28,16.28]},"steep":{"y":20.87,"h":1.22,"e":[1.53,1.8,2.05,2.27,2.48,2.68,2.93,3.22,3.5,3.83,4.12,4.4,4.67,4.91,5.15,5.38,5.6,5.93,6.21,6.47,6.71,6.96,7.18,7.39,7.6,7.83,8.04,8.24,8.43,8.73,8.9,9.06,9.29,9.5,9.69,9.96,10.14,10.42,10.6,10.84,10.99,11.14,11.47,11.6,11.73,11.87,12.01,12.13,12.26,12.39,12.51,12.63,12.74,12.86,12.98,13.09,13.2,13.3,13.41,13.52,13.63,13.73,13.83,13.93,14.03,14.13,14.23,14.33,14.84,15.08,15.3,15.52,15.73,15.92,16.1,16.28,16.44,16.59,16.73,16.86,16.98,17.1,17.2,17.3,17.39,17.48,17.56,17.63,17.7,17.75,17.81,17.88,17.95,18.01,18.06,18.1,18.14,18.17,18.21,18.28,18.76,18.85,18.89,18.9,18.91]},"rubble":{"y":22.07,"h":0.64,"e":[0.79,0.93,1.06,1.18,1.3,1.42,1.56,1.73,1.92,2.19,2.44,2.66,2.86,3.05,3.22,3.39,3.56,3.85,4.08,4.3,4.49,4.69,4.86,5.02,5.17,5.35,5.52,5.68,5.83,6.1,6.23,6.36,6.58,6.75,6.91,7.15,7.31,7.57,7.72,7.95,8.53,8.74,9.16,9.36,9.57,9.77,9.97,10.16,10.34,10.52,10.69,10.85,11.01,11.16,11.31,11.45,11.59,11.72,11.85,11.97,12.09,12.2,12.3,12.4,12.5,12.59,12.68,12.77,12.85,12.93,13.36,13.75,14.11,14.46,14.78,15.09,15.37,15.63,15.88,16.11,16.33,16.53,16.72,16.9,17.06,17.22,17.36,17.49,17.6,17.71,17.8,17.88,17.95,18.01,18.07,18.11,18.15,18.19,18.23,18.32,18.79,18.87,18.91,18.92,18.92]},"leaning":{"y":25.46,"h":0.94,"e":[1.13,1.31,1.48,1.64,1.84,2.12,2.45,2.84,3.23,3.7,4.13,4.52,4.88,5.21,5.52,5.83,6.13,6.66,7.09,7.5,7.86,8.26,8.58,8.89,9.19,9.56,9.9,10.22,10.5,10.86,11.1,11.33,11.64,11.93,12.21,12.57,12.85,13.24,13.52,13.86,14.4,14.59,14.97,15.15,15.33,15.51,15.68,15.85,16.01,16.17,16.33,16.48,16.62,16.77,16.91,17.05,17.61,17.81,18.0,18.2,18.37,18.54,18.7,18.86,19.0,19.14,19.28,19.41,19.53,19.65,19.76,19.87,19.98,20.08,20.18,20.27,20.35,20.42,20.49,20.56,20.62,20.68,20.74,20.79,21.14,21.29,21.42,21.54,21.65,21.75,21.84,21.92,21.98,22.04,22.1,22.14,22.18,22.21,22.26,22.79,22.93,23.01,23.06,23.07,23.07]},"ledge":{"y":27.69,"h":0.53,"e":[0.72,1.15,1.62,2.05,2.45,2.8,3.24,3.75,4.25,4.87,5.42,5.92,6.38,6.8,7.19,7.58,7.96,8.61,9.15,9.64,10.09,10.57,10.95,11.31,11.67,12.11,12.51,12.87,13.2,13.57,13.81,14.04,14.34,14.64,14.92,15.28,15.56,15.93,16.2,16.53,17.17,17.45,17.93,18.19,18.46,18.73,18.98,19.22,19.46,19.7,19.92,20.13,20.33,20.53,20.73,20.92,21.1,21.26,21.43,21.6,21.75,21.9,22.04,22.17,22.3,22.43,22.54,22.66,22.77,22.88,22.98,23.08,23.18,23.27,23.35,23.91,24.1,24.27,24.44,24.59,24.74,24.87,25.0,25.12,25.23,25.33,25.43,25.52,25.6,25.67,25.73,25.79,25.84,25.89,25.93,25.97,26.0,26.02,26.05,26.07,26.09,26.53,26.57,26.58,26.59]},"channel":{"y":34.78,"h":0.99,"e":[1.14,1.28,1.42,1.54,1.85,2.12,2.46,2.85,3.24,3.72,4.15,4.54,4.91,5.24,5.55,5.86,6.17,6.7,7.15,7.55,7.93,8.33,8.65,8.97,9.28,9.66,10.0,10.33,10.62,10.98,11.21,11.42,11.71,11.99,12.25,12.6,12.87,13.23,13.49,13.81,14.8,15.4,16.19,16.76,17.34,17.91,18.46,18.98,19.49,20.0,20.47,20.93,21.36,21.79,22.21,22.61,22.99,23.34,23.7,24.04,24.37,24.68,24.97,25.25,25.52,25.78,26.03,26.26,26.49,26.71,26.92,27.13,27.32,27.51,27.68,27.84,27.99,28.13,28.27,28.39,28.51,28.61,28.72,28.81,28.9,29.17,29.24,29.3,29.35,29.4,29.44,29.48,29.52,29.54,29.57,29.59,29.61,29.64,29.68,29.74,30.23,30.31,30.35,30.37,30.37]},"roads":{"y":32.72,"h":0.26,"e":[0.45,0.67,0.94,1.18,1.4,1.6,1.85,2.14,2.42,2.76,3.07,3.34,3.6,3.83,4.04,4.25,4.45,4.8,5.09,5.34,5.58,5.82,6.02,6.2,6.38,6.6,6.79,6.97,7.12,7.53,7.66,7.78,8.09,8.25,8.39,8.75,8.89,9.24,9.37,9.68,9.8,9.9,10.45,10.55,10.64,10.73,10.81,10.89,10.97,11.05,11.44,11.58,11.71,12.75,13.58,14.35,15.1,15.81,16.5,17.18,17.82,18.43,19.01,19.56,20.09,20.59,21.08,21.55,22.0,22.43,22.85,23.25,23.63,23.99,24.33,24.65,24.95,25.23,25.49,25.73,25.96,26.17,26.37,26.56,26.73,26.89,27.04,27.17,27.29,27.4,27.5,27.59,27.66,27.73,27.79,27.83,27.88,27.91,27.97,28.5,28.64,28.72,28.76,28.78,28.78]},"two":{"y":32.93,"h":1.42,"e":[1.81,2.15,2.46,2.76,3.03,3.29,3.61,4.0,4.38,4.92,5.48,5.99,6.46,6.89,7.29,7.69,8.08,8.75,9.31,9.82,10.28,10.78,11.18,11.56,11.94,12.4,12.82,13.2,13.55,13.91,14.17,14.44,14.76,15.05,15.38,15.69,15.99,16.36,16.61,16.92,17.13,17.35,17.74,17.93,18.13,18.34,18.54,18.72,18.91,19.32,19.54,19.74,19.92,20.12,20.33,20.52,20.7,20.87,21.05,21.24,21.41,21.57,21.72,21.86,22.0,22.13,22.26,22.39,22.52,22.64,22.76,22.89,23.02,23.14,23.26,23.39,23.5,23.61,23.72,23.82,23.93,24.03,24.13,24.23,24.33,24.43,25.35,25.87,26.33,26.96,27.71,28.37,28.96,29.47,29.92,30.31,30.64,30.92,31.15,31.33,31.47,31.55,31.59,31.61,31.61]},"hide":{"y":17.36,"h":0.32,"e":[0.47,0.84,1.18,1.49,1.77,2.02,2.33,2.7,3.05,3.48,3.87,4.22,4.54,4.83,5.1,5.36,5.62,6.06,6.42,6.74,7.04,7.35,7.59,7.82,8.05,8.32,8.57,8.79,8.99,9.2,9.34,9.48,9.67,9.81,9.98,10.16,10.29,10.49,10.61,10.78,10.88,10.98,11.21,11.31,11.42,11.53,11.64,11.73,11.83,11.94,12.03,12.12,12.2,12.29,12.38,12.68,12.78,12.88,12.98,13.07,13.16,13.25,13.33,13.42,13.5,13.58,13.66,13.73,13.81,13.88,13.94,14.01,14.07,14.13,14.19,14.25,14.3,14.35,14.39,14.44,14.48,14.52,14.78,14.85,14.92,14.98,15.04,15.09,15.14,15.18,15.22,15.26,15.29,15.31,15.34,15.36,15.38,16.02,16.09,16.15,16.21,16.25,16.29,16.3,16.31]}}},H=146.6,B=115.2,hw=z=>B*(1-z/H),RP={"steep":{"ramps":[[0,25.8,101.2,0.2275,0.1,"solid"]],"roads":[["channel",101.2,138.1,0,0.155,[[0,6.4],[128,4.2]],"mid"],["track",138.1,146,0,1,1,2.4,1]],"say":[[0,"Everything goes up the steep ramp"],[101.2,"One open road winds on"],[138.1,"Levers lift the last stones"]]},"rubble":{"ramps":[[0,34.1,65.1,0.18,0.75,"ramp"]],"roads":[["channel",65.1,138.1,0,0.145,[[0,12.8],[103.4,4.2]],"mid"],["track",138.1,146,0,1,1,2.4,1],["track",138.1,146,1,1,1,2.4,1],["track",138.1,146,2,1,1,2.4,1],["track",138.1,146,3,1,1,2.4,1]],"say":[[0,"A wide ramp of rubble and clay"],[65.1,"One open road winds on"],[103.4,"The road narrows to one lane"],[138.1,"Levers lift the last stones"]]},"leaning":{"ramps":[[0,39.2,65.1,0.22,0.1,"solid"]],"roads":[["lean",65.1,86.2,0,0.14,18,"mid"],["channel",86.2,137,1,0.12,[[0,6.6],[119.5,4.2]],"mid"],["track",137,146,0,1,1,2.4,1],["track",137,146,1,1,1,2.4,1],["track",137,146,2,1,1,2.4,1],["track",137,146,3,1,1,2.4,1]],"say":[[0,"A straight stone ramp"],[65.1,"A rubble ramp leans on two sides"],[86.2,"One open road winds on"],[137,"Levers lift the last stones"]]},"ledge":{"ramps":[[0,39.2,65.1,0.22,0.1,"solid"]],"roads":[["zig",65.1,109.1,0,0.13,4.4],["zig",65.1,109.1,1,0.13,4.4],["zig",65.1,109.1,2,0.13,4.4],["zig",65.1,109.1,3,0.13,4.4],["ledge",109.1,139.7,0,0.14,4.4],["track",139.7,146,0,1,1,2.4,1],["track",139.7,146,1,1,1,2.4,1],["track",139.7,146,2,1,1,2.4,1],["track",139.7,146,3,1,1,2.4,1]],"say":[[0,"A steep stone ramp"],[65.1,"Narrow ramps zigzag up each side"],[109.1,"One ramp wraps round the top"],[139.7,"Levers lift the last stones"]],"end":"The ramps come down, from the top down."},"hide":{"ramps":[],"roads":[["track",0,84.9,0,3.4,9,2.6],["track",84.9,117.8,0,3.4,7,2.6],["track",117.8,135.3,0,3.4,4,2.6],["track",0,84.9,1,3.4,9,2.6],["track",84.9,117.8,1,3.4,7,2.6],["track",117.8,135.3,1,3.4,4,2.6],["track",0,84.9,2,3.4,9,2.6],["track",84.9,117.8,2,3.4,7,2.6],["track",117.8,135.3,2,3.4,4,2.6],["track",0,84.9,3,3.4,9,2.6],["track",84.9,117.8,3,3.4,7,2.6],["track",117.8,135.3,3,3.4,4,2.6],["track",135.3,146,0,1,1,2.4,1],["track",135.3,146,1,1,1,2.4,1],["track",135.3,146,2,1,1,2.4,1],["track",135.3,146,3,1,1,2.4,1]],"say":[[0,"Cushions lift blocks up all four sides"],[84.9,"Fewer stairs fit as the sides get shorter"],[135.3,"Levers lift the last stones"]],"end":"The cushion stairs are cleared away."},"outside":{"ramps":[[22,41.4,43,0.12,0.1,"solid"],[-36,19,65,0.2,0.1,"solid"]],"roads":[["ledge",43,132.5,0,0.12,[[0,15],[102.9,6]],"mid"],["track",132.5,146,0,1,1,2.4,1],["track",132.5,146,1,1,1,2.4,1],["track",132.5,146,2,1,1,2.4,1],["track",132.5,146,3,1,1,2.4,1]],"say":[[0,"A wide ramp, and a steeper one for granite"],[43,"One ramp wraps round the pyramid"],[132.5,"Levers lift the last stones"]],"main":0,"end":"The ramps come down, from the top down."},"inside":{"ramps":[[0,17.5,49.6,0.085,0.1,"solid"]],"roads":[["tunnel",0,138,1,0.07,4.4]],"say":[[0,"An outside ramp for the lowest 50 metres"],[49.6,"Blocks climb a tunnel behind the faces"]],"gone":50.2,"long":1,"end":"The tunnel, drawn in red, stays hidden inside."},"edge":{"ramps":[],"roads":[["channel",0,138,0,0.12,7.2],["channel",0,138,1,0.12,7.2],["channel",0,138,2,0.12,7.2],["channel",0,138,3,0.12,7.2]],"say":[[0,"Blocks climb four open roads, one from each corner"]],"end":"The open roads are filled, from the top down."},"riders":{"ramps":[[0,34.2,43,0.094,0.1,"solid"]],"roads":[["track",1,71.1,0,5.6,8,3.4],["track",1,71.1,1,5.6,8,3.4],["channel",71.1,138,0,0.105,6.4],["channel",71.1,138,1,0.105,6.4],["channel",71.1,138,2,0.105,6.4],["channel",71.1,138,3,0.105,6.4]],"say":[[0,"An outside ramp for the lowest 43 metres"],[43,"People ride down, blocks go up"],[71.1,"Four open roads for the top"]],"gone":43.6,"long":1},"channel":{"ramps":[[0,26.6,65.1,0.115,0.1,"solid"]],"roads":[["channel",0,138.1,1,0.115,[[0,8.1],[120.6,5.4],[129.8,4]]],["track",138.1,146,1,1,1,2.4,1],["track",138.1,146,3,1,1,2.4,1]],"say":[[0,"A straight stone ramp"],[65.1,"The ramp goes, one open road takes over"],[138.1,"Levers lift the last stones"]],"gone":65.6,"long":1},"roads":{"ramps":[],"roads":[["channel",0,137,0,0.12,[[0,14],[82.1,4.2]]],["channel",0,78.2,2,0.12,14],["track",137,146,0,1,1,2.4,1],["track",137,146,1,1,1,2.4,1],["track",137,146,2,1,1,2.4,1],["track",137,146,3,1,1,2.4,1]],"say":[[0,"Two wide open roads"],[78.2,"One road is left"],[82.1,"The road narrows to one lane"],[137,"Levers lift the last stones"]],"end":"The open roads are filled, from the top down."},"two":{"ramps":[[-33,17,68.1,0.24,0.1,"solid"],[0,17,121.7,0.285,0.1,"solid"]],"roads":[["track",121.7,146,0,1,1,2.4,1]],"say":[[0,"The first ramp carries the stone"],[68.1,"The second ramp takes over"],[121.7,"Levers lift the last stones"]],"gone":68.6,"stay":1,"end":"The last ramp comes down."}};
 const el=q=>document.getElementById(q),dlg=el('v3d'),cv=el('v3c'),pick=el('v3p'),yr=el('v3y'),say=el('v3s'),now=el('v3n'),play=el('v3b'),steps=el('v3k'),msg=el('v3m');
 const names={};for(const f of [...F,...NE,...FA])names[f.k]=f.n;
-pick.innerHTML=['steep','rubble','leaning','ledge','hide','outside','inside','edge','riders','channel','roads','two'].map(k=>`<option value="${k}">${names[k]}</option>`).join('');
+const weak={};for(const f of [...F,...NE,...FA])weak[f.k]=[f.fail?1:0,f.v];
+pick.innerHTML=['steep','rubble','leaning','ledge','hide','outside','inside','edge','riders','channel','roads','two'].map(k=>`<option value="${k}" data-weak="${weak[k].join("|")}">${names[k]}</option>`).join('');
 const T=[0,...D.t];let R=null,key='steep',t=0,run=false,last=0,loading=null,yaw=-.66,pit=.29,zoom=1,spin=0;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const load=()=>loading||(loading=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.integrity='sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==';s.crossOrigin='anonymous';s.onload=ok;s.onerror=()=>{loading=null;no()};document.head.append(s)}));
@@ -678,9 +679,31 @@ const zig=(z0,z1,f,g,prof)=>{
  return{S,Z}
 };
 const track=(z0,z1,f,u,w)=>Array.from({length:25},(_,i)=>[z0+(z1-z0)*i/24,u]).map(q=>[-1,1].map(s=>{const m=Math.min(1,(hw(q[0])+.6)/(Math.abs(u)+w/2));return at(f,(q[1]+s*w/2)*m,hw(q[0])+1.4,q[0])}));
+// Match the lift pitch with a tread and riser, in the same strip draw call.
+const liftStairs=rows=>{
+ const stair=[],length=rows[0][0].distanceTo(rows.at(-1)[0]);
+ const row=(s,h)=>rows[0].map((p,j)=>{
+  const end=rows.at(-1)[j],v=p.clone().lerp(end,s/length);
+  v.y=p.y+(end.y-p.y)*h/length;
+  return v
+ });
+ for(let s=0;s<length;s+=2){
+  stair.push(row(s-1,s),row(s+1,s))
+ }
+ return stair
+};
 const strip=(S,indices,landings=[])=>{
- const v=[];
- for(const j of [].concat(indices))for(const rows of [S,...landings])for(let i=1;i<rows.length;i++){const a=rows[i-1][j],b=rows[i-1][j+1],c=rows[i][j],d=rows[i][j+1];for(const p of [a,b,c,b,d,c])v.push(p.x,p.y,p.z)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.computeVertexNormals();return g};
+ const v=[],uv=[];
+ for(const j of [].concat(indices))for(const rows of [S,...landings]){
+  let s=0;
+  for(let i=1;i<rows.length;i++){
+   const end=s+(rows[i][j].distanceTo(rows[i-1][j])+rows[i][j+1].distanceTo(rows[i-1][j+1]))*.5;
+   uv.push(0,s,1,s,0,end,1,s,1,end,0,end);s=end
+  }
+ }
+ for(const j of [].concat(indices))for(const rows of [S,...landings])for(let i=1;i<rows.length;i++){const a=rows[i-1][j],b=rows[i-1][j+1],c=rows[i][j],d=rows[i][j+1];for(const p of [a,b,c,b,d,c])v.push(p.x,p.y,p.z)}const g=new THREE.BufferGeometry();
+ g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+ g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.computeVertexNormals();return g};
 const wedge=(x,W,bat)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(45),3));return{g,set(z,gr){const n=-1,i=hw(z),F=i+z/gr,w=W/2,b=w+z*bat,V=(X,d,h)=>[x+X,h,d],TL=V(-w,i,z),TR=V(w,i,z),FL=V(-w,F,.3),FR=V(w,F,.3),GL=V(-b,i,0),GR=V(b,i,0);g.attributes.position.array.set([...TL,...FL,...TR,...TR,...FL,...FR,...TL,...GL,...FL,...TR,...FR,...GR,...TL,...TR,...GR]);g.attributes.position.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere()}}};
 // Joints between the blocks, drawn by the material: they fade out where they would be thinner than a pixel.
 const joints=m=>{m.onBeforeCompile=q=>{q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vJ;varying vec3 vN;varying float vC;').replace('#include <begin_vertex>','#include <begin_vertex>\nvC=float(gl_InstanceID);vJ=(instanceMatrix*vec4(position,1.)).xyz;vN=normal;');
@@ -722,8 +745,66 @@ const cutCourses=(o,box)=>{
   }
  }
 };
+// World units keep the courses level as the ramp grows. Strip UVs follow the turns.
+const masonry=(m,kind,x=0,width=1)=>{
+ const ramp=kind==='solid'||kind==='ramp',steps=kind==='solid'&&key==='steep';
+ m.customProgramCacheKey=()=>kind+steps;
+ m.extensions={derivatives:true};
+ m.onBeforeCompile=q=>{
+  q.uniforms.roadSpan={value:new THREE.Vector2(x,width)};
+  const vary='varying vec3 siteP; varying vec3 siteN; varying vec2 siteUV;';
+  q.vertexShader=q.vertexShader.replace('#include <common>',vary+'\n#include <common>')
+   .replace('#include <begin_vertex>',`#include <begin_vertex>
+    siteP=position;siteN=normal;siteUV=uv;`);
+  q.fragmentShader=q.fragmentShader.replace('#include <common>',`#include <common>
+   ${vary}
+   uniform vec2 roadSpan;
+   float grain(vec2 p){
+    vec3 a=fract(vec3(p.xyx)*vec3(.1031,.103,.0973));
+    a+=dot(a,a.yzx+33.33);
+    return fract((a.x+a.y)*a.z);
+   }
+   float seam(float x,float w,float pixel){
+    return (1.-smoothstep(w,w+pixel,abs(fract(x+.5)-.5)))*(1.-smoothstep(.15,.85,pixel));
+   }`)
+   .replace('#include <color_fragment>',`#include <color_fragment>
+   {
+    vec3 p=siteP;
+    float u=abs(siteN.x)>abs(siteN.z)?p.z:p.x;
+    vec2 st=${ramp?'vec2((p.x-roadSpan.x)/roadSpan.y+.5,p.z)':'siteUV'};
+    if(${ramp?'abs(siteN.y)>.9':kind==='floor'?'true':'false'}){
+     float across=abs(st.x-.5);
+     float wear=1.-smoothstep(.3,.48,across);
+     float grit=grain(floor(p.xz*vec2(4.,2.)));
+     float wood=seam(st.y/${steps?'1.1':'3.6'},.09,fwidth(st.y)/${steps?'1.1':'3.6'});
+     vec3 clay=mix(vec3(.84,.68,.46),vec3(.68,.51,.33),wear);
+     clay*=.93+.09*grit+.08*grain(floor(st*vec2(42.,.17)));
+     diffuseColor.rgb=mix(clay,vec3(.38,.21,.115),wood*${steps?'1.':'0.68'});
+    }else{
+     vec2 wall=vec2(u,p.y);
+     ${kind==='ramp'||kind==='lean'?`
+     vec2 b=wall*vec2(.67,1.);
+     vec2 cell=floor(b+vec2(.26*sin(b.y*3.),.19*sin(b.x*4.)));
+     float chips=grain(floor(b*3.));
+     diffuseColor.rgb*=.64+.46*grain(cell)+.19*chips+.14*grain(floor(b*.23));
+     `:`
+     vec2 b=wall/vec2(2.85,1.08);
+     vec2 px=fwidth(b);
+     b.x+=grain(vec2(floor(b.y),3.));
+     float joint=max(seam(b.x,.018,px.x),seam(b.y,.035,px.y));
+     float lip=seam(b.y+.098,.03,px.y);
+     diffuseColor.rgb*=.93+.17*grain(floor(b))-.45*joint+.16*lip;
+     `}
+    }
+   }`)
+ };
+ return m
+};
 const make=()=>{const c=R.c,G=new THREE.Group(),p=D.p[key],down=new THREE.Plane(new THREE.Vector3(0,-1,0),0),mat=(col,o={})=>new THREE.MeshLambertMaterial({color:c[col],side:THREE.DoubleSide,clipShadows:!!o.clippingPlanes,...o}),add=(g,m)=>{const q=new THREE.Mesh(g,m);q.castShadow=q.receiveShadow=true;G.add(q);return q};
  const floor=mat('road',{clippingPlanes:[down]}),back=mat('dark',{clippingPlanes:[down]}),ledge=mat('ramp',{clippingPlanes:[down]}),wood=mat('wood',{clippingPlanes:[down]});
+ masonry(floor,'floor');masonry(back,'back');masonry(ledge,'ledge');
+ back.color.lerp(c.stone,.32);
+ const stair=mat('road',{clippingPlanes:[down]}),lanes=[];
  const o={G,down,hid:down.clone(),ramps:[],ways:[],grow:[],cuts:[]};
  const plan=RP[key],gone=plan.gone;
  const register=(kind,z0,z1,f,width,pts)=>{
@@ -733,7 +814,7 @@ const make=()=>{const c=R.c,G=new THREE.Group(),p=D.p[key],down=new THREE.Plane(
   for(let i=1;i<pts.length;i++)length+=pts[i].distanceTo(pts[i-1]);
   o.ways.push({kind,z0,z1,f,width,pts,start,until,length,id:o.ways.length+4})
  };
- for(const q of RP[key].ramps){const [x,W,to,gr,bat,col]=q,w=wedge(x,W,bat);add(w.g,mat(col));const m=G.children[G.children.length-1];const i=o.ramps.length,granite=key==='outside'&&i!==plan.main;
+ for(const q of RP[key].ramps){const [x,W,to,gr,bat,col]=q,w=wedge(x,W,bat);add(w.g,masonry(mat(col),col,x,W));const m=G.children[G.children.length-1];const i=o.ramps.length,granite=key==='outside'&&i!==plan.main;
   const start=key==='two'&&i?plan.ramps[0][2]:0;
   const until=granite?to:gone&&(!plan.stay||i<plan.stay)?to:H;
   o.ramps.push({x,W,to,gr,w,m,start,until,granite,id:-3*i})}
@@ -772,12 +853,37 @@ const make=()=>{const c=R.c,G=new THREE.Group(),p=D.p[key],down=new THREE.Plane(
    add(strip(r.S,0,landings),floor);add(strip(r.S,1,landings),ledge);
    register(kind,z0,z1,f,ws(z1),r.S.map(s=>s[0].clone().lerp(s[1],.62)))
   }
-  if(kind==='lean'){const r=windy(z0,z1,f,u0,g,z=>[[hw(z)-1,z],[hw(z)+w,z],[hw(z)+w+.85*z,0]]);add(strip(r.S,0),floor);{const m=add(strip(r.S,1),mat('ramp'));o.grow.push({m,Z:r.Z})}register(kind,z0,z1,f,ws(z1),r.S.map(s=>s[0].clone().lerp(s[1],.62)))}
-  if(kind==='track'){for(let i=0;i<w;i++){const u=(i-(w-1)/2)*g,r=track(z0,z1,f,u,q[6]);add(strip(r,0),q[7]?wood:floor);register(q[7]?'lever':'track',z0,z1,f,q[6],r.map(s=>s[0].clone().lerp(s[1],.5)))}}}
+  if(kind==='lean'){const r=windy(z0,z1,f,u0,g,z=>[[hw(z)-1,z],[hw(z)+w,z],[hw(z)+w+.85*z,0]]);add(strip(r.S,0),floor);{const m=add(strip(r.S,1),masonry(mat('ramp'),'lean'));o.grow.push({m,Z:r.Z})}register(kind,z0,z1,f,ws(z1),r.S.map(s=>s[0].clone().lerp(s[1],.62)))}
+  if(kind==='track')for(let i=0;i<w;i++){
+   const u=(i-(w-1)/2)*g,r=track(z0,z1,f,u,q[6]);
+   if(q[7])add(strip(r,0),wood);
+   else lanes.push(key==='hide'?liftStairs(r):r);
+   register(q[7]?'lever':'track',z0,z1,f,q[6],r.map(s=>s[0].clone().lerp(s[1],.5)))
+  }
+ }
+ // The shared clipping plane can reveal all lanes in one pass.
+ if(lanes.length)add(strip(lanes[0],0,lanes.slice(1)),stair);
  const n=D.all.length,box=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),joints(mat('white')),n),d=new THREE.Object3D(),col=new THREE.Color();for(let i=0;i<n;i++){const a=i?D.all[i-1]:0,b=D.all[i],s=2*hw(a);d.position.set(0,(a+b)/2,0);d.scale.set(s,b-a,s);d.updateMatrix();box.setMatrixAt(i,d.matrix);box.setColorAt(i,col.copy(c.stone).lerp(c.stone2,i%2*.3+(i*7%5)*.07))}box.castShadow=box.receiveShadow=true;G.add(box);o.box=box;
  if(o.cuts.length)cutCourses(o,box);
  o.up=new THREE.Plane(new THREE.Vector3(0,1,0),-H);let skin=new THREE.ConeGeometry((B+1)*Math.SQRT2,H*(B+1)/B,4,1).toNonIndexed();skin.computeVertexNormals();skin.rotateY(Math.PI/4);skin.translate(0,H*(B+1)/B/2,0);o.skin=add(skin,new THREE.MeshLambertMaterial({color:c.white,clipShadows:true,clippingPlanes:[o.up]}));
- o.beams=[49,52.5,56,59,61.5].map(z=>{const g=new THREE.Group();for(let i=0;i<9;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(1.1,1.5,7),mat('gran'));m.position.set((i-4)*1.5,z+.75,11);g.add(m)}G.add(g);return{z,g}});
+ // Keep the exposed granite above the growing course during placement.
+ o.beams=[49,52.5,56,59,61.5].map(z=>{
+  const g=new THREE.InstancedMesh(new THREE.BoxGeometry(1.1,1.5,7),mat('white'),9);
+  // Darker ends and shaded edges separate the spans in the distant view.
+  const normals=g.geometry.attributes.normal,shades=[];
+  for(let i=0;i<normals.count;i++){
+   const shade=normals.getY(i)>.5?1:normals.getZ(i)?.58:.78;
+   shades.push(shade,shade,shade)
+  }
+  g.geometry.setAttribute('color',new THREE.Float32BufferAttribute(shades,3));
+  g.material.vertexColors=true;
+  const granite=[0xa46659,0x985e55,0xb87b69,0x89544b];
+  for(let i=0;i<9;i++){
+   g.setMatrixAt(i,new THREE.Matrix4().makeTranslation((i-4)*1.5,.75,11));
+   g.setColorAt(i,new THREE.Color(granite[i%4]))
+  }
+  g.frustumCulled=false;G.add(g);return{z,g}
+ });
  {const b=add(new THREE.BoxGeometry(2*B+8,.5,2*B+8),mat("stone2"));b.castShadow=false}
  // Reserve one pair per counterweight and up to four levers per face.
  const reserve=o.ways.reduce((n,w)=>n+(w.kind==='lever'?4:w.kind==='track'?1:0),0);
@@ -821,7 +927,9 @@ const routesAt=(o,deck)=>{
     stamp(o,o.line,end,along,Math.min(7,a.width),.54,length,R.c.road)
    }
    const r=Math.max(Math.abs(p.x),Math.abs(p.z));
-   const u=Math.min(.62,hw(deck)*.72/r);
+   // Leave enough deck beyond the lip for both files of pullers.
+   const runout=17*Math.min(1.48,a.width/5.5);
+   const u=r?Math.max(0,1-(Math.max(0,reach)+runout)/r):0;
    appendPoint(a,new V(p.x*u,deck,p.z*u))
   }
   if(a.length>1)paths.push(a)
@@ -893,7 +1001,7 @@ const makeCrews=(o,c)=>{
  const merged=parts=>{
   const v=[],colors=[];
   for(const [color,x,y,z,w,h,l,angle=0,round=false] of parts){
-   const g=round?new THREE.OctahedronGeometry(.6):new THREE.BoxGeometry().toNonIndexed();
+   const g=round?round.toNonIndexed():new THREE.BoxGeometry().toNonIndexed();
    g.scale(w,h,l);g.rotateX(angle);g.translate(x,y,z);
    v.push(...g.attributes.position.array);
    for(let i=0;i<g.attributes.position.count;i++)colors.push(color.r,color.g,color.b)
@@ -905,20 +1013,81 @@ const makeCrews=(o,c)=>{
  o.batches=[];o.pose=new THREE.Object3D();
  const vec=()=>new THREE.Vector3();
  o.tmp={p:vec(),d:vec(),target:vec(),last:vec(),end:vec(),along:vec()};
- const timber=new THREE.Color(0x743c1c),skin=new THREE.Color(0x884323);
+ const timber=new THREE.Color(0x743c1c),skin=new THREE.Color(0xd68652);
  o.sled=batch(180,merged([[c.wood,0,.49,0,3.8,.36,5],
   ...[-1,1].flatMap(s=>[[timber,s*1.35,.17,0,.45,.34,5.6],[timber,s*1.35,.37,3,.44,.36,.95,-.5]])]),true);
- o.person=batch(1000,merged([[skin,0,2.95,.32,.88,.94,.88,0,true],[skin,0,2.04,.13,1.05,1.18,.66,.23],
-  [c.white,0,1.27,0,1.16,.65,.84],
-  ...[-1,1].flatMap(s=>[[skin,s*.27,.54,s*.14,.34,1.11,.36,-s*.25],[skin,s*.54,1.98,.52,.25,.27,1,.48]])]),true);
+ const hair=new THREE.Color(0x211917),linen=new THREE.Color(0xfffcf2);
+ o.tones=[0xffffff,0xefdfdf,0xe3c7b9,0xffeee3].map(v=>new THREE.Color(v));
+ // One coloured mesh per pose. Cylinders run from hip to shoulder or joint to joint.
+ const figure=pose=>{
+  const seated=pose==='sit',pull=pose==='pull',press=pose==='press';
+  const parts=[],lean=seated?-.12:pull?.39:.49;
+  const waist=seated?.34:1.26,neck=waist+1.23;
+  const limb=(x,y,z,X,Y,Z,r)=>{
+   const dir=new THREE.Vector3(X-x,Y-y,Z-z);
+   const g=new THREE.CylinderGeometry(r*.86,r,dir.length(),4,1,true);
+   g.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize())));
+   parts.push([skin,(x+X)/2,(y+Y)/2,(z+Z)/2,1,1,1,0,g])
+  };
+  parts.push([skin,0,waist+.61,lean*.5,1,1,.71,Math.atan(lean/1.23),new THREE.CylinderGeometry(.54,.39,1.35,6)],
+   [linen,0,waist,.05,1,1,seated?1.35:.8,seated?-.75:0,new THREE.CylinderGeometry(.44,.62,.68,6)],
+   [skin,0,neck+.34,lean,.93,1.09,1,0,new THREE.SphereGeometry(.46,6,4,0,Math.PI*2,1.18,Math.PI-1.18)],
+   [hair,0,neck+.34,lean,1,1.12,1.06,0,new THREE.SphereGeometry(.46,6,2,0,Math.PI*2,0,1.21)]);
+  for(const s of [-1,1]){
+   const x=s*.26;
+   if(seated){
+    limb(x,.27,0,x,.32,.61,.21);
+    limb(x,.32,.61,x,.1,1.1,.17)
+   }else limb(x,1.12,0,x,0,s*.32,.19);
+   if(!press)limb(s*.42,neck-.16,lean,s*(pull?.07:.25),seated?.65:pull?1.65:1.05,pull?-.48:1.06,.165)
+  }
+  const m=batch(pull?1000:340,merged(parts),true);
+  // r128 sizes the colour list by the present count, so set it while the count is full
+  m.count=m.instanceMatrix.count;m.setColorAt(0,o.tones[0]);m.count=0;return m
+ };
+ o.person=figure('pull');
+ o.helper=figure('work');
+ o.press=figure('press');
+ o.skinTone=o.tones.map(t=>skin.clone().multiply(t));
+ o.hand=vec();o.shoulder=vec();
+ o.seated=figure('sit');
+ o.beam=batch(16,new THREE.CylinderGeometry(.5,.5,1,10).rotateZ(Math.PI/2));
+ o.facing=vec();
+ o.stride={value:0};
+ o.person.material.onBeforeCompile=q=>{
+  q.uniforms.stride=o.stride;
+  q.vertexShader='uniform float stride;\n'+q.vertexShader.replace('#include <begin_vertex>',`
+   #include <begin_vertex>
+   if(position.y<.3) transformed.z*=sin(stride+float(gl_InstanceID)*.73);
+  `)
+ };
  o.load=batch(160,new THREE.BoxGeometry());
  const wedge=new THREE.BoxGeometry(),v=wedge.attributes.position;
  for(let i=0;i<v.count;i++)if(v.getZ(i)>.4&&v.getY(i)>0)v.setY(i,-.48);
  wedge.computeVertexNormals();o.chock=batch(320,wedge);
  o.bag=batch(160,new THREE.SphereGeometry(.5,8,5));
- o.hideColor=new THREE.Color(0x9c4924);
+ o.granite=new THREE.Color(0xa46659);
+ o.rope=new THREE.Color(0x583117);
+ o.hideColor=new THREE.Color(0x49271e);
  o.axis=new THREE.Vector3();o.pivot=new THREE.Vector3();
  o.line=batch(1280,new THREE.BoxGeometry());
+ // Screen-door fade keeps the depth buffer and the existing instance batches.
+ o.fade=1;
+ for(const m of [o.person,o.load,o.sled,o.line]){
+  const attr=new THREE.InstancedBufferAttribute(new Float32Array(m.instanceMatrix.count),1);
+  m.geometry.setAttribute('arrival',attr.setUsage(THREE.DynamicDrawUsage));
+  const before=m.material.onBeforeCompile;
+  m.material.customProgramCacheKey=()=>m===o.person?'walking':'delivery';
+  m.material.onBeforeCompile=q=>{
+   before.call(m.material,q);
+   q.vertexShader='attribute float arrival; varying float coverage;\n'+q.vertexShader.replace('#include <begin_vertex>',
+    '#include <begin_vertex>\ncoverage=arrival;');
+   q.fragmentShader='varying float coverage;\n'+q.fragmentShader.replace('#include <color_fragment>',`
+    #include <color_fragment>
+    if(coverage<1. && fract(52.982*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.005837))))>coverage) discard;
+   `)
+  }
+ }
  o.focus={p:vec(),d:vec(),kind:null};
  if(o.tunnel)for(const m of o.batches){
   m.material.transparent=true;m.renderOrder=6+o.batches.indexOf(m)
@@ -928,6 +1097,7 @@ const makeCrews=(o,c)=>{
 const stamp=(o,m,p,d,x,y,z,color,roll=0)=>{
  const b=o.pose;b.position.copy(p);b.scale.set(x,y,z);b.lookAt(o.tmp.target.copy(p).add(d));
  if(roll)b.rotateX(roll);
+ if(m.geometry.attributes.arrival)m.geometry.attributes.arrival.setX(m.count,o.fade);
  b.updateMatrix();if(color)m.setColorAt(m.count,color);m.setMatrixAt(m.count++,b.matrix)
 };
 const link=(o,a,b,size,color)=>{
@@ -950,26 +1120,31 @@ const followLoad=(o,a,p,d,serial,score,s=0)=>{
 const haul=(o,a,s,k,tm,serial)=>{
 
  const {p,d,last}=o.tmp;
+ o.fade=Math.min(1,(a.length-s-10.5*k)/(4*k));
  sampleRoute(a,s,p,d);
  stamp(o,o.sled,p,d,k,k,k);
  const granite=a.kind==='granite';
- p.y+=k*(granite?1.85:2.17);
+ const height=k*(granite?1.85:2.17),horiz=Math.hypot(d.x,d.z);
+ p.x-=height*d.y*d.x/horiz;p.z-=height*d.y*d.z/horiz;p.y+=height*horiz;
  followLoad(o,a,p,d,serial,-Math.abs(s/a.length-.68),s);
- stamp(o,o.load,p,d,3.55*k,(granite?2.36:3)*k,(granite?6:4.5)*k,granite?R.c.gran:R.c.block);
+ stamp(o,o.load,p,d,3.55*k,(granite?2.36:3)*k,(granite?6:4.5)*k,granite?o.granite:R.c.block);
  for(const side of [-1,1]){
   for(let j=0;j<=3;j++){
    const dist=s+(j?2.8+j*2.35:2.4)*k;
-   if(dist>a.length)break;
    sampleRoute(a,dist,p,d);
    const shift=side*k*(j?.98:1.35)/Math.hypot(d.x,d.z);
    p.x+=d.z*shift;p.z-=d.x*shift;
    if(j){
-    stamp(o,o.person,p,d,k,k,k,null,.045*Math.sin(tm*11+j+side));
-    p.y+=1.75*k;link(o,last,p,.15*k,R.c.wood)
+    stamp(o,o.person,p,d,k,k,k,o.tones[(serial+j*3+side)&3]);
+    p.addScaledVector(d,-.48*k);
+    const normal=1.65*k/Math.hypot(d.x,d.z);
+    p.x-=normal*d.y*d.x;p.z-=normal*d.y*d.z;p.y+=normal*(1-d.y*d.y);
+    link(o,last,p,.14*k,o.rope)
    }else p.y+=.55*k;
    last.copy(p)
   }
  }
+ o.fade=1
 };
 // The tracks describe the slope. Each lift first clears a riser, then slides in.
 const liftStep=(o,a,s,lever,serial,pitch=2)=>{
@@ -982,24 +1157,46 @@ const liftStep=(o,a,s,lever,serial,pitch=2)=>{
  const k=Math.min(1,a.width/2.5);
  last.copy(p);last.y+=rise+1.29;
  followLoad(o,a,last,d,serial,lever?2:1);
- stamp(o,o.load,last,axis,2.1*k,1.9,1.75,R.c.block,lever?-.21*Math.sin(Math.PI*phase):0);
+ stamp(o,o.load,last,axis,2.1*k,1.9,lever?1.75:1.22,R.c.block,lever?-.21*Math.sin(Math.PI*phase):0);
  if(lever){
-  const pivot=o.pivot.copy(p).addScaledVector(d,-pitch*slide).addScaledVector(axis,-1.25);
-  pivot.y=p.y;
-  pivot.y+=.88;
-  stamp(o,o.chock,pivot,axis,1.6,1.45,1.3,R.c.wood);
-  const tilt=Math.atan2(rise-.72,1.25);
-  d.copy(axis).multiplyScalar(Math.cos(tilt));d.y=Math.sin(tilt);
-  last.copy(pivot).addScaledVector(d,-.72);last.y+=.08;
-  stamp(o,o.line,last,d,.55,.34,4.95,R.c.wood)
+  // The short end rises under the load. Both operators stand on a fixed staging.
+  const pivot=o.pivot.copy(p).addScaledVector(axis,-2.35);
+  pivot.y=p.y-.38;
+  last.copy(pivot);last.y-=.91;
+  stamp(o,o.chock,last,axis,1.6,1.9,1.45,R.c.wood);
+  const tilt=Math.atan2(rise+.55,2.35);
+  d.copy(axis);d.y=Math.tan(tilt);d.normalize();
+  last.copy(pivot).addScaledVector(d,.46);
+  stamp(o,o.line,last,d,.33,.32,6.1,R.c.wood);
+  last.copy(pivot).addScaledVector(axis,-1.35);last.y-=1.98;
+  stamp(o,o.line,last,axis,2.32,.26,2.1,R.c.wood);
+  for(const side of [-1,1]){
+   const face=o.facing.set(-axis.z*side,0,axis.x*side);
+   const reach=1.28+side*.24;
+   last.copy(pivot).addScaledVector(axis,-reach).addScaledVector(face,-.72);
+   last.y-=1.85;
+   const tone=o.tones[side+1];
+   stamp(o,o.press,last,face,.6,.6,.6,tone);
+   for(const arm of [-1,1]){
+    const shoulder=o.shoulder.copy(last).addScaledVector(face,.29).addScaledVector(axis,arm*.25);
+    shoulder.y+=1.4;
+    const hand=o.hand.copy(pivot).addScaledVector(d,(-reach+arm*.14)/d.dot(axis));
+    hand.y+=.13;
+    link(o,shoulder,hand,.14,o.skinTone[side+1])
+   }
+  }
  }else{
-  const inflate=.32+rise*(1-slide);
+  const inflate=.34+rise*(1-slide);
   last.copy(p);last.y+=rise+.34-inflate/2;
-  stamp(o,o.bag,last,axis,1.85*k,inflate,1.65,o.hideColor);
+  stamp(o,o.bag,last,axis,2.28*k,inflate,1.74,o.hideColor);
   for(const side of [-1,1]){
    last.copy(p).addScaledVector(axis,-.9+up*.82);
-   last.x+=side*.87*axis.z;last.z-=side*.87*axis.x;last.y+=rise*.5;
-   stamp(o,o.chock,last,axis,.43,.58+rise,1.68,R.c.wood)
+   last.x+=side*.87*axis.z;last.z-=side*.87*axis.x;last.y+=rise*(.5+.5*slide);
+   stamp(o,o.chock,last,axis,.46,.58+rise*(1-slide),1.48,R.c.wood);
+   const face=o.facing.set(-axis.z*side,0,axis.x*side);
+   last.copy(p).addScaledVector(face,-1.34).addScaledVector(axis,-.28+.28*up);
+   last.y+=rise*slide;
+   stamp(o,o.helper,last,face,.49,.48+.19*(1-up),.53,o.tones[(serial+side)&3])
   }
  }
 };
@@ -1009,26 +1206,33 @@ const counterweight=(o,a,tm,i)=>{
  sampleRoute(a,a.length,edge,d);edge.y+=.75;
  axis.set(d.x,0,d.z).normalize();
  for(const side of [-1,1]){
-  const dist=1.2+(a.length-2.4)*(side<0?phase:1-phase);
+  const dist=1.95+(a.length-3.9)*(side<0?phase:1-phase);
   sampleRoute(a,dist,p,d);
   p.x+=side*.84*axis.z;p.z-=side*.84*axis.x;p.y+=.14;
-  stamp(o,o.sled,p,d,k,k,k);
+  stamp(o,o.sled,p,d,k,k,side<0?k:.64);
   if(side<0){
    last.copy(p).addScaledVector(axis,-d.y*.8);last.y+=Math.hypot(d.x,d.z)*.8;
    followLoad(o,a,last,d,Math.floor(tm*.23+i*.381966),.5);
    stamp(o,o.load,last,d,1.28,1.12,1.56,R.c.block)
   }else{
+   const face=o.facing.copy(axis).negate();
    for(let j=-1;j<=1;j++){
-    last.copy(p).addScaledVector(d,j*.67);last.y+=.18;
-    stamp(o,o.person,last,axis,.55,.55,.55)
+    last.copy(p).addScaledVector(d,j*1.04);
+    last.addScaledVector(axis,-d.y*.32);last.y+=.24;
+    stamp(o,o.seated,last,face,.78,.78,.78,o.tones[j+1])
    }
   }
-  p.y+=.32;last.copy(edge);last.x+=side*.84*axis.z;last.z-=side*.84*axis.x;
-  link(o,p,last,.12,R.c.wood)
+  p.addScaledVector(d,side<0?.95:1.55);
+  p.y+=.32;
+  last.copy(edge).addScaledVector(axis,-.34);
+  last.x+=side*.84*axis.z;last.z-=side*.84*axis.x;last.y-=.21;
+  link(o,p,last,.13,o.rope);
+  p.copy(last).addScaledVector(axis,.34);p.y+=.21;
+  link(o,last,p,.13,o.rope)
  }
- stamp(o,o.line,edge,axis,1.8,.13,.13,R.c.wood);
- edge.y-=.24;
- stamp(o,o.line,edge,axis,2.15,.39,.39,R.c.wood)
+ stamp(o,o.line,edge,axis,1.8,.13,.13,o.rope);
+ edge.y-=.34;
+ stamp(o,o.beam,edge,axis,2.85,.67,.67,R.c.wood)
 };
 const travel=(o,deck,tm,fin)=>{
  // Keep the growing course flush with the road and the working deck.
@@ -1052,6 +1256,7 @@ const travel=(o,deck,tm,fin)=>{
    m.material.depthTest=m.material.depthWrite=!active;m.material.opacity=active?.84:1
   }
  }
+ o.stride.value=tm*10;
  o.best=-Infinity;o.nextOwner=null;
  for(const m of o.batches)m.count=0;
  const paths=!fin&&deck>1?routesAt(o,deck):[];
@@ -1061,7 +1266,7 @@ const travel=(o,deck,tm,fin)=>{
   const i=a.id;
   if(!wantsDeck(a)){
    if(a.kind==='track'&&key==='riders'){
-    if(a.length>2.4)counterweight(o,a,tm,i);
+    if(a.length>3.9)counterweight(o,a,tm,i);
     continue
    }
    const lever=a.kind==='lever',pitch=lever?2.45:2;
@@ -1087,7 +1292,7 @@ const travel=(o,deck,tm,fin)=>{
    continue
   }
   const k=Math.min(1.48,a.width/5.5),margin=3*k;
-  const span=a.length-2*margin;if(span<=0)continue;
+  const span=a.length-margin-10.5*k;if(span<=0)continue;
   const gap=Math.max(26*k,(a.max+80)/quota);
   if(a.kind==='granite'){
    const clock=tm*.17+.31;
@@ -1100,13 +1305,14 @@ const travel=(o,deck,tm,fin)=>{
  o.owner=o.nextOwner;o.serial=o.nextSerial;R.follow=o.owner==null?null:o.focus;
  for(const m of o.batches){
   m.visible=m.count>0;m.instanceMatrix.needsUpdate=true;
+  if(m.geometry.attributes.arrival)m.geometry.attributes.arrival.needsUpdate=true;
   if(m.instanceColor)m.instanceColor.needsUpdate=true
  }
 };
 // The camera fits the pyramid and every ramp that is standing; "Follow a block" rides along with one team.
 const FIT=[],fitP=(x,y,z)=>{FIT.push([x,y,z])};
 const frame=(o,deck,asp)=>{const c=R.cam,cp=Math.cos(pit),sp=Math.sin(pit),sy=Math.sin(yaw),cy=Math.cos(yaw),dir=[-sy*cp,sp,cy*cp],rt=[cy,0,sy],up=[sy*sp,cp,-cy*sp],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],ty=Math.tan(14*Math.PI/180),tx=ty*asp,f=R.near&&R.follow;let g;
- if(f){const d=86/Math.min(1,asp)*zoom;g=[f.p.x,f.p.y+3,f.p.z,d]}
+ if(f){const d=(/hide|riders|lever/.test(f.kind)?46:80)/Math.min(1,asp)*zoom;g=[f.p.x,f.p.y+3,f.p.z,d]}
  else{FIT.length=0;const top=Math.max(deck,55);for(const x of [-B,B])for(const z of [-B,B])fitP(x,0,z);const q=hw(Math.min(top,H-1));for(const x of [-q,q])for(const z of [-q,q])fitP(x,top,z);
   for(const r of o.ramps)if(r.z>.6){const z=hw(r.z)+r.z/r.gr;fitP(r.x-r.W/2,0,z);fitP(r.x+r.W/2,0,z)}
   let l=1e9,h=-1e9,lo=1e9,hi=-1e9;for(const v of FIT){const a=dot(v,rt),b=dot(v,up);l=Math.min(l,a);h=Math.max(h,a);lo=Math.min(lo,b);hi=Math.max(hi,b)}
@@ -1120,13 +1326,17 @@ const frame=(o,deck,asp)=>{const c=R.cam,cp=Math.cos(pit),sp=Math.sin(pit),sy=Ma
 const draw=()=>{if(!R)return;const o=R.o,p=D.p[key],end=p.e[p.e.length-1],deck=deckAt(t),fin=t>end?(t-end)/(p.y-end):0,left=H*(1-fin);
  let n=0;while(n<D.all.length&&D.all[n]<=deck+.01)n++;o.box.count=fin?D.all.length:Math.min(D.all.length,n+(deck>0?1:0));o.box.visible=o.box.count>0&&fin<1;
  o.down.constant=fin?left:deck+.05;o.up.constant=-left;o.hid.constant=fin?H:deck+.05;o.skin.visible=fin>0;
- for(const r of o.ramps){let z=Math.min(r.to,deck);if(fin)z=Math.min(z,left);if(o.gone&&t>o.gone&&r!==o.keep&&!(RP[key].stay&&o.ramps.indexOf(r)>=RP[key].stay))z=Math.max(0,r.to*(1-(t-o.gone)/(p.y*.08)));r.z=z;r.m.visible=z>.6;if(z>.6)r.w.set(z,r.gr)}
+ for(const r of o.ramps){let z=deck>r.start?Math.min(r.to,deck):0;if(fin)z=Math.min(z,left);if(o.gone&&t>o.gone&&r!==o.keep&&!(RP[key].stay&&o.ramps.indexOf(r)>=RP[key].stay))z=Math.max(0,r.to*(1-(t-o.gone)/(p.y*.08)));r.z=z;r.m.visible=z>.6;if(z>.6)r.w.set(z,r.gr)}
  const near1=fin||o.gone&&t>o.gone?Math.max(0,...o.ramps.map(r=>r.z/r.to)):o.ramps.length?1:0;R.far=1+(RP[key].long?.22:0)*near1;
  for(const g of o.grow){let k=0;const lim=fin?left:deck;while(k<g.Z.length&&g.Z[k]<=lim)k++;g.m.geometry.setDrawRange(0,Math.max(0,k-1)*6);g.m.visible=k>1}
- for(const b of o.beams)b.g.visible=!fin&&deck>=b.z-.3&&deck<b.z+1.6;
+ for(const b of o.beams){
+  b.g.visible=!fin&&deck>=b.z-.3&&deck<b.z+1.6;
+  b.g.position.y=deck;
+  b.g.count=Math.max(1,Math.min(9,1+Math.floor((deck-b.z+.3)*7)))
+ }
  travel(o,deck,R.clock,fin);
  const w=cv.clientWidth,h=cv.clientHeight;if(R.w!==w||R.h!==h){R.w=w;R.h=h;R.r.setSize(w,h,false);R.cam.aspect=w/h;R.cam.updateProjectionMatrix()}
- frame(o,deck,w/h);const c=R.cam;R.r.render(R.s,c);
+ if(!w||!h)return;frame(o,deck,w/h);const c=R.cam;R.r.render(R.s,c);cv.dataset.year=Math.round(t*100);cv.dataset.film=key;cv.dataset.load=R.r.info.render.triangles+' '+R.r.info.render.calls;
  const share=deck>H-.5?100:Math.min(99,Math.round(100*(1-(1-deck/H)**3))),i=R.st.reduce((a,q,j)=>t>=q[0]-.005?j:a,0);yr.value=Math.round(t*100);yr.setAttribute('aria-valuetext',`Year ${t.toFixed(1)} of ${p.y.toFixed(1)}`);
  now.textContent=`Year ${t.toFixed(1)} of ${p.y.toFixed(1)}`;const txt=(fin?(fin>=1?'Finished. ':'')+(RP[key].end||'The ramps come down and the open roads are filled, from the top down.'):t<p.h?'The quarry opens and the site is prepared.':R.st[i][1]+'.')+` ${Math.round(deck)} metres high, ${share}% of the stone in place.`;if(say.textContent!==txt)say.textContent=txt;
  if(R.i!==i){R.i=i;[...steps.children].forEach((b,j)=>{b.setAttribute('aria-current',j===i?'step':'false');})}};
@@ -1141,11 +1351,11 @@ const open3d=k=>{key=k;cv.hidden=false;pick.value=k;msg.textContent='Loading the
    sun.castShadow=true;sun.shadow.mapSize.set(lite?1024:2048,lite?1024:2048);sun.target.position.set(0,0,170);s.add(sun.target);Object.assign(sun.shadow.camera,{left:-560,right:320,top:340,bottom:-340,near:50,far:1700});sun.shadow.bias=-.0008;sun.shadow.normalBias=1.2;s.add(sun);
    const g=new THREE.Mesh(new THREE.CircleGeometry(4700,48),new THREE.MeshLambertMaterial({map:sandy(css('v-sand')),color:0xffffff}));g.rotation.x=-Math.PI/2;g.position.y=-.4;g.receiveShadow=true;s.add(g);
    quarry(s,css('v-sand'));R={r,s,cam,c,clock:0,far:1}}
-  msg.textContent='';build();R.w=0;R.i=-1;t=still?timeAt(80):0;draw();setRun(!still)}).catch(()=>{run=false;cv.hidden=true;msg.textContent='The 3D view did not load. Check your connection, then close this and try again. The drawing on the card shows the same plan from the side.'})};
+  msg.textContent='';build();R.w=0;R.i=-1;{const [bad,v]=weak[key],q=el('v3p2'),b=document.createElement('b');b.textContent=bad?'Fails in our model: ':'Biggest open question: ';q.replaceChildren(b,v);q.className=bad?'bad':''}t=still?timeAt(80):0;draw();setRun(!still)}).catch(e=>{console.error(e);run=false;cv.hidden=true;msg.textContent='The 3D view did not load. Check your connection, then close this and try again. The drawing on the card shows the same plan from the side.'})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-v3]');if(b)open3d(b.dataset.v3)});
 pick.onchange=()=>open3d(pick.value);yr.oninput=()=>{t=yr.value/100;setRun(false)};play.onclick=()=>{if(!R)return;if(!run&&t>=D.p[key].y)t=0;setRun(!run)};
 el('v3f').onclick=()=>{if(!R)return;R.near=!R.near;zoom=1;el('v3f').setAttribute('aria-pressed',R.near);el('v3f').textContent=R.near?'Whole site':'Follow a block';if(R.near&&!run&&t<D.p[key].y)setRun(true);kick()};
-el('v3q').onclick=()=>{const w=el('v3w'),v=w.hidden;if(!w.firstChild){w.append(document.querySelector('.scopein').cloneNode(true));w.querySelector('[id]')?.removeAttribute('id')}w.hidden=!v;el('v3q').setAttribute('aria-expanded',v);el('v3q').textContent=v?'Back to the film':'What about the rest?';if(v)setRun(false)};
+el('v3q').onclick=()=>{const w=el('v3w'),v=w.hidden;if(!w.firstChild){w.append(document.querySelector('.scopein').cloneNode(true));w.querySelector('[id]')?.removeAttribute('id');const h=document.createElement('p');h.textContent=el('v3t').textContent;w.append(h)}w.hidden=!v;el('v3q').setAttribute('aria-expanded',v);el('v3q').textContent=v?'Back to the film':'What about the rest?';if(v)setRun(false)};
 steps.onclick=e=>{const b=e.target.closest('button');if(b){t=+b.dataset.t+.01;setRun(run)}};el('v3x').onclick=()=>dlg.close();dlg.onclose=()=>{if(!dlg.open){run=false;if(!el('v3w').hidden)el('v3q').click()}};
 const fing=new Map();let pin=0;cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);fing.set(e.pointerId,[e.clientX,e.clientY]);pin=0};cv.onpointerup=cv.onpointercancel=e=>{fing.delete(e.pointerId);pin=0};
 const turn=(a,b)=>{yaw+=a;pit=Math.max(.06,Math.min(1.45,pit+b));kick()},near=k=>{zoom=Math.max(.35,Math.min(2,zoom*k));kick()};

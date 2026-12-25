@@ -90,8 +90,8 @@ const films = async half => {
     for (const k of keys) {
       $('v3p').value = k; $('v3p').dispatchEvent(new Event('change')); await w(150);
       for (const f of [.1, .3, .5, .7, .85, .97]) {
-        $('v3y').value = Math.round($('v3y').max * f); $('v3y').dispatchEvent(new Event('input')); await w(60);
-        const q = $('v3c').dataset; if (f < .8 && !(+q.teams > 0)) bad.push(`${k} ${f}: nobody at work`); if (+q.out > 0) bad.push(`${k} ${f}: ${q.out} outside the picture`);
+        $('v3y').value = Math.round($('v3y').max * f); $('v3y').dispatchEvent(new Event('input')); for (let i = 0; i < 100 && ($('v3c').dataset.film !== k || $('v3c').dataset.year !== $('v3y').value); i++) await w(20);
+        const q = $('v3c').dataset; if (f < .8 && !(+q.teams > 0)) bad.push(`${k} ${f}: nobody at work`); if (!/^(Fails in our model|Biggest open question): ./.test($('v3p2').textContent)) bad.push(k + ': weak point missing'); if (+q.out > 0) bad.push(`${k} ${f}: ${q.out} outside the picture`);
       }
     }
     $('v3y').value = $('v3y').max * .4; $('v3y').dispatchEvent(new Event('input')); const h = $('v3d').scrollHeight; $('v3f').click(); for (let i = 0; i < 40 && !$('v3c').dataset.near; i++) await w(100); if (!$('v3c').dataset.near) bad.push('no close-up'); $('v3f').click(); $('v3q').click(); if ($('v3w').hidden || !/Not counted/.test($('v3w').textContent)) bad.push('no scope'); $('v3q').click(); if ($('v3d').scrollHeight !== h) bad.push('window shifts');
