@@ -63,7 +63,7 @@ details{margin-top:14px;border-top:2px solid var(--stone3)}summary{font-weight:6
 .v3l{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:baseline;justify-content:space-between}#v3p2{margin:0;font-size:16px}#v3p2 b{font-weight:700}#v3p2.bad b{color:var(--granite)}#v3f{position:absolute;left:12px;top:12px}#v3f[aria-pressed=true]{background:#fff8e6;color:#10262e}#v3w{position:absolute;inset:0;overflow:auto;background:var(--bg);padding:16px max(16px,3vw);z-index:3}.v3 .aslink{all:unset;cursor:pointer;color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600;padding:6px 0}.v3 .aslink:focus-visible{outline:3px solid var(--granite)}
 .scope{margin:22px 0}.scope .lead{margin:0 0 4px}.scopein{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 32px;align-items:start}.scopemap svg{display:block;width:100%;border-radius:8px}.scopein dl{display:block;margin:0}.scopein dl div{margin:0 0 14px;padding:0;border:0}.scopein dt{font:700 17px/1.4 Figtree,system-ui,sans-serif;color:var(--ink)}.scopein dt::before{content:"";display:inline-block;box-sizing:border-box;width:14px;height:14px;margin-right:8px;border:2px solid var(--ink);vertical-align:-1px}.scopein dt.yes::before{background:var(--stone3)}.scopein dt.not::before{border-style:dashed}.scopein dt.no::before{border-color:transparent;background:var(--dol,#7f959c)}.scopein dd{margin:2px 0 0;font:400 17px/1.5 Figtree,system-ui,sans-serif;color:var(--ink)}#scope details,#scope .scopein{max-width:1000px}@media(max-width:760px){.scopein{grid-template-columns:minmax(0,1fr)}}
 .v3 .run{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}.v3 input{width:100%;height:44px;margin:0;accent-color:var(--track);cursor:pointer}#v3n{font:800 22px/1.2 Gabarito,system-ui,sans-serif;margin:0}#v3s{margin:2px 0 0;min-height:3.1em}#v3k{display:flex;gap:8px;padding:4px 0}#v3k button{flex:1 1 0;min-width:0;padding:6px 8px;font-size:14px;background:var(--soft);color:var(--ink)}#v3k button[aria-current=step]{background:var(--track);color:var(--bg)}.v3 .fine{font-size:14px;margin:8px 0 0;max-width:none}
-@media(max-width:640px){#v3k button span{display:none}.v3 .fine{line-height:1.35}#v3t{display:none}.v3 .fine{margin:2px 0 0}#v3s{min-height:3.2em;line-height:1.45;font-size:16px}.v3 .top,.v3 .bot{padding:8px 12px}}
+@media(max-width:640px){#v3k button span{display:none}.v3 .fine{line-height:1.35}#v3t{display:none}.v3 .top{position:relative}.v3 .top label{flex-basis:100%;gap:0}.v3 .top label span{min-height:52px;display:flex;align-items:center;padding-right:90px;width:100%;box-sizing:border-box}.v3 select{font-size:16px;width:100%}#v3x{position:absolute;right:12px;top:8px}.v3 .fine{margin:2px 0 0}#v3s{min-height:3.2em;line-height:1.45;font-size:16px}.v3 .top,.v3 .bot{padding:8px 12px}}
 .pages{display:flex;background:var(--bg);padding:0 max(5vw,16px)}.pages a{flex:0 1 auto;min-height:52px;display:flex;align-items:center;padding:8px 20px;font:600 18px/1.15 Gabarito,system-ui,sans-serif;text-decoration:none}.pages a:first-child{margin-left:-20px}.pages a:hover{text-decoration:underline}.pages a[aria-current]{background:var(--sky)}
 @media(max-width:640px){.pages{padding:0}.pages a,.pages a:first-child{flex:1;margin:0;justify-content:center;text-align:center;padding:8px 6px;font-size:16px}}
 a.go{display:inline-flex;align-items:center;text-decoration:none}main[hidden]{display:none}.next{background:var(--sky)}.eq{border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}.eq th,.eq td{text-align:right;padding:8px 14px;border-bottom:1px solid var(--stone3)}.eq th:first-child,.eq td:first-child{text-align:left;padding-left:0}.scroll{overflow-x:auto}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;z-index:9;background:var(--bg);padding:12px}@media(max-width:640px){.swipe{overflow-x:auto}.swipe::before,.wide::before{content:"Swipe the drawing sideways to see all of it";display:block;position:sticky;left:0;width:max-content;font-size:14px;padding-bottom:6px}.swipe svg{min-width:600px}}
@@ -375,7 +375,7 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}main[hidden]{di
 <dialog class="v3" id="v3d" aria-labelledby="v3h"><div class="top"><label for="v3p"><span id="v3h">Building the pyramid</span><select id="v3p"></select></label><button type="button" id="v3x">Close</button></div>
 <div class="view"><canvas id="v3c" tabindex="0" role="application" aria-roledescription="3D view" aria-label="3D view of the pyramid under construction. Drag or use the arrow keys to turn it, plus and minus to zoom."></canvas><div class="z"><button type="button" id="v3i" aria-label="Zoom in">+</button><button type="button" id="v3o" aria-label="Zoom out">−</button></div><button type="button" id="v3f" aria-pressed="false">Follow a block</button><p id="v3m" role="status"></p><div id="v3w" hidden></div></div>
 <div class="bot"><div class="v3l"><p id="v3n"></p><p id="v3p2"></p></div><p id="v3s"></p><div class="run"><button type="button" id="v3b">Play</button><input type="range" id="v3y" min="0" max="2000" value="0" aria-label="Year of construction"></div><div id="v3k" role="group" aria-label="Stages"></div>
-<p class="fine"><b>Only Khufu’s pyramid is counted.</b> <button type="button" class="aslink" id="v3q" aria-expanded="false" aria-controls="v3w">What about the rest?</button> <span id="v3t">Drag to turn. The timing of the layers comes from our model. The ramps are simplified, and crews are drawn larger than life. The white skin was really laid with each layer; here it appears when it is smoothed at the end.</span></p></div></dialog>
+<p class="fine"><b>Only Khufu’s pyramid is counted.</b> <button type="button" class="aslink" id="v3q" aria-expanded="false" aria-controls="v3w">What about the rest?</button> <span id="v3t">Drag to turn. The timing of the layers comes from our model. The ramps are simplified, and crews are drawn larger than life. The counterweight that pulls up the granite in two of the plans is not shown. The white skin was really laid with each layer; here it appears when it is smoothed at the end.</span></p></div></dialog>
 <script>{
 const H=146.6,B=115.2,S=2,X0=-190,W=630,TOP=162,Ht=350;
 const X=x=>((x-X0)*S).toFixed(1),Y=z=>((TOP-z)*S).toFixed(1),hw=z=>B*(1-z/H);
@@ -432,7 +432,7 @@ const FA=[
 {k:'two',n:'Two stone ramps',d:'Only simple methods: two steep stone ramps on the south side, one after the other, and then levers for the top. Ramps are known from the time, but not this high.',
  fail:1,y:'33 years',p:'12,300',r:'640,000 m³',v:'Too slow',q:'The levers near the top can work only on the side where the ramp delivers blocks. The second ramp would be 122 metres high, and nobody has shown that such a ramp stays up. On its upper part a block needs about 181 people where about 86 fit.',
  g:()=>ramp(.285,122,'var(--stone3)')+ramp(.24,68,'var(--ramp)')+pyr()+T(-184,112,'Second ramp')+T(-184,20,'First ramp','style="fill:var(--bg)"')},
-{k:'hide',n:'Air cushions made of ox hide',d:'A free invention. People pump up leather cushions under a block, slide supports in, and so lift it step by step up all sides.',
+{k:'hide',n:'Air cushions made of ox hide',d:'A free invention. People pump up leather cushions under a block, slide supports in, and so lift it step by step up all sides. Levers lift the last stones at the tip.',
  y:'17 years',p:'21,800',r:'62,000 m³',l:'Biggest open question',v:'Would the cushions work?',q:'We only took over how the cushions should work; we did not simulate the motion. It would take about 145,000 cushions, and no trace of one has been found.',
  g:()=>pyr()+cush()+T(40,118,'Cushion stairs')}];
 who1.innerHTML=crewRows('steep');
@@ -833,7 +833,7 @@ const masonry=(m,kind,x=0,width=1)=>{
      vec2 cell=floor(b+vec2(.26*sin(b.y*3.),.19*sin(b.x*4.)));
      float chips=grain(floor(b*3.));
      float detail=.46*grain(cell)+.19*chips;
-     diffuseColor.rgb*=.64+mix(.325,detail,fine)+.05+.1*soft(b*.23)+.07*soft(b*.09);
+     diffuseColor.rgb*=mix(1.1,.64+detail+.05+.1*soft(b*.23)+.07*soft(b*.09),fine);
      `:`
      vec2 b=wall/vec2(2.85,1.08);
      vec2 px=fwidth(b);
@@ -874,7 +874,13 @@ const make=()=>{const c=R.c,G=new THREE.Group(),p=D.p[key],down=new THREE.Plane(
   if(prior&&prior.kind==='lean'&&kind==='channel')u0=-prior.pts.at(-1).z;
   if(key==='outside'&&kind==='ledge')u0=plan.ramps[plan.main][0];
   const ws=z=>Array.isArray(w)?w.reduce((a,x)=>z>=x[0]?x[1]:a,w[0][1]):w;
-  if(kind==='tunnel'){const r=windy(z0,z1,f,-hw(z0),g,z=>[[Math.max(hw(z)-6,.5),z],[Math.max(hw(z)-6,.5),z+5]]);const m=add(strip(r.S,0),new THREE.MeshBasicMaterial({color:c.gran,side:THREE.DoubleSide,transparent:true,opacity:.62,depthTest:false,clippingPlanes:[o.hid]}));m.castShadow=false;m.renderOrder=5;o.tunnel=m;register(kind,z0,z1,f,w,r.S.map(s=>s[0]));continue}
+  if(kind==='tunnel'){const r=windy(z0,z1,f,-hw(z0),g,z=>[[Math.max(hw(z)-6,.5),z],[Math.max(hw(z)-6,.5),z+5]]);const m=add(strip(r.S,0),new THREE.MeshBasicMaterial({color:c.gran,side:THREE.DoubleSide,transparent:true,opacity:.62,depthTest:false,clippingPlanes:[o.hid]}));m.castShadow=false;m.renderOrder=5;o.tunnel=m;
+   // The strip winds inward, so its front faces are across the pyramid.
+   m.material.onBeforeCompile=q=>{
+    q.fragmentShader=q.fragmentShader.replace('#include <color_fragment>',
+     '#include <color_fragment>\nif(gl_FrontFacing) diffuseColor.a*=.18;')
+   };
+   register(kind,z0,z1,f,w,r.S.map(s=>s[0]));continue}
   if(kind==='channel'){
    const cuts=[];
    const r=windy(z0,z1,f,u0,g,z=>{
@@ -923,7 +929,7 @@ const make=()=>{const c=R.c,G=new THREE.Group(),p=D.p[key],down=new THREE.Plane(
     normal.setXYZ(i,n.x,n.y,n.z)
    }
   }
-  add(g,stair)
+  o.lanes=add(g,stair)
  }
  const n=D.all.length,box=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),joints(mat('white')),n),d=new THREE.Object3D(),col=new THREE.Color();for(let i=0;i<n;i++){const a=i?D.all[i-1]:0,b=D.all[i],s=2*hw(a);d.position.set(0,(a+b)/2,0);d.scale.set(s,b-a,s);d.updateMatrix();box.setMatrixAt(i,d.matrix);box.setColorAt(i,col.copy(c.stone).lerp(c.stone2,i%2*.3+(i*7%5)*.07))}box.castShadow=box.receiveShadow=true;G.add(box);o.box=box;
  if(o.cuts.length)cutCourses(o,box);
@@ -1307,6 +1313,11 @@ const haul=(o,a,s,k,tm,serial)=>{
  const {p,d,last}=o.tmp;
  o.fade=Math.min(1,(a.length-s-10.5*k)/(4*k));
  sampleRoute(a,s,p,d);
+ if(a.kind==='tunnel'){
+  const look=yaw+(R.near&&R.side!=null?R.swing:0);
+  const facing=Math.abs(p.x)>Math.abs(p.z)?-Math.sign(p.x)*Math.sin(look):Math.sign(p.z)*Math.cos(look);
+  if(facing<0)o.fade*=.18
+ }
  // Thin alternating deliveries only on the high turns. Keep a followed team.
  if((serial&1)&&(a.kind==='channel'||a.first==='channel'||a.second==='channel'||a.kind==='ledge'||a.kind==='zig')&&
     !(o.owner===a.id&&o.serial===serial)){
@@ -1314,7 +1325,7 @@ const haul=(o,a,s,k,tm,serial)=>{
   if(!o.fade){o.fade=1;return}
  }
  stamp(o,o.sled,p,d,k,k,k);
- const granite=a.kind==='granite';
+ const granite=a.kind==='granite'||(a.sharedGranite&&serial%4===0);
  const height=k*(granite?1.85:2.17),horiz=Math.hypot(d.x,d.z);
  p.x-=height*d.y*d.x/horiz;p.z-=height*d.y*d.z/horiz;p.y+=height*horiz;
  followLoad(o,a,p,d,serial,-Math.abs(s/a.length-.68),s);
@@ -1532,6 +1543,9 @@ const travel=(o,deck,tm,fin)=>{
    const clock=tm*.17+.31;
    haul(o,a,margin+span*(clock%1),k,tm,Math.floor(clock));continue
   }
+  if(a.kind==='ramp'&&i===2&&(key==='rubble'||key==='channel')){
+   a.sharedGranite=o.beams.some(b=>b.g.visible)
+  }
   const clock=tm*26+i*13+a.head;
   let serial=-Math.floor(clock/gap);
   for(let u=clock%gap;u<span;u+=gap,serial++)haul(o,a,margin+u,k,tm,serial)
@@ -1572,11 +1586,12 @@ const draw=()=>{if(!R)return;const o=R.o,p=D.p[key],end=p.e[p.e.length-1],deck=d
   b.g.position.y=deck;
   b.g.count=Math.max(1,Math.min(9,1+Math.floor((deck-b.z+.3)*7)))
  }
+ if(key==='riders')o.lanes.visible=deck>RP[key].ramps[0][2];
  o.approach(deck);
  travel(o,deck,R.clock,fin);
  const w=cv.clientWidth,h=cv.clientHeight;if(R.w!==w||R.h!==h){R.w=w;R.h=h;R.r.setSize(w,h,false);R.cam.aspect=w/h;R.cam.updateProjectionMatrix()}
  if(!w||!h)return;frame(o,deck,w/h);const c=R.cam;R.r.render(R.s,c);cv.dataset.year=Math.round(t*100);cv.dataset.film=key;cv.dataset.load=R.r.info.render.triangles+' '+R.r.info.render.calls;
- const share=deck>H-.5?100:Math.min(99,Math.round(100*(1-(1-deck/H)**3))),i=R.st.reduce((a,q,j)=>t>=q[0]-.005?j:a,0);yr.value=Math.round(t*100);yr.setAttribute('aria-valuetext',`Year ${t.toFixed(1)} of ${p.y.toFixed(1)}`);
+ const share=deck>H-.5?100:Math.min(99,Math.round(100*(1-(1-deck/H)**3))),i=R.st.reduce((a,q,j)=>(j===R.st.length-1?fin>0:t>=q[0]-.005)?j:a,0);yr.value=Math.round(t*100);yr.setAttribute('aria-valuetext',`Year ${t.toFixed(1)} of ${p.y.toFixed(1)}`);
  now.textContent=`Year ${t.toFixed(1)} of ${p.y.toFixed(1)}`;const txt=(fin?(fin>=1?'Finished. ':'')+(RP[key].end||'The ramps come down and the open roads are filled, from the top down.'):t<p.h?'The quarry opens and the site is prepared.':R.st[i][1]+'.')+` ${Math.round(deck)} metres high, ${share}% of the stone in place.`;if(say.textContent!==txt)say.textContent=txt;
  if(R.i!==i){R.i=i;[...steps.children].forEach((b,j)=>{b.setAttribute('aria-current',j===i?'step':'false');})}};
 let pend=false;const kick=()=>{if(!pend){pend=true;requestAnimationFrame(loop)}};
