@@ -1,6 +1,7 @@
 // Drives headless Chromium over its debugging port, and serves a folder. No packages needed (Node 22 or newer).
 import {spawn} from 'node:child_process';
 import {createServer} from 'node:http';
+import {rmSync} from 'node:fs';
 import {mkdtemp, readFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {extname, join, normalize} from 'node:path';
@@ -27,7 +28,8 @@ export async function browser() {
   const child = spawn(process.env.CHROME ?? 'chromium', ['--headless=new', '--no-first-run', '--hide-scrollbars',
     '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows', '--remote-debugging-port=0', `--user-data-dir=${dir}`, 'about:blank'],
   {stdio: ['ignore', 'ignore', 'pipe']});
-  process.on('exit', () => child.kill());
+  // Remove the browser's own temporary folder, or every run leaves about 12 MB behind.
+  process.on('exit', () => { child.kill('SIGKILL'); try { rmSync(dir, {recursive: true, force: true, maxRetries: 5, retryDelay: 100}); } catch { /* still in use */ } });
   const url = await new Promise((ok, no) => {
     let s = '';
     child.stderr.on('data', d => { s += d; const m = /DevTools listening on (\S+)/.exec(s); if (m) ok(m[1]); });
