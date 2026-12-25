@@ -110,3 +110,15 @@ Guesses: all heights and roofs, the statues, beams in the Sphinx temple, which b
 ## The giant straight ramp (What if?)
 
 Drawn from the simulator's plan `01-straight-ramp-full`: slope 8.5%, road 17.5 m wide (five lanes of 3.5 m), loose sides at 28 degrees (80% of 35), one ramp from the south to the full 146.6 m. The foot is 146.6 / 0.085 = 1,725 m from the middle of the pyramid. Volume in the report: 22.30 million m³, 8.6 times the pyramid. The model uses flat ground; the last 135 m are not drawn, because a low hill hides them.
+
+## Shape of the three pyramids
+
+Finished bases on the map: Khufu 230.4 m, Khafre 215.2 m, Menkaure 105.5 m, all square.
+
+- Khufu, Petrie: mean 9068.8 inches = 230.35 m ([section 21](https://www.ronaldbirdsall.com/gizeh/petrie/c6.html)). Survey of 2015: west side 2.9 inches longer than east, south 2.2 inches longer than north ([Archaeology](https://archaeology.org/issues/september-october-2016/digs-discoveries/trenches-egypt-pyramid-measurement/)). Too small to draw.
+- Khafre, Petrie: mean 8474.9 inches = 215.26 m ([section 66](https://www.ronaldbirdsall.com/gizeh/petrie/c8.html)).
+- Menkaure, Petrie: mean 4153.6 inches = 105.50 m, north side not measured ([section 80](https://www.ronaldbirdsall.com/gizeh/petrie/c10.html)). Wikipedia gives 102.2 by 104.6 m.
+- Khufu's bare core: about 34 inches (0.86 m) behind the casing at the corners, and hollowed by an estimated 37 inches (0.94 m) on the north side, with a groove down the middle (Petrie, section 26).
+- Menkaure: courses 6 to 9 are 0.4 to 0.8 m further in at the middle; drawn as 0.6 m. Khafre: no clear hollow ([Nell and Ruggles, arXiv 1302.5622](https://arxiv.org/abs/1302.5622)).
+
+Guesses: the same hollow on all four sides, less near the top. The finished pyramids are drawn flat; Maragioglio and Rinaldi did not rule out a slight hollow in the casing too (quoted by Nell and Ruggles).
