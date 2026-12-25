@@ -112,7 +112,7 @@ const rows = async width => {
 const ramp = async () => {
   const p = await chrome.page({width: 390, height: 844, touch: true}); await p.open(site.url + 'building/');
   const to = await p.run(() => document.querySelector('#giant a[href*="p3fr"]').href); await p.open(to);
-  say(await p.until(() => /straight ramp.*fails/.test(document.getElementById('p3t').textContent) && document.getElementById('p3fr').checked && document.querySelector('.pin.fail').style.visibility === 'visible', 40000), 'link opens the map with the giant ramp'); clean(p, 'giant ramp'); await p.close();
+  say(await p.until(() => /straight ramp.*Far too big/.test(document.getElementById('p3t').textContent) && document.getElementById('p3fr').checked && document.querySelector('.pin.fail').style.visibility === 'visible', 40000), 'link opens the map with the giant ramp'); clean(p, 'giant ramp'); await p.close();
 };
 const plans = async part => {
   const p = await chrome.page({width: 500, height: 600}); await p.open(site.url + 'building/');
