@@ -122,3 +122,10 @@ Finished bases on the map: Khufu 230.4 m, Khafre 215.2 m, Menkaure 105.5 m, all 
 - Menkaure: courses 6 to 9 are 0.4 to 0.8 m further in at the middle; drawn as 0.6 m. Khafre: no clear hollow ([Nell and Ruggles, arXiv 1302.5622](https://arxiv.org/abs/1302.5622)).
 
 Guesses: the same hollow on all four sides, less near the top. The finished pyramids are drawn flat; Maragioglio and Rinaldi did not rule out a slight hollow in the casing too (quoted by Nell and Ruggles).
+
+## Spaces seen by scans, and the arched roof
+
+- Big Void: at least 30 m long, above the Grand Gallery ([Nature 2017](https://doi.org/10.1038/nature24647)). Place, height, slope and width on the map are a sketch, the same as in the side view on the first page.
+- North corridor: about 9 m long, 2 by 2 m ([Nature Communications 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC9981702/)).
+- Menkaure's two gaps: 1.4 and 1.13 m behind the face, 1 m high by 1.5 m wide and 0.9 by 0.7 m, behind a polished area of about 4 by 6 m ([Technical University of Munich](https://www.tum.de/en/news-and-events/all-news/press-releases/details/detection-of-air-filled-anomalies-in-menkaure-pyramid-could-indicate-new-entrance)). Height above the ground and distance between them: guess.
+- Menkaure's causeway had an arched, vaulted roof, and his valley temple three building phases in mud brick ([AERA annual report 2024](https://aeraweb.org/wp-content/uploads/2025/03/AERA_2024.pdf#page=6)). Height of the arch: guess.

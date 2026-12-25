@@ -159,7 +159,13 @@ const broken = async () => {
   say(await p.run(() => /did not load/.test(document.getElementById('p3m').textContent) && document.querySelector('.p3top2').inert), 'map without the 3D file: says so, buttons off'); await p.close();
 };
 try {
-  await Promise.all([...PAGES.flatMap(q => [[q, 360, false], [q, 1200, false], [q, 1200, true]]).map(a => layout(...a)), links(), ...PAGES.map(noScript), home(), broken()]);
+  // links from the discoveries section fly to the right place on the map
+  const see = async (id, name, now) => {
+    const p = await chrome.page({width: 390, height: 844, touch: true}); await p.open(site.url + 'map/#' + id);
+    let ok = false; for (let i = 0; i < 80 && !ok; i++) { await new Promise(r => setTimeout(r, 250)); ok = await p.run(n => [...document.querySelectorAll('#p3v .pin')].some(b => b.textContent === n && b.style.visibility === 'visible'), name); }
+    say(ok && await p.run(v => document.querySelector('[data-era="1"]').getAttribute('aria-pressed') === String(v), now), 'map link ' + id); clean(p, 'map link ' + id); await p.close();
+  };
+  await Promise.all([see('see-void', 'Big Void', true), see('see-gaps', 'Menkaure’s gaps', true), see('see-temple', 'Menkaure’s valley temple', false), see('see-nile', 'Arm of the Nile', false), ...PAGES.flatMap(q => [[q, 360, false], [q, 1200, false], [q, 1200, true]]).map(a => layout(...a)), links(), ...PAGES.map(noScript), home(), broken()]);
   await Promise.all([sliders(), half(390, true), half(1200, false), rows(390), rows(1200), keys(390), keys(1200), films(0), films(1), ramp(), plans(0), plans(1), plans(2), map(1200, 900, false), map(390, 800, true), map(360, 640, true)]);
 } catch (e) { bad++; console.log('FAIL', e.message); }
 site.stop(); chrome.stop();
