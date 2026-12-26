@@ -69,8 +69,8 @@ building = swap(building, 'const weak={};for(const f of [...F,...NE,...FA])weak[
 const map = swap(part('map'), "document.addEventListener('pageshown',()=>{if(!pg.hidden)start3()});", 'start3();');
 const js = {
   home: part('home') + part('keys'),
-  map: `{${LIB}const el=q=>document.getElementById(q);let loading=null;\n${one(/\n(const still=.*)\n/, 'still')}\n${load}\n${swap(css, 'dlg.append(p)', 'document.body.append(p)')}\n${map}}\n`,
-  building: `{${LIB}const H=146.6,B=115.2,hw=z=>B*(1-z/H);\n${one(/\n(const prow=.*)\n/, 'prow')}\n${part('corner')}${part('sliders')}${building}}\n}\n`,
+  map: `{${LIB}${part('fly')}const el=q=>document.getElementById(q);let loading=null;\n${one(/\n(const still=.*)\n/, 'still')}\n${load}\n${swap(css, 'dlg.append(p)', 'document.body.append(p)')}\n${map}}\n`,
+  building: `{${LIB}${part('fly')}const H=146.6,B=115.2,hw=z=>B*(1-z/H);\n${one(/\n(const prow=.*)\n/, 'prow')}\n${part('corner')}${part('sliders')}${building}}\n}\n`,
 };
 for (const [n, s] of Object.entries(js)) await writeFile(join(OUT, `assets/${n}.js`), part('colours') + s);
 

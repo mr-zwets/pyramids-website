@@ -80,6 +80,11 @@ export async function browser() {
           for (const end = Date.now() + ms; Date.now() < end;) { if (await self.run(f)) return true; await new Promise(ok => setTimeout(ok, 100)); }
           return false;
         },
+        // a real key press, held until the given check is done
+        async key(key, code, hold = async () => {}) {
+          const k = {key, code, windowsVirtualKeyCode: {Escape: 27, Enter: 13}[key] ?? 0};
+          await s('Input.dispatchKeyEvent', {type: 'keyDown', ...k}); await hold(); await s('Input.dispatchKeyEvent', {type: 'keyUp', ...k});
+        },
         async shot(o = {}) { return Buffer.from((await s('Page.captureScreenshot', o)).data, 'base64'); },
         close: () => send('Target.closeTarget', {targetId}),
       };

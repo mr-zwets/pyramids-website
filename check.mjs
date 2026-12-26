@@ -197,6 +197,41 @@ const map = async (width, height, touch) => {
   });
   say(r.names && r.menu && r.north && r.still && r.under && r.sun && r.stand && r.turn && r.today && !r.covered.length, what + ': names, underground, sun, standing, compass, today', JSON.stringify(r)); say(r.behind && r.stay && r.tour, what + ': names behind buildings, same place then and now, tour', JSON.stringify(r)); clean(p, what); await p.close();
 };
+// flying freely, on the map and in a film: the same keys, buttons and way out
+const flying = async (film, width, height, touch) => {
+  const p = await chrome.page({width, height, touch}), what = `flying ${film ? 'in a film' : 'on the map'} ${width}`, C = film ? 'v3c' : 'p3c', B = film ? 'v3a' : 'p3a', bad = [];
+  await p.open(site.url + (film ? 'building/' : 'map/'));
+  if (film) await p.run(() => document.querySelector('[data-v3]').click());
+  await p.until(film ? () => !!document.getElementById('v3c').dataset.year : ready, 40000);
+  if (film) await p.run(() => document.getElementById('v3b').click());
+  const eye = () => p.run(c => document.getElementById(c).dataset.eye?.split(',').map(Number), C), size = () => p.run(f => f ? document.querySelector('.v3 .view').offsetHeight : document.querySelector('.p3wrap').offsetHeight, film);
+  const rest = async () => { let b; for (let i = 0; i < 200; i++) { await wait(60); b = await eye(); if (!b || !b[4]) break; } return b; };
+  // hold a key until the view has clearly moved; slow computers draw few pictures a second
+  const hold = (key, code, done) => p.key(key, code, async () => { for (let i = 0; i < 400; i++) { await wait(60); const b = await eye(); if (b?.[4] && done(b)) return; } });
+  const h = await size(); await p.run(b => document.getElementById(b).click(), B); await wait(300);
+  let a = await rest(); if (!a) bad.push('does not start');
+  const up = film ? 1 : 2, step = async (name, key, code, ok) => { await hold(key, code, b => ok(a, b)); const b = await rest(); if (!ok(a, b)) bad.push(`${name}: ${a} to ${b}`); a = b; };
+  const level = (a, b) => Math.hypot(...[0, 1, 2].filter(i => i !== up).map(i => b[i] - a[i]));
+  if (a) {
+    await step('forward', 'ArrowUp', 'ArrowUp', (a, b) => level(a, b) > 5 && b[3] === a[3]);
+    await step('forward on a French keyboard', 'z', 'KeyW', (a, b) => level(a, b) > 5);
+    await step('back', 's', 'KeyS', (a, b) => level(a, b) > 5);
+    await step('sideways', 'd', 'KeyD', (a, b) => level(a, b) > 5 && b[3] === a[3] && Math.abs(b[up] - a[up]) < .1);
+    await step('up', 'e', 'KeyE', (a, b) => b[up] > a[up] + 5 && level(a, b) < .1);
+    await step('down', 'q', 'KeyQ', (a, b) => b[up] < a[up] - 5);
+    await step('turn', 'ArrowLeft', 'ArrowLeft', (a, b) => b[3] > a[3] + .1 && level(a, b) < .1);
+    { let was = a[up], same = 0; await hold('q', 'KeyQ', b => { same = b[up] === was ? same + 1 : 0; was = b[up]; return same > 25; }); } a = await rest(); const low = a[up]; if (film ? Math.abs(low - 1.6) > .1 : low < -45 || low > 60) bad.push('goes through the ground: ' + low);
+    // the buttons, on top of everything else
+    const covered = await p.run(f => { if (!f) document.getElementById('p3v').scrollIntoView(); return [...document.querySelectorAll((f ? '#v3pad' : '#p3pad') + ' button')].filter(b => { const r = b.getBoundingClientRect(); return r.width < 44 || r.height < 44 || !b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }).map(b => b.dataset.k); }, film);
+    if (covered.length) bad.push('buttons covered: ' + covered);
+    await p.run(f => document.querySelector((f ? '#v3pad' : '#p3pad') + ' [data-k=u]').click(), film); for (let i = 0; i < 60 && !((await eye())?.[up] > low + 2); i++) await wait(60); const b = await rest(); if (!(b[up] > low + 2)) bad.push('the button Up does nothing');
+    if (!film) { await p.run(() => document.querySelector('[data-era="1"]').click()); await wait(600); const c = await rest(); if (!c || level(b, c) > 1) bad.push('switching the time moves you'); }
+  }
+  if (await size() !== h) bad.push('the page shifts');
+  await p.run(c => document.getElementById(c).focus(), C); await p.key('Escape', 'Escape'); await wait(300);
+  if (await eye() || film && !await p.run(() => document.getElementById('v3d').open)) bad.push('Escape does not go back to the normal view');
+  say(!bad.length, what, bad.join(' | ')); clean(p, what); await p.close();
+};
 const broken = async () => {
   const p = await chrome.page({block: ['*three-r128*']}); await p.open(site.url + 'map/'); await wait(800);
   say(await p.run(() => /did not load/.test(document.getElementById('p3m').textContent) && document.querySelector('.p3top2').inert), 'map without the 3D file: says so, buttons off'); await p.close();
@@ -210,7 +245,7 @@ try {
   };
   if (part(1)) await Promise.all([see('see-void', 'Big Void', true), see('see-gaps', 'Menkaure’s gaps', true), see('see-temple', 'Menkaure’s valley temple', false), see('see-nile', 'Arm of the Nile', false), ...PAGES.flatMap(q => [[q, 360, false], [q, 1200, false], [q, 1200, true]]).map(a => layout(...a)), links(), ...PAGES.map(noScript), home(), broken()]);
   if (part(2)) await Promise.all([pulling(360), pulling(1200), heights(390), heights(1200), sliders(), half(390, true), half(1200, false), rows(390), rows(1200), keys(390), keys(1200), films(0), films(1), plans(0), plans(1), plans(2)]);
-  if (part(3)) await Promise.all([ramp(), map(1200, 900, false), map(390, 800, true), map(360, 640, true)]);
+  if (part(3)) await Promise.all([ramp(), flying(false, 1200, 900, false), flying(false, 360, 740, true), flying(true, 1000, 800, false), flying(true, 360, 740, true), map(1200, 900, false), map(390, 800, true), map(360, 640, true)]);
 } catch (e) { bad++; console.log('FAIL', e.message); }
 site.stop(); chrome.stop();
 console.log(bad ? `${bad} problems` : `All ${good} checks passed${only ? ` in part ${only} of 3` : ''}`);
