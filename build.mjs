@@ -136,6 +136,8 @@ ${{simulations: dialog + '\n', home: walk + '\n'}[q.js] ?? ''}<script src="${up}
 await writeFile(join(OUT, '404.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Page not found</title><style>:root{color-scheme:light dark}body{font:18px/1.6 Figtree,system-ui,sans-serif;margin:0;padding:15vh max(5vw,20px);background:#8fd3e3;color:#10262e}main{max-width:34em;margin:auto}h1{font-size:clamp(28px,7vw,44px);line-height:1.1}a{color:inherit;font-weight:600;display:inline-block;padding:10px 0}svg{display:block;width:180px}@media(prefers-color-scheme:dark){body{background:#0a2530;color:#f3ead0}}</style></head><body><main><svg viewBox="0 0 180 115" aria-hidden="true"><path d="M0 115L90 0L180 115Z" fill="#f6dc94"/><path d="M90 0L180 115H138Z" fill="#e9c56c"/></svg><h1>This page does not exist</h1><p><a href="${BASE || '/'}">Go to the pyramids of Giza</a></p></main></body></html>\n`);
 await writeFile(join(OUT, 'robots.txt'), 'User-agent: *\nAllow: /\n' + (BASE ? `Sitemap: ${BASE}sitemap.xml\n` : ''));
 if (BASE) await writeFile(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${PAGES.map(q => `<url><loc>${BASE + q.path}</loc></url>`).join('')}</urlset>\n`);
+// Vercel: pages always end in a slash, or their relative links would break.
+await writeFile(join(OUT, 'vercel.json'), JSON.stringify({trailingSlash: true}));
 await rm(join(OUT, 'draw.html'));
 
 // 6. pictures for link previews, and the phone icon

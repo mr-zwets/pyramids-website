@@ -1,7 +1,9 @@
 # Pyramids website
 
 Six static pages about the pyramids of Giza, for readers without background knowledge. Part of the project
-"Building the pyramids"; the computer model behind the numbers lives in its own repository, the simulations.
+"Building the pyramids"; the computer model behind the numbers lives in [its own repository](https://github.com/mr-zwets/building-the-pyramids).
+
+Online at <https://building-the-pyramids.vercel.app/>.
 
 | Page | Address | Content |
 |---|---|---|
@@ -24,6 +26,13 @@ node build.mjs                          # build without an address
 node build.mjs https://example.org/     # with an address: adds link previews, canonical links and a site map
 node check.mjs                          # check the result
 python3 -m http.server -b 127.0.0.1 -d site 8000   # look at it on http://127.0.0.1:8000
+```
+
+To put a checked version online:
+
+```bash
+node build.mjs https://building-the-pyramids.vercel.app/
+vercel deploy site --prod --scope mr-zwets-projects --project building-the-pyramids
 ```
 
 Needs Node 22 or newer and Chromium (set `CHROME` for another program name). There are no packages to install.
