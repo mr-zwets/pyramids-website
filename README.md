@@ -40,6 +40,12 @@ All are served from the site itself, so visitors load nothing from other compani
 | `photos/pyramid-khufu.jpg` | [Jorge Láscar, cropped](https://commons.wikimedia.org/wiki/File:The_Great_Pyramid_of_Giza_%28Pyramid_of_Cheops_or_Khufu%29_%2814797814994%29.jpg) | CC BY 2.0 |
 | `photos/pyramid-khafre.jpg` | [Jerome Bon, cropped](https://commons.wikimedia.org/wiki/File:Khafre%27s_Pyramid_at_Giza_%282428311384%29.jpg) | CC BY 2.0 |
 | `photos/pyramid-menkaure.jpg` | [Ricardo Liberato, cropped](https://commons.wikimedia.org/wiki/File:Pyramids_at_Gizah.jpg) | CC BY-SA 2.0 |
+| `photos/ask-casing.jpg` | [Rigelus, cropped](https://commons.wikimedia.org/wiki/File:SohranivshiesaFragmentyOblizovkiPyramidyKhufy.jpg) | CC BY-SA 3.0 |
+| `photos/ask-obelisk.jpg` | [Diego Delso, cropped](https://commons.wikimedia.org/wiki/File:Obelisco_inacabado,_Asu%C3%A1n,_Egipto,_2022-04-01,_DD_166.jpg) | CC BY-SA 4.0 |
+| `photos/ask-hauling.jpg` | [Kurohito, cropped](https://commons.wikimedia.org/wiki/File:Ptahchepses5.JPG) | CC BY-SA 3.0 |
+| `photos/ask-coffin.jpg` | [Andrew Currie, cropped](https://commons.wikimedia.org/wiki/File:Khufu_Pyramid_-_King%27s_Chamber.jpg) | CC BY 2.0 |
+| `photos/ask-gallery.jpg` | [Keith Adler, cropped](https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza_Grand_Gallery.jpg) | CC BY-SA 4.0 |
+| `photos/ask-names.jpg` | [John Shae Perring, cropped](https://commons.wikimedia.org/wiki/File:Perring1839bd1_0017_%28north_wall%29.jpg) | Public domain |
 | `photos/king-khufu.jpg` | [Djehouty, cropped](https://commons.wikimedia.org/wiki/File:%C3%84gyptisches_Museum_Kairo_2019-11-09_Cheops_01.jpg) | CC BY-SA 4.0 |
 | `photos/king-khafre.jpg` | [Olaf Tausch, cropped](https://commons.wikimedia.org/wiki/File:Kairo_Museum_Sitzstatue_Chephren_02.jpg) | CC BY 3.0 |
 | `photos/king-menkaure.jpg` | [Miguel Hermoso Cuesta, cropped](https://commons.wikimedia.org/wiki/File:Menkaura_y_Khamerernebti_01.jpg) | CC BY-SA 4.0 |
