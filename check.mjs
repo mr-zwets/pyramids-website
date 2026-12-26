@@ -130,6 +130,12 @@ const films = async half => {
     let boat = false; // the moment differs per plan
     for (let f = .1; f < .6 && !boat; f += .05) { $('v3y').value = $('v3y').max * f; $('v3y').dispatchEvent(new Event('input')); await w(150); boat = /Granite arrives by boat/.test($('v3s').textContent); }
     if (!boat) bad.push('no granite boat');
+    // The granite goes to the way up of its plan, never straight to a wall.
+    for (const k of keys) {
+      $('v3p').value = k; $('v3p').dispatchEvent(new Event('change')); await w(150); let to = '';
+      for (let f = .1; f < .6 && !to; f += .01) { $('v3y').value = $('v3y').max * f; $('v3y').dispatchEvent(new Event('input')); await w(60); if (/^The granite goes/.test($('v3s').textContent)) to = $('v3c').dataset.road; }
+      if (to !== ({hide: 'track', edge: 'channel', roads: 'channel'}[k] ?? 'ramp')) bad.push(`${k}: granite goes to "${to}"`);
+    }
     $('v3y').value = $('v3y').max * .4; $('v3y').dispatchEvent(new Event('input')); const h = $('v3d').scrollHeight; $('v3f').click(); for (let i = 0; i < 40 && !$('v3c').dataset.near; i++) await w(100); if (!$('v3c').dataset.near) bad.push('no close-up'); $('v3f').click(); $('v3q').click(); if ($('v3w').hidden || !/Not counted/.test($('v3w').textContent)) bad.push('no scope'); $('v3q').click(); if ($('v3d').scrollHeight !== h) bad.push('window shifts');
     return bad;
   }, half);

@@ -1113,10 +1113,9 @@ const harbour=o=>{
   const a=330+15*Math.floor((x-330)/15);
   return grade(a)+(grade(a+15)-grade(a))*(x-a)/15+.07
  };
- const track=x=>60+52*smooth(clamp((330-x)/215));
- const path=(x,w)=>[x,height(x),track(x)+w];
- const road=[115];
- for(let x=135;x<=570;x+=15)road.push(x);
+ const path=(x,w)=>[x,height(x),60+w];
+ const road=[];
+ for(let x=330;x<=570;x+=15)road.push(x);
  road.push(580,590.35);
  for(let i=1;i<road.length;i++){
   const a=road[i-1],b=road[i];
@@ -1150,10 +1149,45 @@ const harbour=o=>{
   ...person(0,0,s*.95,.28),...person(0,0,s*1.46,.28),
   pole([-1.3,.96,s*1.2],[1.3,.96,s*1.2],.055,dark2)])));
  const traces=batch([-1,1].map(s=>pole([4,.25,s*.72],[6.7,.96,s*1.2],.055,dark2)));
- const place=(m,x)=>{
-  const dz=track(x-1)-track(x+1),dy=height(x-1)-height(x+1);
-  m.position.set(x,height(x),track(x));
-  m.rotation.set(0,Math.atan2(dz,-2),Math.atan2(dy,Math.hypot(2,dz)),'YXZ')
+ // From the edge of the plateau the road goes round to the foot of the ramp in use.
+ const QUAY=598.4,EDGE=QUAY-330,N=90,strip=[-4,-3,3,4],ribbon=new THREE.BufferGeometry(),rows=(N+1)*strip.length;
+ const spot=new THREE.Float32BufferAttribute(new Float32Array(rows*3),3),tint=new THREE.Float32BufferAttribute(new Float32Array(rows*4),4),faces=[];
+ for(let i=0;i<N;i++)for(let j=0;j<3;j++){const a=i*4+j;faces.push(a,a+1,a+4,a+1,a+5,a+4)}
+ ribbon.setIndex(faces);ribbon.setAttribute('position',spot);ribbon.setAttribute('color',tint);
+ ribbon.setAttribute('normal',new THREE.Float32BufferAttribute(Array.from({length:rows*3},(_,i)=>+(i%3===1)),3));
+ const inner=new THREE.Mesh(ribbon,new THREE.MeshLambertMaterial({vertexColors:true,transparent:true,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-3}));
+ inner.frustumCulled=false;inner.receiveShadow=true;o.G.add(inner);
+ let way=null,was='';
+ const mid=new THREE.Color(0xc69762),rim=new THREE.Color(0xd4ae79);
+ // pts: [x,z] from the plateau's edge to the foot; grade: slope of the ramp there, 0 if the block stops in front.
+ o.inland=(pts,grade)=>{
+  const id=pts.join()+grade;if(id===was)return;was=id;
+  const c=new THREE.CatmullRomCurve3([[330,60],...pts].map(([x,z])=>new V(x,-.31,z)));
+  c.arcLengthDivisions=400;c.updateArcLengths();
+  const length=c.getLength(),d=new V();way={c,length,grade};
+  for(let i=0;i<=N;i++){
+   const u=i/N,p=c.getPointAt(u);c.getTangentAt(u,d);
+   p.y+=.62*smooth(clamp(1-length*(1-u)/14));
+   const fade=1-.4*smooth(clamp(u*length/160));
+   strip.forEach((b,j)=>{
+    const q=i*4+j,k=j%3?mid:rim;
+    spot.setXYZ(q,p.x-d.z*b,p.y,p.z+d.x*b);
+    tint.setXYZW(q,k.r,k.g,k.b,fade*(j%3?1:1-smooth(clamp(u*length/160))))
+   })
+  }
+  spot.needsUpdate=tint.needsUpdate=true
+ };
+ const on=s=>{
+  if(s<=EDGE)return new V(QUAY-s,height(QUAY-s),60);
+  const q=s-EDGE,p=way.c.getPointAt(Math.min(1,q/way.length)),over=q-way.length;
+  p.y+=.62*smooth(clamp(1+over/14));
+  if(over>0){p.z-=over;p.y+=over*way.grade}
+  return p
+ };
+ const place=(m,s)=>{
+  const a=on(s-1),b=on(s+1);
+  m.position.copy(on(s));
+  m.rotation.set(0,Math.atan2(a.z-b.z,b.x-a.x),Math.atan2(b.y-a.y,Math.hypot(b.x-a.x,b.z-a.z)),'YXZ')
  };
  o.harbourView=[new V(690,-23,108),new V(595,-24,74)];
  o.harbour=(k,clock)=>{
@@ -1172,14 +1206,20 @@ const harbour=o=>{
   barge.rotation.y=Math.atan2(1,-71/110*30*u*u*(1-u)*(1-u));
   if(k<.55){
    [traces,...ranks].forEach(m=>{m.position.set(0,0,0);m.rotation.set(0,0,0,'YXZ')});
-   load.position.set(x,water+.9,z);
+   load.scale.setScalar(1);load.position.set(x,water+.9,z);
    load.rotation.set(0,barge.rotation.y+Math.PI/2,0,'YXZ');
    return
   }
-  const along=k<.7?598.4-23.4*smooth(clamp((k-.55)/.15)):575-436*smooth(clamp((k-.7)/.3));
+  // On a ramp the pullers are already climbing when the block reaches the foot. Elsewhere they stop at the wall.
+  const last=EDGE+way.length-(way.grade?0:43);
+  const along=k<.65?23.4*smooth(clamp((k-.55)/.1)):23.4+(last-23.4)*smooth(clamp((k-.65)/.35));
+  // True to size at the quay, then as large as the other crews.
+  const big=1+.6*smooth(clamp((along-60)/240));
+  for(const m of [load,traces,...ranks])m.scale.setScalar(big);
   place(load,along);place(traces,along);
-  ranks.forEach((m,i)=>place(m,along-8-2.6*i))
+  ranks.forEach((m,i)=>place(m,along+(8+2.6*i)*big))
  };
+ o.inland([[230,66],[143,112],[117,112]],0);
  o.harbour(-1,0)
 };
 const make=()=>{const c=R.c,G=new THREE.Group(),p=D.p[key],down=new THREE.Plane(new THREE.Vector3(0,-1,0),0),mat=(col,o={})=>new THREE.MeshLambertMaterial({color:c[col],side:THREE.DoubleSide,clipShadows:!!o.clippingPlanes,...o}),add=(g,m)=>{const q=new THREE.Mesh(g,m);q.castShadow=q.receiveShadow=true;G.add(q);return q};
@@ -1422,7 +1462,28 @@ const quarry=(o,map)=>{
  }));
  m.frustumCulled=false;o.G.add(m);
  let lastX,lastZ,lastF;
+ // The way from the harbour: to the ramp the granite uses, or else to the nearest road or stair that starts on the ground.
+ const landing=deck=>{
+  const up=q=>q.m.visible&&deck>q.start&&deck<=q.until,main=o.ramps.find(q=>up(q)&&!q.granite),r=o.ramps.find(q=>up(q)&&q.granite)||main;
+  if(r){
+   const F=hw(r.z)+r.z/r.gr,x=r.x;cv.dataset.road='ramp';
+   if(r.granite&&main){
+    const M=hw(main.z)+main.z/main.gr;
+    return o.inland([[230,66],[158,98],[138,135],...M>240?[[62,M-60]]:[[84,150]],[54,M+4],[36,M+25],[8,M+27],[-20,Math.max(M,F+34)],[x,F+18],[x,F]],r.gr)
+   }
+   const e=Math.min(x+r.W/2+24,41);
+   return o.inland([[230,66],[158,98],[138,135],...F<215?[[e+45,152],[e,Math.max(F+20,154)]]:[[e+21,Math.min(352,F-55)],[e,Math.min(400,F-12)],...F>440?[[e-3,F-30]]:[],[e-5,F+8]],[(e+x)/2,F+30],[x+2,F+17],[x,F]],r.gr)
+  }
+  const w=o.ways.filter(q=>q.z0<2&&q.kind!=='lever'&&deck<=q.until),has=(k,f)=>w.some(q=>q.kind===k&&q.f===f);
+  cv.dataset.road=w[0]?.kind||'';
+  if(has('track',1))return o.inland([[230,50],[160,8],[119,0]],0);
+  if(has('channel',1)||has('tunnel',1))return o.inland([[230,66],[158,98],[139,130],[122,142],[111,130],[111,117]],0);
+  if(has('channel',2))return o.inland([[240,46],[172,-40],[150,-94],[134,-110],[117,-111]],0);
+  if(has('channel',0))return o.inland([[230,66],[158,98],[138,135],[95,158],[0,165],[-88,165],[-111,148],[-111,117]],0);
+  o.inland([[230,66],[158,98],[138,135],[95,156],[25,158],[2,138],[0,119]],0)
+ };
  o.approach=deck=>{
+  landing(deck);
   const r=o.ramps.find(q=>q.m.visible&&!q.granite&&deck>q.start&&deck<=q.until);
   const w=o.ways.find(q=>q.z0<2&&q.kind!=='lever'&&deck<=q.until);
   const x=r?r.x:w?.kind==='track'?0:w?.pts[0].x||0;
@@ -1901,7 +1962,7 @@ const travel=(o,deck,tm,fin)=>{
    const clock=tm*.17+.31;
    haul(o,a,margin+span*(clock%1),k,tm,Math.floor(clock));continue
   }
-  if(a.kind==='ramp'&&i===2&&(key==='rubble'||key==='channel')){
+  if(a.kind==='ramp'&&i%3&&key!=='outside'){
    a.sharedGranite=o.beams.some(b=>b.g.visible)
   }
   const clock=tm*26+i*13+a.head;
@@ -1939,9 +2000,9 @@ const frame=(o,deck,asp)=>{const look=yaw+sideOf(R.near&&R.follow);const c=R.cam
 const ease=(a,b,x)=>{const q=Math.max(0,Math.min(1,(x-a)/(b-a)));return q*q*(3-2*q)};
 const draw=()=>{if(!R)return;const o=R.o,p=D.p[key],end=p.e[p.e.length-1],deck=deckAt(t),fin=t>end?(t-end)/(p.y-end):0,left=H*(1-fin);
  R.wide=R.held?0:t<p.y/2?1-ease(.09,.17,t/p.y):ease(.05,.35,fin)*(1-ease(.7,.95,fin));
- // Granite is needed from 43 metres, the floor of the King's Chamber. The month it arrived is not known.
- const g=(t-timeAt(43))/(p.y*.17)+.8;R.granite=g>0&&g<1&&!fin?g:-1;
- R.dock=R.held||R.near||R.granite<0?0:ease(0,.16,g)*(1-ease(.86,1,g));
+ // Granite is needed from 43 metres, the floor of the King's Chamber. When it arrived is not known; here just before.
+ const g=(t-timeAt(43))/(p.y*.17)+1;R.granite=g>0&&g<1&&!fin?g:-1;
+ R.dock=R.held||R.near||R.granite<0?0:ease(0,.16,g)*(1-ease(.66,.8,g));
  let n=0;while(n<D.all.length&&D.all[n]<=deck+.01)n++;o.box.count=fin?D.all.length:Math.min(D.all.length,n+(deck>0?1:0));o.box.visible=o.box.count>0&&fin<1;
  o.down.constant=fin?left:deck+.05;o.up.constant=-left;o.hid.constant=fin?H:deck+.05;o.skin.visible=fin>0;
  for(const r of o.ramps){let z=deck>r.start?Math.min(r.to,deck):r.start?Math.max(0,r.start-(r.start-deck)*2.5):0;if(fin)z=Math.min(z,left);if(o.gone&&t>o.gone&&r!==o.keep&&!(RP[key].stay&&o.ramps.indexOf(r)>=RP[key].stay))z=Math.max(0,r.to*(1-(t-o.gone)/(p.y*.08)));r.z=z;r.m.visible=z>.6;if(z>.6)r.w.set(z,r.gr)}
@@ -1960,7 +2021,7 @@ const draw=()=>{if(!R)return;const o=R.o,p=D.p[key],end=p.e[p.e.length-1],deck=d
  const w=cv.clientWidth,h=cv.clientHeight;if(R.w!==w||R.h!==h){R.w=w;R.h=h;R.r.setSize(w,h,false);R.cam.aspect=w/h;R.cam.updateProjectionMatrix()}
  if(!w||!h)return;frame(o,deck,w/h);const c=R.cam;R.r.render(R.s,c);cv.dataset.year=Math.round(t*100);cv.dataset.film=key;cv.dataset.load=R.r.info.render.triangles+' '+R.r.info.render.calls;
  const share=deck>H-.5?100:Math.min(99,Math.round(100*(1-(1-deck/H)**3))),i=R.st.reduce((a,q,j)=>(j===R.st.length-1?fin>0:t>=q[0]-.005)?j:a,0);yr.value=Math.round(t*100);yr.setAttribute('aria-valuetext',`Year ${t.toFixed(1)} of ${p.y.toFixed(1)}`);
- now.textContent=`Year ${t.toFixed(1)} of ${p.y.toFixed(1)}`;const txt=(fin?(fin>=1?'Finished. ':'')+(RP[key].end||'The ramps come down and the open roads are filled, from the top down.'):t<p.h?'The quarry opens, just south of the pyramid.':R.dock>.3?'Granite arrives by boat from Aswan, 900 km away.':R.wide>.5?'As the pyramid grows, the quarry gets deeper.':R.st[i][1]+'.')+` ${Math.round(deck)} metres high, ${share}% of the stone in place.`;if(say.textContent!==txt)say.textContent=txt;
+ now.textContent=`Year ${t.toFixed(1)} of ${p.y.toFixed(1)}`;const txt=(fin?(fin>=1?'Finished. ':'')+(RP[key].end||'The ramps come down and the open roads are filled, from the top down.'):t<p.h?'The quarry opens, just south of the pyramid.':R.dock>.3?'Granite arrives by boat from Aswan, 900 km away.':R.granite>.65?(o.ramps.some(r=>r.z>.6)?(key==='outside'?'The granite goes round to its own ramp.':'The granite goes round to the ramp.'):key==='hide'?'The granite goes to the cushion stairs.':'The granite goes to the foot of the road.'):R.wide>.5?'As the pyramid grows, the quarry gets deeper.':R.st[i][1]+'.')+` ${Math.round(deck)} metres high, ${share}% of the stone in place.`;if(say.textContent!==txt)say.textContent=txt;
  if(R.i!==i){R.i=i;[...steps.children].forEach((b,j)=>{b.setAttribute('aria-current',j===i?'step':'false');})}};
 let pend=false;const kick=()=>{if(!pend){pend=true;requestAnimationFrame(loop)}};
 const loop=ms=>{pend=false;if(!dlg.open||!R)return;const dt=Math.max(0,Math.min(.05,(ms-last)/1000));last=ms;if(run){R.clock+=dt;t=Math.min(D.p[key].y,t+dt*D.p[key].y/30);if(t>=D.p[key].y)setRun(false)}draw();if(run)kick()};
