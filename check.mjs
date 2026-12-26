@@ -7,7 +7,7 @@ import {browser, serve} from './chrome.mjs';
 const OUT = join(import.meta.dirname, 'site'), PAGES = ['', 'map/', 'building/'];
 const site = await serve(OUT, '/some/folder/'), chrome = await browser();  // a folder, as on a free GitHub address
 const only = process.argv[2], part = n => !only || only === String(n);
-if (only && !/^[123]$/.test(only)) throw new Error('Part must be 1, 2 or 3');
+if (only && !/^[1-5]$/.test(only)) throw new Error('Part must be 1 to 5');
 let bad = 0, good = 0;
 const say = (ok, what, more = '') => { if (ok) good++; else { bad++; console.log('FAIL', what, more); } };
 const wait = ms => new Promise(ok => setTimeout(ok, ms));
@@ -157,6 +157,37 @@ const ramp = async () => {
   const to = await p.run(() => document.querySelector('#giant a[href*="p3fr"]').href); await p.open(to);
   say(await p.until(() => /straight ramp.*Far too big/.test(document.getElementById('p3t').textContent) && document.getElementById('p3fr').checked && document.querySelector('.pin.fail').style.visibility === 'visible', 40000), 'link opens the map with the giant ramp'); clean(p, 'giant ramp'); await p.close();
 };
+// "Follow the granite": every plan has its own slow film of one beam, with as many people as the simulator asks for
+const CREW = {steep: 882, rubble: 781, leaning: 723, ledge: 723, two: 886, channel: 523, outside: 662, roads: 530, edge: 530, riders: 492, inside: 478, hide: 72};
+const granite = async (width, height, list) => {
+  const p = await chrome.page({width, height, touch: width < 600}); await p.open(site.url + 'building/');
+  const r = await p.run(async (list, crew) => {
+    const $ = i => document.getElementById(i), w = ms => new Promise(ok => setTimeout(ok, ms)), q = $('v3c').dataset, bad = [], till = async f => { for (let i = 0; i < 300; i++) { if (f()) return true; await w(30); } return false; };
+    const pull = async v => { $('v3y').value = v; $('v3y').dispatchEvent(new Event('input')); };
+    document.querySelector('[data-v3]').click(); await till(() => q.year);
+    // the usual film: the road from the quay is only there while the granite comes in
+    for (const [f, on] of [[.05, ''], [.9, '']]) { await pull(Math.round($('v3y').max * f)); await till(() => q.year === $('v3y').value); if (q.lane !== on) bad.push(`road at ${f}`); }
+    let seen = false; for (let f = .1; f < .6 && !seen; f += .02) { await pull(Math.round($('v3y').max * f)); await till(() => q.year === $('v3y').value); seen = q.lane === '1'; } if (!seen) bad.push('the road never comes');
+    const year = $('v3y').value, view = document.querySelector('.v3 .view'); let h;
+    $('v3g').click(); if (!await till(() => q.tale)) return ['does not start'];
+    for (const k of list) {
+      $('v3p').value = k; $('v3p').dispatchEvent(new Event('change')); await till(() => q.film === k && q.tale === '1'); $('v3b').textContent === 'Pause' && $('v3b').click();
+      // the window is as high as in the usual film of the same plan
+      $('v3g').click(); await till(() => !q.tale); h = view.offsetHeight; $('v3g').click(); await till(() => q.tale === '1'); $('v3b').textContent === 'Pause' && $('v3b').click();
+      const steps = [...$('v3k').children]; let most = 0; if (steps.length < 7) bad.push(`${k}: ${steps.length} scenes`);
+      for (const [i, b] of steps.entries()) {
+        b.click(); if (!await till(() => q.tale === String(i + 1))) { bad.push(`${k}: scene ${i + 1} does not come`); continue; }
+        if (i > 2) most = Math.max(most, +q.people); if ($('v3s').textContent.length > 84 || $('v3s').scrollHeight > $('v3s').offsetHeight + 1) bad.push('long text: ' + $('v3s').textContent); if (view.offsetHeight !== h) bad.push(`${k} ${i + 1}: the window shifts`);
+      }
+      if (most !== crew[k]) bad.push(`${k}: ${most} people`);
+    }
+    if (list[0] !== 'steep') { $('v3p').value = 'steep'; $('v3p').dispatchEvent(new Event('change')); await till(() => q.film === 'steep' && q.tale === '1'); }
+    $('v3g').click(); if (!await till(() => !q.tale && q.year === year)) bad.push(`back at ${q.year} instead of ${year}`); if ($('v3c').hidden) bad.push('broken');
+    if (new Set([...document.querySelectorAll('.v3 .views button')].map(b => Math.round(b.getBoundingClientRect().top))).size > 2) bad.push('buttons in more than two rows');
+    return bad;
+  }, list, CREW);
+  say(!r.length, `the granite ${width}: ${list.join(', ')}`, r.join(' | ')); clean(p, 'the granite'); await p.close();
+};
 const plans = async part => {
   const p = await chrome.page({width: 500, height: 600}); await p.open(site.url + 'building/');
   const n = await p.run(async part => {
@@ -247,8 +278,10 @@ try {
   };
   if (part(1)) await Promise.all([see('see-void', 'Big Void', true), see('see-gaps', 'Menkaure’s gaps', true), see('see-temple', 'Menkaure’s valley temple', false), see('see-nile', 'Arm of the Nile', false), ...PAGES.flatMap(q => [[q, 360, false], [q, 1200, false], [q, 1200, true]]).map(a => layout(...a)), links(), ...PAGES.map(noScript), home(), broken()]);
   if (part(2)) await Promise.all([pulling(360), pulling(1200), heights(390), heights(1200), sliders(), half(390, true), half(1200, false), rows(390), rows(1200), keys(390), keys(1200), films(0), films(1), plans(0), plans(1), plans(2)]);
-  if (part(3)) await Promise.all([ramp(), flying(false, 1200, 900, false), flying(false, 360, 740, true), flying(true, 1000, 800, false), flying(true, 360, 740, true), map(1200, 900, false), map(390, 800, true), map(360, 640, true)]);
+  if (part(4)) await Promise.all([granite(1100, 800, ['steep', 'rubble', 'leaning', 'ledge']), granite(1100, 800, ['two', 'channel', 'outside', 'roads']), granite(360, 740, ['edge', 'riders', 'inside', 'hide'])]);
+  if (part(3)) await Promise.all([ramp(), map(1200, 900, false), map(390, 800, true), map(360, 640, true)]);
+  if (part(5)) await Promise.all([flying(false, 1200, 900, false), flying(false, 360, 740, true), flying(true, 1000, 800, false), flying(true, 360, 740, true)]);
 } catch (e) { bad++; console.log('FAIL', e.message); }
 site.stop(); chrome.stop();
-console.log(bad ? `${bad} problems` : `All ${good} checks passed${only ? ` in part ${only} of 3` : ''}`);
+console.log(bad ? `${bad} problems` : `All ${good} checks passed${only ? ` in part ${only} of 5` : ''}`);
 process.exit(bad ? 1 : 0);
