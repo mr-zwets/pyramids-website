@@ -68,6 +68,21 @@ const half = async (width, touch) => {
   });
   say(Object.values(r).every(Boolean), `guess where half the stone lies ${width}`, JSON.stringify(r)); clean(p, 'guess'); await p.close();
 };
+// Years per height: twelve plans, the bars add up to the total in the line below, and nothing moves when the plan changes.
+const heights = async width => {
+  const p = await chrome.page({width, height: 844, touch: width < 600}); await p.open(site.url + 'building/');
+  const r = await p.run(() => {
+    const $ = i => document.getElementById(i), h = document.body.offsetHeight, bad = [], all = [...$('hp').options].map(o => o.value);
+    for (const v of all) {
+      $('hp').value = v; $('hp').dispatchEvent(new Event('change'));
+      const bars = [...$('byheight').querySelectorAll('text')].map(t => t.textContent).filter(t => /^\d+\.\d$/.test(t)).reduce((a, t) => a + +t, 0), said = $('byheightsay').textContent.match(/\d+\.\d/g).map(Number);
+      if (Math.abs(bars - said[0]) > .8 || Math.abs(said[1] + said[2] + said[3] - said[0]) > .16) bad.push(v + ' ' + bars + ' ' + said);
+      if (document.body.offsetHeight !== h) bad.push(v + ' moves the page');
+    }
+    return {n: all.length, bad};
+  });
+  say(r.n === 12 && !r.bad.length, `years per height ${width}`, JSON.stringify(r)); clean(p, 'years per height'); await p.close();
+};
 const keys = async width => {
   const p = await chrome.page({width, height: 844, touch: width < 600}); await p.open(site.url);
   const r = await p.run(() => {
@@ -172,7 +187,7 @@ try {
     say(ok && await p.run(v => document.querySelector('[data-era="1"]').getAttribute('aria-pressed') === String(v), now), 'map link ' + id); clean(p, 'map link ' + id); await p.close();
   };
   if (part(1)) await Promise.all([see('see-void', 'Big Void', true), see('see-gaps', 'Menkaure’s gaps', true), see('see-temple', 'Menkaure’s valley temple', false), see('see-nile', 'Arm of the Nile', false), ...PAGES.flatMap(q => [[q, 360, false], [q, 1200, false], [q, 1200, true]]).map(a => layout(...a)), links(), ...PAGES.map(noScript), home(), broken()]);
-  if (part(2)) await Promise.all([sliders(), half(390, true), half(1200, false), rows(390), rows(1200), keys(390), keys(1200), films(0), films(1), plans(0), plans(1), plans(2)]);
+  if (part(2)) await Promise.all([heights(390), heights(1200), sliders(), half(390, true), half(1200, false), rows(390), rows(1200), keys(390), keys(1200), films(0), films(1), plans(0), plans(1), plans(2)]);
   if (part(3)) await Promise.all([ramp(), map(1200, 900, false), map(390, 800, true), map(360, 640, true)]);
 } catch (e) { bad++; console.log('FAIL', e.message); }
 site.stop(); chrome.stop();
