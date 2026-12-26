@@ -37,6 +37,12 @@ All are served from the site itself, so visitors load nothing from other compani
 | File | Version | Licence |
 |---|---|---|
 | `photos/film-*.jpg`, `photos/map-plateau.jpg` | Stills from this site's own 3D views | own work |
+| `photos/pyramid-khufu.jpg` | [Jorge Láscar, cropped](https://commons.wikimedia.org/wiki/File:The_Great_Pyramid_of_Giza_%28Pyramid_of_Cheops_or_Khufu%29_%2814797814994%29.jpg) | CC BY 2.0 |
+| `photos/pyramid-khafre.jpg` | [Jerome Bon, cropped](https://commons.wikimedia.org/wiki/File:Khafre%27s_Pyramid_at_Giza_%282428311384%29.jpg) | CC BY 2.0 |
+| `photos/pyramid-menkaure.jpg` | [Ricardo Liberato, cropped](https://commons.wikimedia.org/wiki/File:Pyramids_at_Gizah.jpg) | CC BY-SA 2.0 |
+| `photos/king-khufu.jpg` | [Djehouty, cropped](https://commons.wikimedia.org/wiki/File:%C3%84gyptisches_Museum_Kairo_2019-11-09_Cheops_01.jpg) | CC BY-SA 4.0 |
+| `photos/king-khafre.jpg` | [Olaf Tausch, cropped](https://commons.wikimedia.org/wiki/File:Kairo_Museum_Sitzstatue_Chephren_02.jpg) | CC BY 3.0 |
+| `photos/king-menkaure.jpg` | [Miguel Hermoso Cuesta, cropped](https://commons.wikimedia.org/wiki/File:Menkaura_y_Khamerernebti_01.jpg) | CC BY-SA 4.0 |
 | `static/assets/three-r128.min.js` | three.js r128 | MIT |
 | `static/assets/fonts/figtree-*` | Figtree v9 | SIL Open Font License 1.1 |
 | `static/assets/fonts/gabarito-*` | Gabarito v9 | SIL Open Font License 1.1 |

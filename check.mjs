@@ -40,7 +40,7 @@ const links = async () => {
 };
 // the main page was split: links to its old sections must still arrive, and the page menu must work on a phone
 const old = async () => {
-  for (const [id, path, from = ''] of [['quarries', 'stone-and-people/'], ['slaves', 'stone-and-people/'], ['views', 'questions/'], ['after', 'questions/'], ['plateau', 'map/'], ['dating', ''], ['compare', 'simulations/', 'building/'], ['trust', 'simulations/', 'building/'], ['repair', 'simulations/', 'building/']]) {
+  for (const [id, path, from = ''] of [['quarries', 'stone-and-people/'], ['slaves', 'stone-and-people/'], ['views', 'questions/'], ['after', 'questions/'], ['whygiza', 'map/'], ['plateau', '', 'map/'], ['dating', 'questions/'], ['mystery', ''], ['compare', 'simulations/', 'building/'], ['trust', 'simulations/', 'building/'], ['repair', 'simulations/', 'building/']]) {
     const p = await chrome.page(); await p.open(site.url + from + '#' + id);
     say(await p.until(`() => (location.href === ${JSON.stringify(site.url + path + '#' + id)}) && Math.abs(document.getElementById('${id}')?.getBoundingClientRect().top) < 3`, 8000), 'old link #' + id); await p.close();
   }
@@ -140,11 +140,11 @@ const keys = async (width, path) => {
   const p = await chrome.page({width, height: 844, touch: width < 600}); await p.open(site.url + path);
   const r = await p.run(path => {
     const out = [], $ = i => document.getElementById(i);
-    for (const [id, see] of path ? [['map']] : [['cut', 'khufu'], ['cutf', 'khafre'], ['cutm', 'menkaure']]) {
+    for (const [id, see] of [['map'], ['cut', 'khufu'], ['cutf', 'khafre'], ['cutm', 'menkaure']]) {
       if (see) document.querySelector(`[data-see=${see}]`).click();
       const pic = $(id).parentElement, panel = pic.parentElement.parentElement, note = panel.querySelector('.key-note'), rows = [...panel.nextElementSibling.children], h = document.body.offsetHeight, spots = [...pic.querySelectorAll('.key-spot')];
       const bad = spots.filter(b => { const q = b.getBoundingClientRect(); pic.dispatchEvent(new MouseEvent('click', {detail: 1, clientX: q.x + q.width / 2, clientY: q.y + q.height / 2}));
-        const on = rows.filter(l => l.classList.contains('key-current')), said = note.querySelector('[role=status]').textContent; return on.length !== 1 || !said.endsWith(on[0].textContent.replace(/^\d+/, '')) || b.ariaLabel && !said.startsWith(b.ariaLabel) || document.body.offsetHeight !== h; });
+        const on = rows.filter(l => l.classList.contains('key-current')), said = note.querySelector('[role=status]').textContent; return on.length !== 1 || !(id === 'map' ? said.includes(on[0].textContent.replace(/^\d+/, '').split(',')[0]) && said.length > 24 : said.endsWith(on[0].textContent.replace(/^\d+/, ''))) || b.ariaLabel && !said.startsWith(b.ariaLabel) || document.body.offsetHeight !== h; });
       if (spots.length < rows.length || bad.length || note.offsetWidth > innerWidth) out.push(id + ' ' + spots.length + ' ' + bad.map(b => b.ariaLabel));
     }
     return out;
@@ -291,7 +291,7 @@ const flying = async (film, width, height, touch) => {
     await step('up', 'e', 'KeyE', (a, b) => b[up] > a[up] + 5 && level(a, b) < .1);
     await step('down', 'q', 'KeyQ', (a, b) => b[up] < a[up] - 5);
     await step('turn', 'ArrowLeft', 'ArrowLeft', (a, b) => b[3] > a[3] + .1 && level(a, b) < .1);
-    { let was = a[up], same = 0; await hold('q', 'KeyQ', b => { same = b[up] === was ? same + 1 : 0; was = b[up]; return same > 25; }); } a = await rest(); const low = a[up]; if (film ? Math.abs(low - 1.6) > .1 : low < -45 || low > 60) bad.push('goes through the ground: ' + low);
+    { let was = a[up], same = 0; await hold('q', 'KeyQ', b => { same = b[up] === was ? same + 1 : 0; was = b[up]; return same > 100; }); } a = await rest(); const low = a[up]; if (film ? Math.abs(low - 1.6) > .1 : low < -45 || low > 60) bad.push('goes through the ground: ' + low);
     // the buttons, on top of everything else
     const covered = await p.run(f => { if (!f) document.getElementById('p3v').scrollIntoView(); return [...document.querySelectorAll((f ? '#v3pad' : '#p3pad') + ' button')].filter(b => { const r = b.getBoundingClientRect(); return r.width < 44 || r.height < 44 || !b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }).map(b => b.dataset.k); }, film);
     if (covered.length) bad.push('buttons covered: ' + covered);
@@ -315,7 +315,7 @@ try {
     say(ok && await p.run(v => document.querySelector('[data-era="1"]').getAttribute('aria-pressed') === String(v), now), 'map link ' + id); clean(p, 'map link ' + id); await p.close();
   };
   if (part(1)) await Promise.all([see('see-void', 'Big Void', true), see('see-gaps', 'Menkaure’s gaps', true), see('see-temple', 'Menkaure’s valley temple', false), see('see-nile', 'Arm of the Nile', false), ...PAGES.flatMap(q => [[q, 360, false], [q, 1200, false], [q, 1200, true]]).map(a => layout(...a)), links(), ...PAGES.map(noScript), home(), broken(), old(), ...PAGES.map(q => menu(q, 360)), menu('', 1200)]);
-  if (part(2)) await Promise.all([pulling(360), pulling(1200), heights(390), heights(1200), sliders(), half(390, true), half(1200, false), rows(390), rows(1200), keys(390, ''), keys(1200, ''), keys(390, 'map/'), keys(1200, 'map/'), films(0), films(1), plans(0), plans(1), plans(2)]);
+  if (part(2)) await Promise.all([pulling(360), pulling(1200), heights(390), heights(1200), sliders(), half(390, true), half(1200, false), rows(390), rows(1200), keys(390, ''), keys(1200, ''), films(0), films(1), plans(0), plans(1), plans(2)]);
   if (part(4)) await Promise.all([granite(1100, 800, ['steep', 'rubble', 'leaning', 'ledge']), granite(1100, 800, ['two', 'channel', 'outside', 'roads']), granite(360, 740, ['edge', 'riders', 'inside', 'hide'])]);
   if (part(3)) { await Promise.all([ramp(), map(1200, 900, false), map(390, 800, true), map(360, 640, true)]); await Promise.all([tiles(), walk(1200, 900), walk(360, 740)]); }
   if (part(5)) await Promise.all([flying(false, 1200, 900, false), flying(false, 360, 740, true), flying(true, 1000, 800, false), flying(true, 360, 740, true)]);

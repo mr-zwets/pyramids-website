@@ -18,7 +18,7 @@ const PAGES = [
   {id: 'making', path: 'stone-and-people/', skip: 'quarries', title: 'Stone and people: the pyramids of Giza', js: 'stone', tab: 'Stone and people',
     about: 'Where the stone of the pyramids was cut, how it came to Giza by river, and what is known about the people who did the work.',
     alt: 'Title page: stone and people.'},
-  {id: 'questions', path: 'questions/', skip: 'tombs', title: 'Questions and mysteries: the pyramids of Giza', js: 'questions', tab: 'Questions and mysteries',
+  {id: 'questions', path: 'questions/', skip: 'dating', title: 'Questions and mysteries: the pyramids of Giza', js: 'questions', tab: 'Questions and mysteries',
     about: 'Were they tombs? Were there booby traps, tunnels, secret numbers? What the finds show, and where experts do not agree.',
     alt: 'Title page: questions and mysteries.'},
   {id: 'plateau3d', path: 'map/', skip: 'p3v', title: 'The Giza plateau in 3D', js: 'map', tab: 'The plateau in 3D',
@@ -98,6 +98,7 @@ const home = new Map(PAGES.flatMap(q => [...q.html.matchAll(/\sid="([\w-]+)"/g)]
 const moved = Object.fromEntries([...home].filter(([i, q]) => ['making', 'questions', 'plateau3d'].includes(q.id) && new RegExp(`<section[^>]* id="${i}"`).test(q.html)).map(([i, q]) => [i, q.path]));
 js.home = js.home.replace('__MOVED__', () => JSON.stringify(moved));
 const later = [...home].filter(([i, q]) => q.id === 'simulations' && (new RegExp(`<section[^>]* id="${i}"`).test(q.html) || i === 'repair' || i === 'scope')).map(([i]) => i);
+js.map = `if(location.hash==='#plateau')location.replace('../#plateau');\n` + js.map;
 js.building = `{const h=location.hash.slice(1);if(h.startsWith('3d=')||${JSON.stringify(later)}.includes(h))location.replace('../simulations/'+location.hash)}\n` + js.building;
 for (const [n, s] of Object.entries(js)) await writeFile(join(OUT, `assets/${n}.js`), part('colours') + s);
 const NOJS = '#turnPuzzle[hidden],[data-in][hidden]{display:block!important}.p3n,.p3view .z,.pad,.p3top2,.p3bar,.dials,.grab,#turnHint,#turnAngle,#turnSolve,#turnGrip,[data-v3],[data-walk],.pickrow,.pages>button{display:none!important}.pages>div{display:flex!important}';
