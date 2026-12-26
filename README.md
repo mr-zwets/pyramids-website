@@ -46,6 +46,9 @@ All are served from the site itself, so visitors load nothing from other compani
 | `photos/ask-coffin.jpg` | [Andrew Currie, cropped](https://commons.wikimedia.org/wiki/File:Khufu_Pyramid_-_King%27s_Chamber.jpg) | CC BY 2.0 |
 | `photos/ask-gallery.jpg` | [Keith Adler, cropped](https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza_Grand_Gallery.jpg) | CC BY-SA 4.0 |
 | `photos/ask-names.jpg` | [John Shae Perring, cropped](https://commons.wikimedia.org/wiki/File:Perring1839bd1_0017_%28north_wall%29.jpg) | Public domain |
+| `photos/later-skin.jpg` | [Olaf Tausch, cropped](https://commons.wikimedia.org/wiki/File:Giseh_19.jpg) | CC BY 3.0 |
+| `photos/later-boat.jpg` | [Matthäus Wander, cropped](https://commons.wikimedia.org/wiki/File:GEM_Khufus_Boat_front_2025.jpg) | CC0 |
+| `photos/nile-flood.jpg` | [Bonfils, Library of Congress, cropped](https://commons.wikimedia.org/wiki/File:Egypt._Village_and_pyramids_during_the_flood-time._ca._189-_LCCN2001705532.jpg) | Public domain |
 | `photos/king-khufu.jpg` | [Djehouty, cropped](https://commons.wikimedia.org/wiki/File:%C3%84gyptisches_Museum_Kairo_2019-11-09_Cheops_01.jpg) | CC BY-SA 4.0 |
 | `photos/king-khafre.jpg` | [Olaf Tausch, cropped](https://commons.wikimedia.org/wiki/File:Kairo_Museum_Sitzstatue_Chephren_02.jpg) | CC BY 3.0 |
 | `photos/king-menkaure.jpg` | [Miguel Hermoso Cuesta, cropped](https://commons.wikimedia.org/wiki/File:Menkaura_y_Khamerernebti_01.jpg) | CC BY-SA 4.0 |
