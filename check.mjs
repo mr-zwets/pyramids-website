@@ -1,10 +1,13 @@
 // Checks the built website in a real browser: node check.mjs   (run build.mjs first)
+// Or a third at a time, each under a minute: node check.mjs 1, then 2, then 3. Not at once: the 3D views then get too slow and fail for no reason.
 import {join} from 'node:path';
 import {readFile} from 'node:fs/promises';
 import {browser, serve} from './chrome.mjs';
 
 const OUT = join(import.meta.dirname, 'site'), PAGES = ['', 'map/', 'building/'];
 const site = await serve(OUT, '/some/folder/'), chrome = await browser();  // a folder, as on a free GitHub address
+const only = process.argv[2], part = n => !only || only === String(n);
+if (only && !/^[123]$/.test(only)) throw new Error('Part must be 1, 2 or 3');
 let bad = 0, good = 0;
 const say = (ok, what, more = '') => { if (ok) good++; else { bad++; console.log('FAIL', what, more); } };
 const wait = ms => new Promise(ok => setTimeout(ok, ms));
@@ -50,7 +53,7 @@ const sliders = async () => {
   const p = await chrome.page(); await p.open(site.url + 'building/');
   const a = await p.run(() => { const t = document.getElementById('what').textContent, d = document.getElementById('d1'); d.value = 7; d.dispatchEvent(new Event('input')); return t !== document.getElementById('what').textContent; });
   const b = await p.run(() => {
-    const $ = q => document.querySelector(q), red = () => document.querySelectorAll('#turnCrew [fill*=granite]').length, n = () => +/^\d+/.exec($('#turnResult').textContent)?.[0], o = [red() === n() && red() > 40];
+    const $ = q => document.querySelector(q), red = () => document.querySelectorAll('#turnCrew [stroke*=granite]').length, n = () => +/^\d+/.exec($('#turnResult').textContent)?.[0], o = [red() === n() && red() > 40];
     $('#turnSolve').click(); o.push(red() === 0 && /98 people/.test($('#turnResult').textContent)); return o.every(Boolean);
   });
   say(b, 'corner puzzle: starts over the edge, has an answer');
@@ -168,9 +171,10 @@ try {
     let ok = false; for (let i = 0; i < 80 && !ok; i++) { await new Promise(r => setTimeout(r, 250)); ok = await p.run(n => [...document.querySelectorAll('#p3v .pin')].some(b => b.textContent === n && b.style.visibility === 'visible'), name); }
     say(ok && await p.run(v => document.querySelector('[data-era="1"]').getAttribute('aria-pressed') === String(v), now), 'map link ' + id); clean(p, 'map link ' + id); await p.close();
   };
-  await Promise.all([see('see-void', 'Big Void', true), see('see-gaps', 'Menkaure’s gaps', true), see('see-temple', 'Menkaure’s valley temple', false), see('see-nile', 'Arm of the Nile', false), ...PAGES.flatMap(q => [[q, 360, false], [q, 1200, false], [q, 1200, true]]).map(a => layout(...a)), links(), ...PAGES.map(noScript), home(), broken()]);
-  await Promise.all([sliders(), half(390, true), half(1200, false), rows(390), rows(1200), keys(390), keys(1200), films(0), films(1), ramp(), plans(0), plans(1), plans(2), map(1200, 900, false), map(390, 800, true), map(360, 640, true)]);
+  if (part(1)) await Promise.all([see('see-void', 'Big Void', true), see('see-gaps', 'Menkaure’s gaps', true), see('see-temple', 'Menkaure’s valley temple', false), see('see-nile', 'Arm of the Nile', false), ...PAGES.flatMap(q => [[q, 360, false], [q, 1200, false], [q, 1200, true]]).map(a => layout(...a)), links(), ...PAGES.map(noScript), home(), broken()]);
+  if (part(2)) await Promise.all([sliders(), half(390, true), half(1200, false), rows(390), rows(1200), keys(390), keys(1200), films(0), films(1), plans(0), plans(1), plans(2)]);
+  if (part(3)) await Promise.all([ramp(), map(1200, 900, false), map(390, 800, true), map(360, 640, true)]);
 } catch (e) { bad++; console.log('FAIL', e.message); }
 site.stop(); chrome.stop();
-console.log(bad ? `${bad} problems` : `All ${good} checks passed`);
+console.log(bad ? `${bad} problems` : `All ${good} checks passed${only ? ` in part ${only} of 3` : ''}`);
 process.exit(bad ? 1 : 0);

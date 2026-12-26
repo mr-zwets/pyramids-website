@@ -72,7 +72,7 @@ const js = {
   map: `{${LIB}const el=q=>document.getElementById(q);let loading=null;\n${one(/\n(const still=.*)\n/, 'still')}\n${load}\n${swap(css, 'dlg.append(p)', 'document.body.append(p)')}\n${map}}\n`,
   building: `{${LIB}const H=146.6,B=115.2,hw=z=>B*(1-z/H);\n${one(/\n(const prow=.*)\n/, 'prow')}\n${part('corner')}${part('sliders')}${building}}\n}\n`,
 };
-for (const [n, s] of Object.entries(js)) await writeFile(join(OUT, `assets/${n}.js`), s);
+for (const [n, s] of Object.entries(js)) await writeFile(join(OUT, `assets/${n}.js`), part('colours') + s);
 
 // 5. pages
 const foot = one(/(<footer[\s\S]*?<\/footer>)/, 'footer').replace('About this page', 'About this site').replace(/<\/div><\/footer>/, '<p><a href="#page-top">Back to the top</a></p></div></footer>');
@@ -111,7 +111,7 @@ ${q.js === 'building' ? dialog + '\n' : ''}<script src="${up}assets/${q.js}.js">
   await mkdir(join(OUT, q.path), {recursive: true});
   await writeFile(join(OUT, q.path, 'index.html'), html);
 }
-await writeFile(join(OUT, '404.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Page not found</title></head><body style="font:18px/1.6 system-ui,sans-serif;margin:15vh auto;max-width:34em;padding:0 20px"><h1>This page does not exist</h1><p><a href="${BASE || '/'}">Go to the pyramids of Giza</a></p></body></html>\n`);
+await writeFile(join(OUT, '404.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Page not found</title><style>:root{color-scheme:light dark}body{font:18px/1.6 Figtree,system-ui,sans-serif;margin:0;padding:15vh max(5vw,20px);background:#8fd3e3;color:#10262e}main{max-width:34em;margin:auto}h1{font-size:clamp(28px,7vw,44px);line-height:1.1}a{color:inherit;font-weight:600;display:inline-block;padding:10px 0}svg{display:block;width:180px}@media(prefers-color-scheme:dark){body{background:#0a2530;color:#f3ead0}}</style></head><body><main><svg viewBox="0 0 180 115" aria-hidden="true"><path d="M0 115L90 0L180 115Z" fill="#f6dc94"/><path d="M90 0L180 115H138Z" fill="#e9c56c"/></svg><h1>This page does not exist</h1><p><a href="${BASE || '/'}">Go to the pyramids of Giza</a></p></main></body></html>\n`);
 await writeFile(join(OUT, 'robots.txt'), 'User-agent: *\nAllow: /\n' + (BASE ? `Sitemap: ${BASE}sitemap.xml\n` : ''));
 if (BASE) await writeFile(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${PAGES.map(q => `<url><loc>${BASE + q.path}</loc></url>`).join('')}</urlset>\n`);
 await rm(join(OUT, 'draw.html'));
