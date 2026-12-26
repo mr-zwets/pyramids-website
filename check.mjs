@@ -83,6 +83,21 @@ const heights = async width => {
   });
   say(r.n === 12 && !r.bad.length, `years per height ${width}`, JSON.stringify(r)); clean(p, 'years per height'); await p.close();
 };
+// The pulling tool gives the numbers of the simulator (compute_haul_force_bound), and nothing moves when it changes.
+const pulling = async width => {
+  const p = await chrome.page({width, height: 844, touch: width < 600}); await p.open(site.url + 'building/');
+  const r = await p.run(() => {
+    const $ = i => document.getElementById(i), h = document.body.offsetHeight, bad = [];
+    for (const [w, s, t, people] of [[1, 11.5, "clay", 60], [0, 0, "roll", 3], [1, 0, "dry", 117], [3, 8, "damp", 318], [4, 22, "clay", 798], [6, 11.5, "clay", 1436], [6, 5, "roll", 392], [7, 25, "dry", 5194], [7, 25, "roll", 1774], [2, 15, "clay", 134]]) {
+      $('pw').value = w; $('ps').value = s; $('pt').value = t; $('pt').dispatchEvent(new Event('input'));
+      const dots = $('pullpic').querySelector('path').getAttribute('d').split('M').length - 1, b = $('pullpic').querySelector('path').getBBox();
+      if (dots !== people || b.y + b.height > 190 || b.x + b.width > 640) bad.push([w, s, t, dots, people, b.x + b.width, b.y + b.height]);
+      if (document.body.offsetHeight !== h) bad.push([w, s, t, 'moves the page', document.body.offsetHeight - h]);
+    }
+    return bad;
+  });
+  say(!r.length, `pulling tool ${width}`, JSON.stringify(r)); clean(p, 'pulling tool'); await p.close();
+};
 const keys = async width => {
   const p = await chrome.page({width, height: 844, touch: width < 600}); await p.open(site.url);
   const r = await p.run(() => {
@@ -187,7 +202,7 @@ try {
     say(ok && await p.run(v => document.querySelector('[data-era="1"]').getAttribute('aria-pressed') === String(v), now), 'map link ' + id); clean(p, 'map link ' + id); await p.close();
   };
   if (part(1)) await Promise.all([see('see-void', 'Big Void', true), see('see-gaps', 'Menkaure’s gaps', true), see('see-temple', 'Menkaure’s valley temple', false), see('see-nile', 'Arm of the Nile', false), ...PAGES.flatMap(q => [[q, 360, false], [q, 1200, false], [q, 1200, true]]).map(a => layout(...a)), links(), ...PAGES.map(noScript), home(), broken()]);
-  if (part(2)) await Promise.all([heights(390), heights(1200), sliders(), half(390, true), half(1200, false), rows(390), rows(1200), keys(390), keys(1200), films(0), films(1), plans(0), plans(1), plans(2)]);
+  if (part(2)) await Promise.all([pulling(360), pulling(1200), heights(390), heights(1200), sliders(), half(390, true), half(1200, false), rows(390), rows(1200), keys(390), keys(1200), films(0), films(1), plans(0), plans(1), plans(2)]);
   if (part(3)) await Promise.all([ramp(), map(1200, 900, false), map(390, 800, true), map(360, 640, true)]);
 } catch (e) { bad++; console.log('FAIL', e.message); }
 site.stop(); chrome.stop();
