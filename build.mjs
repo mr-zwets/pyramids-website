@@ -1,4 +1,4 @@
-// Builds the website from source.html: five pages, with every drawing already in the HTML.
+// Builds the website from source.html: six pages, with every drawing already in the HTML.
 //   node build.mjs [https://address-of-the-site/]
 // The address is only needed for link previews, the canonical links and the site map.
 import {cp, mkdir, readFile, rm, writeFile} from 'node:fs/promises';
@@ -25,19 +25,23 @@ const PAGES = [
     about: 'Walk around the Giza plateau in 3D, as it may have looked in 2500 BC and as it looks today.',
     alt: '3D view of the Giza plateau with the three pyramids.'},
   {id: 'building', path: 'building/', skip: 'traces', title: 'How was the Great Pyramid built?', js: 'building', tab: 'How were they built?',
-    about: 'Twelve plans for building the Great Pyramid, compared with a computer model. Watch each one grow in 3D.',
+    about: 'What is known about how the Great Pyramid was built: ramps, sledges, crews and corners, and the four families of ideas.',
     alt: 'Drawing of the pyramid half built, with crews on a long ramp.'},
+  {id: 'simulations', path: 'simulations/', skip: 'compare', title: 'The simulations: twelve plans for the Great Pyramid', js: 'simulations', tab: 'The simulations',
+    about: 'Twelve plans for building the Great Pyramid, tested in a computer model. Watch each one grow in 3D.',
+    alt: 'Title page: the simulations.'},
 ];
 
 // 1. let the browser draw everything once
 await rm(OUT, {recursive: true, force: true});
 await cp(join(HERE, 'static'), OUT, {recursive: true});
+await cp(join(HERE, 'photos'), join(OUT, 'photos'), {recursive: true});
 const chrome = await browser(), files = await serve(HERE);
 const local = src.replace(/<link rel="stylesheet" href="https:\/\/fonts[^>]*>/, '');
 await writeFile(join(OUT, 'draw.html'), local.replace(/s\.src='https:[^']*';s\.integrity='[^']*';s\.crossOrigin='anonymous'/, "s.src='assets/three-r128.min.js'"));
 const p = await chrome.page({width: 1600, height: 1000});
 await p.open(files.url + 'site/draw.html');
-const empty = [...src.matchAll(/<(\w+)[^>]*\sid="([\w-]+)"[^>]*><\/\1>/g)].map(m => m[2]).filter(i => !/^(p3(?!l$)|v3)/.test(i));
+const empty = [...src.matchAll(/<(\w+)[^>]*\sid="([\w-]+)"[^>]*><\/\1>/g)].map(m => m[2]).filter(i => !/^(p3(?!l$)|[vw]3)/.test(i));
 const drawn = await p.run(ids => Object.fromEntries(ids.map(i => [i, document.getElementById(i).innerHTML])), empty);
 const weak = await p.run(() => Object.fromEntries([...document.querySelectorAll('#v3p option')].map(o => { const [bad, v] = o.dataset.weak.split('|'); return [o.value, [+bad, v]]; })));
 const names = await p.run(() => Object.fromEntries([...document.querySelectorAll('#v3p option')].map(o => [o.value, o.textContent])));
@@ -74,16 +78,18 @@ building = swap(building, 'const names={};for(const f of [...F,...NE,...FA])name
 building = swap(building, 'const weak={};for(const f of [...F,...NE,...FA])weak[f.k]=[f.fail?1:0,f.v];', `const weak=${JSON.stringify(weak)};`);
 const map = swap(part('map'), "document.addEventListener('pageshown',()=>{if(!pg.hidden)start3()});", 'start3();');
 const js = {
-  home: `{const M=__MOVED__,to=M[location.hash.slice(1)];if(to)location.replace(to+location.hash)}\n` + part('home') + part('keys'),
+  home: `{const M=__MOVED__,to=M[location.hash.slice(1)];if(to)location.replace(to+location.hash)}\n` + part('home') + part('keys') + `{${LIB}let loading=null;\n${one(/\n(const still=.*)\n/, 'still')}\n${load}\n${part('walk')}}\n`,
   stone: part('stone'),
   questions: '',
   map: `{${LIB}${part('fly')}const el=q=>document.getElementById(q);let loading=null;\n${one(/\n(const still=.*)\n/, 'still')}\n${load}\n${swap(css, 'dlg.append(p)', 'document.body.append(p)')}\n${map}}\n${part('keys')}`,
-  building: `{${LIB}${part('fly')}const H=146.6,B=115.2,hw=z=>B*(1-z/H);\n${one(/\n(const prow=.*)\n/, 'prow')}\n${part('corner')}${part('sliders')}${building}}\n}\n`,
+  building: part('corner') + part('sliders'),
+  simulations: `{${LIB}${part('fly')}const H=146.6,B=115.2,hw=z=>B*(1-z/H);\n${one(/\n(const prow=.*)\n/, 'prow')}\n${part('charts')}${building}}\n}\n`,
 };
 
 
 // 5. pages
 const foot = one(/(<footer[\s\S]*?<\/footer>)/, 'footer').replace('About this page', 'About this site').replace(/<\/div><\/footer>/, '<p><a href="#page-top">Back to the top</a></p></div></footer>');
+const walk = one(/(<dialog class="v3" id="w3d"[\s\S]*?<\/dialog>)/, 'walk');
 const button = one(/(<button type="button" id="pagesB"[\s\S]*?<\/button>)/, 'page menu');
 const dialog = one(/(<dialog class="v3"[\s\S]*?<\/dialog>)/, 'dialog');
 for (const q of PAGES) q.html = one(new RegExp(`(<main id="${q.id}"[\\s\\S]*?</main>)`), q.id);
@@ -91,11 +97,13 @@ const home = new Map(PAGES.flatMap(q => [...q.html.matchAll(/\sid="([\w-]+)"/g)]
 // links from before the main page was split still arrive: the front page sends them on
 const moved = Object.fromEntries([...home].filter(([i, q]) => ['making', 'questions', 'plateau3d'].includes(q.id) && new RegExp(`<section[^>]* id="${i}"`).test(q.html)).map(([i, q]) => [i, q.path]));
 js.home = js.home.replace('__MOVED__', () => JSON.stringify(moved));
+const later = [...home].filter(([i, q]) => q.id === 'simulations' && (new RegExp(`<section[^>]* id="${i}"`).test(q.html) || i === 'repair' || i === 'scope')).map(([i]) => i);
+js.building = `{const h=location.hash.slice(1);if(h.startsWith('3d=')||${JSON.stringify(later)}.includes(h))location.replace('../simulations/'+location.hash)}\n` + js.building;
 for (const [n, s] of Object.entries(js)) await writeFile(join(OUT, `assets/${n}.js`), part('colours') + s);
-const NOJS = '#turnPuzzle[hidden],[data-in][hidden]{display:block!important}.p3n,.p3view .z,.pad,.p3top2,.p3bar,.dials,.grab,#turnHint,#turnAngle,#turnSolve,#turnGrip,[data-v3],.pickrow,.pages>button{display:none!important}.pages>div{display:flex!important}';
+const NOJS = '#turnPuzzle[hidden],[data-in][hidden]{display:block!important}.p3n,.p3view .z,.pad,.p3top2,.p3bar,.dials,.grab,#turnHint,#turnAngle,#turnSolve,#turnGrip,[data-v3],[data-walk],.pickrow,.pages>button{display:none!important}.pages>div{display:flex!important}';
 for (const q of PAGES) {
   const up = q.path ? '../' : '';
-  const links = s => s.replace(/href="#([\w-]+)"/g, (all, i) => {
+  const links = s => s.replace(/href="#3d=/g, `href="${q.id === 'simulations' ? '' : up + 'simulations/'}#3d=`).replace(/src="photos\//g, `src="${up}photos/`).replace(/href="#([\w-]+)"/g, (all, i) => {
     const to = home.get(i);
     if (i === 'page-top') return all;
     if (!to) throw new Error('Link to nowhere: #' + i);
@@ -119,7 +127,7 @@ ${share}<link rel="icon" href="${up}icon.svg" type="image/svg+xml"><link rel="ap
 <nav class="pages" aria-label="Pages">${button.replace(/<span>.*?<\/span>/, `<span>${q.tab}</span>`)}<div id="pagesL">${tabs}</div></nav>
 ${links(body)}
 ${foot}
-${q.js === 'building' ? dialog + '\n' : ''}<script src="${up}assets/${q.js}.js"></script></body></html>
+${{simulations: dialog + '\n', home: walk + '\n'}[q.js] ?? ''}<script src="${up}assets/${q.js}.js"></script></body></html>
 `;
   await mkdir(join(OUT, q.path), {recursive: true});
   await writeFile(join(OUT, q.path, 'index.html'), html);

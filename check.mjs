@@ -4,7 +4,7 @@ import {join} from 'node:path';
 import {readFile} from 'node:fs/promises';
 import {browser, serve} from './chrome.mjs';
 
-const OUT = join(import.meta.dirname, 'site'), PAGES = ['', 'stone-and-people/', 'questions/', 'map/', 'building/'];
+const OUT = join(import.meta.dirname, 'site'), PAGES = ['', 'stone-and-people/', 'questions/', 'map/', 'building/', 'simulations/'];
 const site = await serve(OUT, '/some/folder/'), chrome = await browser();  // a folder, as on a free GitHub address
 const only = process.argv[2], part = n => !only || only === String(n);
 if (only && !/^[1-5]$/.test(only)) throw new Error('Part must be 1 to 5');
@@ -40,10 +40,29 @@ const links = async () => {
 };
 // the main page was split: links to its old sections must still arrive, and the page menu must work on a phone
 const old = async () => {
-  for (const [id, path] of [['quarries', 'stone-and-people/'], ['slaves', 'stone-and-people/'], ['views', 'questions/'], ['after', 'questions/'], ['plateau', 'map/'], ['dating', '']]) {
-    const p = await chrome.page(); await p.open(site.url + '#' + id);
+  for (const [id, path, from = ''] of [['quarries', 'stone-and-people/'], ['slaves', 'stone-and-people/'], ['views', 'questions/'], ['after', 'questions/'], ['plateau', 'map/'], ['dating', ''], ['compare', 'simulations/', 'building/'], ['trust', 'simulations/', 'building/'], ['repair', 'simulations/', 'building/']]) {
+    const p = await chrome.page(); await p.open(site.url + from + '#' + id);
     say(await p.until(`() => (location.href === ${JSON.stringify(site.url + path + '#' + id)}) && Math.abs(document.getElementById('${id}')?.getBoundingClientRect().top) < 3`, 8000), 'old link #' + id); await p.close();
   }
+};
+// a tile on the basics page opens its film; an old film link still works; the walk inside runs
+const tiles = async () => {
+  for (const from of ['simulations/#3d=edge', 'building/#3d=edge']) {
+    const p = await chrome.page({width: 700, height: 600}); await p.open(site.url + from);
+    say(await p.until(() => document.getElementById('v3d')?.open && document.getElementById('v3c').dataset.film === 'edge', 30000), 'film link ' + from); clean(p, 'film link'); await p.close();
+  }
+  const p = await chrome.page({width: 700, height: 600}); await p.open(site.url + 'simulations/'); await p.run(() => document.querySelector('[data-granite]').click());
+  say(await p.until(() => !!document.getElementById('v3c').dataset.tale, 30000), 'button opens the granite film'); clean(p, 'granite button'); await p.close();
+};
+const walk = async (width, height) => {
+  const p = await chrome.page({width, height, touch: width < 600}); await p.open(site.url);
+  const r = await p.run(async () => {
+    const g = i => document.getElementById(i), w = ms => new Promise(ok => setTimeout(ok, ms)), till = async f => { for (let i = 0; i < 300; i++) { if (f()) return true; await w(50); } return false; }, bad = [], q = g('w3c').dataset;
+    document.querySelector('[data-walk]').click(); if (!await till(() => +q.u > .01)) return ['does not walk']; g('w3b').click(); const h = g('w3c').offsetHeight, names = new Set();
+    for (const [i, b] of [...g('w3k').children].entries()) { b.click(); if (!await till(() => b.getAttribute('aria-current') === 'step')) bad.push('place ' + (i + 1)); names.add(g('w3n').textContent); if (g('w3c').offsetHeight !== h) bad.push('the window shifts at ' + (i + 1)); if (g('w3s').scrollHeight > g('w3s').offsetHeight + 1) bad.push('long text ' + (i + 1)); }
+    if (names.size !== 6 || !/43 m above/.test(g('w3p').textContent)) bad.push('names'); g('w3x').click(); if (g('w3d').open) bad.push('stays open'); return bad;
+  });
+  say(!r.length, `walk inside ${width}`, r.join(' | ')); clean(p, 'walk inside'); await p.close();
 };
 const menu = async (path, width) => {
   const p = await chrome.page({width, height: 740, touch: width < 600}); await p.open(site.url + path);
@@ -68,8 +87,9 @@ const home = async () => {
   say(r.every(Boolean), 'inside the pyramids: all three buttons', r.join()); clean(p, 'home buttons'); await p.close();
 };
 const sliders = async () => {
-  const p = await chrome.page(); await p.open(site.url + 'building/');
+  const p = await chrome.page(); await p.open(site.url + 'simulations/');
   const a = await p.run(() => { const t = document.getElementById('what').textContent, d = document.getElementById('d1'); d.value = 7; d.dispatchEvent(new Event('input')); return t !== document.getElementById('what').textContent; });
+  await p.open(site.url + 'building/');
   const b = await p.run(() => {
     const $ = q => document.querySelector(q), red = () => document.querySelectorAll('#turnCrew [stroke*=granite]').length, n = () => +/^\d+/.exec($('#turnResult').textContent)?.[0], o = [red() === n() && red() > 40];
     $('#turnSolve').click(); o.push(red() === 0 && /98 people/.test($('#turnResult').textContent)); return o.every(Boolean);
@@ -88,7 +108,7 @@ const half = async (width, touch) => {
 };
 // Years per height: twelve plans, the bars add up to the total in the line below, and nothing moves when the plan changes.
 const heights = async width => {
-  const p = await chrome.page({width, height: 844, touch: width < 600}); await p.open(site.url + 'building/');
+  const p = await chrome.page({width, height: 844, touch: width < 600}); await p.open(site.url + 'simulations/');
   const r = await p.run(() => {
     const $ = i => document.getElementById(i), h = document.body.offsetHeight, bad = [], all = [...$('hp').options].map(o => o.value);
     for (const v of all) {
@@ -133,7 +153,7 @@ const keys = async (width, path) => {
 };
 // Every film at eight moments: something moves on it, everything is inside the picture, and no ramp a road starts from is gone.
 const films = async half => {
-  const p = await chrome.page({width: 900, height: 760}); await p.open(site.url + 'building/');
+  const p = await chrome.page({width: 900, height: 760}); await p.open(site.url + 'simulations/');
   const r = await p.run(async half => {
     const $ = i => document.getElementById(i), w = ms => new Promise(ok => setTimeout(ok, ms)), bad = [];
     document.querySelector('[data-v3]').click(); for (let i = 0; i < 150 && (!window.THREE || $('v3m').textContent); i++) await w(100);
@@ -161,11 +181,11 @@ const films = async half => {
   say(!r.length, `building films ${half + 1}`, r.join(' | ')); clean(p, 'films'); await p.close();
 };
 const rows = async width => {
-  const p = await chrome.page({width, height: 844, touch: width < 600}); await p.open(site.url + 'building/');
+  const p = await chrome.page({width, height: 844, touch: width < 600}); await p.open(site.url + 'simulations/');
   const r = await p.run(() => {
     const $ = q => document.querySelector(q), all = [...document.querySelectorAll('.plan')], o = {}; o.twelve = all.length === 12 && all.every(d => !d.open && d.querySelectorAll('article').length === 1);
     o.opens = all.every(d => { d.querySelector('summary').click(); const b = d.querySelector('article').getBoundingClientRect(), g = d.querySelector('.go').getBoundingClientRect(); return d.open && b.height > 200 && g.width > 50 && b.right <= innerWidth && d.querySelector('h3').textContent === d.querySelector('summary span').firstChild.textContent; });
-    const top = $('#traces').getBoundingClientRect().top, m = $('.nav details'); $('.nav summary').click(); o.menu = m.open && $('#traces').getBoundingClientRect().top === top; m.querySelector('a').click(); o.shut = !m.open;
+    const top = $('#compare').getBoundingClientRect().top, m = $('.nav details'); $('.nav summary').click(); o.menu = m.open && $('#compare').getBoundingClientRect().top === top; m.querySelector('a').click(); o.shut = !m.open;
     o.topics = [...document.querySelectorAll('main section[id]')].every(q => m.querySelector(`a[href$="#${q.id}"]`)); return o;
   });
   say(Object.values(r).every(Boolean), `twelve plans open, menu ${width}`, JSON.stringify(r)); clean(p, 'plans list'); await p.close();
@@ -178,7 +198,7 @@ const ramp = async () => {
 // "Follow the granite": every plan has its own slow film of one beam, with as many people as the simulator asks for
 const CREW = {steep: 882, rubble: 781, leaning: 723, ledge: 723, two: 886, channel: 523, outside: 662, roads: 530, edge: 530, riders: 492, inside: 478, hide: 72};
 const granite = async (width, height, list) => {
-  const p = await chrome.page({width, height, touch: width < 600}); await p.open(site.url + 'building/');
+  const p = await chrome.page({width, height, touch: width < 600}); await p.open(site.url + 'simulations/');
   const r = await p.run(async (list, crew) => {
     const $ = i => document.getElementById(i), w = ms => new Promise(ok => setTimeout(ok, ms)), q = $('v3c').dataset, bad = [], till = async f => { for (let i = 0; i < 300; i++) { if (f()) return true; await w(30); } return false; };
     const pull = async v => { $('v3y').value = v; $('v3y').dispatchEvent(new Event('input')); };
@@ -207,7 +227,7 @@ const granite = async (width, height, list) => {
   say(!r.length, `the granite ${width}: ${list.join(', ')}`, r.join(' | ')); clean(p, 'the granite'); await p.close();
 };
 const plans = async part => {
-  const p = await chrome.page({width: 500, height: 600}); await p.open(site.url + 'building/');
+  const p = await chrome.page({width: 500, height: 600}); await p.open(site.url + 'simulations/');
   const n = await p.run(async part => {
     const w = ms => new Promise(ok => setTimeout(ok, ms)), out = [], $ = i => document.getElementById(i), keys = [...new Set([...document.querySelectorAll('article [data-v3]')].map(b => b.dataset.v3))];
     if (keys.length !== 12) return [['12 plans expected', false, keys.length]];
@@ -249,7 +269,7 @@ const map = async (width, height, touch) => {
 // flying freely, on the map and in a film: the same keys, buttons and way out
 const flying = async (film, width, height, touch) => {
   const p = await chrome.page({width, height, touch}), what = `flying ${film ? 'in a film' : 'on the map'} ${width}`, C = film ? 'v3c' : 'p3c', B = film ? 'v3a' : 'p3a', bad = [];
-  await p.open(site.url + (film ? 'building/' : 'map/'));
+  await p.open(site.url + (film ? 'simulations/' : 'map/'));
   if (film) await p.run(() => document.querySelector('[data-v3]').click());
   await p.until(film ? () => !!document.getElementById('v3c').dataset.year : ready, 40000);
   if (film) await p.run(() => document.getElementById('v3b').click());
@@ -297,7 +317,7 @@ try {
   if (part(1)) await Promise.all([see('see-void', 'Big Void', true), see('see-gaps', 'Menkaure’s gaps', true), see('see-temple', 'Menkaure’s valley temple', false), see('see-nile', 'Arm of the Nile', false), ...PAGES.flatMap(q => [[q, 360, false], [q, 1200, false], [q, 1200, true]]).map(a => layout(...a)), links(), ...PAGES.map(noScript), home(), broken(), old(), ...PAGES.map(q => menu(q, 360)), menu('', 1200)]);
   if (part(2)) await Promise.all([pulling(360), pulling(1200), heights(390), heights(1200), sliders(), half(390, true), half(1200, false), rows(390), rows(1200), keys(390, ''), keys(1200, ''), keys(390, 'map/'), keys(1200, 'map/'), films(0), films(1), plans(0), plans(1), plans(2)]);
   if (part(4)) await Promise.all([granite(1100, 800, ['steep', 'rubble', 'leaning', 'ledge']), granite(1100, 800, ['two', 'channel', 'outside', 'roads']), granite(360, 740, ['edge', 'riders', 'inside', 'hide'])]);
-  if (part(3)) await Promise.all([ramp(), map(1200, 900, false), map(390, 800, true), map(360, 640, true)]);
+  if (part(3)) { await Promise.all([ramp(), map(1200, 900, false), map(390, 800, true), map(360, 640, true)]); await Promise.all([tiles(), walk(1200, 900), walk(360, 740)]); }
   if (part(5)) await Promise.all([flying(false, 1200, 900, false), flying(false, 360, 740, true), flying(true, 1000, 800, false), flying(true, 360, 740, true)]);
 } catch (e) { bad++; console.log('FAIL', e.message); }
 site.stop(); chrome.stop();
