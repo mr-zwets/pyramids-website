@@ -4,7 +4,7 @@ import {join} from 'node:path';
 import {readFile} from 'node:fs/promises';
 import {browser, serve} from './chrome.mjs';
 
-const OUT = join(import.meta.dirname, 'site'), PAGES = ['', 'map/', 'building/'];
+const OUT = join(import.meta.dirname, 'site'), PAGES = ['', 'stone-and-people/', 'questions/', 'map/', 'building/'];
 const site = await serve(OUT, '/some/folder/'), chrome = await browser();  // a folder, as on a free GitHub address
 const only = process.argv[2], part = n => !only || only === String(n);
 if (only && !/^[1-5]$/.test(only)) throw new Error('Part must be 1 to 5');
@@ -38,6 +38,24 @@ const links = async () => {
   const dead = own.filter(u => { const [a, h] = u.split('#'), t = all.get(a); return !t || h && !t.ids.includes(h) && !h.startsWith('3d='); });
   say(own.length > 30 && !dead.length, `${own.length} links inside the site`, dead.join(' ')); await p.close();
 };
+// the main page was split: links to its old sections must still arrive, and the page menu must work on a phone
+const old = async () => {
+  for (const [id, path] of [['quarries', 'stone-and-people/'], ['slaves', 'stone-and-people/'], ['views', 'questions/'], ['after', 'questions/'], ['plateau', 'map/'], ['dating', '']]) {
+    const p = await chrome.page(); await p.open(site.url + '#' + id);
+    say(await p.until(`() => (location.href === ${JSON.stringify(site.url + path + '#' + id)}) && Math.abs(document.getElementById('${id}')?.getBoundingClientRect().top) < 3`, 8000), 'old link #' + id); await p.close();
+  }
+};
+const menu = async (path, width) => {
+  const p = await chrome.page({width, height: 740, touch: width < 600}); await p.open(site.url + path);
+  const r = await p.run(() => {
+    const b = document.getElementById('pagesB'), l = document.getElementById('pagesL'), h1 = document.querySelector('h1').getBoundingClientRect().top, seen = e => e.getBoundingClientRect().height > 0, o = [], small = innerWidth <= 820;
+    if (seen(b) !== small || seen(l) === small) o.push('wrong menu'); if (!small) return o;
+    if (b.querySelector('span').textContent !== l.querySelector('[aria-current]').textContent) o.push('wrong name');
+    b.click(); if (!seen(l) || b.getAttribute('aria-expanded') !== 'true' || [...l.children].some(a => a.getBoundingClientRect().height < 44)) o.push('does not open');
+    if (document.querySelector('h1').getBoundingClientRect().top !== h1) o.push('the page shifts'); b.click(); if (seen(l)) o.push('does not close'); return o;
+  });
+  say(!r.length, `page menu /${path} ${width}`, r.join()); clean(p, 'page menu'); await p.close();
+};
 const noScript = async path => {
   const p = await chrome.page({js: false}); await p.open(site.url + path);
   const html = (await readFile(join(OUT, path, 'index.html'), 'utf8')).replace(/<noscript>[\s\S]*?<\/noscript>/g, '');
@@ -60,7 +78,7 @@ const sliders = async () => {
   say(a, 'sliders change the bars'); clean(p, 'sliders'); await p.close();
 };
 const half = async (width, touch) => {
-  const p = await chrome.page({width, height: 844, touch}); await p.open(site.url);
+  const p = await chrome.page({width, height: 844, touch}); await p.open(site.url + 'stone-and-people/');
   const r = await p.run(() => {
     const $ = q => document.querySelector(q), s = $('#stone'), see = q => getComputedStyle($(q)).visibility === 'visible', o = {}, h = s.offsetHeight, set = v => { $('#hg').value = v; $('#hg').dispatchEvent(new Event('input')); };
     o.asks = see('#stone .ask') && !see('#stone .tell') && !see('#cut2 .ans'); o.quiet = !/65/.test($('#cut2').ariaLabel); set(30); $('#hb').click(); o.told = /65 percent/.test($('#cut2').ariaLabel); o.tells = see('#stone .tell') && see('#cut2 .ans') && !see('#stone .ask'); o.half = $('#ho').textContent === 'Below 30 m: 50%';
@@ -98,11 +116,11 @@ const pulling = async width => {
   });
   say(!r.length, `pulling tool ${width}`, JSON.stringify(r)); clean(p, 'pulling tool'); await p.close();
 };
-const keys = async width => {
-  const p = await chrome.page({width, height: 844, touch: width < 600}); await p.open(site.url);
-  const r = await p.run(() => {
+const keys = async (width, path) => {
+  const p = await chrome.page({width, height: 844, touch: width < 600}); await p.open(site.url + path);
+  const r = await p.run(path => {
     const out = [], $ = i => document.getElementById(i);
-    for (const [id, see] of [['map'], ['cut', 'khufu'], ['cutf', 'khafre'], ['cutm', 'menkaure']]) {
+    for (const [id, see] of path ? [['map']] : [['cut', 'khufu'], ['cutf', 'khafre'], ['cutm', 'menkaure']]) {
       if (see) document.querySelector(`[data-see=${see}]`).click();
       const pic = $(id).parentElement, panel = pic.parentElement.parentElement, note = panel.querySelector('.key-note'), rows = [...panel.nextElementSibling.children], h = document.body.offsetHeight, spots = [...pic.querySelectorAll('.key-spot')];
       const bad = spots.filter(b => { const q = b.getBoundingClientRect(); pic.dispatchEvent(new MouseEvent('click', {detail: 1, clientX: q.x + q.width / 2, clientY: q.y + q.height / 2}));
@@ -110,7 +128,7 @@ const keys = async width => {
       if (spots.length < rows.length || bad.length || note.offsetWidth > innerWidth) out.push(id + ' ' + spots.length + ' ' + bad.map(b => b.ariaLabel));
     }
     return out;
-  });
+  }, path);
   say(!r.length, `numbers in the drawings explain themselves ${width}`, r.join(' | ')); clean(p, 'numbers'); await p.close();
 };
 // Every film at eight moments: something moves on it, everything is inside the picture, and no ramp a road starts from is gone.
@@ -276,8 +294,8 @@ try {
     let ok = false; for (let i = 0; i < 80 && !ok; i++) { await new Promise(r => setTimeout(r, 250)); ok = await p.run(n => [...document.querySelectorAll('#p3v .pin')].some(b => b.textContent === n && b.style.visibility === 'visible'), name); }
     say(ok && await p.run(v => document.querySelector('[data-era="1"]').getAttribute('aria-pressed') === String(v), now), 'map link ' + id); clean(p, 'map link ' + id); await p.close();
   };
-  if (part(1)) await Promise.all([see('see-void', 'Big Void', true), see('see-gaps', 'Menkaure’s gaps', true), see('see-temple', 'Menkaure’s valley temple', false), see('see-nile', 'Arm of the Nile', false), ...PAGES.flatMap(q => [[q, 360, false], [q, 1200, false], [q, 1200, true]]).map(a => layout(...a)), links(), ...PAGES.map(noScript), home(), broken()]);
-  if (part(2)) await Promise.all([pulling(360), pulling(1200), heights(390), heights(1200), sliders(), half(390, true), half(1200, false), rows(390), rows(1200), keys(390), keys(1200), films(0), films(1), plans(0), plans(1), plans(2)]);
+  if (part(1)) await Promise.all([see('see-void', 'Big Void', true), see('see-gaps', 'Menkaure’s gaps', true), see('see-temple', 'Menkaure’s valley temple', false), see('see-nile', 'Arm of the Nile', false), ...PAGES.flatMap(q => [[q, 360, false], [q, 1200, false], [q, 1200, true]]).map(a => layout(...a)), links(), ...PAGES.map(noScript), home(), broken(), old(), ...PAGES.map(q => menu(q, 360)), menu('', 1200)]);
+  if (part(2)) await Promise.all([pulling(360), pulling(1200), heights(390), heights(1200), sliders(), half(390, true), half(1200, false), rows(390), rows(1200), keys(390, ''), keys(1200, ''), keys(390, 'map/'), keys(1200, 'map/'), films(0), films(1), plans(0), plans(1), plans(2)]);
   if (part(4)) await Promise.all([granite(1100, 800, ['steep', 'rubble', 'leaning', 'ledge']), granite(1100, 800, ['two', 'channel', 'outside', 'roads']), granite(360, 740, ['edge', 'riders', 'inside', 'hide'])]);
   if (part(3)) await Promise.all([ramp(), map(1200, 900, false), map(390, 800, true), map(360, 640, true)]);
   if (part(5)) await Promise.all([flying(false, 1200, 900, false), flying(false, 360, 740, true), flying(true, 1000, 800, false), flying(true, 360, 740, true)]);

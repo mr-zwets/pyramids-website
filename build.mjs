@@ -1,4 +1,4 @@
-// Builds the website from source.html: three pages, with every drawing already in the HTML.
+// Builds the website from source.html: five pages, with every drawing already in the HTML.
 //   node build.mjs [https://address-of-the-site/]
 // The address is only needed for link previews, the canonical links and the site map.
 import {cp, mkdir, readFile, rm, writeFile} from 'node:fs/promises';
@@ -12,13 +12,19 @@ const one = (re, what) => { const m = re.exec(src); if (!m) throw new Error('Not
 const swap = (s, a, b) => { if (s.split(a).length !== 2) throw new Error('Expected exactly once: ' + a.slice(0, 80)); return s.replace(a, () => b); };
 
 const PAGES = [
-  {id: 'pyramids', path: '', skip: 'basics', title: 'The pyramids of Giza', js: 'home',
-    about: 'Who built the pyramids of Giza, when and why? A map, drawings of the rooms inside, and what is known and not known.',
+  {id: 'pyramids', path: '', skip: 'basics', title: 'The pyramids of Giza', js: 'home', tab: 'The pyramids',
+    about: 'Who built the pyramids of Giza, when and why? Drawings of the rooms inside, recent discoveries, and short answers to common questions.',
     alt: 'Drawing of the three pyramids of Giza side by side.'},
-  {id: 'plateau3d', path: 'map/', skip: 'p3v', title: 'The Giza plateau in 3D', js: 'map',
+  {id: 'making', path: 'stone-and-people/', skip: 'quarries', title: 'Stone and people: the pyramids of Giza', js: 'stone', tab: 'Stone and people',
+    about: 'Where the stone of the pyramids was cut, how it came to Giza by river, and what is known about the people who did the work.',
+    alt: 'Title page: stone and people.'},
+  {id: 'questions', path: 'questions/', skip: 'tombs', title: 'Questions and mysteries: the pyramids of Giza', js: 'questions', tab: 'Questions and mysteries',
+    about: 'Were they tombs? Were there booby traps, tunnels, secret numbers? What the finds show, and where experts do not agree.',
+    alt: 'Title page: questions and mysteries.'},
+  {id: 'plateau3d', path: 'map/', skip: 'p3v', title: 'The Giza plateau in 3D', js: 'map', tab: 'The plateau in 3D',
     about: 'Walk around the Giza plateau in 3D, as it may have looked in 2500 BC and as it looks today.',
     alt: '3D view of the Giza plateau with the three pyramids.'},
-  {id: 'building', path: 'building/', skip: 'traces', title: 'How was the Great Pyramid built?', js: 'building',
+  {id: 'building', path: 'building/', skip: 'traces', title: 'How was the Great Pyramid built?', js: 'building', tab: 'How were they built?',
     about: 'Twelve plans for building the Great Pyramid, compared with a computer model. Watch each one grow in 3D.',
     alt: 'Drawing of the pyramid half built, with crews on a long ramp.'},
 ];
@@ -68,18 +74,25 @@ building = swap(building, 'const names={};for(const f of [...F,...NE,...FA])name
 building = swap(building, 'const weak={};for(const f of [...F,...NE,...FA])weak[f.k]=[f.fail?1:0,f.v];', `const weak=${JSON.stringify(weak)};`);
 const map = swap(part('map'), "document.addEventListener('pageshown',()=>{if(!pg.hidden)start3()});", 'start3();');
 const js = {
-  home: part('home') + part('keys'),
-  map: `{${LIB}${part('fly')}const el=q=>document.getElementById(q);let loading=null;\n${one(/\n(const still=.*)\n/, 'still')}\n${load}\n${swap(css, 'dlg.append(p)', 'document.body.append(p)')}\n${map}}\n`,
+  home: `{const M=__MOVED__,to=M[location.hash.slice(1)];if(to)location.replace(to+location.hash)}\n` + part('home') + part('keys'),
+  stone: part('stone'),
+  questions: '',
+  map: `{${LIB}${part('fly')}const el=q=>document.getElementById(q);let loading=null;\n${one(/\n(const still=.*)\n/, 'still')}\n${load}\n${swap(css, 'dlg.append(p)', 'document.body.append(p)')}\n${map}}\n${part('keys')}`,
   building: `{${LIB}${part('fly')}const H=146.6,B=115.2,hw=z=>B*(1-z/H);\n${one(/\n(const prow=.*)\n/, 'prow')}\n${part('corner')}${part('sliders')}${building}}\n}\n`,
 };
-for (const [n, s] of Object.entries(js)) await writeFile(join(OUT, `assets/${n}.js`), part('colours') + s);
+
 
 // 5. pages
 const foot = one(/(<footer[\s\S]*?<\/footer>)/, 'footer').replace('About this page', 'About this site').replace(/<\/div><\/footer>/, '<p><a href="#page-top">Back to the top</a></p></div></footer>');
+const button = one(/(<button type="button" id="pagesB"[\s\S]*?<\/button>)/, 'page menu');
 const dialog = one(/(<dialog class="v3"[\s\S]*?<\/dialog>)/, 'dialog');
 for (const q of PAGES) q.html = one(new RegExp(`(<main id="${q.id}"[\\s\\S]*?</main>)`), q.id);
 const home = new Map(PAGES.flatMap(q => [...q.html.matchAll(/\sid="([\w-]+)"/g)].map(m => [m[1], q])));
-const NOJS = '#turnPuzzle[hidden],[data-in][hidden]{display:block!important}.p3n,.p3view .z,.pad,.p3top2,.p3bar,.dials,.grab,#turnHint,#turnAngle,#turnSolve,#turnGrip,[data-v3],.pickrow{display:none!important}';
+// links from before the main page was split still arrive: the front page sends them on
+const moved = Object.fromEntries([...home].filter(([i, q]) => ['making', 'questions', 'plateau3d'].includes(q.id) && new RegExp(`<section[^>]* id="${i}"`).test(q.html)).map(([i, q]) => [i, q.path]));
+js.home = js.home.replace('__MOVED__', () => JSON.stringify(moved));
+for (const [n, s] of Object.entries(js)) await writeFile(join(OUT, `assets/${n}.js`), part('colours') + s);
+const NOJS = '#turnPuzzle[hidden],[data-in][hidden]{display:block!important}.p3n,.p3view .z,.pad,.p3top2,.p3bar,.dials,.grab,#turnHint,#turnAngle,#turnSolve,#turnGrip,[data-v3],.pickrow,.pages>button{display:none!important}.pages>div{display:flex!important}';
 for (const q of PAGES) {
   const up = q.path ? '../' : '';
   const links = s => s.replace(/href="#([\w-]+)"/g, (all, i) => {
@@ -91,7 +104,7 @@ for (const q of PAGES) {
   });
   let body = q.html.replace(/<main id="([\w-]+)"[^>]*>/, '<main id="$1">');
   for (const i of empty) body = body.replace(new RegExp(`(<(\\w+)[^>]*\\sid="${i}"[^>]*>)(</\\2>)`), (_, a, t, b) => a + drawn[i] + b);
-  const tabs = PAGES.map(o => `<a href="${up + o.path || './'}"${o === q ? ' aria-current="page"' : ''}>${{home: 'The pyramids', map: 'The plateau in 3D', building: 'How were they built?'}[o.js]}</a>`).join('');
+  const tabs = PAGES.map(o => `<a href="${up + o.path || './'}"${o === q ? ' aria-current="page"' : ''}>${o.tab}</a>`).join('');
   const share = BASE ? `<link rel="canonical" href="${BASE + q.path}"><meta property="og:url" content="${BASE + q.path}"><meta property="og:image" content="${BASE}assets/share-${q.js}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${q.alt}"><meta name="twitter:card" content="summary_large_image">\n` : '';
   const html = `<!DOCTYPE html>
 <html lang="en" id="page-top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
@@ -103,7 +116,7 @@ ${share}<link rel="icon" href="${up}icon.svg" type="image/svg+xml"><link rel="ap
 <link rel="stylesheet" href="${up}assets/style.css"><noscript><style>${NOJS}</style></noscript></head><body>
 <a class="skip" href="#${q.skip}">Skip to content</a>
 <noscript><p style="padding:12px 16px;margin:0">The 3D views and sliders need JavaScript. The text and the drawings work without it.</p></noscript>
-<nav class="pages" aria-label="Pages">${tabs}</nav>
+<nav class="pages" aria-label="Pages">${button.replace(/<span>.*?<\/span>/, `<span>${q.tab}</span>`)}<div id="pagesL">${tabs}</div></nav>
 ${links(body)}
 ${foot}
 ${q.js === 'building' ? dialog + '\n' : ''}<script src="${up}assets/${q.js}.js"></script></body></html>
