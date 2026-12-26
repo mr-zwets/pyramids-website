@@ -215,6 +215,8 @@ const flying = async (film, width, height, touch) => {
   if (a) {
     await step('forward', 'ArrowUp', 'ArrowUp', (a, b) => level(a, b) > 5 && b[3] === a[3]);
     await step('forward on a French keyboard', 'z', 'KeyW', (a, b) => level(a, b) > 5);
+    // the help names the letters of the keyboard in use
+    if (!touch) { const help = () => p.run(f => (f ? document.getElementById('v3u') : document.querySelector('#p3t [data-keys]')).textContent, film), t = await help(); if (!/Z Q S D or .* A goes down/.test(t)) bad.push('help for a French keyboard: ' + t); }
     await step('back', 's', 'KeyS', (a, b) => level(a, b) > 5);
     await step('sideways', 'd', 'KeyD', (a, b) => level(a, b) > 5 && b[3] === a[3] && Math.abs(b[up] - a[up]) < .1);
     await step('up', 'e', 'KeyE', (a, b) => b[up] > a[up] + 5 && level(a, b) < .1);
