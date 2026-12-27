@@ -177,3 +177,29 @@ around 2022. The squares of the dig are drawn at random.
 
 - **Today:** 43 larger outlines, 153 small plots, 10 shaft openings and 12 short rock ledges, placed by eye from a satellite picture of about 1 metre per pixel. The match was tested on the Sphinx temple and the tomb of Khentkaus (2 to 4 metres off). Heights, wall thickness, breaks, entrances and the division of the dense patches are guesses; some dark spots may be shadows and not shafts.
 - **2500 BC:** left empty on purpose. There were early tombs here, but we could not tie the places we used to draw to dated tombs. Khafre's children's tombs in the quarry cliff stay.
+
+## Review of December 2026: Khufu's east side and harbour
+
+- **Queens' pyramids:** G1-a 49.5 m wide and 30.25 m high, G1-b 49 and 30 m, G1-c 46.25 and 29.62 m, gaps of about 10 and 3.8 m, each with a chapel on the east side: Hawass, dissertation 1987, pp. 38-43. Place of the row: from the aerial photo. The boat pit beside G1-b (17 by 1.75 m) was filled in again after digging, so it is only drawn in 2500 BC (p. 41).
+- **Pit beside the stone road:** 45.5 by 3.75 m (Hawass, pp. 62-63); about 44 m in the aerial photo. Rope and gilded wood were found there: Hassan, Giza X, p. 38.
+- **Harbour:** a basin of about 450 by 400 m is a proposal by [Lehner 2020](https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Egypt-Libya/GizehPorts-Lehner2020.pdf), pp. 239-240, who puts the wall about 490 m east of the valley temple. The mouth of the basin, the bend of the river and the exact place of the wall are guesses. The films use another, older drawing of the water, further south.
+
+## Menkaure's complex and Khafre's west side
+
+- **Chapels** of mud brick at the three small pyramids, a court of 10.5 by 9 m at the eastern one, a rubble wall 0.8 m thick: Hawass 1987, pp. 259-280. How far that wall ran, and its date, are disputed. Rooms, roofs and heights are guesses.
+- **Granite skin:** height of each course after [Petrie](https://www.ronaldbirdsall.com/gizeh/petrie/c10.html); left rough, with smooth parts at the entrance and on the east side. Single blocks are guesses.
+- **Upper temple:** granite platform against the pyramid's east face, Hawass 1987, pp. 243-245; outline from the AERA survey. The way between temple and platform is approximate.
+- **Long rooms west of Khafre:** entrances 2.16 m wide in the northern row and 2.29 to 2.54 m in the western one: Petrie, pp. 101-102.
+- **Khafre's boat pits:** narrow openings above wider hulls of 3.7, 3.9, 3.6 and 5 m; two kept their roofs: Hassan, Giza VI-1, pp. 56-65. The fifth width is estimated.
+
+## Khufu's layers and other details in Today
+
+- **203 layers** with the heights Petrie measured; the top two are only pieces. Khafre's layers are not measured, so they stay schematic.
+- **Pole on the top:** marks the old height; its foot was surveyed (AERAGRAM 19/1, p. 19). It was damaged in 2019; we found no report of a repair, but later articles still mention a pole.
+- **Pond, walls around the lone building, terrace by the Sphinx:** read from aerial photos and visitors' photos.
+
+## Unfinished Sphinx temple and the basin at Khentkaus
+
+- **Sphinx temple:** the northwest corner lacks its third course, three big blocks were left on the way, building waste lies inside; pillars and statues were in place: [AERA](https://aeraweb.org/khafres-monuments/) and AERAGRAM 5/2, pp. 12-13. Heights, joints and the place of the loose blocks are guesses.
+- **Basin:** 26.6 m across, two benches at 16.03 and 14.90 m, a northern wall 2.6 to 3.15 m thick, a ramp and stairs: [AERAGRAM 15](https://aeraweb.org/wp-content/uploads/2022/08/aeragram15_1-2.pdf), pp. 2-5. Its southern end and the link with the river are unknown.
+- **Two tombs left out in 2500 BC** (numbers 32 and 40 in the list): most likely G 5280 and G 5270, both Fifth Dynasty ([Digital Giza](https://giza.fas.harvard.edu/sites/567/full/)). The dates are firm, the match with our rectangles is likely. Others may be later too, but could not be tied to a rectangle.
