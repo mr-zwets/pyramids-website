@@ -175,6 +175,8 @@ const films = async half => {
       $('v3p').value = k; $('v3p').dispatchEvent(new Event('change')); for (let i = 0; i < 100 && $('v3c').dataset.film !== k; i++) await w(20); let to = '';
       for (let f = .1; f < .6 && !to; f += .01) { await goTo(f); if (/^The granite goes/.test($('v3s').textContent)) to = $('v3c').dataset.road; }
       if (to !== ({hide: 'track', edge: 'channel', roads: 'channel'}[k] ?? 'ramp')) bad.push(`${k}: granite goes to "${to}"`);
+      // The blocks come up straight behind the ramp, not past its foot and back.
+      if (to === 'ramp' && $('v3c').dataset.track !== 'behind') bad.push(`${k}: the track doubles back to the ramp`);
     }
     $('v3y').value = $('v3y').max * .4; $('v3y').dispatchEvent(new Event('input')); const h = $('v3d').scrollHeight; $('v3f').click(); for (let i = 0; i < 40 && !$('v3c').dataset.near; i++) await w(100); if (!$('v3c').dataset.near) bad.push('no close-up'); $('v3f').click(); $('v3q').click(); if ($('v3w').hidden || !/Not counted/.test($('v3w').textContent)) bad.push('no scope'); $('v3q').click(); if ($('v3d').scrollHeight !== h) bad.push('window shifts');
     return bad;

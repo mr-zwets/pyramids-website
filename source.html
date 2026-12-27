@@ -59,7 +59,7 @@ details{margin-top:14px;border-top:2px solid var(--stone3)}summary{font-weight:6
 @media(max-width:640px){.crew>div{grid-template-columns:minmax(0,130px) minmax(0,1fr) 54px}}
 .lineup{display:flex;flex-wrap:wrap;align-items:flex-end;gap:20px 14px;margin-top:22px}.lineup>div{min-width:88px;font-size:14px;line-height:1.3;text-align:center}.lineup svg{margin:0 auto 6px}.lineup b{display:block}.mark{display:inline-block;font:600 15px/1.2 Figtree,system-ui,sans-serif;padding:4px 10px;border-radius:6px;background:var(--path);color:#fff;margin-top:8px}.mark.no{background:var(--dol);color:var(--on-no)}.mark.half{background:var(--stone3);color:var(--on-half)}
 .map{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:26px 40px;align-items:start;margin-top:22px}@media(max-width:860px){.map{grid-template-columns:minmax(0,1fr)}}.map svg{border-radius:6px}.leg b.k{color:var(--ink)}
-.v3{border:0;padding:0;width:min(1240px,100vw);max-width:100vw;height:min(900px,100dvh);max-height:100dvh;background:var(--bg);color:var(--ink);--v-road:light-dark(#ecd9a6,#cdb983);--v-dark:light-dark(#7d5a22,#4d3712);--v-ramp:light-dark(#977f5f,#7a6549);--v-solid:light-dark(#b89c6c,#957b51);--v-block:light-dark(#fff6da,#fff0c4);--v-red:light-dark(#c4263a,#ff5a6b);--v-crew:light-dark(#5e2f16,#4a2410);--v-sand:light-dark(#cfc3a4,#5a4c37)}
+.v3{border:0;padding:0;width:min(1240px,100vw);max-width:100vw;height:min(900px,100dvh);max-height:100dvh;background:var(--bg);color:var(--ink);--v-road:light-dark(#ecd9a6,#cdb983);--v-dark:light-dark(#7d5a22,#4d3712);--v-ramp:light-dark(#977f5f,#7a6549);--v-solid:light-dark(#b89c6c,#957b51);--v-block:light-dark(#fff6da,#fff0c4);--v-red:light-dark(#c4263a,#ff5a6b);--v-crew:light-dark(#5e2f16,#4a2410)}
 .v3[open]{display:flex;flex-direction:column}.v3::backdrop{background:rgb(0 0 0/.6)}.v3 .top,.v3 .bot{padding:12px 16px}.v3 .top{display:flex;gap:12px;align-items:center}.v3 .top label{flex:1;font-weight:600;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.v3 select{font:600 17px/1.2 Figtree,system-ui,sans-serif;min-height:44px;max-width:100%;padding:8px 10px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
 .v3 .view{position:relative;flex:1;min-height:180px}.v3 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}.v3 canvas:active{cursor:grabbing}.v3 .z{position:absolute;right:12px;top:12px;display:grid;gap:8px}.v3 .z button{width:44px;padding:0;font-size:24px}#v3m,#w3m{position:absolute;inset:auto 16px 16px;margin:0;font-weight:600}
 .v3l{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:baseline;justify-content:space-between}#v3p2{margin:0;font-size:16px}#v3p2 b{font-weight:700}#v3p2.bad b{color:var(--granite)}#v3w{position:absolute;inset:0;overflow:auto;background:var(--bg);padding:16px max(16px,3vw);z-index:3}.v3 .aslink{all:unset;cursor:pointer;color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600;padding:6px 0}.v3 .aslink:focus-visible{outline:3px solid var(--granite)}
@@ -959,6 +959,10 @@ shore=(e,n)=>{const x=e-river(n);const d=(Math.abs(x)-bankWidth(n,Math.sign(x)))
  };
  const cut=n<0?Math.min(pool(500,-467,61,83,34),pool(610,-458+.13*(e-560),89,25,20)):pool(943,312,65,58,32);
  return Math.min(d,cut+1.6*Math.sin(.11*n+.04*e)+1.2*Math.cos(.09*e-.05*n))},
+// Colour of the ground, for the map and the films: sand, browner high up, green on the plain.
+soil=(e,n,h,plain)=>{const a=sm(-10,20,h),b=(1-sm(-41,-37,h))*sm(530,640,e-(n<-640?(-640-n)*1.1:0));return[[226,210],[205,181],[160,127]].map((c,i)=>(c[0]+(c[1]-c[0])*a+(plain[i]-c[0]-(c[1]-c[0])*a)*b)/255)},
+// the grain of the sand, 6 m across
+grain=x=>{const rnd=i=>{const v=Math.sin(i*127.1+11.7)*43758.5453;return v-Math.floor(v)};x.fillStyle='#f4f1ea';x.fillRect(0,0,128,128);for(let i=0;i<900;i++){x.fillStyle=`rgba(${rnd(i)>.5?'255,255,255':'120,95,60'},${.04+rnd(i+5000)*.09})`;const r=1+rnd(i+900)*3;x.fillRect(rnd(i+100)*128,rnd(i+300)*128,r,r*.7)}},
 // the ground h with the banks and the green plain at the time of the pyramids
 banks=(e,n,h)=>{
  if(e<396)return h;
@@ -1204,8 +1208,8 @@ const masonry=(m,kind,x=0,width=1)=>{
 // The granite's landing: the north-west corner of the basin south-east of the pyramid. The track follows the way up that Lehner (2020) draws; its exact line is a guess.
 const SITE={x:454,z:425};
 const trunk=ramp=>{
- const c=new THREE.CatmullRomCurve3([[SITE.x,SITE.z],[438,425],[424,414],[400,384],[370,355],[332,322],[290,291],
-  ...ramp?[[245,267],[200,257],[160,257],[128,258]]:[[245,252],[205,213],[172,178],[150,154]]].map(([x,z])=>new THREE.Vector3(x,0,z)));
+ const c=new THREE.CatmullRomCurve3([[SITE.x,SITE.z],[438,424],...ramp?[[418,414],[370,384],[320,354],[270,326],[220,299],[170,275],[135,262],[108,256]]:[[424,414],[400,384],[370,355],[332,322],[290,291]],
+  ...ramp?[]:[[245,252],[205,213],[172,178],[150,154]]].map(([x,z])=>new THREE.Vector3(x,0,z)));
  c.arcLengthDivisions=600;c.updateArcLengths();const L=c.getLength(),n=Math.ceil(L/3),out=[];
  // Level on the slip, one even climb, level again on the plateau.
  const a=17,b=L-5,deck=waterH+.95,y=s=>{let h=0;for(let k=-4;k<=4;k++)h+=sm1((s+k*2.2-a)/(b-a));return deck+(-.31-deck)*h/9};
@@ -1391,7 +1395,7 @@ const make=()=>{const c=R.c,G=new THREE.Group(),p=D.p[key],down=new THREE.Plane(
  back.color.lerp(c.stone,.32);
  const stair=mat('road',{clippingPlanes:[down]}),lanes=[];
  masonry(stair,key==='hide'?'stairs':'boarding');
- const o={G,trunk:trunk(!/^(hide|edge|roads|riders)$/.test(key)),down,hid:down.clone(),ramps:[],ways:[],grow:[],cuts:[]};
+ const o={G,trunk:trunk(!/^(hide|edge|roads)$/.test(key)),down,hid:down.clone(),ramps:[],ways:[],grow:[],cuts:[]};
  const plan=RP[key],gone=plan.gone;
  const register=(kind,z0,z1,f,width,pts)=>{
   const start=plan.ramps.length&&(z0===0||kind==='track'&&key==='riders')?plan.ramps[0][2]:z0;
@@ -1523,7 +1527,7 @@ const make=()=>{const c=R.c,G=new THREE.Group(),p=D.p[key],down=new THREE.Plane(
  }
  harbour(o);
  if(gone)o.gone=timeAt(gone);return o};
-const sandy=col=>{const k=document.createElement('canvas');k.width=k.height=256;const g=k.getContext('2d');g.fillStyle='#'+col.getHexString();g.fillRect(0,0,256,256);for(let i=0;i<900;i++){const x=(i*97.3)%256,y=(i*i*.317)%256,q=1+i%4;g.fillStyle=i%2?'rgba(255,240,205,.09)':'rgba(80,50,20,.06)';for(const a of [0,-256])for(const b of [0,-256])g.fillRect(x+a,y+b,q*3,q)}const t=new THREE.CanvasTexture(k);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(90,90);t.anisotropy=4;return t};
+const sandy=()=>{const k=document.createElement('canvas');k.width=k.height=128;grain(k.getContext('2d'));const t=new THREE.CanvasTexture(k);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(9400/6,9400/6);t.anisotropy=8;return t};
 // Guessed work areas on the flat plateau, beyond the full cut and haul lanes.
 const yards=(o,c)=>{
  const group=o.yards=new THREE.Group();o.G.add(group);
@@ -1570,19 +1574,22 @@ const yards=(o,c)=>{
 // Approximate reconstruction in film coordinates (east, south), not a survey.
 const rimQ=[[-110,410],[-75,385],[-10,400],[80,423],[120,435],[120,500],
  [90,570],[80,635],[80,680],[55,725],[35,785],[-60,785],[-85,650],[-110,565],[-115,465]];
+const LIGHT=[.775,.795,.87];
 const quarry=(o,map)=>{
  const v=[],uv=[],rgb=[],loose=[];
  const quad=(a,b,c,d,k,free)=>{
   if(free)loose.push([v.length/3,free]);
   for(const p of [a,b,c,a,c,d]){
    v.push(...p);uv.push(p[0]/9400,p[2]/9400);
-   rgb.push(k,k*k**.35,k*k**.8)
+   // the map's ground colour, corrected for the warmer light here
+   const q=soil(p[0],-p[2],p[0]>396?p[1]:gb(p[0],-p[2]),[163,189,116]);
+   rgb.push(k*q[0]*LIGHT[0],k*k**.35*q[1]*LIGHT[1],k*k**.8*q[2]*LIGHT[2])
   }
  };
  const noise=(i,j)=>Math.sin(i*134.7+j*81.3)*Math.cos(i*13.8-j*47);
  const range=(x,n,step)=>Array.from({length:n},(_,i)=>x+i*step);
  const unit=t=>Math.max(0,Math.min(1,t));
- const xs=[-5000,...range(-1200,19,50),-220,-160,...range(-120,49,5),145,180,215,...range(230,42,15),...range(860,8,50),5000];
+ const xs=[-5000,...range(-1200,19,50),...range(-240,12,10),...range(-120,49,5),145,180,215,...range(230,42,15),...range(860,8,50),5000];
  const zs=[-5000,...range(-1200,42,25),-150,-125,...range(-100,9,25),...range(125,17,15),375,...range(385,81,5),810,...range(850,10,50),5000];
  // Low ground continues past the southeast outlet.
  const valley=(x,z)=>28*unit((z-705)/70)*unit((x+65-(z-785)*.55)/65)*
@@ -1615,8 +1622,8 @@ const quarry=(o,map)=>{
   quad(a,b,c,d,1+.006*noise(i,j));
   // the green plain along the water, and darker mud at its edge
   if(x>400)[a,b,c,a,c,d].forEach((p,k)=>{
-   const e=shore(p[0],-p[2]),g=sm(-34,-40,p[1])*sm(3,16,e)*sm(400,470,p[0]),m=1-.3*sm(12,2,e),t=rgb.length-18+k*3;
-   rgb[t]*=m*(1-.42*g);rgb[t+1]*=m*(1-.17*g);rgb[t+2]*=m*(1-.42*g)
+   const m=1-.3*sm(12,2,shore(p[0],-p[2])),t=rgb.length-18+k*3;
+   for(const j of [0,1,2])rgb[t+j]*=m
   })
  }
  // Reserve each approach at full reach, including battered sides,
@@ -1628,6 +1635,9 @@ const quarry=(o,map)=>{
    x:r.x,width:z=>side+r.bat*r.gr*Math.max(0,F-z)}
  });
  const incline=z=>.16*(z-385);
+ // Once the ramp is long, its foot lies south of that way out. Then the blocks go round behind it and straight up.
+ const back=spines.length?{x:Math.round(Math.max(...o.ramps.map(r=>r.x))/5)*5,z:Math.max(...spines.map(s=>s.end))}:null;
+ const rise=z=>.16*Math.max(0,z-back.z);
  const start=v.length/3,cells=[];
  const rows=range(387.5,80,5).map(z=>{
   const ends=[];
@@ -1650,9 +1660,11 @@ const quarry=(o,map)=>{
    const depth=inside?Math.min(29.4,base,(z-380)*.45,
     x-west<9+7*Math.sin(z*.059)?16:30,
     6+4*Math.floor(Math.max(0,shelf)/13)+24*unit((z-660)/75)):0;
+   const behind=back&&inside&&!lane&&Math.abs(x+2.5-back.x)<15&&rise(z+5)<depth+3;
    const corner=(u,w)=>{
     const p=point(u,w);
     if(lane)p[1]-=incline(w);
+    else if(behind)p[1]-=rise(w);
     else if(depth)p[1]=Math.min(p[1],-.4-depth+.24*noise(i,j));
     return p
    };
@@ -1660,7 +1672,7 @@ const quarry=(o,map)=>{
    cells[i][j]=[a,b,c,d];
    quad(a,b,c,d,a[1]<-1?.89+.035*noise(i,j):1+.006*noise(i,j));
    // Grooves between unfreed blocks on the benches.
-   if(depth&&x>25&&shelf<60&&z<675&&j%10<4&&i%6<4){
+   if(depth&&!behind&&x>25&&shelf<60&&z<675&&j%10<4&&i%6<4){
     const Y=a[1]+1.25;
     const P=(u,w)=>[x+u,Y,z+w];
     for(const u of [.22,2.52]){
@@ -1711,7 +1723,7 @@ const quarry=(o,map)=>{
   const target=k*volumes[66];
   let h=1;while(h<66&&volumes[h]<target)h++;
   const advance=k===1?66:h-1+(target-volumes[h-1])/(volumes[h]-volumes[h-1]);
-  o.floor=Math.min(30,advance);
+  o.floor=Math.min(30,advance);o.front=advance;
   for(const [i,top,lag,y] of active){
    const level=top-Math.max(0,advance-lag);
    spots.setY(i,bed[i]?(bed[i]<level?level-2:y):Math.max(y,level))
@@ -1747,7 +1759,7 @@ const quarry=(o,map)=>{
    const M=Math.max(...east.map(q=>foot(q)));
    const e=Math.max(...east.map(q=>q.x+q.W/2+20));
    const bend=Math.max(170,M+25);
-   const pts=[[Math.max(e+4,104),258]];
+   const pts=M>290?[[e+12,272]]:[];
    if(M>290)pts.push([e,Math.min(345,M-20)]);
    if(M>405)pts.push([e,M-25]);
    pts.push([e,bend-12],[(e+x)/2,bend],[x,bend-9],[x,F]);
@@ -1769,8 +1781,30 @@ const quarry=(o,map)=>{
   const x=r?r.x:w?.kind==='track'?0:w?.pts[0].x||0;
   const z=r?foot(r):w?.kind==='track'?B:w?.pts[0].z??B;
   const turn=Math.max(z,...o.ramps.filter(q=>q.m.visible&&q.x<x).map(q=>foot(q)));
-  if(x===lastX&&z===lastZ&&o.floor===lastF&&turn===lastTurn)return;
-  lastX=x;lastZ=z;lastF=o.floor;lastTurn=turn;
+  if(x===lastX&&z===lastZ&&o.front===lastF&&turn===lastTurn)return;
+  lastX=x;lastZ=z;lastF=o.front;lastTurn=turn;
+  // The surface as far as it has been dug, a little above the stone.
+  const dug=(x,z)=>{
+   const i=Math.floor((x+120)/5),j=Math.floor((z-385)/5),top=point(x,z)[1],c=cells[i]?.[j];
+   if(!c)return top;
+   const u=(x+120)/5-i,w=(z-385)/5-j,y=(c[0][1]*(1-w)+c[1][1]*w)*(1-u)+(c[3][1]*(1-w)+c[2][1]*w)*u;
+   return Math.max(y,top-Math.max(0,o.front-delay(z)))
+  };
+  // where the slope out of the quarry meets the floor
+  let low=back?Math.ceil(back.z/5)*5+6:0;while(back&&low<735&&rise(low)<point(back.x,low)[1]-dug(back.x-17.5,low))low+=5;
+  const south=r&&back&&turn>130?Math.min(385+o.front/.09+8,low+32,770):0;
+  if(south>turn+45){
+   const X=back.x,W=-78+18*unit((south-560)/100),w=X-W,m=(X+W)/2,top=Math.min(back.z,south-42);
+   const c=new THREE.CatmullRomCurve3([[W,south-90],[W,south-38],[W+w*.13,south-12],[m,south],[X-w*.13,south-12],[X,south-34],...low>back.z+20&&south>low?[[X,(top+south)/2]]:[],[X,top],[(X+r.x)/2,(top+z+12)/2],[r.x,z+12],[r.x,z]].map(([u,v])=>new THREE.Vector3(u,0,v)),false,'centripetal');
+   c.arcLengthDivisions=400;
+   cv.dataset.track='behind';
+   for(let i=0;i<=48;i++){
+    const p=c.getPointAt(i/48),d=c.getTangentAt(i/48),width=(6+noise(i,5))*Math.min(1,i/6);
+    bands.forEach((b,j)=>{const x=p.x+d.z*b*width,z=p.z-d.x*b*width;attr.setXYZ(i*11+j,x,dug(x,z)+.12+.6*Math.max(0,(i-46)/2),z)})
+   }
+   attr.needsUpdate=true;return
+  }
+  cv.dataset.track='north';
   const pts=[[-80,385]];
   if(turn>325){
    const west=o.ramps.length>1?-59:x-r.W/2-(r.bat>.5?25:16);
@@ -1779,6 +1813,8 @@ const quarry=(o,map)=>{
    pts.push([west+4,turn+15],[x-8,turn+22],[x,turn+14])
   }else if(!r&&w?.f===1){
    pts.push([-60,245],[60,165],[128,145],[138,z+10])
+  }else if(r){
+   pts.push([-79,z+(385-z)*.84],[(x-80)/2,z+(385-z)*.5],[x-1,z+(385-z)*.16])
   }else{
    pts.push([-76,z+(385-z)*.52],[x-((x+80)*.32),z+28],[x,z+15])
   }
@@ -2553,7 +2589,7 @@ const draw=()=>{if(!R)return;const o=R.o,p=D.p[key],end=p.e[p.e.length-1],deck=d
  for(const b of o.beams){
   b.g.visible=!R.tale&&!fin&&deck>=b.z-.3&&deck<b.z+1.6;
   b.g.position.y=deck;
-  b.g.count=Math.max(1,Math.min(9,1+Math.floor((deck-b.z+.3)*7)))
+  b.g.count=Math.max(1,Math.min(b.g.instanceMatrix.count,1+Math.floor((deck-b.z+.3)*7)))
  }
  if(key==='riders')o.lanes.visible=deck>RP[key].ramps[0][2];
  o.yards.visible=!R.tale&&t>0&&fin<.8;
@@ -2587,7 +2623,7 @@ const open3d=k=>{key=k;cv.hidden=false;pick.value=k;msg.textContent='Loading the
    s.background=haze;s.fog=new THREE.Fog(haze,2000,4600);s.add(new THREE.HemisphereLight(0xf4f8ff,0xb08a55,.56));const sun=new THREE.DirectionalLight(0xffedc8,.84);sun.position.set(520,500,390);
    {const g=new THREE.SphereGeometry(4800,24,12),q=g.attributes.position,k=[];for(let i=0;i<q.count;i++){const v=haze.clone().lerp(sky,Math.max(0,Math.min(1,q.getY(i)/1300)));k.push(v.r,v.g,v.b)}g.setAttribute('color',new THREE.Float32BufferAttribute(k,3));s.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,fog:false,depthWrite:false})))}
    sun.castShadow=true;sun.shadow.mapSize.set(lite?1024:2048,lite?1024:2048);sun.target.position.set(0,0,170);s.add(sun.target);Object.assign(sun.shadow.camera,{left:-560,right:320,top:340,bottom:-340,near:50,far:1700});sun.shadow.bias=-.0008;sun.shadow.normalBias=1.2;s.add(sun);
-   R={r,s,cam,c,clock:0,far:1,sand:sandy(css('v-sand'))}}
+   R={r,s,cam,c,clock:0,far:1,sand:sandy()}}
   msg.textContent='';build();R.w=0;R.i=-1;{const [bad,v]=weak[key],q=el('v3p2'),b=document.createElement('b');b.textContent=bad?'Fails in our model: ':'Biggest open question: ';q.replaceChildren(b,v);q.className=bad?'bad':''}if(R.tale)return open4();t=still?timeAt(80):0;draw();setRun(!still)}).catch(e=>{console.error(e);run=false;cv.hidden=true;msg.textContent='The 3D view did not load. Check your connection, then close this and try again. The drawing on the card shows the same plan from the side.'})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-v3]');if(!b)return;open3d(b.dataset.v3);if('granite' in b.dataset)load().then(()=>setTimeout(()=>setTale(true),80))});
 pick.onchange=()=>open3d(pick.value);yr.oninput=()=>{if(R?.tale)R.tale.s=yr.value/100;else t=yr.value/100;setRun(false)};play.onclick=()=>{if(!R)return;if(!run&&over())R.tale?R.tale.s=0:t=0;setRun(!run)};
@@ -2992,10 +3028,10 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
  };
  let shadeRock;
  // ground
- {const x0=-1500,z0=-1000,st=12,nx=268,nz=226,g=new THREE.PlaneGeometry(1,1,nx,nz),p=g.attributes.position,co=new Float32Array(p.count*3),hs=new Float32Array(p.count),c=new THREE.Color(),sand=C('#e2cda0'),high=C('#d2b57f'),green=C(now?'#b8a98d':'#a3bd74');
-  for(let j=0,i=0;j<=nz;j++)for(let k=0;k<=nx;k++,i++){const e=x0+k*st,n=-(z0+j*st),h=gh(e,n);p.setXYZ(i,e,h,-n);hs[i]=h;c.copy(sand).lerp(high,sm(-10,20,h));c.lerp(green,(1-sm(-41,-37,h))*sm(530,640,e-(n<-640?(-640-n)*1.1:0)));co.set([c.r,c.g,c.b],i*3)}
+ {const x0=-1500,z0=-1000,st=12,nx=268,nz=226,g=new THREE.PlaneGeometry(1,1,nx,nz),p=g.attributes.position,co=new Float32Array(p.count*3),hs=new Float32Array(p.count),c=new THREE.Color(),sand=C('#e2cda0');
+  for(let j=0,i=0;j<=nz;j++)for(let k=0;k<=nx;k++,i++){const e=x0+k*st,n=-(z0+j*st),h=gh(e,n);p.setXYZ(i,e,h,-n);hs[i]=h;c.setRGB(...soil(e,n,h,now?[184,169,141]:[163,189,116]));co.set([c.r,c.g,c.b],i*3)}
   const uv=g.attributes.uv.clone();for(let i=0;i<p.count;i++)uv.setXY(i,(832+p.getX(i))/1792,1-(576+p.getZ(i))/1792);g.setAttribute('uv2',uv);
-  g.setAttribute('color',new THREE.BufferAttribute(co,3));g.computeVertexNormals();const m=put(g,lam(0xffffff,{vertexColors:true,aoMap:ao,map:tex(128,128,x=>{x.fillStyle='#f4f1ea';x.fillRect(0,0,128,128);for(let i=0;i<900;i++){x.fillStyle=`rgba(${rnd(i)>.5?'255,255,255':'120,95,60'},${.04+rnd(i+5000)*.09})`;const r=1+rnd(i+900)*3;x.fillRect(rnd(i+100)*128,rnd(i+300)*128,r,r*.7)}},536,452)}));m.castShadow=false;ground=m;hgt=(e,n)=>{const a=(e-x0)/st,b=(-n-z0)/st,i=Math.max(0,Math.min(nx-1,a|0)),j=Math.max(0,Math.min(nz-1,b|0)),u=a-i,v=b-j,k=j*(nx+1)+i;return(hs[k]*(1-u)+hs[k+1]*u)*(1-v)+(hs[k+nx+1]*(1-u)+hs[k+nx+2]*u)*v}
+  g.setAttribute('color',new THREE.BufferAttribute(co,3));g.computeVertexNormals();const m=put(g,lam(0xffffff,{vertexColors:true,aoMap:ao,map:tex(128,128,grain,536,452)}));m.castShadow=false;ground=m;hgt=(e,n)=>{const a=(e-x0)/st,b=(-n-z0)/st,i=Math.max(0,Math.min(nx-1,a|0)),j=Math.max(0,Math.min(nz-1,b|0)),u=a-i,v=b-j,k=j*(nx+1)+i;return(hs[k]*(1-u)+hs[k+1]*u)*(1-v)+(hs[k+nx+1]*(1-u)+hs[k+nx+2]*u)*v}
   // Blend the bedding into steep ground in the same pass as sand and contact shade.
   const stone=C(now?'#dbc091':'#efe0bd'),layers=strata(now?82:40);
   if(!now)m.material.defines={FLOODPLAIN:1};
