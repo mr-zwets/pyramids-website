@@ -1,6 +1,6 @@
 # Pyramids website
 
-Six static pages about the pyramids of Giza, for readers without background knowledge. Part of the project
+Seven static pages about the pyramids of Giza, for readers without background knowledge. Part of the project
 "Building the pyramids"; the computer model behind the numbers lives in [its own repository](https://github.com/mr-zwets/building-the-pyramids).
 
 Online at <https://building-the-pyramids.vercel.app/>.
@@ -13,11 +13,12 @@ Online at <https://building-the-pyramids.vercel.app/>.
 | The Giza plateau in 3D | `/map/` | 3D map, 2500 BC and today; plain map; why Giza |
 | How was the Great Pyramid built? | `/building/` | What was found, the four families of ideas, pulling, corners |
 | The simulations | `/simulations/` | Twelve plans compared with the project's model, with 3D films |
+| The pyramid quiz | `/quiz/` | Three levels, ten questions a round |
 
 ## How it works
 
 - `source.html` is the only file to edit. It holds the text, the styles, the drawing code and the 3D code. It also works as a single page on its own.
-- `build.mjs` opens it in Chromium once, stores every drawing in the HTML, and writes six pages to `site/`. Text and drawings therefore work without scripts; the 3D views and sliders need them.
+- `build.mjs` opens it in Chromium once, stores every drawing in the HTML, and writes seven pages to `site/`. Text and drawings therefore work without scripts; the 3D views and sliders need them.
 - `check.mjs` opens the built pages in Chromium: phone and desktop, light and dark, without scripts, all links, all twelve plans in 3D and the buttons on the map.
 - The lines `//@part`, `//@end`, `//@test` and `//@endtest` in `source.html` mark which code goes to which page. The test code is left out of the site.
 

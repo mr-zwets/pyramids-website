@@ -1,4 +1,4 @@
-// Builds the website from source.html: six pages, with every drawing already in the HTML.
+// Builds the website from source.html: seven pages, with every drawing already in the HTML.
 //   node build.mjs [https://address-of-the-site/]
 // The address is only needed for link previews, the canonical links and the site map.
 import {cp, mkdir, readFile, rm, writeFile} from 'node:fs/promises';
@@ -30,6 +30,9 @@ const PAGES = [
   {id: 'simulations', path: 'simulations/', skip: 'compare', title: 'The simulations: twelve plans for the Great Pyramid', js: 'simulations', tab: 'The simulations',
     about: 'Twelve plans for building the Great Pyramid, tested in a computer model. Watch each one grow in 3D.',
     alt: 'Title page: the simulations.'},
+  {id: 'quiz', path: 'quiz/', skip: 'levels', title: 'The pyramid quiz', js: 'quiz', tab: 'Quiz',
+    about: 'How much do you know about the pyramids of Giza? Ten questions a round, at three levels: curious, explorer and expert.',
+    alt: 'Title page of the pyramid quiz.'},
 ];
 
 // 1. let the browser draw everything once
@@ -41,7 +44,7 @@ const local = src.replace(/<link rel="stylesheet" href="https:\/\/fonts[^>]*>/, 
 await writeFile(join(OUT, 'draw.html'), local.replace(/s\.src='https:[^']*';s\.integrity='[^']*';s\.crossOrigin='anonymous'/, "s.src='assets/three-r128.min.js'"));
 const p = await chrome.page({width: 1600, height: 1000});
 await p.open(files.url + 'site/draw.html');
-const empty = [...src.matchAll(/<(\w+)[^>]*\sid="([\w-]+)"[^>]*><\/\1>/g)].map(m => m[2]).filter(i => !/^(p3(?!l$)|[vw]3)/.test(i));
+const empty = [...src.matchAll(/<(\w+)[^>]*\sid="([\w-]+)"[^>]*><\/\1>/g)].map(m => m[2]).filter(i => !/^(p3(?!l$)|[vw]3|qz)/.test(i));
 const drawn = await p.run(ids => Object.fromEntries(ids.map(i => [i, document.getElementById(i).innerHTML])), empty);
 const weak = await p.run(() => Object.fromEntries([...document.querySelectorAll('#v3p option')].map(o => { const [bad, v] = o.dataset.weak.split('|'); return [o.value, [+bad, v]]; })));
 const names = await p.run(() => Object.fromEntries([...document.querySelectorAll('#v3p option')].map(o => [o.value, o.textContent])));
@@ -79,6 +82,7 @@ building = swap(building, 'const weak={};for(const f of [...F,...NE,...FA])weak[
 const map = swap(part('map'), "document.addEventListener('pageshown',()=>{if(!pg.hidden)start3()});", 'start3();');
 const js = {
   home: `{const M=__MOVED__,to=M[location.hash.slice(1)];if(to)location.replace(to+location.hash)}\n` + part('home') + part('keys') + `{${LIB}let loading=null;\n${one(/\n(const still=.*)\n/, 'still')}\n${load}\n${part('walk')}${part('stroll')}}\n`,
+  quiz: part('quiz'),
   stone: part('stone'),
   questions: '',
   map: `{${LIB}${part('fly')}${part('land')}const el=q=>document.getElementById(q);let loading=null;\n${one(/\n(const still=.*)\n/, 'still')}\n${load}\n${swap(css, 'dlg.append(p)', 'document.body.append(p)')}\n${part('walk')}${part('khafre')}${part('tourists')}${part('tombs')}${map}}\n${part('keys')}`,
@@ -101,7 +105,7 @@ const later = [...home].filter(([i, q]) => q.id === 'simulations' && (new RegExp
 js.map = `if(location.hash==='#plateau')location.replace('../#plateau');\n` + js.map;
 js.building = `{const h=location.hash.slice(1);if(h.startsWith('3d=')||${JSON.stringify(later)}.includes(h))location.replace('../simulations/'+location.hash)}\n` + js.building;
 for (const [n, s] of Object.entries(js)) await writeFile(join(OUT, `assets/${n}.js`), part('colours') + s);
-const NOJS = '#turnPuzzle[hidden],[data-in][hidden]{display:block!important}.p3n,.p3view .z,.pad,.p3top2,.p3bar,.dials,.grab,#turnHint,#turnAngle,#turnSolve,#turnGrip,[data-v3],[data-walk],.pickrow,.pages>button{display:none!important}.pages>div{display:flex!important}';
+const NOJS = '#turnPuzzle[hidden],[data-in][hidden]{display:block!important}.p3n,.p3view .z,.pad,.p3top2,.p3bar,.dials,.grab,#turnHint,#turnAngle,#turnSolve,#turnGrip,[data-v3],[data-walk],.pickrow,.pages>button,.lv{display:none!important}.pages>div{display:flex!important}';
 for (const q of PAGES) {
   const up = q.path ? '../' : '';
   const links = s => s.replace(/href="#3d=/g, `href="${q.id === 'simulations' ? '' : up + 'simulations/'}#3d=`).replace(/src="photos\//g, `src="${up}photos/`).replace(/href="#([\w-]+)"/g, (all, i) => {

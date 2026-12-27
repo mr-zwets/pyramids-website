@@ -5,7 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {browser, serve} from './chrome.mjs';
 import {wrong, count} from './sizes.mjs';
 
-const OUT = join(import.meta.dirname, 'site'), PAGES = ['', 'stone-and-people/', 'questions/', 'map/', 'building/', 'simulations/'];
+const OUT = join(import.meta.dirname, 'site'), PAGES = ['', 'stone-and-people/', 'questions/', 'map/', 'building/', 'simulations/', 'quiz/'];
 const site = await serve(OUT, '/some/folder/'), chrome = await browser();  // a folder, as on a free GitHub address
 const only = process.argv[2], part = n => !only || only === String(n);
 if (only && !/^[1-5]$/.test(only)) throw new Error('Part must be 1 to 5');
@@ -31,6 +31,23 @@ const layout = async (path, width, dark) => {
   });
   say(r.over <= 0 && r.h1 === 1 && !r.twice.length && !r.empty.length && r.font && r.mark === 1 && r.skip, what + ': layout', JSON.stringify(r));
   clean(p, what); await p.close();
+};
+// a round of the quiz at every level: all right, then all wrong; a second round brings new questions first
+const quiz = async width => {
+  const p = await chrome.page({width, height: 800, touch: width < 600}); await p.open(site.url + 'quiz/');
+  const r = await p.run(() => {
+    const $ = q => document.querySelector(q), bad = [], lists = [...document.querySelectorAll('.qzl')];
+    if (lists.some(q => q.offsetHeight)) bad.push('answers in view');
+    const play = (k, right) => { const seen = [], n = $('#qzbox');
+      for (let i = 0; i < 10; i++) { const h = $('#qzq h3').textContent, li = [...lists[k].querySelectorAll('ol>li')].find(q => q.querySelector('h3').textContent === h); seen.push(h); if (!li) return bad.push('unknown ' + h);
+        const g = li.querySelector('.rng')?.dataset; if (g) { const s = $('#qzq input'); if (!$('#qzq .sl .go').disabled) bad.push('counts too early'); s.value = right ? g.value : g.max; s.dispatchEvent(new Event('input')); if (right && +s.value !== +g.value) bad.push('cannot reach ' + h); if (!right && g.max - g.value <= +g.near) bad.push('too easy ' + h); $('#qzq .sl .go').click(); }
+        else [...document.querySelectorAll('#qzq .opts button')].find(b => 'ok' in b.dataset === right).click();
+        const t = $('#qzq .tellq p').textContent; if (right !== /^(Right|Close)/.test(t) || !$('#qzq .tellq a')) bad.push('answer ' + h); if (document.documentElement.scrollWidth > innerWidth) bad.push('wide ' + h); $('#qzq .tellq .go').click(); }
+      if ($('#qzq h3').textContent !== (right ? '10 of 10' : '0 of 10')) bad.push('score ' + $('#qzq h3').textContent); if (document.querySelectorAll('.qzt .in').length !== (right ? 10 : 0)) bad.push('stones'); return seen; };
+    document.querySelectorAll('[data-level]').forEach((b, k) => { b.click(); const a = play(k, true), n = document.querySelectorAll('#qzq .gos button').length; if (n !== (k < 2 ? 2 : 1)) bad.push('next level'); [...document.querySelectorAll('#qzq .gos button')].at(-1).click(); const c = play(k, false), all = lists[k].querySelectorAll('ol>li').length; if (new Set([...a, ...c]).size !== Math.min(20, all)) bad.push('second round'); });
+    return bad;
+  });
+  say(!r.length, `quiz ${width}`, r.join(' | ')); clean(p, 'quiz ' + width); await p.close();
 };
 const links = async () => {
   const p = await chrome.page(), all = new Map();
@@ -320,7 +337,7 @@ try {
     let ok = false; for (let i = 0; i < 80 && !ok; i++) { await new Promise(r => setTimeout(r, 250)); ok = await p.run(n => [...document.querySelectorAll('#p3v .pin')].some(b => b.textContent === n && b.style.visibility === 'visible'), name); }
     say(ok && await p.run(v => document.querySelector('[data-era="1"]').getAttribute('aria-pressed') === String(v), now), 'map link ' + id); clean(p, 'map link ' + id); await p.close();
   };
-  if (part(1)) await Promise.all([see('see-void', 'Big Void', true), see('see-gaps', 'Menkaure’s gaps', true), see('see-temple', 'Menkaure’s valley temple', false), see('see-nile', 'Arm of the Nile', false), ...PAGES.flatMap(q => [[q, 360, false], [q, 1200, false], [q, 1200, true]]).map(a => layout(...a)), links(), ...PAGES.map(noScript), home(), broken(), old(), ...PAGES.map(q => menu(q, 360)), menu('', 1200)]);
+  if (part(1)) await Promise.all([see('see-void', 'Big Void', true), see('see-gaps', 'Menkaure’s gaps', true), see('see-temple', 'Menkaure’s valley temple', false), see('see-nile', 'Arm of the Nile', false), ...PAGES.flatMap(q => [[q, 360, false], [q, 1200, false], [q, 1200, true]]).map(a => layout(...a)), links(), quiz(360), quiz(1200), ...PAGES.map(noScript), home(), broken(), old(), ...PAGES.map(q => menu(q, 360)), menu('', 1200)]);
   if (part(2)) await Promise.all([pulling(360), pulling(1200), heights(390), heights(1200), sliders(), half(390, true), half(1200, false), rows(390), rows(1200), keys(390, ''), keys(1200, ''), films(0), films(1), plans(0), plans(1), plans(2)]);
   if (part(4)) await Promise.all([granite(1100, 800, ['steep', 'rubble', 'leaning', 'ledge']), granite(1100, 800, ['two', 'channel', 'outside', 'roads']), granite(360, 740, ['edge', 'riders', 'inside', 'hide'])]);
   if (part(3)) { await Promise.all([ramp(), map(1200, 900, false), map(390, 800, true), map(360, 640, true)]); await Promise.all([tiles(), walk(1200, 900), walk(360, 740)]); }
