@@ -79,7 +79,7 @@ Guesses: heights of the tombs, the course and width of the river, the bank, wher
 
 ## Workers' town and Wall of the Crow
 
-- Plan of the town (Heit el-Ghurab) by AERA, frontispiece 2 (PDF page 13) of [Settlement and Cemetery at Giza](https://aeraweb.org/wp-content/uploads/2022/08/AERA_SettlementCemeteryGiza.pdf), same grid as above; read from the drawing, give or take about 5 m: enclosure wall, four gallery sets, streets, the royal building with its silos, eastern and western town, and today's football field.
+- Plan of the town (Heit el-Ghurab) by AERA, frontispiece 2 (PDF page 13) of [Settlement and Cemetery at Giza](https://aeraweb.org/wp-content/uploads/2022/08/AERA_SettlementCemeteryGiza.pdf), same grid as above; read from the drawing, give or take about 5 m: enclosure wall, four gallery sets, streets, the royal building with its silos, eastern and western town, and the football field that lay there until about 2022.
 - Main Street 5.2 m wide, galleries about seven times as long as wide: [AERAgram](https://aeraweb.org/?p=1161). Perhaps barrel-vaulted roofs: [Lost City](https://www.aeraweb.org/lost-city/).
 - Wall of the Crow: 200 m long, 10 m high, 10 m thick at the base, gate 2.5 to 2.6 m wide and about 7 m high, never finished, western end under a cemetery: [AERA](https://aeraweb.org/wall-of-the-crow/).
 
@@ -165,3 +165,10 @@ Imagery. Neither picture is shown on the site. The road centre lines lie within 
 2 m north, to clear the edge of the model's quarry. Single houses, graves, trees, road widths and bus stops are guesses. Since 8 April 2025 cars and
 coaches are kept off the plateau and electric buses drive there (Ahram Online, 9 April 2025; State Information Service). The new
 visitor centre in the south-west lies outside the pictures and is not drawn.
+
+Entrances today: Khufu's old entrance about 17 m up and 7.2 m east of the middle, today's tunnel about 7 m up in the middle; Khafre's upper
+entrance 11.5 m up and 12.4 m east of the middle, the lower one in the ground a little over 8 m in front (Petrie; Wikipedia). The size of the hollow
+around Khufu's entrance and the exact shape of the slanting blocks are guesses.
+
+The football field beside the workers' town was [removed to dig under it](https://aeraweb.org/field-season-2022-the-soccer-field-starts-to-reveal-its-secrets/)
+around 2022. The squares of the dig are drawn at random.
