@@ -14,6 +14,8 @@ const deep = []; for (let e = -200; e <= 260; e += 2) for (let n = -860; n <= -3
 const row = deep.filter(q => q[1] === -500).map(q => q[0]), ns = deep.map(q => q[1]);
 const film = run(cut('const rimQ=', 'const quarry='), 'rimQ');
 const flat = run('', cut('+poly([[-113,', "'light-dark(#d5ae78").replace('+poly(', '').replace(/,\s*$/, ''));
+const pits = [...src.matchAll(/\bboat\(([^;]*?)\);?/g)].map(m => m[1].split(',').map(Number)).filter(q => q.length > 3 && !q.slice(0, 4).some(isNaN));
+const small = run('', cut('of [[142,-125', '){').slice(3));
 const walk = run('const rad=Math.PI/180,sin=Math.sin,cos=Math.cos;' + cut('const a = 26*rad', 'const z = s =>'), '{rise:g/rad,gallery:step-gallery,ante:exit-ante}');
 const [khufu, khafre, menkaure] = land.KP;
 
@@ -33,6 +35,8 @@ const rows = [
   ['Quarry, flat map: width', span(flat.map(q => q[0])), 230, 15, lehner], ['Quarry, flat map: middle, east of Khufu', mid(flat.map(q => q[0])), 0, 15, lehner],
   ['Sphinx: metres east of Khufu', places.Sphinx[1], 322, 15, 'Lehner survey'], ['Sphinx: metres south of Khufu', -places.Sphinx[2], 433, 10, 'Lehner survey'],
   ['Tomb of Khentkaus: metres east of Khufu', places['Tomb of Khentkaus'][1], 115, 15, 'AERA map'],
+  ['Khufu’s eastern boat pits: length', Math.max(...pits.map(q => q[2])), 54, 2, 'survey of the boat pits'],
+  ['Pyramid G1-d: side', small[0][2] * 2, 21.75, .5, 'Wikipedia, Pyramid G1-d'], ['Pyramid G1-d: height', small[0][3], 13.8, .5, 'Wikipedia, Pyramid G1-d'],
   ['Walk: Grand Gallery length', walk.gallery, 46.7, .5, petrie], ['Walk: Grand Gallery slope', walk.rise, 26.3, .3, petrie], ['Walk: room with the slabs', walk.ante, 2.95, .05, petrie],
 ];
 export const wrong = rows.filter(([, a, b, d]) => !(Math.abs(a - b) <= d)).map(([w, a, b, d, s]) => `${w}: drawn ${+a.toFixed(1)}, published ${b} (${s}), allowed ${d} off`);

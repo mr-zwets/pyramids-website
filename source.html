@@ -906,6 +906,7 @@ tombs=(e0,n0,c,r,dx,dy)=>Array.from({length:c*r},(_,i)=>rc(e0+i%c*dx,n0-(i/c|0)*
 {const q=(e,n,w,h,x)=>`<rect x="${e-w/2}" y="${-n-h/2}" width="${w}" height="${h}" ${x}/>`,o='fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="7 5"',t=(x,y,m,a='middle')=>`<text x="${x}" y="${y}" font-size="17" text-anchor="${a}">${m}</text>`;document.getElementById('scopesvg').innerHTML=`<rect x="-190" y="-190" width="620" height="400" fill="light-dark(#f7e9c6,#3a3222)"/>`+q(0,0,230,230,'fill="var(--stone3)" stroke="var(--ink)" stroke-width="3"')+`<path d="M-115-115L115 115M115-115L-115 115" stroke="var(--ink)" stroke-width="1" opacity=".5"/>`+q(0,0,254,254,o)+q(152,0,42,54,o)+`<path d="M173-5L430-68M173 9L430-54" ${o}/>`+[[195,-37],[190,-93],[195,-146]].map(a=>q(a[0],a[1],47,47,o)).join('')+q(-45,-143,31,6,o)+q(45,-143,31,6,o)+t(0,-20,'Khufu’s pyramid')+t(0,4,'counted')+t(182,-36,'Temple','start')+t(330,-74,'Stone road')+t(226,97,'Three queens’ pyramids','start')+t(0,175,'Boat pits')+`<path d="M-160-120v-45m-8 12l8-12 8 12" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`+t(-160,-100,'North')}
 map.innerHTML=`<rect x="-12" y="-64" width="860" height="732" fill="light-dark(#f7e9c6,#3a3222)"/><path d="M${mx(545)} -64V0Q${mx(560)} ${my(-150)} ${mx(470)} ${my(-330)}T${mx(490)} ${my(-640)}Q${mx(560)} ${my(-730)} ${mx(745)} ${my(-760)}L${mx(745)} 668H848V-64Z" fill="light-dark(#bfdca6,#2f5a3a)"/>`
 +`<path d="M${mx(768)} -64V0Q${mx(690)} ${my(-120)} ${mx(610)} ${my(-400)}T${mx(690)} ${my(-640)}L848 ${my(-690)}V-64Z" fill="light-dark(#8fd3e3,#1b6078)" opacity=".85"/>`
++`<path d="M${mx(439)} ${my(-395)}Q${mx(439)} ${my(-382)} ${mx(452)} ${my(-382)}H${mx(548)}Q${mx(561)} ${my(-382)} ${mx(561)} ${my(-400)}V${my(-440)}H${mx(640)}V${my(-482)}H${mx(561)}V${my(-534)}Q${mx(561)} ${my(-552)} ${mx(545)} ${my(-552)}H${mx(455)}Q${mx(439)} ${my(-552)} ${mx(439)} ${my(-535)}Z" fill="light-dark(#8fd3e3,#1b6078)"/>`
 +poly([[-113,-389],[-60,-399],[0,-414],[60,-428],[116,-441],[118,-495],[96,-545],[76,-620],[74,-690],[60,-712],[-20,-716],[-80,-712],[-88,-660],[-110,-570],[-116,-470]],'light-dark(#d5ae78,#8a6432)')
 +[[-703,304,10,23],[-723,300,9,21],[-671,291,7,20],[-651,279,10,14],[-694,264,13,32],[-611,264,13,23],[-674,256,12,23],[-624,255,10,23],[-783,237,8,17],[-678,226,10,27],[-223,218,23,11],[-213,197,10,18],[-647,195,7,18],[-560,188,10,23],[-544,188,8,21],[-413,154,43,88],[-516,163,12,27],[-329,165,10,20],[-558,160,9,24],[-542,161,8,23],[-574,158,9,24],[-309,153,11,32],[-291,148,8,23],[-226,144,7,23],[-168,143,25,15],[-521,123,15,37],[-473,133,8,19],[-258,131,8,21],[-327,123,10,37],[-557,130,7,21],[-572,128,7,20],[-309,119,10,25],[-210,116,8,21],[-240,113,8,23],[-611,110,10,26],[-561,102,11,23],[-491,109,11,8],[-255,101,8,20],[-592,100,10,23],[-270,88,11,31],[-206,86,8,18],[-221,82,11,26],[-238,82,7,24],[-190,82,7,19],[-293,57,7,21],[-276,58,7,20],[-187,63,7,8],[-343,55,7,21],[-328,55,7,21],[-359,54,7,21],[-376,53,9,19],[-474,54,7,7],[-188,22,13,54],[-413,23,22,50],[-292,29,7,21],[-275,29,7,21],[-223,26,12,22],[-207,31,9,11],[-342,25,7,21],[-374,24,7,20],[-358,24,7,21],[-241,19,7,22],[-257,12,7,18],[-325,-3,7,20],[-222,-3,11,21],[-340,-5,7,20],[-357,-5,7,20],[-390,-6,7,21],[-373,-6,7,21],[-239,-11,8,19],[-257,-20,8,20],[-187,-21,9,7],[-274,-28,7,20],[-205,-38,11,38],[-222,-31,10,21],[-550,-31,8,18],[-307,-33,7,20],[-340,-36,7,21],[-356,-37,8,21],[-238,-40,10,21],[-585,-45,12,20],[-255,-50,8,19],[-187,-51,12,11],[-290,-60,7,20],[-306,-61,7,20],[-323,-62,7,20],[-366,-62,7,16],[-337,-77,8,44],[-354,-63,7,15],[-237,-69,11,23],[-216,-88,18,40],[-427,-75,22,10],[-187,-75,19,8],[-570,-78,7,14],[-290,-89,8,21],[-305,-92,7,19],[-321,-93,8,19],[-238,-100,8,17],[-195,-100,7,15],[-254,-105,7,18],[359,12,16,38],[336,10,14,35],[244,-52,15,80],[266,-53,16,80],[290,-53,16,80],[313,-53,15,80],[351,-62,44,97],[243,-134,15,64],[267,-134,16,64],[289,-114,11,23],[313,-135,15,64],[384,-140,15,34],[361,-148,14,49],[338,-158,15,64],[289,-149,12,35],[385,-180,15,34],[312,-197,14,49],[288,-198,15,50],[362,-200,15,34],[338,-215,15,34],[368,-240,15,32],[312,-248,14,35],[345,-257,14,32],[132,-158,12,32],[155,-158,14,32],[84,-159,13,32],[109,-159,15,32],[32,-159,15,32],[-99,-160,14,32],[-47,-160,13,32],[-20,-160,13,32],[56,-154,11,13],[11,-165,9,21],[58,-179,14,29],[191,-193,10,23],[206,-194,10,23],[174,-196,10,23],[230,-207,8,14]].map(([e,n,w,l])=>rc(e,n,w,l,'var(--stone3)')).join('')
 +road([[165,0],[587,103],[842,276]],kc.u)+road([[-110,-363],[351,-476]],kc.f)+road([[-437,-728],[187,-741]],kc.m)
@@ -2671,23 +2672,23 @@ const valleyE=360,valleyN=-491,valleyGate=valleyN+12,
  khStart=[-110,-363],khEnd=[351,-476],khX=khEnd[0]-khStart[0],khY=khStart[1]-khEnd[1],
  khLength=Math.hypot(khX,khY),khAxis=e=>khStart[1]-(e-khStart[0])*khY/khX;
 const pg=el('plateau3d'),cw=el('p3c'),box=el('p3v'),info=el('p3t'),note=el('p3m'),needle=el('p3n'),PL=[
-['Khufu',0,0,150,520,'Khufu’s pyramid','146.6 m high when new. The largest and the oldest of the three.',1],
-['Khafre',-334,-354,155,500,'Khafre’s pyramid','143.5 m high when new. It looks taller than Khufu’s because it stands on higher ground.',1],
-['Menkaure',-574,-739,72,330,'Menkaure’s pyramid','About 65 m high. The lower part had a skin of red granite, which was never finished.',1],
+['Khufu',0,0,150,520,'Khufu’s pyramid','146.6 m high when new. The largest and the oldest of the three. A tiny pyramid called G1-d stood by its southeast corner.',1],
+['Khafre',-334,-354,155,500,'Khafre’s pyramid','143.5 m high when new. It looks taller than Khufu’s because it stands on higher ground. Workers cut a shelf into the hill. West of it were 91 long rooms. Their use is unknown. A small pyramid called G2-a stood to the south. Its size and the wall heights are guesses.',1],
+['Menkaure',-574,-739,72,330,'Menkaure’s pyramid','About 65 m high. The lower part had a skin of red granite, which was never finished. A low outer wall joined Khafre’s enclosure. Its ends are a guess.',1],
 ['Sphinx',322,-433,24,190,'The Sphinx','Cut from the living rock, 73 m long and 20 m high. Workers dug a wide hollow in the rock and left this block standing in it. The heights of the walls here follow a survey; the exact edges are a guess. It faces east. Usually dated to Khafre’s time, but no text from that time names its maker. <a href="https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza">Traces of red, yellow and blue paint</a> were found on it; how it was painted here is a guess. Experts disagree about the beard: it may be original, or added about 1,000 years later.',1],
-['Quarry',0,-540,-6,620,'Khufu’s quarry','Most of the stone in the pyramid probably came from here. It was as wide as the pyramid and at least 400 m long. Sand hides the south end.',1],
-['Workers’ town',696,-905,14,420,'Workers’ town','Four blocks of long, narrow halls, with streets between them, bakeries, stores and houses. The halls may have been sleeping places for workers. The seals found here name Khafre and Menkaure. The plan follows <a href="https://aeraweb.org/wp-content/uploads/2022/08/AERA_SettlementCemeteryGiza.pdf#page=13">the archaeologists’ map</a>; the heights, the roofs and the inside of the blocks are guesses.',1],
-['Arm of the Nile',660,-250,6,620,'An arm of the Nile','Water came close to the plateau, so boats could bring stone from Tura and Aswan. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9477388">Pollen found in the ground here</a> points to papyrus on the banks, though the dating is rough. The exact course of the water and the places of the plants are a sketch. The long boat follows <a href="https://en.wikipedia.org/wiki/Khufu_ship">the one found beside Khufu’s pyramid</a>, about 43 m long. The sailing boats and stone boats are based on what is known of that time, but their exact size and shape are a guess.',1],
-['Queens’ pyramids',204,-92,36,260,'Queens’ pyramids','Three small pyramids beside Khufu’s, for women of his family.'],
-['Boat pits',0,-137,8,190,'Boat pits','Two boats were found here, both taken apart. One, of cedar and about 43 m long, has been put back together. The other is being rebuilt at the Grand Egyptian Museum.'],
-['Khufu’s temple',150,0,20,220,'Khufu’s temple','A court with a floor of black basalt and 50 pillars of red granite, <a href="https://arce.org/?p=2577">worked out from the holes in the rock</a>. You can walk in from the stone road, which ran on to the valley, probably about 800 m. The height, the roof and the holiest room at the back are guesses.'],
+['Quarry',0,-540,-6,620,'Khufu’s quarry','Most of the stone in the pyramid probably came from here. It was as wide as the pyramid and at least 400 m long. Sand hides the south end. Khafre’s children had tombs cut into the west cliff. More family tombs stood to the east, in the Central Field. Their exact places are guesses.',1],
+['Workers’ town',696,-905,14,420,'Workers’ town','Four blocks of long, narrow halls, with streets between them, bakeries, stores and houses. The halls may have been sleeping places for workers. The seals found here name Khafre and Menkaure. The town was taken down after Menkaure’s pyramid was finished. The plan follows <a href="https://aeraweb.org/wp-content/uploads/2022/08/AERA_SettlementCemeteryGiza.pdf#page=13">the archaeologists’ map</a>; the heights, the roofs and the inside of the blocks are guesses.',1],
+['Arm of the Nile',660,-250,6,620,'An arm of the Nile','Water came close to the plateau, so boats could bring stone from Tura and Aswan. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9477388">Pollen found in the ground here</a> points to papyrus on the banks, though the dating is rough. Digging and drilling point to harbours in front of the temples, but the outlines of river, canal and harbours are guesses. The long boat follows <a href="https://en.wikipedia.org/wiki/Khufu_ship">the one found beside Khufu’s pyramid</a>, about 43 m long. The sailing boats and stone boats are based on what is known of that time, but their exact size and shape are a guess.',1],
+['Queens’ pyramids',204,-92,36,260,'Queens’ pyramids','Three small pyramids beside Khufu’s, for women of his family. Two small boat pits lay between them. Their sizes here are rough.'],
+['Boat pits',0,-137,8,190,'Boat pits','Two pits here, covered with stone slabs, each held a boat in pieces. One boat, of cedar and about 43 m long, has been put back together. The other is being rebuilt at the Grand Egyptian Museum. Three more pits lie to the east; they were found empty.'],
+['Khufu’s temple',150,0,20,220,'Khufu’s temple','A court with a floor of black basalt and 50 pillars of red granite, <a href="https://arce.org/?p=2577">worked out from the holes in the rock</a>. You can walk in from the stone road, which ran on to the valley, probably about 800 m. The slope, walls and roof of the road are guesses. The height, the roof and the holiest room at the back are guesses.'],
 ['Khafre’s causeway',95,-398,14,420,'Khafre’s causeway','About 495 m long. It links the temple beside the pyramid with the one next to the Sphinx. In 2500 BC it was a closed corridor with walls and a roof; today only the rock base is left. The size of the corridor is a guess here.'],
 ['Khafre’s valley temple',valleyE+23,valleyN,18,170,'Khafre’s valley temple','Built of huge limestone blocks with a granite skin. It is the best preserved of the valley temples. You can walk in through one of the two doors in the east. The two doors, the T-shaped hall and the 16 granite pillars are known; the height and the exact size of the rooms are a guess here. Holes beside the doors show where <a href="#sphinx2">four long statues</a> stood, sphinxes or lions. How they looked is a guess.'],
 ['Menkaure’s valley temple',215,-740,16,220,'Menkaure’s valley temple','The builders had only laid the stone foundation when the king died. His successor <a href="https://en.wikipedia.org/wiki/Pyramid_of_Menkaure">finished it in mud brick</a>: a room with four wooden columns, a large court with niches in the walls, and small rooms behind it. You can walk through it and up the covered road. In 2024 diggers found that <a href="https://aeraweb.org/wp-content/uploads/2025/03/AERA_2024.pdf#page=6">the road had an arched roof</a>, and they now think the temple was built three times. The heights are guesses.'],
-['Tomb of Khentkaus',115,-650,24,190,'Tomb of Queen Khentkaus','A tomb in two steps, partly cut from rock left standing by the quarry workers. The upper step was probably added a little later than the scene shown here.'],
+['Tomb of Khentkaus',115,-650,24,190,'Tomb of Queen Khentkaus','A tomb in two steps, partly cut from rock left standing by the quarry workers. The upper step was probably added later. About ten houses for priests lined the road to the east. Their layout here is a guess.'],
 ['Western cemetery',-315,-15,12,330,'Western cemetery','Flat tombs for relatives and officials. They are placed by the archaeologists’ map, to within about 10 metres.'],
 ['Eastern cemetery',350,-15,12,300,'Eastern cemetery','Tombs of Khufu’s closest family.'],
-['Workers’ cemetery',415,-870,12,260,'Workers’ cemetery','Builders and their overseers were buried on this slope, above the town.'],
+['Workers’ cemetery',415,-870,12,260,'Workers’ cemetery','Builders and their overseers were buried on this slope, above the town. Hundreds of small mud brick tombs were found here. Their layout is a guess.'],
 ['Sphinx temple',382,-440,14,170,'Sphinx temple','It stands <a href="https://madainproject.com/temples_of_great_sphinx_of_giza">right in front of the Sphinx’s paws</a>, next to Khafre’s valley temple. It has a court with pillars of red granite and <a href="https://aeraweb.org/khafres-monuments">places for ten large statues</a>. It was never finished. You can walk into the court. The height of the walls, the beams and the look of the statues are guesses.'],
 ['Osiris Shaft',100,-412,6,230,'Osiris Shaft','Three levels under Khafre’s stone road, 25 to 30 metres deep, with groundwater at the bottom. Most of the finds in it are 1,000 to 2,000 years younger than the pyramids, but some pottery at the bottom seems only a few centuries younger. Nobody knows whether the shaft existed in 2500 BC. Its place along the road is approximate.',0,1],
 ['Tomb of Hetepheres',222,-8,8,200,'Tomb of Hetepheres','A shaft of more than 27 metres with one small room, <a href="https://en.wikipedia.org/wiki/Tomb_of_Hetepheres_I">near the northern queen’s pyramid</a>. She was probably Khufu’s mother.',0,1],
@@ -2697,7 +2698,7 @@ const pg=el('plateau3d'),cw=el('p3c'),box=el('p3v'),info=el('p3t'),note=el('p3m'
 ['L-shaped signal',-250,-122,10,230,'L-shaped signal','Ground radar picked it up about 2 metres down, with something deeper under it. Nobody knows yet what made it. Its place here is a guess.',0,1],
 ['Caves?',-190,215,10,330,'Caves in the northern cliff','Disputed. Andrew Collins says he followed caves for 100 to 120 metres; Hawass says there is no cave complex. The course drawn here is a guess.',0,1],
 ['Wall of the Crow',550,-785,14,260,'Wall of the Crow','<a href="https://aeraweb.org/wall-of-the-crow/">A stone wall</a> 200 m long, 10 m high and 10 m thick, with a gate about 7 m high. You can walk through it. Nobody knows for sure what it was for: perhaps to keep floods out, or to separate the town from the holy ground. The single blocks are a guess.'],
-['Khafre’s temple',-165,-355,14,230,'Khafre’s temple','109 metres long, the largest temple beside a pyramid here. Behind halls with granite pillars lies an open court with <a href="https://aeraweb.org/khafres-monuments">places for twelve large statues</a>, then five deep niches. You can walk into the court. The rooms follow the archaeologists’ plan; the height, the roof and the look of the statues are guesses.'],
+['Khafre’s temple',-165,-355,14,230,'Khafre’s temple','109 metres long, the largest temple beside a pyramid here. Workers cut five boat shapes into the rock nearby. The exact places and sizes of the openings are guesses. Behind halls with granite pillars lies an open court with <a href="https://aeraweb.org/khafres-monuments">places for twelve large statues</a>, then five deep niches. You can walk into the court. The rooms follow the archaeologists’ plan; the height, the roof and the look of the statues are guesses.'],
 ['Menkaure’s temple',-482,-727,12,200,'Menkaure’s temple','Begun in huge limestone blocks and granite. The king died too soon, and his successor <a href="https://en.wikipedia.org/wiki/Pyramid_of_Menkaure">finished it in mud brick, plastered white</a>. You can walk into the court. The heights, the roofs and the rooms at the back are guesses.'],
 ['Big Void',7,22,62,380,'Big Void','A space at least 30 metres long above the Grand Gallery, <a href="https://doi.org/10.1038/nature24647">found with cosmic rays in 2017</a>. Nobody has been inside. Its exact place, shape and slope are not known, so the orange block is only a sketch.',0,2],
 ['North corridor',0,94,25,230,'North corridor','About 9 metres long and 2 by 2 metres wide, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9981702/">measured in 2023</a>, behind the stones above the entrance. Only a small camera has looked in. What it was for is not known.',0,2],
@@ -2713,7 +2714,15 @@ waterH=-44.6,
 // Ordinary stage, sketched around the boat track. Distances positive on land.
 reach=n=>1+.7*(1-sm(-800,-560,n)),
 bankWidth=(n,side)=>reach(n)*(53+6*Math.sin(.023*n+side)+4*Math.cos(.049*n-2*side)+1.3*Math.sin(.083*n+side)),
-shore=(e,n)=>{const x=e-river(n);return (Math.abs(x)-bankWidth(n,Math.sign(x)))/reach(n)},
+shore=(e,n)=>{const x=e-river(n);const d=(Math.abs(x)-bankWidth(n,Math.sign(x)))/reach(n);
+ if(x>=0||e<390||n< -600||n>430)return d;
+ // Suggested waterfronts after Lehner. Round the corners and break up the mud banks.
+ const pool=(a,b,w,h,r)=>{
+  const u=Math.abs(e-a)-w+r,v=Math.abs(n-b)-h+r;
+  return Math.hypot(Math.max(0,u),Math.max(0,v))+Math.min(0,Math.max(u,v))-r
+ };
+ const cut=n<0?Math.min(pool(500,-467,61,83,34),pool(610,-458+.13*(e-560),89,25,20)):pool(943,312,65,58,32);
+ return Math.min(d,cut+1.6*Math.sin(.11*n+.04*e)+1.2*Math.cos(.09*e-.05*n))},
 // Khufu's main quarry, after Lehner (1985, 2008): its sides in line with the pyramid's, at least 400 m long,
 // a cliff in the west, Khentkaus' rock at the south-east corner, open to the wadi in the south. The exact line is a guess.
 qw=z=>-113+30*sm(540,720,z)+2.4*Math.sin(z*.045)+1.3*Math.sin(z*.13),
@@ -2727,10 +2736,14 @@ cutDepth=(e,z,h)=>{
  const d=h+21+.035*e+.03*(z-400)-14*sm(135,5,z-ql(e))*sm(30,13,Math.abs(e+72));
  return d<=0?0:(now?.2+.4*Math.max(sm(-55,-105,e),sm(530,425,z)):1)*sm(712,650,z)*Math.max(0,d+Math.min(1,d/8)*
   (now?.45:1)*(1.12*Math.sin(.11*e+.04*z)*Math.sin(.16*z)+.52*Math.cos(.22*e-.08*z)))},
-gh=(e,n)=>{let h=gb(e,n);for(const k of KP){const d=Math.max(Math.abs(e-k[0]),Math.abs(n-k[1])),w=1-sm(k[2]+22,k[2]+75,d);h+=(k[4]-h)*w}h-=pit(e,n,h);if(now||e<530)return h;
+gh=(e,n)=>{let h=gb(e,n);for(const k of KP){const d=Math.max(Math.abs(e-k[0]),Math.abs(n-k[1])),w=1-sm(k[2]+22,k[2]+75,d);h+=(k[4]-h)*w}h-=pit(e,n,h);if(now||e<396)return h;
+ const bay=sm(-595,-555,n)*sm(-340,-380,n);
+ if(e<530&&!bay)return h;
  const d=shore(e,n),beach=waterH+d*(.035+.08*sm(4,36,-d))/(1+Math.max(0,d-20)*.012);
- const plain=sm(530,565,e-Math.max(0,-640-n)*1.1),town=sm(740,775,-n)*(1-sm(750,790,e));
- return h+(beach-h)*(1-sm(34,108,d))*plain*(1-town)};
+ const plain=Math.max(bay*sm(405,432,e),sm(530,565,e-Math.max(0,-640-n)*1.1)),town=sm(740,775,-n)*(1-sm(750,790,e));
+ h+=(beach-h)*(1-sm(34,108,d))*plain*(1-town);
+ // Dry terrace beneath Khufu's valley temple.
+ return h+(-41.6-h)*sm(54,29,Math.abs(n-300))*sm(795,819,e)*sm(876,863,e)};
 let now=false,under=false,W=null,busy=false,inner=false,tags=true,yaw3=.72,pit3=.5,dist3=1500,tg=null,fly=null,pd=false;
 const upperSill=4.9;
 const V=(e,n,h)=>new THREE.Vector3(e,h,-n);
@@ -2756,7 +2769,12 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
  layerUV=(g,m)=>{const p=g.attributes.position,v=new THREE.Vector3(),uv=[];for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);if(m)v.applyMatrix4(m);
   const z=m?v.y-40-bed(322+v.x,-433-v.z):v.y-bed(v.x,-v.z);uv.push(.5,1-(16-z)*23/512)}g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2))};
  // Sections from lower to upper edge. Keep both seams fixed as softer beds recede.
- const faces=[],cliff=(A,B,C,D,dx,dn,block=true)=>{
+ const recesses=[],recess=(a,b,c,d,depth)=>{
+  const back=[a,b,c,d].map(([x,n,y])=>[x-depth,n,y]),front=[a,b,c,d],
+   quad=(p,q,r,t)=>{for(const [x,n,y] of [p,q,r,p,r,t])recesses.push(x,y,-n)};
+  quad(...back);
+  for(let i=0;i<4;i++){const j=(i+1)%4;quad(front[i],front[j],back[j],back[i])}
+ },faces=[],cliff=(A,B,C,D,dx,dn,block=true)=>{
   const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),l=Math.hypot(B[0]-A[0],B[1]-A[1]),steps=Math.ceil(l/3);
   if(block)(wi.edges=wi.edges||[]).push([A,B]);
   let last;for(let i=0;i<=steps;i++){
@@ -2880,12 +2898,12 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
     cliff([a,-398,y],L,U,A,1,0);const J=join(a);cliff(L,J,A,J,1,0,false)}
   }
   // Index the new surfaces in plan so walking samples the actual triangles.
-  const bins=new Map(),cell=x=>Math.floor(x/12),sheet=(a,b,c,rock=true)=>{
+  const bins=new Map(),cell=x=>Math.floor(x/12),sheet=(a,b,c,rock=true,draw=true)=>{
    const [u,v]=a,d=(b[0]-u)*(c[1]-v)-(c[0]-u)*(b[1]-v);
-   if(d<0)return sheet(a,c,b,rock);
+   if(d<0)return sheet(a,c,b,rock,draw);
    if(!d)return;
-   if(rock)for(const [e,n,y] of [a,b,c])faces.push(e,y,-n);
-   else tris.push([a,b,c]);
+   if(draw){if(rock)for(const [e,n,y] of [a,b,c])faces.push(e,y,-n);
+    else tris.push([a,b,c])}
    const t=[a,b,c,d];
    for(let i=cell(Math.min(u,b[0],c[0]));i<=cell(Math.max(u,b[0],c[0]));i++)
     for(let j=cell(Math.min(v,b[1],c[1]));j<=cell(Math.max(v,b[1],c[1]));j++){
@@ -2917,6 +2935,17 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
    panel=(a,b,c)=>sheet(a,b,c,Math.min(a[3],b[3],c[3])!==Math.max(a[3],b[3],c[3])&&a[1]>(a[0]>20?-575:-690));
    for(let i=1;i<grid.length;i++)for(let j=1;j<grid[i].length;j++){
     const a=grid[i-1][j-1],b=grid[i][j-1],c=grid[i][j],d=grid[i-1][j];
+    // Cut openings into the first bench itself, including its sandier slope today.
+    if(i===3&&j>=10&&j<=23&&(now||j%2===0)){
+     const lerp=(p,q,t)=>p.slice(0,3).map((v,k)=>v+(q[k]-v)*t),
+      pair=t=>{const low=lerp(b,c,t),high=lerp(a,d,t);
+       return [lerp(low,high,Math.min(.8,1.9/(high[2]-low[2]))),low]},
+      t=.32+.34*rnd(j),[u,v]=pair(t-.067),[r,s]=pair(t+.067);
+     for(const tri of [[a,b,v],[a,v,u],[a,u,r],[a,r,d],[d,r,s],[d,s,c]])sheet(...tri);
+     // Keep a continuous collision surface across the closed tomb threshold.
+     sheet(u,v,s,true,false);sheet(u,s,r,true,false);
+     recess(u,v,s,r,1.2);SOL.push([(v[0]+s[0])/2,(v[1]+s[1])/2,.6,1.35]);continue
+    }
     if(a[3]===c[3]){panel(a,b,c);panel(a,c,d)}else{panel(a,b,d);panel(b,c,d)}}
    // Stitch to every original perimeter vertex.
    const zip=(A,B,k)=>{let i=0,j=0;while(i+1<A.length||j+1<B.length)
@@ -2925,17 +2954,27 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
     zip(row(-144,132,e=>edge(e,a?-716:-380)),grid.map(c=>c.at(a)),0);
     zip(row(380,716,z=>edge(a?132:-144,-z)),grid.at(a),1)}
   }
+  // Petrie §70. Keep the 12 m perimeter, pair the lip and foot of each cut.
+  {const xs=row(-504,-204,x=>x),zs=row(164,488,z=>z);
+   xs.splice(3,1,-469.4,-469);zs.splice(2,1,187.6,188);
+   const patch=xs.map(e=>zs.map(z=>{
+    const lip=e<-469||z<188,f=sm(-504,-480,e)*sm(-204,-240,e)*sm(164,176,z)*sm(488,464,z),
+     h=hgt(e,-z),top=Math.max(10,gb(e,-z));
+    return [e,-z,h+f*((lip?top:10)-h),lip]}));
+   for(let i=1;i<xs.length;i++)for(let j=1;j<zs.length;j++){
+    const a=patch[i-1][j-1],b=patch[i][j-1],c=patch[i][j],d=patch[i-1][j];
+    sheet(a,b,d,a[3]!==b[3]||a[3]!==d[3]);sheet(b,c,d,b[3]!==c[3]||d[3]!==c[3])}}
   const ix=[],extra=[],uv1=[],uv2=[],colors=[];
-  for(let j=0,k=0;j<nz;j++)for(let i=0;i<nx;i++,k+=6)if((i<146||i>=161||j<114||j>=125)&&(i<113||i>=136||j<115||j>=143))for(let l=0;l<6;l++)ix.push(g.index.array[k+l]);
+  for(let j=0,k=0;j<nz;j++)for(let i=0;i<nx;i++,k+=6)if((i<83||i>=108||j<97||j>=124)&&(i<146||i>=161||j<114||j>=125)&&(i<113||i>=136||j<115||j>=143))for(let l=0;l<6;l++)ix.push(g.index.array[k+l]);
   for(const t of tris)for(const [e,n,y] of t){ix.push(p.count+extra.length/3);extra.push(e,y,-n);uv1.push((e-x0)/st/nx,1+(n+z0)/st/nz);uv2.push((832+e)/1792,1-(576-n)/1792);colors.push(sand.r,sand.g,sand.b)}
   for(const [key,data] of Object.entries({position:extra,color:colors,uv:uv1,uv2})){const a=g.attributes[key],v=new Float32Array(a.array.length+data.length);v.set(a.array);v.set(data,a.array.length);g.setAttribute(key,new THREE.BufferAttribute(v,a.itemSize))}
   if(!now){
    const weights=new Float32Array(g.attributes.position.count*2);
    for(let i=0;i<p.count;i++){
     const e=p.getX(i),n=-p.getZ(i);
-    if(e<530)continue;
+    if(e<396)continue;
     weights[2*i]=sm(530,640,e-Math.max(0,-640-n)*1.1)*(1-sm(-41,-37,hs[i]));
-    weights[2*i+1]=sm(530,565,e)*(1-sm(23,45,shore(e,n)));
+    weights[2*i+1]=sm(405,432,e)*(1-sm(23,45,shore(e,n)));
    }
    g.setAttribute('valleyMix',new THREE.BufferAttribute(weights,2))
   }
@@ -3029,20 +3068,24 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
   hgt=(e,n)=>{if(e>=252&&e<=432&&n>=-500&&n<=-368)for(const [a,b,c] of hollow){
    const area=(u,v)=>(u[0]-e)*(v[1]-n)-(u[1]-n)*(v[0]-e),x=area(b,c),y=area(c,a),z=area(a,b);
    if(Math.min(x,y,z)>=-1e-7)return (x*a[2]+y*b[2]+z*c[2])/(x+y+z)}
-   if(e>=-36&&e<=228&&n>=-644&&n<=-392)return surface(e,n,-Infinity);
+   if(e>=-504&&e<=-204&&n>=-488&&n<=-164)return surface(e,n,-Infinity);
+   if(e>=-144&&e<=132&&n>=-716&&n<=-380)return surface(e,n,-Infinity);
+   if(e>132&&e<=242&&n>=-644&&n<=-392)return surface(e,n,grade(e,n));
    if(e>-420&&e<410&&n>40&&n<370)return surface(e,n,grade(e,n));
-   if(!now&&e>530&&shore(e,n)<45&&e<x0+nx*st&&n>-z0-nz*st&&n<-z0)return grade(e,n);
+   if(!now&&e>410&&shore(e,n)<45&&e<x0+nx*st&&n>-z0-nz*st&&n<-z0)return grade(e,n);
    return base(e,n)}
  }
  {const n=60,g=new THREE.PlaneGeometry(12000,12000,n,n);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const e=p.getX(i),z=p.getZ(i);p.setY(i,(e>-1500&&e<1716&&z>-1000&&z<1712)?-90:gh(e,-z)-1)}g.computeVertexNormals();const m=put(g,lam(C(now?'#cbb78f':'#d9c394')));m.castShadow=false}
  if(!now){
   // Let the terrain clip the shallows. Match its north/south sampling.
-  const g=new THREE.PlaneGeometry(1,2712,4,226).rotateX(-Math.PI/2),p=g.attributes.position,
+  const g=new THREE.PlaneGeometry(1,2712,20,226).rotateX(-Math.PI/2),p=g.attributes.position,
    colors=[],deep=C('#408da9'),shoal=C('#8bc5b3');
   for(let i=0;i<p.count;i++){
-   const n=-356-p.getZ(i),t=[-1.42,-.68,0,.68,1.42][i%5];
-   p.setX(i,river(n)+t*bankWidth(n,Math.sign(t)));
-   const c=deep.clone().lerp(shoal,Math.abs(t)>.9?1:t ? .21 : 0).multiplyScalar(.99+.025*Math.cos(n*.043)+.016*rnd(i));
+   const n=-356-p.getZ(i),j=i%21-16,t=[-1.42,-.68,0,.68,1.42][Math.max(0,j)],
+    extra=n< -360&&n> -580?240:n>220&&n<400?96:8,
+    e=river(n)+t*bankWidth(n,Math.sign(t))+Math.min(0,j)*extra/16;
+   p.setX(i,e);g.attributes.uv.setX(i,(j<0?j*extra/640:j/4));
+   const c=deep.clone().lerp(shoal,j<=0?sm(-32,18,shore(e,n)):t>.9?1:t ? .21 : 0).multiplyScalar(.99+.025*Math.cos(n*.043)+.016*rnd(i));
    c.lerp(C('#d9c394'),Math.max(sm(775,1000,n),sm(1420,1740,river(n))));
    colors.push(c.r,c.g,c.b)
   }
@@ -3070,9 +3113,9 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
      u=offset(knee,a+1.571,w,0),v=offset(knee,a-1.571,w,0);
     tri(b,v,l,c);tri(l,v,u,c);tri(u,v,tip,c.clone().multiplyScalar(1.13))
    };
-  for(const [side,mid] of [[-1,241],[-1,88],[-1,-104],[-1,-113],[-1,-201],[-1,-345],[-1,-354],[-1,-556],[-1,-615],
+  for(const [side,mid] of [[-1,220],[-1,88],[-1,-104],[-1,-113],[-1,-201],[-1,-345],[-1,-354],[-1,-556],[-1,-615],
                           [1,193],[1,21],[1,-154],[1,-229],[1,-320],[1,-534],[1,-661],
-                          [-1,330],[-1,160],[-1,20],[-1,-44],[-1,-160],[-1,-210],[-1,-290],[-1,-624],[-1,-690],[1,260],[1,203],[1,110],[1,10],[1,-60],[1,-146],[1,-270],[1,-400],[1,-480],[1,-543],[1,-610],[1,-740]]){
+                          [-1,390],[-1,160],[-1,20],[-1,-44],[-1,-160],[-1,-210],[-1,-290],[-1,-624],[-1,-690],[1,260],[1,203],[1,110],[1,10],[1,-60],[1,-146],[1,-270],[1,-400],[1,-480],[1,-543],[1,-610],[1,-740]]){
    for(let i=0;i<27;i++){
     const tall=i<17,n=mid+(rand()-.5)*(tall?6:11),target=waterH+(tall?-.11:.02)+rand()*.17;
     let lo=river(n),hi=lo+side*90*reach(n);
@@ -3233,11 +3276,40 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
    for(const [l,r] of [[n-w,-379],[-330,n+w]])bx(e+w,(l+r)/2,2.5,r-l,4,lime,y)
   }else bx(e+a*w,n,2.5,2*w,4,lime,y);
   bx(e,n+a*w,2*w,2.5,4,lime,y)}}
+ // Low masonry follows the rendered slope. Share a single flat-shaded batch.
+ const masonry=[],stoneFace=(a,b,c,d)=>{for(const [x,n,y] of [a,b,c,a,c,d])masonry.push(x,y,-n)},
+ stoneRun=(x,n,w,d,h,block=h>.75)=>{
+  const count=Math.ceil(Math.max(w,d)/8),dx=w>d?w/count:w,dz=w>d?d:d/count;
+  contact(x,n,w,d,Math.min(h,1.6));
+  if(block)SOL.push([x,n,w/2+.56,d/2+.56]);
+  for(let i=0;i<count;i++){
+   const e=x+(w>d?(i+.5)*dx-w/2:0),v=n+(w>d?0:(i+.5)*dz-d/2),
+    top=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,t])=>{
+     const a=e+u*dx/2,b=v+t*dz/2;return [a,b,hgt(a,b)+h]}),
+    foot=top.map(([a,b,y])=>[a,b,y-h-.65]);
+   stoneFace(...top);
+   for(let j=0;j<4;j++){const k=(j+1)%4;stoneFace(foot[j],foot[k],top[k],top[j])}
+  }
+ };
+ // Petrie §§71–72,83. The bend, ends and split between the two ranges are estimates.
+ {const wall=(x,z,w,d,h)=>stoneRun(x,-z,w,d,now?.44:h);
+  wall(-373,122,338,8,5.8);wall(-541,363,2,474,2.1);
+  wall(-303,591,152,3.4,2.7);wall(-380,594.75,2,10.5,2);
+  wall(-560,601,360,2,1.45);wall(-739,780.5,2,357,1.45);
+  wall(-617,960,246,2,1.45);wall(-681,873,114,2,1.3);
+  const height=now?.23:2.1;
+  stoneRun(-689,-309.8,1.3,323.14,height);
+  for(let i=0;i<=72;i++)stoneRun(-674.1,-149.15-i*4.47,28.5,1.3,height);
+  stoneRun(-590,-119.5,80.72,1.3,height);
+  for(let i=0;i<=19;i++)stoneRun(-629.71+i*4.18,-134.4,1.3,28.5,height)
+ }
  // temples: a block with an open court
  const temple=(e,n,w,d,h,y=gh(e,n),way=0)=>{
   // way: side where the stone road arrives, with an open door 5 m wide. 1 east, 2 south, 3 west
   const gap=(x,z,W,D,open)=>{if(!open)return bx(x,z,W,D,h,lime,y);const long=W>D,L=(Math.max(W,D)-5)/2;for(const a of [-1,1])bx(long?x+a*(2.5+L/2):x,long?z:z+a*(2.5+L/2),long?L:W,long?D:L,h,lime,y)};
-  gap(e+w/2-3,n,6,d,way===1);gap(e-w/2+3,n,6,d,way===3);gap(e,n+d/2-3,w,6,false);gap(e,n-d/2+3,w,6,way===2);
+  if(way===2){ // Water gate opposite the quay, south of the inner hall.
+   gap(e+w/2-3,n-19.25,6,13.5,false);gap(e+w/2-3,n+9.25,6,33.5,false)
+  }else gap(e+w/2-3,n,6,d,way===1);gap(e-w/2+3,n,6,d,way===3);gap(e,n+d/2-3,w,6,false);gap(e,n-d/2+3,w,6,way===2);
   const t=way>1?1:-1;bx(way===2?e:e+t*w*.24,way===2?n+d*.24:n,way===2?w-4:w*.5,way===2?d*.5:d-4,h*.8,lime,y)};
  let menkaure;
  // Khufu's pyramid temple. Shared conjectural spacing for the colonnade and its sockets.
@@ -3808,7 +3880,7 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
   }
   if(!now)kings(figures.map(([x,y,dx,dy])=>[x-219.5+.73*dx,y-379+.73*dy,level(x),dx,dy]))
  }
- if(!now)temple(842,300,42,52,8,undefined,2);
+ if(!now){bx(842,300,42,52,1,lime,-42);temple(842,300,42,52,8,-41,2)}
  // Sphinx temple. Local x runs down the plan (east), y to the right (north).
  {
   const base=-42.5,floor=now?.16:.08,stone=[],seats=[],posts=[],
@@ -4018,7 +4090,9 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
    prism(out,[...p.map(v=>V(v.x,-v.z,v.y-7)),...p],C(color));
    paths.push([p[0],p[1],p[2]],[p[0],p[2],p[3]])
   };
-  for(const n of [valleyN-12,valleyGate])ramp(t=>V(valleyE+46,n+t,datum),t=>V(valleyE+55,n+t,hgt(valleyE+55,n+t)+.06),2.6,blocks,stone);
+  const quayEnd=now?415:447;
+  for(const n of [valleyN-12,valleyGate])ramp(t=>V(valleyE+46,n+t,datum),t=>V(quayEnd,n+t,now?hgt(quayEnd,n+t)+.06:waterH+.65),2.6,blocks,stone);
+  if(!now)ramp(t=>V(863,290+t,-41),t=>V(888,290+t,waterH+.65),4,blocks,stone);
   const L=khLength,section=([e,n,y])=>(t,h=0)=>V(e+t*khY/L,n+t*khX/L,y+h),
    joint=section(P.at(-1)),gate=(t,h=0)=>V(valleyE+.117*h,valleyGate+t,datum+h);
   ramp(joint,gate,4.5,deck,stone);
@@ -4037,9 +4111,47 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
   };
   for(let i=1;i<P.length;i++)segment(section(P[i-1]),section(P[i]),i);
   segment(joint,gate,61);
+  if(!now){
+   // Khufu: two grades meeting at the promontory (about 45 m above sea level).
+   // Share the mitre, then square off the last few metres at the valley door.
+   const turn=(Math.atan2(103,415)+Math.atan2(173,255))/2,
+    bend=(t,h=0)=>V(587-t*Math.sin(turn),103+t*Math.cos(turn),-15+h),strips=[];
+   let A=(t,h=0)=>V(171,t,.22+h);
+   for(const road of ROADS.slice(0,2)){
+    const [x,z]=road[0],a=Math.atan2(road[60][1]-z,road[60][0]-x);
+    for(let i=1;i<=60;i++){
+     if(x===587&&i===58)continue;
+     const [e,n,y]=road[i],B=x===587&&i===59?(t,h=0)=>V(839-.8*t,270.8+.6*t,-41+h):i<60?(t,h=0)=>V(e-t*Math.sin(a),n+t*Math.cos(a),y+h):
+      x===172?bend:(t,h=0)=>V(842-t,274,-41+h);
+     const start=x===172&&i===1,end=x===587&&i===60,
+      D=start?(t,h=0)=>V(172-t*Math.sin(a),t*Math.cos(a),.22+h):A,
+      p=[D(-4.5),B(-4.5),B(4.5),D(4.5)];
+     prism(deck,[...p.map(v=>V(v.x,-v.z,-49)),...p],C(stone),start,end);
+     segment(A,B,end?61:i);
+     strips.push([p,[D(-1.45),B(-1.45),B(1.45),D(1.45)]]);A=B
+    }
+   }
+   // Sample the same diagonal as the deck, including the skew ends.
+   wi.khufuRoad=(e,n,wall=false)=>{
+    if(e<170||e>847||n< -5||n>274)return;
+    for(const [p,pass] of strips){
+     if(e<p[0].x-10||e>p[1].x+10)continue;
+     for(let i=1;i<=2;i++){
+      const a=p[0],b=p[i],c=p[i+1],x=e-a.x,z=-n-a.z,u=b.x-a.x,v=b.z-a.z,w=c.x-a.x,t=c.z-a.z,
+       d=u*t-v*w,f=(x*t-z*w)/d,g=(u*z-v*x)/d;
+      if(f>=-1e-7&&g>=-1e-7&&f+g<=1.0000001)
+       return wall?pass.some((v,j)=>{
+        const u=pass[(j+1)%4];return (u.x-v.x)*(n+v.z)+(u.z-v.z)*(e-v.x)<-1e-6
+       }):a.y+f*(b.y-a.y)+g*(c.y-a.y)
+     }
+    }
+   }
+  }
   wi.valleyFloor=(e,n)=>{
    if(e>=valleyE&&e<=valleyE+46&&Math.abs(n-valleyN)<=22)return datum;
-   if(e<khEnd[0]-2||e>valleyE+55||n<valleyN-15||n>khEnd[1]+5)return;
+   if(!now&&e>=821&&e<=863&&Math.abs(n-300)<=26)return -41;
+   const quay=!now&&e>=863&&e<=888&&Math.abs(n-290)<=4;
+   if(!quay&&(e<khEnd[0]-2||e>quayEnd||n<valleyN-15||n>khEnd[1]+5))return;
    for(const [a,b,c] of paths){
     const x=e-a.x,z=-n-a.z,u=b.x-a.x,v=b.z-a.z,w=c.x-a.x,t=c.z-a.z,D=u*t-v*w,
      f=(x*t-z*w)/D,g=(u*z-v*x)/D;
@@ -4072,7 +4184,10 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
    const p=P[i],bed=gh(p[0],p[1])+upperSill-gh(...a);
    p[2]=bed+(p[2]-bed)*sm(0,7,i)
   }
-  if(a[0]===172){P[0][2]=.22;P[1][2]=(.22+P[2][2])/2}
+  if(a[0]===172||a[0]===587){
+   const y=a[0]===172?.22:-15,end=a[0]===172?-15:-41;
+   P.forEach((p,i)=>p[2]=y+(end-y)*Math.min(1,i/(a[0]===587?57:n)));ROADS.push(P);return P
+  }
   ROADS.push(P);const L=Math.hypot(b[0]-a[0],b[1]-a[1]),ox=-(b[1]-a[1])/L*4.5,oy=(b[0]-a[0])/L*4.5,v=[],q=(...s)=>{for(const w of [0,1,2,1,3,2])v.push(s[w].x,s[w].y,s[w].z)};for(let i=1;i<=n;i++){const A=P[i-1],Z=P[i],f=(p,s,d)=>V(p[0]+s*ox,p[1]+s*oy,p[2]-d);// A chipped shoulder outside the walking surface. Leave the surveyed cliff lip intact.
    const worn=now&&a===khStart,edge=worn?.88:1,
     drop=(j,s)=>!worn||j===0||j===n||s===1&&j>=48?0:.08+.64*rnd(j*9+s);
@@ -4495,11 +4610,65 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
  SOL.push([318,-433,33.6,9],[352,-433,10.8,8.8],[300,-438,16,8],[298,-425,10,4])}
  // Khentkaus
  bx(115,-650,46,44,10,now?core:lime);bx(113,-650,28,21,now?15:17,now?core:lime);
+ // Khentkaus’ town. Sketch a lane with ten courtyard houses along its north side.
+ stoneRun(198,-647,120,4.6,.16);
+ stoneRun(198,-649.7,120,.8,now?.3:1.15);
+ for(let i=0;i<10;i++){
+  const x=145+i*11.7,h=now?.38+.22*rnd(i):2.25;
+  stoneRun(x-5.45,-636.5,.8,16,h);
+  stoneRun(x,-628.1,11.7,.8,h);
+  stoneRun(x-4,-644.1,2.1,.8,h);stoneRun(x+2,-644.1,6.1,.8,h);
+  if(now){
+   stoneRun(x,-635,10.1,.7,h);stoneRun(x+.5,-631.6,.7,6.1,h);
+   stoneRun(x+1,-639.5,.7,8.3,h)
+  }else{
+   stoneRun(x,-632,10.1,7,3.15);stoneRun(x+3,-639.6,4.1,8.2,2.8)
+  }
+ }
+ stoneRun(256.55,-636.5,.8,16,now?.45:2.25);
  // tombs, houses
- const many=(list,m)=>{const q=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),m,list.length),d=new THREE.Object3D();list.forEach((a,i)=>{const [e,n,w,l,h]=a,g=gh(e,n);d.position.copy(V(e,n,g+h/2-1));d.scale.set(w,h+2,l);d.updateMatrix();q.setMatrixAt(i,d.matrix)});q.castShadow=q.receiveShadow=true;q.frustumCulled=false;B.add(q);for(const a of list)SOL.push([a[0],a[1],a[2]/2+.7,a[3]/2+.7])},grid=(e0,n0,c,r,dx,dy,w,l,h)=>Array.from({length:c*r},(_,i)=>[e0+i%c*dx,n0-(i/c|0)*dy,w,l,(now?h*.55:h)+(i*7%4)*.4]);
+ const many=(list,m)=>{const q=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),m,list.length),d=new THREE.Object3D();list.forEach((a,i)=>{const [e,n,w,l,h]=a,g=gh(e,n);d.position.copy(V(e,n,g+h/2-1));d.scale.set(w,h+2,l);d.updateMatrix();q.setMatrixAt(i,d.matrix)});q.castShadow=q.receiveShadow=true;q.frustumCulled=false;B.add(q);for(const a of list)SOL.push([a[0],a[1],a[2]/2+.7,a[3]/2+.7])};
  // tombs round Khufu's pyramid: place and size measured from the excavators' map, heights are a guess
  const tombs=[[-703,304,10,23],[-723,300,9,21],[-671,291,7,20],[-651,279,10,14],[-694,264,13,32],[-611,264,13,23],[-674,256,12,23],[-624,255,10,23],[-783,237,8,17],[-678,226,10,27],[-223,218,23,11],[-213,197,10,18],[-647,195,7,18],[-560,188,10,23],[-544,188,8,21],[-413,154,43,88],[-516,163,12,27],[-329,165,10,20],[-558,160,9,24],[-542,161,8,23],[-574,158,9,24],[-309,153,11,32],[-291,148,8,23],[-226,144,7,23],[-168,143,25,15],[-521,123,15,37],[-473,133,8,19],[-258,131,8,21],[-327,123,10,37],[-557,130,7,21],[-572,128,7,20],[-309,119,10,25],[-210,116,8,21],[-240,113,8,23],[-611,110,10,26],[-561,102,11,23],[-491,109,11,8],[-255,101,8,20],[-592,100,10,23],[-270,88,11,31],[-206,86,8,18],[-221,82,11,26],[-238,82,7,24],[-190,82,7,19],[-293,57,7,21],[-276,58,7,20],[-187,63,7,8],[-343,55,7,21],[-328,55,7,21],[-359,54,7,21],[-376,53,9,19],[-474,54,7,7],[-188,22,13,54],[-413,23,22,50],[-292,29,7,21],[-275,29,7,21],[-223,26,12,22],[-207,31,9,11],[-342,25,7,21],[-374,24,7,20],[-358,24,7,21],[-241,19,7,22],[-257,12,7,18],[-325,-3,7,20],[-222,-3,11,21],[-340,-5,7,20],[-357,-5,7,20],[-390,-6,7,21],[-373,-6,7,21],[-239,-11,8,19],[-257,-20,8,20],[-187,-21,9,7],[-274,-28,7,20],[-205,-38,11,38],[-222,-31,10,21],[-550,-31,8,18],[-307,-33,7,20],[-340,-36,7,21],[-356,-37,8,21],[-238,-40,10,21],[-585,-45,12,20],[-255,-50,8,19],[-187,-51,12,11],[-290,-60,7,20],[-306,-61,7,20],[-323,-62,7,20],[-366,-62,7,16],[-337,-77,8,44],[-354,-63,7,15],[-237,-69,11,23],[-216,-88,18,40],[-427,-75,22,10],[-187,-75,19,8],[-570,-78,7,14],[-290,-89,8,21],[-305,-92,7,19],[-321,-93,8,19],[-238,-100,8,17],[-195,-100,7,15],[-254,-105,7,18],[359,12,16,38],[336,10,14,35],[244,-52,15,80],[266,-53,16,80],[290,-53,16,80],[313,-53,15,80],[351,-62,44,97],[243,-134,15,64],[267,-134,16,64],[289,-114,11,23],[313,-135,15,64],[384,-140,15,34],[361,-148,14,49],[338,-158,15,64],[289,-149,12,35],[385,-180,15,34],[312,-197,14,49],[288,-198,15,50],[362,-200,15,34],[338,-215,15,34],[368,-240,15,32],[312,-248,14,35],[345,-257,14,32],[132,-158,12,32],[155,-158,14,32],[84,-159,13,32],[109,-159,15,32],[32,-159,15,32],[-99,-160,14,32],[-47,-160,13,32],[-20,-160,13,32],[56,-154,11,13],[11,-165,9,21],[58,-179,14,29],[191,-193,10,23],[206,-194,10,23],[174,-196,10,23],[230,-207,8,14]];
- many([...tombs.map(([e,n,w,l],i)=>[e,n,w,l,(now?.6:1)*(w>30?8:w>14?6:4.2)+i*7%4*.3]),...grid(395,-805,2,6,38,26,11,8,3)],lime);
+ many(tombs.map(([e,n,w,l],i)=>[e,n,w,l,(now?.6:1)*(w>30?8:w>14?6:4.2)+i*7%4*.3]),lime);
+ // Central Field. Fourth Dynasty sample, then later infill. Leave the quarry blocks clear.
+ {const sites=[[146,468],[164,471,1],[190,474],[150,500,1],[173,505],[202,514],[226,526,1],[158,538],[183,546,1],[146,572],[169,582],[207,570,1],[237,562]],
+  later=[[180,465],[207,482,1],[188,503],[137,520],[163,518],[195,534],[244,513],[210,544,1],[143,549],[167,560],[187,570],[223,575],[236,591],[149,596,1],[191,601],[218,600]];
+  for(const [e,z,m] of now?sites.concat(later):sites){
+   const w=4+rnd(e),d=6+2*rnd(z),h=m?(now?1.55:4.2):2.7+.6*rnd(z),
+    point=(x,v,y)=>[e+x,v-z,hgt(e+x,v-z)+y],
+    base=[[-w,-d],[w,-d],[w,d],[-w,d]].map(([x,v])=>point(x,v,-1)),
+    top=base.map(([x,n,y])=>[x+(m?(e-x)*.14:0),n+(m?(-z-n)*.12:0),y+1+h]);
+   stoneFace(...top);contact(e,-z,w*2,d*2,1.4);SOL.push([e,-z,w+.6,d+.6]);
+   for(let j=0;j<4;j++){const k=(j+1)%4;
+    if(j!==1||m)stoneFace(base[j],base[k],top[k],top[j]);
+    else{
+     const a=point(w,-.8,-1),b=point(w,.8,-1),c=point(w,.8,1.9),f=point(w,-.8,1.9);
+     stoneFace(base[1],a,f,top[1]);stoneFace(b,base[2],top[2],c);stoneFace(f,c,top[2],top[1]);
+     recess(a,b,c,f,1.4)
+    }
+   }
+  }
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(recesses,3));g.computeVertexNormals();put(g,lam(C('#59432e'),{side:THREE.DoubleSide}))
+ }
+ // Small mudbrick graves on the slope, larger tombs uphill. Fit each instance to its local grade.
+ {const graves=[];
+  for(let j=0;j<32;j++)for(let i=0;i<24;i++){
+   const k=j*24+i,x=382+i*3.35+3*Math.sin(j*.35)+rnd(k)-.5,z=807+j*4.15+1.3*rnd(k+900);
+   if(rnd(k+2500)>.19&&Math.hypot((i-11.5)/15,(j-15.5)/20)<1)graves.push([x,-z,1.3+.95*rnd(k+70),1.7+rnd(k+50),.6+.7*rnd(k+30)])
+  }
+  for(let i=0;i<30;i++)graves.push([346+i%3*12+3*rnd(i),-810-Math.floor(i/3)*13-3*rnd(i+60),6+2*rnd(i+50),8+1.8*rnd(i+30),2.4+rnd(i)]);
+  const g=new THREE.BoxGeometry(1,1,1),p=g.attributes.position,q=new THREE.InstancedMesh(g,lam(C(now?'#b9a27a':'#cbb48b')),graves.length);
+  for(let i=0;i<p.count;i++)if(p.getY(i)>0)p.setXYZ(i,.74*p.getX(i),.5,.8*p.getZ(i));
+  g.computeVertexNormals();
+  graves.forEach(([e,n,w,d,H],i)=>{
+   const y=hgt(e,n),h=H*(now?.46:1),u=hgt(e+w/2,n)-hgt(e-w/2,n),v=hgt(e,n-d/2)-hgt(e,n+d/2);
+   q.setMatrixAt(i,new THREE.Matrix4().set(w,0,0,e,u,h+.5,v,y+h/2-.25,0,0,d,-n,0,0,0,1));
+   q.setColorAt(i,C(i%3?'#eedabc':'#fff4dd'));contact(e,n,w,d,.5);
+   if(h>.75)SOL.push([e,n,w/2+.5,d/2+.5])
+  });
+  q.castShadow=q.receiveShadow=true;q.frustumCulled=false;B.add(q)
+ }
  // Wall of the Crow. Shear the courses along the survey line, keeping the passage due north.
  {
   const axis=e=>-793+(e-468)*16/188, datum=hgt(550,axis(550)), pos=[],col=[],uv=[];
@@ -4990,8 +5159,60 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
   batch(tanks,new THREE.CylinderGeometry(.5,.5,1,8),lam(0xffffff))
  }
  // boat pits, and boats on the water
- for(const e of [-45,45]){bx(e,-136,34,6,.35,lime,0);if(now)bx(e,-136,31,3.6,.42,lam(C('#6e5a41')),0);}
- if(!now){const k=SOL.length;many([-45,45].flatMap(e=>Array.from({length:20},(_,i)=>[e-16+i*1.68,-136,1.5,5,1.5])),lime);SOL.length=k}
+ // Boat openings are shaded in plan. Narrow access slots over Khafre’s rock-cut hulls.
+ {const shade=[],
+  boat=(e,n,l,w,angle=0,slot=false,south=false)=>{
+   const dx=Math.cos(angle),dn=Math.sin(angle),count=Math.ceil(l/2),
+    point=(x,v,y)=>{const a=e+x*dx-v*dn,b=n+x*dn+v*dx;return [a,b,hgt(a,b)+y]},
+    section=t=>{
+     const x=l*(t-.5),r=w/2*(south||slot?1:.13+3.48*t*(1-t));
+     return [point(x,-r-.48,.21),point(x,-r,.21),point(x,-r,.09),point(x,r,.09),point(x,r,.21),point(x,r+.48,.21)]};
+   let a=section(0);
+   for(let i=1;i<=count;i++){
+    const b=section(i/count);
+    for(let j=0;j<5;j++){
+     const p=[a[j],b[j],b[j+1],a[j+1]];
+     if(j===2){for(const k of [0,1,2,0,2,3])shade.push(p[k][0],p[k][2],-p[k][1])}
+     else stoneFace(...p)
+    }
+    for(const j of [0,5]){
+     const low=([x,v,y])=>[x,v,y-.55];
+     if(j)stoneFace(low(b[j]),low(a[j]),a[j],b[j]);else stoneFace(low(a[j]),low(b[j]),b[j],a[j])
+    }
+    a=b
+   }
+   for(const t of [0,1]){
+    const p=section(t),low=([x,v])=>[x,v,hgt(x,v)-.35];
+    for(const j of [0,2,4]){
+     const u=p[t?j:j+1],v=p[t?j+1:j];stoneFace(low(u),low(v),v,u)
+    }
+   }
+   if(!slot)SOL.push([e,n,Math.abs(dx)*l/2+Math.abs(dn)*w/2+.35,Math.abs(dn)*l/2+Math.abs(dx)*w/2+.35])
+  },north=Math.PI/2;
+  for(const e of [-45,45]){
+   if(now)boat(e,-136,31,2.6,0,false,true);
+   else for(let j=0;j<41;j++)stoneRun(e+(j-20)*31/41,-136,31/41,4.5,.37+.05*rnd(j))
+  }
+  boat(146,60,54.11,7,north);boat(146,-60,53.18,7.3,north);
+  boat(192,21,21.7,4,Math.atan(.248));boat(195,-65,22.7,4.35);boat(190,-119.5,21,3.6);
+  for(const n of [-320,-389]){boat(-195,n,27.1,.9,0,true);boat(-161,n,24,1,0,true)}
+  boat(-204,-419,35,1.2,north,true);
+  // A level base above the sloping rock. G2-a’s dimensions are conjectural.
+  const sides=[];
+  for(const [e,n,b,h] of [[142,-125,10.875,13.8],[-334,-510,12,15]]){
+   if(now){for(const s of [-1,1]){stoneRun(e+s*(b-.6),n,1.2,2*b,.36);stoneRun(e,n+s*(b-.6),2*b-2.4,1.2,.36)}continue}
+   const foot=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>[e+u*b,n+v*b]),
+    y=Math.max(...foot.map(p=>hgt(...p)))+.18;
+   for(let j=0;j<4;j++){
+    const [x,v]=foot[j],[a,t]=foot[(j+1)%4];
+    stoneFace([x,v,hgt(x,v)-1],[a,t,hgt(a,t)-1],[a,t,y],[x,v,y]);
+    sides.push(x,y,-v,a,y,-t,e,y+h,-n)
+   }
+   contact(e,n,2*b,2*b,3);SOL.push([e,n,b+.7,b+.7])
+  }
+  for(const [data,m] of [[shade,lam(C('#6e5a41'))],[masonry,lam(C(now?'#c4ae86':'#ddceaa'))],[sides,lam(white)]])if(data.length){
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(data,3));g.computeVertexNormals();put(g,m)}
+ }
  // three kinds, bow along +x, waterline at y=0: sailing south on the north wind, stone barge going down with the river, royal ship after the one found beside Khufu's pyramid (43.4 x 5.9 m)
  if(!now){const pos=[],nor=[],col=[],hue=c=>C(c),wood='#9a6a3a',dark2='#6a4320',cedar='#b0763f',linen='#efe4c8',reed='#c9a566';
   const boat=(e,n,south,parts)=>{const a=Math.atan2(10,river(n+5)-river(n-5))+(south?Math.PI:0),M=new THREE.Matrix4().makeRotationY(a).setPosition(V(e,n,-44.6));for(const [g0,c,m] of parts){const g=g0.index?g0.toNonIndexed():g0.clone();if(m)g.applyMatrix4(m);g.applyMatrix4(M);const k=hue(c),P=g.attributes.position,Q=g.attributes.normal;for(let i=0;i<P.count;i++){pos.push(P.getX(i),P.getY(i),P.getZ(i));nor.push(Q.getX(i),Q.getY(i),Q.getZ(i));col.push(k.r,k.g,k.b)}}};
@@ -5045,7 +5266,7 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
   {const P=[[-190,215],[-205,190],[-200,165],[-222,146],[-235,122]];for(let i=1;i<P.length;i++)tube([...P[i-1],gh(-190,215)+2],[...P[i],gh(-190,215)+2-i*.6],4,un)}}
  return{r,s,cam,IN,UG,sun,hemi,disc,era,...era(now),sky0:s.background.clone()}};
 const setIn=v=>{inner=v;el('p3i').setAttribute('aria-pressed',v);if(!W)return;W.IN.visible=v;W.skins.forEach(q=>{if(q.isLine)q.visible=v;else{q.material.opacity=v?.3:1;q.material.depthWrite=!v;q.castShadow=!v}});kick3()};
-const NOW={0:['138.5 m high now. Almost all of the smooth white skin is gone, so you see the rough steps of the layers under it.'],1:['136.4 m high now. Part of the smooth skin is still there, on about the top third.'],2:['61 m high now. The gash in the north side is usually blamed on a sultan who tried to pull the pyramid down in 1196. At most seven layers of the red granite skin are left, best around the entrance. Where else they survive, and the fallen blocks, are drawn roughly.'],3:['The nose and the beard are gone, and the lower part of the headcloth has broken off. The soft rock of the body has worn into bands, and the paws are covered with repair stones. Chisel marks <a href="https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza">suggest that someone broke off the nose on purpose</a>. Nobody knows for sure who, or when.'],4:['The pit is still there, partly filled with sand.'],5:['Dug out by archaeologists since the late 1980s. Only the lower parts of the walls are left; here they are low lines in the sand. The football field beside it is on their map too.'],6:['Houses stand where the water once came. The Nile itself now runs more than 7 km to the east.','City of Giza','The city'],7:['All three have lost most of their smooth skin.'],8:['Empty now. The first boat is in the Grand Egyptian Museum, where the second is being rebuilt.'],9:['Only part of the dark basalt floor is left, and the holes where the pillars stood. Which slabs are left is drawn roughly. The stone road was largely destroyed when the village was built.'],10:['The line of the stone road can still be followed.'],11:['Still well preserved, with its granite pillars.'],12:['Little can be seen above the sand.'],13:['Worn, but its two steps are still easy to see.'],14:['The rows of tombs can still be seen.'],15:['The rows of tombs can still be seen.'],16:['Many of the tombs have been dug out since 1990.'],17:['It still stands right in front of the paws, but as a ruin: worn walls, and holes in the rock floor where the granite pillars stood.'],25:['It still stands, half buried in sand, and the gate has been dug free. Its western end disappears under a cemetery of today.'],26:['Only the huge blocks of the core are left; some weigh hundreds of tonnes. Which blocks still stand where is drawn roughly.'],27:['The large limestone blocks of the core are left; the mud brick and the plaster are gone. Which blocks still stand where is drawn roughly.']};
+const NOW={0:['138.5 m high now. Almost all of the smooth white skin is gone, so you see the rough steps of the layers under it. The small square to the southeast marks the base of G1-d.'],1:['136.4 m high now. Part of the smooth skin is still there, on about the top third. Low lines in the sand mark the long rooms to the west. Only the base of G2-a is shown to the south.'],2:['61 m high now. The gash in the north side is usually blamed on a sultan who tried to pull the pyramid down in 1196. At most seven layers of the red granite skin are left, best around the entrance. Where else they survive, and the fallen blocks, are drawn roughly.'],3:['The nose and the beard are gone, and the lower part of the headcloth has broken off. The soft rock of the body has worn into bands, and the paws are covered with repair stones. Chisel marks <a href="https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza">suggest that someone broke off the nose on purpose</a>. Nobody knows for sure who, or when.'],4:['Sand partly fills the quarry. Later generations added more tombs in the Central Field to the east. Their places are guesses.'],5:['Dug out by archaeologists since the late 1980s. Only the lower parts of the walls are left; here they are low lines in the sand. The football field beside it is on their map too.'],6:['Houses stand where the water once came. The Nile itself now runs more than 7 km to the east.','City of Giza','The city'],7:['All three have lost most of their smooth skin.'],8:['The pits are empty now. The pits are drawn roughly. The first boat is in the Grand Egyptian Museum, where the second is being rebuilt.'],9:['Only part of the dark basalt floor is left, and the holes where the pillars stood. Which slabs are left is drawn roughly. The stone road was largely destroyed when the village was built.'],10:['The line of the stone road can still be followed.'],11:['Still well preserved, with its granite pillars.'],12:['Little can be seen above the sand.'],13:['Its two steps are still easy to see. Only low walls remain of the houses to the east. Their layout is a guess.'],14:['The rows of tombs can still be seen.'],15:['The rows of tombs can still be seen.'],16:['Many of the tombs have been dug out since 1990. Their layout here is a guess.'],17:['It still stands right in front of the paws, but as a ruin: worn walls, and holes in the rock floor where the granite pillars stood.'],25:['It still stands, half buried in sand, and the gate has been dug free. Its western end disappears under a cemetery of today.'],26:['Only the huge blocks of the core are left; some weigh hundreds of tonnes. Which blocks still stand where is drawn roughly.'],27:['The large limestone blocks of the core are left; the mud brick and the plaster are gone. Which blocks still stand where is drawn roughly.']};
 const place=i=>{const q=PL[i],m=now&&NOW[i];return m?[m[1]||q[5],m[0]]:[q[5],q[6]]};
 const listing=()=>{el('p3l').innerHTML=PL.map((q,i)=>`<li><button type="button" data-go="${i}">${place(i)[0]}</button><p>${place(i)[1]}</p></li>`).join('');pins.forEach((b,i)=>{b.textContent=now&&NOW[i]?.[2]||PL[i][0];b.w=0})};
 const say=i=>{info.innerHTML=`<b>${place(i)[0]}.</b> ${place(i)[1]}`+(i===6||PL[i][8]||walk?'':` <button type="button" class="lk" data-stand="${i}">Stand here</button>`)};let cur=null;
@@ -5089,7 +5310,7 @@ const onKhafre=(e,n)=>{
  return [(khX*x-khY*y)/L,(khY*x+khX*y)/L,L]
 },byKhafre=(e,n)=>e>=khStart[0]-7&&e<=valleyE+2&&Math.abs(n-khAxis(e))<9,
  valleySolid=(e,n)=>{
- if(e>valleyE+46&&e<valleyE+55){
+ if(e>valleyE+46&&e<(now?415:447)){
   const t=Math.abs(Math.abs(n-valleyN)-12);
   return t>2.25&&t<3.05
  }
@@ -5106,19 +5327,21 @@ const onKhafre=(e,n)=>{
   r=Math.abs(n-valleyGate-u*(khEnd[1]-valleyGate));
  return r>(now?4.02:1.45)&&r<5.12
 };
-const ledges=(e,n)=>e>-420&&e<410&&n>40&&n<370||e>-37&&e<246&&n>-645&&n<-391,
+const ledges=(e,n)=>e>-474&&e<-206&&n>-488&&n<-182||e>-420&&e<410&&n>40&&n<370||e>-122&&e<246&&n>-645&&n<-391,
  around=(e,n)=>e>225&&e<440&&n>valleyN-26&&n<-360,
  rockEdge=(e,n)=>around(e,n)&&W.wi.valleyFloor(e,n)==null&&W.wi.edges.some(([a,b])=>{const x=b[0]-a[0],y=b[1]-a[1],t=Math.max(0,Math.min(1,((e-a[0])*x+(n-a[1])*y)/(x*x+y*y)));return Math.hypot(e-a[0]-x*t,n-a[1]-y*t)<.79}),
- inRiver=(e,n)=>!now&&e>530&&shore(e,n)<28&&W.hgt(e,n)<=waterH+.015,
- solid=(e,n)=>valleySolid(e,n)||ledges(e,n)&&[[.75,0],[-.75,0],[0,.75],[0,-.75]].some(([x,y])=>Math.abs(W.hgt(e+x,n+y)-W.hgt(e,n))>1.1)||rockEdge(e,n)||W.SOL.some(q=>Math.abs(e-q[0])<q[2]&&Math.abs(n-q[1])<q[3])||inRiver(e,n)||e<-1400||e>1600||n>900||n<-1600;
-const floorAt=(e,n)=>{const y=W.wi.menkaureFloor?.(e,n)??W.wi.upperFloor(e,n)??W.wi.khufuFloor(e,n)??W.wi.valleyFloor(e,n)??W.wi.sphinxFloor(e,n);if(y!=null)return y;let h=W.hgt(e,n);for(const P of W.ROADS){const a=P[0],b=P[P.length-1],L=(b[0]-a[0])**2+(b[1]-a[1])**2,k=((e-a[0])*(b[0]-a[0])+(n-a[1])*(b[1]-a[1]))/L;if(k<0||k>1)continue;if(Math.hypot(e-a[0]-k*(b[0]-a[0]),n-a[1]-k*(b[1]-a[1]))<(around(e,n)?4.5:4.6)){const i=Math.min(P.length-2,Math.floor(k*(P.length-1))),u=k*(P.length-1)-i;h=Math.max(h,P[i][2]*(1-u)+P[i+1][2]*u)}}return h};
+ inRiver=(e,n)=>!now&&e>410&&shore(e,n)<28&&W.hgt(e,n)<=waterH+.015&&W.wi.valleyFloor(e,n)==null,
+ solid=(e,n)=>W.wi.khufuRoad?.(e,n,true)||valleySolid(e,n)||ledges(e,n)&&[[.75,0],[-.75,0],[0,.75],[0,-.75]].some(([x,y])=>Math.abs(W.hgt(e+x,n+y)-W.hgt(e,n))>1.1)||rockEdge(e,n)||W.SOL.some(q=>Math.abs(e-q[0])<q[2]&&Math.abs(n-q[1])<q[3])||inRiver(e,n)||e<-1400||e>1600||n>900||n<-1600;
+const floorAt=(e,n)=>{const y=W.wi.menkaureFloor?.(e,n)??W.wi.upperFloor(e,n)??W.wi.khufuFloor(e,n)??W.wi.khufuRoad?.(e,n)??W.wi.valleyFloor(e,n)??W.wi.sphinxFloor(e,n);if(y!=null)return y;let h=W.hgt(e,n);for(const P of W.ROADS){if(P[0][0]===172||P[0][0]===587)continue;const a=P[0],b=P[P.length-1],L=(b[0]-a[0])**2+(b[1]-a[1])**2,k=((e-a[0])*(b[0]-a[0])+(n-a[1])*(b[1]-a[1]))/L;if(k<0||k>1)continue;if(Math.hypot(e-a[0]-k*(b[0]-a[0]),n-a[1]-k*(b[1]-a[1]))<(around(e,n)?4.5:4.6)){const i=Math.min(P.length-2,Math.floor(k*(P.length-1))),u=k*(P.length-1)-i;h=Math.max(h,P[i][2]*(1-u)+P[i+1][2]*u)}}return h};
 const nearMenkaure=(e,n)=>e>-509&&e<-434&&n>-756&&n<-697||
  !now&&(e>184&&e<260&&n>-768&&n<-712||e>=-437&&e<=187&&Math.abs(n+728+(e+437)/48)<7);
 const underMenkaure=(e,n)=>!now&&W.wi.menkaureFloor?.(e,n)!=null&&
  (e< -494||e>=-470&&e<=198||e>=222&&e<=235||e>=252&&e<=254);
 const nearUpper=(e,n)=>e>-222&&e<-108&&n>-381&&n<-328;
 const nearTemples=(e,n)=>e>valleyE-3&&e<valleyE+57&&n>valleyN-25&&n<-410;
-const nearKhufuTemple=(e,n)=>!now&&e>128&&e<175&&Math.abs(n)<29;
+const nearKhufuTemple=(e,n)=>!now&&(e>128&&e<175&&Math.abs(n)<29||
+ e>170&&e<848&&Math.abs(n-(e<587?(e-172)*103/415:103+(e-587)*173/255))<12||
+ e>815&&e<892&&n>268&&n<332);
 const nearCrow=(e,n)=>e>440&&e<675&&n>-815&&n<-750;
 const free=(e,n)=>{if(!solid(e,n))return[e,n];
  if(nearMenkaure(e,n)||nearUpper(e,n)||nearKhufuTemple(e,n)||nearCrow(e,n)||byKhafre(e,n)||nearTemples(e,n))
@@ -5164,7 +5387,7 @@ el('p3pad').querySelectorAll('button').forEach(b=>{const k=b.dataset.k,on=e=>{e.
 // Short steps keep running and tap-to-walk on the same side of each cut.
 const stride=(e,n,slide=false)=>{
  const x=e-walk.e,y=n-walk.n,k=Math.max(1,Math.ceil(Math.hypot(x,y)/.55));
- for(let i=0;i<k;i++){const a=walk.e,b=walk.n,local=nearMenkaure(a,b)||nearUpper(a,b)||nearKhufuTemple(a,b)||nearCrow(a,b)||around(a,b)||ledges(a,b)||byKhafre(a,b),
+ for(let i=0;i<k;i++){const a=walk.e,b=walk.n,local=nearMenkaure(a,b)||nearUpper(a,b)||nearKhufuTemple(a,b)||nearCrow(a,b)||around(a,b)||ledges(a,b)||byKhafre(a,b)||a>-750&&a<-140&&b<-112&&b>-970||a>-70&&a<230&&b>-170&&b<95||a>125&&a<470&&b<-455&&b>-950,
   ok=(u,v)=>(!local&&!slide?!inRiver(u,v):!solid(u,v))&&(!local||Math.abs(floorAt(u,v)-floorAt(a,b))<.8);
   if(ok(a+x/k,b+y/k)){walk.e+=x/k;walk.n+=y/k}
   else if(slide&&x&&ok(a+x/k,b))walk.e+=x/k;
