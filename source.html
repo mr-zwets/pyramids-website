@@ -251,7 +251,7 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}main[hidden]{di
 <section class="band" id="stone"><div class="in"><h2>Where is all the stone in the pyramid?</h2>
 <div class="swap" id="halfq"><p class="ask"><b>Guess first.</b> Drag the line on the pyramid to the height where you think half of the stone lies below it and half above.</p><p class="tell"><b>Mostly near the ground.</b> Half of all the stone lies below 30 metres, and two-thirds below 43. The whole top half of the height holds only an eighth. That is about the amount of stone, not the effort: the last stones near the top may still have been the hardest.</p></div>
 <div class="two"><figure><svg id="cut2" viewBox="0 0 640 440" role="img" aria-label="Side view of the pyramid, south on the left. 65 percent of the stone lies below 43 metres, 18 percent between 43 and 65 metres and 17 percent above. The granite beams sit in the middle band, about 11 metres south of the centre line. A small view from above shows the same spot."></svg><div class="dials guess pickrow"><label for="hg"><span id="ho">Your line: 73 metres</span><input type="range" id="hg" min="2" max="140" step="1" value="73"></label><button type="button" id="hb">Show the answer</button></div><figcaption><b>The whole pyramid, from the side.</b> The small square shows it from above.</figcaption></figure>
-<figure><svg id="stack" viewBox="0 0 640 590" role="img" aria-label="Close-up of the King’s Chamber seen from the south. Above it lie five layers of granite beams: 9, 8, 9, 9 and 8, at heights from 49 to 61.5 metres, under a roof of sloping limestone blocks."></svg><figcaption><b>Close-up: the 43 beams.</b> Each red block is the end of one beam, seen from the south. The person is drawn to scale.</figcaption></figure></div>
+<figure><svg id="stack" viewBox="0 0 640 590" role="img" aria-label="Close-up of the King’s Chamber seen from the south. Above it lie five layers of granite beams: 9, 8, 9, 9 and 8, at heights from 49 to 61.5 metres, under a roof of sloping limestone blocks."></svg><figcaption><b>Close-up: the 43 beams.</b> Each red block is the end of one beam, seen from the south. The person is drawn to scale. The weights are the ones we calculate with; beams of exactly this size would weigh about 45 tonnes or less.</figcaption></figure></div>
 <div class="cards" style="margin-top:20px"><article><h3>Where are the beams?</h3><p>Right above the King’s Chamber, almost in the heart of the pyramid: about 11 metres south of its centre, between 49 and 63 metres up.</p></article>
 <article><h3>What are they?</h3><p>The lowest layer is the ceiling of the King’s Chamber. Above it come four more layers, with low rooms in between. A roof of sloping limestone blocks closes the stack.</p></article>
 <article><h3>Why are they a problem?</h3><p>Estimates run from 25 to 80 tonnes each, against about 2.5 for a normal block. Together they are only about 2,000 tonnes: roughly 1 tonne in every 3,000 of the pyramid. But in our own computer model (<a href="#simulations">explained here</a>; it is only a rough guide) it takes around 1,300 people to pull a 60-tonne beam steadily up a gentle ramp. The sloping roof blocks above them are heavy too: about 32 tonnes each.</p></article></div>
@@ -625,7 +625,7 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}main[hidden]{di
 <dialog class="v3" id="v3d" aria-labelledby="v3h"><div class="top"><label for="v3p"><span id="v3h">Building the pyramid</span><select id="v3p"></select></label><button type="button" id="v3x">Close</button></div>
 <div class="view"><canvas id="v3c" tabindex="0" role="application" aria-roledescription="3D view" aria-label="3D view of the pyramid under construction. Drag or use the arrow keys to turn it, plus and minus to zoom."></canvas><div class="z"><button type="button" id="v3i" aria-label="Zoom in">+</button><button type="button" id="v3o" aria-label="Zoom out">−</button></div><div class="views"><button type="button" id="v3f" aria-pressed="false">Follow a block</button><button type="button" id="v3g" aria-pressed="false">Follow the granite</button><button type="button" id="v3a" aria-pressed="false">Fly freely</button></div><div class="pad" id="v3pad" role="group" aria-label="Move"><button type="button" data-k="l" aria-label="Turn left">↶</button><button type="button" data-k="f" aria-label="Forward">↑</button><button type="button" data-k="r" aria-label="Turn right">↷</button><button type="button" class="ud" data-k="u" aria-label="Go up">Up</button><button type="button" data-k="b" aria-label="Back">↓</button><button type="button" class="ud" data-k="d" aria-label="Go down">Down</button></div><p id="v3u" data-keys hidden></p><p id="v3m" role="status"></p><div id="v3w" hidden></div></div>
 <div class="bot"><div class="v3l"><p id="v3n"></p><p id="v3p2"></p></div><p id="v3s"></p><div class="run"><button type="button" id="v3b">Play</button><input type="range" id="v3y" min="0" max="2000" value="0" aria-label="Year of construction"></div><div id="v3k" role="group" aria-label="Stages"></div>
-<p class="fine"><b>Only Khufu’s pyramid is counted.</b> <button type="button" class="aslink" id="v3q" aria-expanded="false" aria-controls="v3w">What about the rest?</button> <span id="v3t">Drag to turn. The timing of the layers comes from our model. The ramps are simplified, and crews are drawn larger than life. “Follow the granite” shows them at true size; there the unloading, the sand and the levers are guesses. The white skin was really laid with each layer; here it appears when it is smoothed at the end. We know where the quarry was. Its exact shape, the order of digging, the harbour and the boats are guesses.</span></p></div></dialog>
+<p class="fine"><b>Only Khufu’s pyramid is counted.</b> <button type="button" class="aslink" id="v3q" aria-expanded="false" aria-controls="v3w">What about the rest?</button> <span id="v3t">Drag to turn. The timing of the layers comes from our model. The ramps are simplified, and crews are drawn larger than life, with only some of the people who pull the granite. “Follow the granite” shows them at true size; there the unloading, the sand and the levers are guesses. The white skin was really laid with each layer; here it appears when it is smoothed at the end. We know where the quarry was. Its exact shape, the order of digging, the harbour and the boats are guesses.</span></p></div></dialog>
 <dialog class="v3" id="w3d" aria-labelledby="w3h"><div class="top"><b id="w3h">Inside Khufu’s pyramid</b><button type="button" id="w3x">Close</button></div>
 <div class="view"><canvas id="w3c" tabindex="0" role="application" aria-roledescription="3D view" aria-label="3D view from inside the pyramid, at eye height. Drag or use the arrow keys to look around."></canvas><p id="w3m" role="status"></p></div>
 <div class="bot"><div class="v3l"><p id="w3n"></p><p id="w3p"></p></div><p id="w3s"></p><div class="run"><button type="button" id="w3b">Walk</button><input type="range" id="w3y" min="0" max="1000" value="0" aria-label="How far you have walked"></div><div id="w3k" role="group" aria-label="Places"></div>
@@ -645,7 +645,7 @@ const P=(p,f,a='')=>`<polygon points="${p.map(q=>X(q[0])+','+Y(q[1])).join(' ')}
 const T=(x,z,s,a='')=>`<text x="${X(x)}" y="${Y(z)}" font-size="20" ${a}>${s}</text>`;
 const pyr=()=>P([[-B,0],[0,H],[B,0]],'var(--stone)')+P([[0,H],[B,0],[62,0]],'var(--stone2)');
 const ground=()=>`<rect x="0" y="${Y(0)}" width="${W}" height="${Ht}" fill="var(--ground)"/>`;
-const beams=()=>[49,52.5,56,59,61.5].map(z=>`<rect x="${X(-9)}" y="${Y(z+1.4)}" width="24" height="4" fill="var(--granite)"/>`).join('');
+const beams=()=>[49,52.5,56,59,61.5].map(z=>`<rect x="${X(-14.2)}" y="${Y(z+1.4)}" width="14.4" height="4" fill="var(--granite)"/>`).join('');
 const ramp=(g,top,f)=>{const x=-hw(top),z=top-g*(x-X0);return P([[X0,0],[X0,z],[x,top],[-B,0]],f)};
 const wrap=(g,z0,z1,start,w)=>{let z=z0,f=start,o='';while(z<z1-.5){const e=Math.min(z1,z+g*2*hw(z)),k=(e-z)/(g*2*hw(z)),a=hw(z),b=hw(e);
  if(f%4==0)o+=L([[-a,z],[-a+(a+b)*k,e]],`stroke="var(--path)" stroke-width="${w}"`);
@@ -656,7 +656,7 @@ const wrapT=(s,x,z)=>T(x,z,s);
 const F=[
 {k:'outside',n:'Ramp outside',d:'A wide straight ramp does the lowest 43 metres. A narrower ramp then wraps around the outside, and levers finish the tip. A separate, steeper ramp takes the granite straight up.',
  fail:1,y:'30 years',p:'13,500',r:'630,000 m³',v:'Ramp slides, and too slow',q:'By friction alone, a ramp resting on the sloping face slides off. It holds if its stones are locked or mortared firmly into the pyramid, but the plan does not say how. Even then, with the two-level quarry drawn here, it is about three years too slow. With three levels it would take about 27 years, right at the limit. Its levers at the top need scaffolding that the plan does not have. One of its ropes, 7 cm thick, is also at the limit: the thickest Egyptian rope we can date is given as 6.4 or about 8 cm.',
- g:()=>ramp(.2,65,'var(--stone3)')+ramp(.12,43,'var(--ramp)')+pyr()+wrap(.12,43,132,0,8)+L([[X0,65-.2*(-hw(65)-X0)],[-hw(65),65],[-6,65]],'stroke="var(--granite)" stroke-width="4"')+T(-184,72,'Granite ramp')+T(36,122,'Wrapping ramp','textLength=""'.slice(0,0))},
+ g:()=>ramp(.2,65,'var(--stone3)')+ramp(.12,43,'var(--ramp)')+pyr()+wrap(.12,43,132,0,8)+L([[X0,65-.2*(-hw(65)-X0)],[-hw(65),65],[-8,65]],'stroke="var(--granite)" stroke-width="4"')+T(-184,72,'Granite ramp')+T(36,122,'Wrapping ramp','textLength=""'.slice(0,0))},
 {k:'inside',n:'Ramp inside',d:'An outside ramp builds the lowest 50 metres. Above that, blocks climb a gently rising tunnel that spirals just behind the faces. A heavy weight sliding down in the Grand Gallery (a counterweight) pulls the granite up. Proposed by Jean-Pierre Houdin.',
  fail:1,y:'44 years',p:'15,400',r:'280,000 m³',v:'Too slow',q:'With one tunnel, as drawn, the work takes about 44 years against a limit of 27, even with two shifts a day. As drawn, the tunnel also runs up into a tip narrower than itself; levers there would solve that. It would also need about 80% more fuel than we think a dry Egypt could supply, mostly for cooking over so many years. Scans have not confirmed a spiral tunnel.',
  g:()=>ramp(.085,49.6,'var(--ramp)')+pyr()+wrap(.07,49.6,138,0,5)+gal()+T(38,118,'Spiral tunnel')+T(-184,72,'Lower ramp')+T(50,14,'Grand Gallery').replace('<text','<text style="fill:#10262e"')},
@@ -665,7 +665,7 @@ const F=[
  g:()=>pyr()+[0,1,2,3].map(i=>wrap(.12,0,84,i,6)).join('')+wrap(.12,84,137,0,4)+gal()+T(44,104,'Four channels')+T(50,12,'Grand Gallery').replace('<text','<text style="fill:#10262e"')},
 {k:'riders',n:'Human counterweights',fail:1,d:'A ramp builds the lowest 43 metres. Next, teams ride sledges down the steep face, and ropes over the top pull loaded sledges up. Four open channels take over at 71 metres; from 85 metres one narrow one is left, and levers finish the tip. An AI agent designed this one without being told any existing theory.',
  y:'30 years',p:'25,900',r:'550,000 m³',v:'Too slow, and too many people',q:'It needs more people than its own limit of 25,000, and takes almost three years too long. Much of that time comes from our repair: as first drawn its upper channels ran into each other, so we left one narrow lane. With four narrow lanes for as long as they fit it would take about 24 years, still with too many people. It works two shifts a day; with one it takes about 38 years with 16,200 people. It would also be dangerous, and nothing at Giza points to it.',
- g:()=>ramp(.094,43,'var(--ramp)')+pyr()+[-34,-20,-6,8].map((x,i)=>L([[x,2],[x*.62,71]],'stroke="var(--path)" stroke-width="4"')+`<rect x="${X(x*(i%2?.72:.9)-3.5)}" y="${Y(i%2?52:20)}" width="14" height="12" fill="${i%2?'var(--ink)':'var(--stone3)'}" stroke="var(--ink)" stroke-width="2"/>`).join('')+[0,1,2,3].map(i=>wrap(.105,71,85,i,5)).join('')+wrap(.105,85,136,0,4)+L([[-72,54.9],[-6,64]],'stroke="var(--granite)" stroke-width="5"')+T(24,26,'Sledge tracks').replace('<text','<text style="fill:#10262e"')+T(44,104,'Edge channels')}];
+ g:()=>ramp(.094,43,'var(--ramp)')+pyr()+[-34,-20,-6,8].map((x,i)=>L([[x,2],[x*.62,71]],'stroke="var(--path)" stroke-width="4"')+`<rect x="${X(x*(i%2?.72:.9)-3.5)}" y="${Y(i%2?52:20)}" width="14" height="12" fill="${i%2?'var(--ink)':'var(--stone3)'}" stroke="var(--ink)" stroke-width="2"/>`).join('')+[0,1,2,3].map(i=>wrap(.105,71,85,i,5)).join('')+wrap(.105,85,136,0,4)+L([[-72,54.9],[-8,64]],'stroke="var(--granite)" stroke-width="5"')+T(24,26,'Sledge tracks').replace('<text','<text style="fill:#10262e"')+T(44,104,'Edge channels')}];
 const zig=(g,z0,z1)=>{let z=z0,s=-1,o='';while(z<z1-.5){const a=hw(z)*.9,e=Math.min(z1,z+g*2*a),k=(e-z)/(g*2*a);o+=L([[s*a,z],[s*a-s*(a+hw(e)*.9)*k,e]],'stroke="var(--path)" stroke-width="5"');z=e;s=-s}return o};
 const JOB=["Cutting stone","Hauling stone to the site","Raising and laying blocks","Building ramps","White outer stones and granite","Boats","Camp, guards, water, animals"],CREW={"outside":[2719,656,1439,2993,733,440,4521],"inside":[5439,716,2094,1272,727,400,4741],"edge":[2719,946,2261,0,733,440,3509],"riders":[9300,1562,3542,2246,733,440,8112],"steep":[5616,1135,2873,1286,847,520,5510],"rubble":[5616,1206,3568,1671,801,480,5810],"leaning":[3685,917,2330,2500,761,440,4845],"ledge":[2719,600,1674,1853,733,440,3859],"channel":[3685,752,2029,1800,733,440,4309],"roads":[4650,1678,2891,0,733,440,4814],"two":[2719,572,2854,1209,733,440,3717],"hide":[3685,1282,9012,0,876,520,6269]},num=v=>Math.round(v/100)>=1?(Math.round(v/100)*100).toLocaleString('en'):v+'',crewRows=k=>{const c=CREW[k],m=Math.max(...c);return '<div class="crew">'+JOB.map((j,i)=>c[i]?`<div><span>${j}</span><i style="width:${(c[i]/m*100).toFixed(1)}%"></i><b>${num(c[i])}</b></div>`:'').join('')+'</div>'},who=k=>`<details><summary>Who are these people?</summary>${crewRows(k)}</details>`;
 const card=f=>`<article class="${f.fail?'fail':''}"><svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Side view: ${f.n}. ${f.d.replace(/<[^>]*>/g,'')}">${f.g()}${beams()}${ground()}</svg><h3>${f.n}</h3><p>${f.d}</p><button type="button" class="go" data-v3="${f.k}">▶ Watch it being built in 3D</button><dl><div><dt>Time to build</dt><dd>${f.y}</dd></div><div><dt>People at the busiest time</dt><dd>${f.p}</dd></div><div><dt>Temporary ramp material</dt><dd>${f.r}</dd></div><div><dt>${f.l||'What stops it'}</dt><dd class="v">${f.v}</dd></div></dl><p>${f.q}</p>${who(f.k)}</article>`;
@@ -682,11 +682,11 @@ const NE=[
  g:()=>ramp(.22,65,'var(--stone3)')+pyr()+P([[-B-70,0],[-hw(73)-18,73],[-hw(73),73],[36,86],[54,86],[124,0]],'var(--ramp)','opacity=".9"')+L([[-hw(73)-9,73],[45,86]],'stroke="var(--path)" stroke-width="9"')+wrap(.12,86,131,1,6)+T(-184,84,'Stone ramp')+T(56,98,'Leaning ramp')+T(30,128,'One channel')},
 {k:'ledge',n:'Steep ramp, then ledge ramps',d:'A steep stone ramp reaches 65 metres. Narrow ramps then zigzag up each face, one last ramp wraps around the top, and levers finish the tip.',
  y:'28 years',p:'11,900',r:'520,000 m³',l:'Biggest open question',v:'Would the ledge ramps hold?',q:'It misses 27 years by about one year, far less than the uncertainty in our times. The bigger question is the ledges. They must be fixed to the pyramid so firmly that every square metre of the joint holds about 3 tonnes (31 kilopascals). No such joint is known at Giza. On the zigzags, pulling a block round a post would take about 196 people where 86 fit.',
- g:()=>ramp(.22,65,'var(--ramp)')+pyr()+zig(.13,65,108)+wrap(.14,108,140,0,5)+L([[X0,65-.22*(-hw(65)-X0)],[-hw(65),65],[-6,65]],'stroke="var(--granite)" stroke-width="4"')+T(-184,72,'Steep ramp')+T(50,100,'Ledge ramps')}];
+ g:()=>ramp(.22,65,'var(--ramp)')+pyr()+zig(.13,65,108)+wrap(.14,108,140,0,5)+L([[X0,65-.22*(-hw(65)-X0)],[-hw(65),65],[-8,65]],'stroke="var(--granite)" stroke-width="4"')+T(-184,72,'Steep ramp')+T(50,100,'Ledge ramps')}];
 const FA=[
 {k:'channel',n:'Stone ramp, then a long open channel',d:'A straight stone ramp carries blocks and granite up to 65 metres. Above that, blocks climb a single channel left open in the outer layers, filled in at the end. From 123 metres it is one narrow lane.',
  fail:1,y:'36 years',p:'13,700',r:'880,000 m³',v:'Too slow',q:'Only one sledge team at a time has room to turn in its corners. If two could, it would take 28 to 29 years. As first drawn its road also cut into itself near the top; repairing that changed the time by only half a year. Its levers for the tip still need wooden supports that the plan does not have.',
- g:()=>ramp(.115,65,'var(--ramp)')+pyr()+wrap(.115,65,123,0,6)+wrap(.115,123,136,0,4)+L([[X0,65-.115*(-hw(65)-X0)],[-hw(65),65],[-6,65]],'stroke="var(--granite)" stroke-width="4"')+T(-184,72,'Stone ramp')+T(36,122,'One channel')},
+ g:()=>ramp(.115,65,'var(--ramp)')+pyr()+wrap(.115,65,123,0,6)+wrap(.115,123,136,0,4)+L([[X0,65-.115*(-hw(65)-X0)],[-hw(65),65],[-8,65]],'stroke="var(--granite)" stroke-width="4"')+T(-184,72,'Stone ramp')+T(36,122,'One channel')},
 {k:'roads',n:'Roads of missing stone',d:'The builders leave wide roads open in the pyramid itself, first two and higher up one, and fill them from the top down at the end. There is almost no ramp to build or remove.',
  fail:1,y:'34 years',p:'15,200',r:'10,000 m³',v:'Too slow',q:'From about 82 metres only one narrow lane is left, and that is slow. We did not design it anew; a better version may exist. No filled-in roads like these have been found.',
  g:()=>pyr()+wrap(.12,0,78,0,11)+wrap(.12,0,78,2,11)+wrap(.12,78,124,0,9)+T(38,118,'Open roads')},
@@ -891,7 +891,7 @@ mk=(n,q,z,q2,z2)=>(q2==null?'':`<line x1="${x(q)}" y1="${y(z)}" x2="${x(q2)}" y2
 cut.innerHTML=`<rect width="660" height="510" fill="var(--sky)"/><rect y="405" width="660" height="105" fill="var(--stone3)"/><polygon points="${x(-115.2)},405 ${x(0)},${y(146.6)} ${x(115.2)},405" fill="var(--stone)"/>`
 +pl([[-13,44.5],[-51,81.7]],2.5)+pl([[-8,44.5],[51,81.7]],2.5)+pl([[-2.6,23.5],[-51,63.5]],2.5)+pl([[2.6,23.5],[51,63.5]],2.5)
 +pl([[101.8,17],[7.8,-29.8],[-1,-29.8]])+bx(-9.5,-31,8.4,4)+pl([[-9.5,-30.5],[-25,-30.5]],2.5)+pl([[76.7,4.5],[41.4,21.8]])
-+pl([[41.4,22.3],[2,22.3]],4)+bx(-2.6,21.3,5.2,6.2)+`<polygon points="${[[41.4,21.8],[-.5,42.4],[-.5,50.5],[41.4,30]].map(q=>x(q[0])+','+y(q[1])).join(' ')}" fill="var(--ink)"/>`
++pl([[41.4,22.3],[2,22.3]],4)+bx(-2.6,21.3,5.2,4.8)+`<polygon points="${x(-2.6)},${y(26)} ${x(0)},${y(27.5)} ${x(2.6)},${y(26)}" fill="var(--ink)"/>`+`<polygon points="${[[41.4,21.8],[-.5,42.4],[-.5,50.5],[41.4,30]].map(q=>x(q[0])+','+y(q[1])).join(' ')}" fill="var(--ink)"/>`
 +pl([[-.5,43.5],[-8,43.5]],3)+bx(-13.2,43,5.2,5.8,'var(--granite)')+[50.4,53,55.6,58.2,60.8].map(z=>bx(-13.2,z,5.2,1.3)).join('')
 +pl([[109.7,7],[83,7],[75.5,6]],5,'var(--ramp)')+bx(89.5,19.6,9,2,'var(--granite)')+pl([[41,21],[41,13],[38,5],[33,-17]],2.5)
 +pl([[8,55],[36,55]],12,'var(--granite)','stroke-dasharray="6 4" opacity=".8"')
@@ -903,7 +903,7 @@ sq=(e,n,w,c)=>{const h=w/2,o=[e,n],A=[e-h,n+h],B=[e+h,n+h],C=[e+h,n-h],D=[e-h,n-
 road=(a,c)=>`<polyline points="${pt(a)}" fill="none" stroke="${c}" stroke-width="5"/>`,rc=(e,n,w,h,f,x='')=>poly([[e-w/2,n+h/2],[e+w/2,n+h/2],[e+w/2,n-h/2],[e-w/2,n-h/2]],f,x),
 m=(e,n,q,z=20,a='middle')=>`<text x="${mx(e)}" y="${my(n)}" font-size="${z}" text-anchor="${a}">${q}</text>`,no=(i,e,n)=>`<circle cx="${mx(e)}" cy="${my(n)}" r="14" fill="var(--path)" stroke="var(--stone)" stroke-width="1.5"/><text x="${mx(e)}" y="${my(n)+6}" font-size="17" text-anchor="middle" style="fill:#fff">${i}</text>`,
 tombs=(e0,n0,c,r,dx,dy)=>Array.from({length:c*r},(_,i)=>rc(e0+i%c*dx,n0-(i/c|0)*dy,26,13,'var(--stone3)')).join('');
-{const q=(e,n,w,h,x)=>`<rect x="${e-w/2}" y="${-n-h/2}" width="${w}" height="${h}" ${x}/>`,o='fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="7 5"',t=(x,y,m,a='middle')=>`<text x="${x}" y="${y}" font-size="17" text-anchor="${a}">${m}</text>`;document.getElementById('scopesvg').innerHTML=`<rect x="-190" y="-190" width="620" height="400" fill="light-dark(#f7e9c6,#3a3222)"/>`+q(0,0,230,230,'fill="var(--stone3)" stroke="var(--ink)" stroke-width="3"')+`<path d="M-115-115L115 115M115-115L-115 115" stroke="var(--ink)" stroke-width="1" opacity=".5"/>`+q(0,0,254,254,o)+q(152,0,42,54,o)+`<path d="M173-5L430-68M173 9L430-54" ${o}/>`+[[195,-37],[190,-93],[195,-146]].map(a=>q(a[0],a[1],47,47,o)).join('')+q(-45,-143,46,9,o)+q(45,-143,46,9,o)+t(0,-20,'Khufu’s pyramid')+t(0,4,'counted')+t(182,-36,'Temple','start')+t(330,-74,'Stone road')+t(226,97,'Three queens’ pyramids','start')+t(0,175,'Boat pits')+`<path d="M-160-120v-45m-8 12l8-12 8 12" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`+t(-160,-100,'North')}
+{const q=(e,n,w,h,x)=>`<rect x="${e-w/2}" y="${-n-h/2}" width="${w}" height="${h}" ${x}/>`,o='fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="7 5"',t=(x,y,m,a='middle')=>`<text x="${x}" y="${y}" font-size="17" text-anchor="${a}">${m}</text>`;document.getElementById('scopesvg').innerHTML=`<rect x="-190" y="-190" width="620" height="400" fill="light-dark(#f7e9c6,#3a3222)"/>`+q(0,0,230,230,'fill="var(--stone3)" stroke="var(--ink)" stroke-width="3"')+`<path d="M-115-115L115 115M115-115L-115 115" stroke="var(--ink)" stroke-width="1" opacity=".5"/>`+q(0,0,254,254,o)+q(152,0,42,54,o)+`<path d="M173-5L430-68M173 9L430-54" ${o}/>`+[[195,-37],[190,-93],[195,-146]].map(a=>q(a[0],a[1],47,47,o)).join('')+q(-45,-143,31,6,o)+q(45,-143,31,6,o)+t(0,-20,'Khufu’s pyramid')+t(0,4,'counted')+t(182,-36,'Temple','start')+t(330,-74,'Stone road')+t(226,97,'Three queens’ pyramids','start')+t(0,175,'Boat pits')+`<path d="M-160-120v-45m-8 12l8-12 8 12" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`+t(-160,-100,'North')}
 map.innerHTML=`<rect x="-12" y="-64" width="860" height="732" fill="light-dark(#f7e9c6,#3a3222)"/><path d="M${mx(545)} -64V0Q${mx(560)} ${my(-150)} ${mx(470)} ${my(-330)}T${mx(490)} ${my(-640)}Q${mx(560)} ${my(-730)} ${mx(745)} ${my(-760)}L${mx(745)} 668H848V-64Z" fill="light-dark(#bfdca6,#2f5a3a)"/>`
 +`<path d="M${mx(768)} -64V0Q${mx(690)} ${my(-120)} ${mx(610)} ${my(-400)}T${mx(690)} ${my(-640)}L848 ${my(-690)}V-64Z" fill="light-dark(#8fd3e3,#1b6078)" opacity=".85"/>`
 +poly([[-113,-389],[-60,-399],[0,-414],[60,-428],[116,-441],[118,-495],[96,-545],[76,-620],[74,-690],[60,-712],[-20,-716],[-80,-712],[-88,-660],[-110,-570],[-116,-470]],'light-dark(#d5ae78,#8a6432)')
@@ -911,7 +911,7 @@ map.innerHTML=`<rect x="-12" y="-64" width="860" height="732" fill="light-dark(#
 +road([[165,0],[587,103],[842,276]],kc.u)+road([[-110,-363],[351,-476]],kc.f)+road([[-437,-728],[187,-741]],kc.m)
 +rc(150,0,42,54,kc.u)+rc(-165,-355,109,50,kc.f)+rc(-495,-727,58,54,kc.m)+rc(383,-491,46,44,kc.f)+rc(215,-740,78,53,kc.m)
 +sq(0,0,230,kc.u)+sq(-334,-354,215,kc.f)+sq(-574,-739,105.5,kc.m)+[[195,-37],[190,-93],[195,-146]].map(q=>sq(q[0],q[1],47,kc.u)).join('')+[[-567,-836,44],[-623,-836,31],[-673,-836,31]].map(q=>sq(...q,kc.m)).join('')
-+rc(-45,-137,46,9,'var(--wood)')+rc(45,-137,46,9,'var(--wood)')
++rc(-45,-137,31,6,'var(--wood)')+rc(45,-137,31,6,'var(--wood)')
 +rc(322,-433,73,18,'var(--ink)')+rc(341,-433,14,28,'var(--ink)')
 +sq(115,-650,46,'var(--ink)')
 +[[695.5,-802,73,48],[695.5,-849,73,34],[695.5,-889,73,32],[695.5,-922,73,34],[760,-961.5,60,31],[659,-1008,74,105],[789,-932,36,120]].map(([e,n,w,l])=>rc(e,n,w,l,'var(--stone3)')).join('')+poly([[468,-788],[656,-772],[656,-782],[468,-798]],'var(--ink)')+tombs(395,-800,2,5,40,34)
@@ -1445,8 +1445,8 @@ const make=()=>{const c=R.c,G=new THREE.Group(),p=D.p[key],down=new THREE.Plane(
   q.fragmentShader='varying vec3 vPit;uniform float pit;\n'+q.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(pit>.5&&abs(vPit.x)<5.25&&abs(vPit.z-11.)<2.62&&vPit.y>43.02)discard;')}}
  o.up=new THREE.Plane(new THREE.Vector3(0,1,0),-H);let skin=new THREE.ConeGeometry((B+1)*Math.SQRT2,H*(B+1)/B,4,1).toNonIndexed();skin.computeVertexNormals();skin.rotateY(Math.PI/4);skin.translate(0,H*(B+1)/B/2,0);o.skin=add(skin,new THREE.MeshLambertMaterial({color:c.white,clipShadows:true,clippingPlanes:[o.up]}));
  // Keep the exposed granite above the growing course during placement.
- o.beams=[49,52.5,56,59,61.5].map(z=>{
-  const g=new THREE.InstancedMesh(new THREE.BoxGeometry(1.1,1.5,7),mat('white'),9);
+ o.beams=[[49,9],[52.5,8],[56,9],[59,9],[61.5,8]].map(([z,n])=>{
+  const g=new THREE.InstancedMesh(new THREE.BoxGeometry(1.14,1.5,7),mat('white'),n);
   // Darker ends and shaded edges separate the spans in the distant view.
   const normals=g.geometry.attributes.normal,shades=[];
   for(let i=0;i<normals.count;i++){
@@ -1456,8 +1456,8 @@ const make=()=>{const c=R.c,G=new THREE.Group(),p=D.p[key],down=new THREE.Plane(
   g.geometry.setAttribute('color',new THREE.Float32BufferAttribute(shades,3));
   g.material.vertexColors=true;
   const granite=[0xa46659,0x985e55,0xb87b69,0x89544b];
-  for(let i=0;i<9;i++){
-   g.setMatrixAt(i,new THREE.Matrix4().makeTranslation((i-4)*1.5,.75,11));
+  for(let i=0;i<n;i++){
+   g.setMatrixAt(i,new THREE.Matrix4().makeTranslation((i-(n-1)/2)*1.25,.75,11));
    g.setColorAt(i,new THREE.Color(granite[i%4]))
   }
   g.frustumCulled=false;G.add(g);return{z,g}
@@ -2410,7 +2410,7 @@ const makeWalk = (canvas, T) => {
   const floor = s => 42.1 + Math.min(0,s-step)*sin(g) +
     Math.min(0,s-gallery)*(sin(a)-sin(g)) + (s>=step ? .9 : 0);
   const stops = [[0,'Ascending Passage'],[39.6,'Grand Gallery'],[step-2.6,'Great Step'],
-    [ante+1.2,'Antechamber'],[king-1.6,'Final Passage'],[length,"King’s Chamber"]]
+    [ante+1.9,'Antechamber'],[king-1.6,'Final Passage'],[length,"King’s Chamber"]]
     .map(([s,name]) => ({u:s/length,name}));
   const clamp = t => Math.max(0,Math.min(1,t));
   function ease(t) { t=clamp(t); return t*t*(3-2*t); }
@@ -2427,11 +2427,11 @@ const makeWalk = (canvas, T) => {
     position=clamp(u);
     const s=position*length, rise=(start,end)=>ease((s-start)/(end-start));
     const tall=rise(gallery,gallery+1.6)-rise(landing-1.7,landing) +
-      rise(ante,ante+1.15)-rise(exit-1.15,exit)+rise(king,king+1.4);
+      rise(ante+.95,ante+1.75)-rise(exit-.9,exit)+rise(king,king+1.4);
     const eye=.85+.16*(1-rise(gallery,gallery+1.6))+.7*tall;
     const y=floor(Math.min(s,step-1e-8))+.9*rise(step-.85,step+.35);
     const turn=rise(king+.15,length);
-    camera.position.set(4.55*turn,y+eye,z(s)+2.68*rise(king+2.55,length));
+    camera.position.set(5*turn,y+eye,z(s)+2.68*rise(king+2.55,length));
     const tilt=a*(1-rise(step-4,step+.6))+.32*(rise(37,41)-rise(46,57))
       +.16*(rise(landing,ante)-rise(ante,ante+1.3))
       -.25*(rise(ante+.7,exit-.7)-rise(exit-.7,exit))+.035*turn;
@@ -2497,19 +2497,20 @@ const makeWalk = (canvas, T) => {
   stone=1;
   portal(ante,1.65,3.8,1.1,1);
   run(ante,exit,3.8,1.65);
-  for(const side of sides) for(let i=0;i<4;i++)
-    block(side*.675,44.9,z(ante+.32+i*.77),.3,3.8,.64);
+  // The hanging "granite leaf" of two stones, then three slots for slabs between narrow posts.
+  for(const [y,h] of [[44.44,.68],[45.08,.6]]) block(0,y,z(ante+.73),1.64,h,.4);
+  for(const side of sides) for(const [s,d] of [[.26,.52],[1.015,.13],[1.685,.13],[2.355,.13]])
+    block(side*.675,44.9,z(ante+s),.3,3.8,d);
   portal(exit,1.65,3.8,1.1,-1);
   run(exit,king,1.1,1.05);
 
-  const north=z(king), east=-1, west=east+10.5;
+  const north=z(king), east=-.525, west=east+10.5;
   for(let i=0;i<5;i++) {
     const y=43+(i+.5)*1.16;
     for(const x of [east-.2,west+.2]) for(let j=0;j<2;j++)
       block(x,y,north-1.3-j*2.6,.4,1.16,2.6);
     for(const wall of [north+.2,north-5.4]) {
       const door=!i && wall>north;
-      if(door) block(-.763,y,wall,.474,1.16,.4);
       let left=door ? .526:east;
       for(let j=0;j<4;j++) {
         const right=j===3 ? west:east+2.625*(j+1)+(i%2)*.82;
@@ -2522,7 +2523,7 @@ const makeWalk = (canvas, T) => {
   for(let i=0;i<9;i++) block(east+(i+.5)*10.5/9,49,north-2.6,10.5/9,.4,5.2);
   for(let i=0;i<5;i++) for(let j=0;j<3;j++)
     block(east+(i+.5)*2.1,42.85,north-(j+.5)*5.2/3,2.1,.3,5.2/3);
-  const chest=(x,y,d,w,h,l)=>block(7.85+x,43+y,north-2.6+d,w,h,l,.74);
+  const chest=(x,y,d,w,h,l)=>block(west-1.89+x,43+y,north-2.6+d,w,h,l,.74);
   chest(0,.1,0,.98,.2,2.28);
   for(const side of sides) {
     chest(side*.414,.625,0,.152,.85,2.28);
@@ -2554,7 +2555,7 @@ const makeWalk = (canvas, T) => {
     ball.dispose();
   }
   person(-.76,floor(44.6)+.6,z(44.6));
-  person(7.05,43,north-1.05);
+  person(7.5,43,north-1.05);
   // Repeatable, layered mineral grain. R carries limestone, G granite.
   let seed=79;
   function random() { seed=seed*16807%2147483647; return seed/2147483647; }
@@ -2648,7 +2649,7 @@ const makeWalk = (canvas, T) => {
 };
 {const g=i=>document.getElementById(i),box=g('w3d'),cv=g('w3c'),bar=g('w3y'),play=g('w3b'),steps=g('w3k'),TIME=52;let K=null,u=0,run=false,last=0,pend=false,drag=null;
  const NAME=['The low passage','The Grand Gallery','The great step','The room with the slabs','The last passage','The King’s Chamber'],
- SAY=['Bend down. The way up is about 1.3 metres high, narrow and steep, for 39 metres.','Then it opens: a hall 47 metres long and 8.6 metres high. The walls close in step by step.','A step as high as a table, then you must bend down again.','Three heavy slabs could be let down here, to close the way.','One more low passage, only 1.1 metres high. Then you can stand up again.','Red granite all around. The coffin is empty, and there is no text on the walls.'];
+ SAY=['Bend down. The way up is about 1.3 metres high, narrow and steep, for 39 metres.','Then it opens: a hall 47 metres long and 8.6 metres high. The walls close in step by step.','A step as high as a table, then you must bend down again.','One granite slab still hangs here. Three more could be let down to close the way.','One more low passage, only 1.1 metres high. Then you can stand up again.','Red granite all around. The coffin is empty, and there is no text on the walls.'];
  const at=()=>K.stops.reduce((a,q,i)=>u>=q.u-1e-6?i:a,0),kick=()=>{if(!pend){pend=true;requestAnimationFrame(loop)}};
  const loop=ms=>{pend=false;if(!box.open||!K)return;const dt=Math.max(0,Math.min(.1,(ms-last)/1000));last=ms;if(run){u=Math.min(1,u+dt/TIME);if(u>=1)set(false)}
   const w=cv.clientWidth,h=cv.clientHeight;if(w!==K.w||h!==K.h)K.resize(K.w=w,K.h=h);K.set(u);K.render();const i=at(),q=K.info(u);
@@ -5391,7 +5392,7 @@ stack.innerHTML=r(0,0,640,590,'var(--sky)')+r(0,0,x(6.9),590,'var(--stone)')+r(x
 +r(x(-W/2),y(63),W*k,(63-43)*k,'light-dark(#fff8e6,#0a2530)')
 +LAY.map((q,i)=>Array.from({length:q[1]},(_,j)=>r(x((j-q[1]/2)*q[2]),y(q[0]+q[3]),q[2]*k,q[3]*k,'var(--granite)','stroke="var(--stone)" stroke-width="2"')).join('')+t(352,y(q[0]+q[3]/2)-3,`Layer ${i+1}: ${q[1]} beams`,'start',23)+t(352,y(q[0]+q[3]/2)+19,`${q[0]<49?49:q[0]} m up, ~${q[4]} tonnes each`,'start',20)).join('')
 +Array.from({length:8},(_,j)=>r(x((j-4)*1.31),y(66.4),1.31*k,3.2*k,'var(--stone3)','stroke="var(--stone)" stroke-width="2"')).join('')+t(352,y(65)+5,'Sloping limestone roof','start',22)
-+r(x(-4.6),y(44.05),.98*k*1,1.05*k,'var(--granite)')+t(x(0.4),y(46.6),'King’s Chamber','middle',23)+t(x(-3.3),y(43.4),'Coffin','start',20)
++r(x(-3.83),y(44.05),.98*k*1,1.05*k,'var(--granite)')+t(x(0.4),y(46.6),'King’s Chamber','middle',23)+t(x(-2.6),y(43.4),'Coffin','start',20)
 +`<g transform="translate(${x(3.9)} ${y(43)})"><circle cy="-32" r="4.5" fill="var(--skin)"/><path d="M-5-27H5L6-12H3V0H-3V-12H-6Z" fill="var(--skin)"/></g>`+t(352,y(43.5),'Floor: 43 m up','start',22)}}
 
 {const M=['pyramids','making','questions','plateau3d','building','simulations'].map(i=>document.getElementById(i)),go=first=>{let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}const q=h&&document.getElementById(h),n=h.startsWith('3d=')?5:Math.max(0,M.findIndex(m=>q&&m.contains(q)));M.forEach((m,i)=>m.hidden=i!==n);

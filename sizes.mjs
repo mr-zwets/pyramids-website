@@ -1,0 +1,43 @@
+// Measures what the 3D models and drawings really draw, and compares it with published sizes: node sizes.mjs
+// Why: our quarry was once 235 m long instead of about 400, and 100 m too far east. Every text was right, so nobody saw it.
+import {join} from 'node:path';
+import {readFile} from 'node:fs/promises';
+
+const src = await readFile(join(import.meta.dirname, 'source.html'), 'utf8');
+const cut = (from, to) => { const i = src.indexOf(from), j = src.indexOf(to, i); if (i < 0 || j < 0) throw new Error('sizes.mjs cannot find: ' + from); return src.slice(i, j); };
+const run = (code, out) => new Function(`${code};return ${out}`)();
+const span = a => Math.max(...a) - Math.min(...a), mid = a => (Math.max(...a) + Math.min(...a)) / 2;
+
+const land = run('let now=false;' + cut("const GA='0123", 'let now=false,under=false'), '{gb,gh,pit,KP}');
+const places = run('const valleyE=360,valleyN=-491;' + cut('PL=[', '\n// ground heights').replace(/;\s*$/, '').replace(/^/, 'const '), 'Object.fromEntries(PL.map(q=>[q[0],q]))');
+const deep = []; for (let e = -200; e <= 260; e += 2) for (let n = -860; n <= -340; n += 2) { const d = land.pit(e, n, land.gb(e, n)); if (d > 1) deep.push([e, n, d]); }
+const row = deep.filter(q => q[1] === -500).map(q => q[0]), ns = deep.map(q => q[1]);
+const film = run(cut('const rimQ=', 'const quarry='), 'rimQ');
+const flat = run('', cut('+poly([[-113,', "'light-dark(#d5ae78").replace('+poly(', '').replace(/,\s*$/, ''));
+const walk = run('const rad=Math.PI/180,sin=Math.sin,cos=Math.cos;' + cut('const a = 26*rad', 'const z = s =>'), '{rise:g/rad,gallery:step-gallery,ante:exit-ante}');
+const [khufu, khafre, menkaure] = land.KP;
+
+// [what, drawn, published, how far it may be off, where the published size comes from]
+const petrie = 'Petrie 1883', lehner = 'Lehner 1985; aeraweb.org/great-pyramid-quarry';
+const rows = [
+  ['Khufu: side', khufu[2] * 2, 230.36, .5, 'Dash 2015'], ['Khufu: height', khufu[3], 146.6, .5, petrie],
+  ['Khafre: side', khafre[2] * 2, 215.25, .5, petrie], ['Khafre: height', khafre[3], 143.5, 1, petrie],
+  ['Khafre: metres west of Khufu', -khafre[0], 334, 2, petrie], ['Khafre: metres south of Khufu', -khafre[1], 354, 2, petrie],
+  ['Menkaure: side', menkaure[2] * 2, 105.5, 1, petrie], ['Menkaure: height', menkaure[3], 65.5, 1.5, petrie],
+  ['Menkaure: metres west of Khufu', -menkaure[0], 574, 2, petrie], ['Menkaure: metres south of Khufu', -menkaure[1], 739, 2, petrie],
+  ['Quarry, 3D map: width', span(row), 230, 25, lehner], ['Quarry, 3D map: middle, east of Khufu', mid(row), 0, 15, lehner],
+  ['Quarry, 3D map: north end', -Math.max(...ns), 390, 25, lehner], ['Quarry, 3D map: south end of the cut', -Math.min(...ns), 725, 45, lehner],
+  ['Quarry, 3D map: label', places.Quarry[1], 0, 40, lehner],
+  ['Quarry, film: width', span(film.map(q => q[0])), 230, 15, lehner], ['Quarry, film: length', span(film.map(q => q[1])), 400, 25, lehner],
+  ['Quarry, film: middle, east of Khufu', mid(film.map(q => q[0])), 0, 15, lehner],
+  ['Quarry, flat map: width', span(flat.map(q => q[0])), 230, 15, lehner], ['Quarry, flat map: middle, east of Khufu', mid(flat.map(q => q[0])), 0, 15, lehner],
+  ['Sphinx: metres east of Khufu', places.Sphinx[1], 322, 15, 'Lehner survey'], ['Sphinx: metres south of Khufu', -places.Sphinx[2], 433, 10, 'Lehner survey'],
+  ['Tomb of Khentkaus: metres east of Khufu', places['Tomb of Khentkaus'][1], 115, 15, 'AERA map'],
+  ['Walk: Grand Gallery length', walk.gallery, 46.7, .5, petrie], ['Walk: Grand Gallery slope', walk.rise, 26.3, .3, petrie], ['Walk: room with the slabs', walk.ante, 2.95, .05, petrie],
+];
+export const wrong = rows.filter(([, a, b, d]) => !(Math.abs(a - b) <= d)).map(([w, a, b, d, s]) => `${w}: drawn ${+a.toFixed(1)}, published ${b} (${s}), allowed ${d} off`);
+export const count = rows.length;
+if (process.argv[1] === import.meta.filename) {
+  for (const [w, a, b, d, s] of rows) console.log(`${Math.abs(a - b) <= d ? 'ok  ' : 'BAD '} ${w}: ${+a.toFixed(1)} (published ${b}, ${s})`);
+  process.exit(wrong.length ? 1 : 0);
+}

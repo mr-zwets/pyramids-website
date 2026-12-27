@@ -3,6 +3,7 @@
 import {join} from 'node:path';
 import {readFile} from 'node:fs/promises';
 import {browser, serve} from './chrome.mjs';
+import {wrong, count} from './sizes.mjs';
 
 const OUT = join(import.meta.dirname, 'site'), PAGES = ['', 'stone-and-people/', 'questions/', 'map/', 'building/', 'simulations/'];
 const site = await serve(OUT, '/some/folder/'), chrome = await browser();  // a folder, as on a free GitHub address
@@ -308,6 +309,7 @@ const broken = async () => {
   say(await p.run(() => /did not load/.test(document.getElementById('p3m').textContent) && document.querySelector('.p3top2').inert), 'map without the 3D file: says so, buttons off'); await p.close();
 };
 try {
+  if (part(1)) say(!wrong.length, `${count} drawn sizes and places agree with the published ones`, wrong.join(' | '));
   // links from the discoveries section fly to the right place on the map
   const see = async (id, name, now) => {
     const p = await chrome.page({width: 390, height: 844, touch: true}); await p.open(site.url + 'map/#' + id);

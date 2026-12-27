@@ -28,6 +28,8 @@ node check.mjs                          # check the result
 python3 -m http.server -b 127.0.0.1 -d site 8000   # look at it on http://127.0.0.1:8000
 ```
 
+`node sizes.mjs` measures what the 3D models and drawings really draw and compares it with published sizes. It is also part of `check.mjs`. Add a line there for every new object with a known size.
+
 To put a checked version online:
 
 ```bash
