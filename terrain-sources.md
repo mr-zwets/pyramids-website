@@ -136,3 +136,32 @@ The large tombs (the list `tombs` in `source.html`) are measured from the excava
 satellite picture (Esri World Imagery, about 1 m per pixel): 115 of 138 match within about 12 m, none is clearly off by more, two show no
 rim, 12 are too unclear to tell and 9 lie outside the picture. The 39 extra outlines and about 830 small plots of "Today" are read
 from that picture by eye. They are not surveyed, and single small plots, heights and damage are guesses.
+
+## The rooms under Menkaure's pyramid
+
+All measurements below are metres unless marked otherwise. P is [Petrie, The Pyramids and Temples of Gizeh, pp. 117–120](https://pdfs.petrieproject.com/cu31924012038927.pdf#page=156). Chapter X deals with the exterior, XI with the interior. I used the scanned book because the Birdsall page was unavailable. I converted inches at 0.0254 m and regularised opposite walls. H is [Keith Hamilton, The Pyramid of Menkaure at Giza, pp. 41–87](https://www.researchgate.net/profile/Keith-Hamilton-3/publication/346564585_The_Pyramid_of_Menkaure_at_Giza_A_Layman%27s_Guide/links/5fc7785ba6fdcc697bd35f95/The-Pyramid-of-Menkaure-at-Giza-A-Laymans-Guide.pdf). H compares Vyse and Perring with Maragioglio and Rinaldi, part VI (M&R). I used those surveys through H. [Egypt in the Age of the Pyramids](https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/egypt_age_of_pyramids.pdf#page=38) confirms the general sequence.
+
+| Part | Model and basis |
+|---|---|
+| Exterior and entry | Site half-base 52.75 and height 65.5. P §§80,84 gives a mean base of 4153.6 inches and fourth-course sill at 165.3 inches. At +4.20 the ideal face is 49.37 north. |
+| Descent | Vyse in H pp. 41–43 gives 31.70 along the slope at 26°02′, 1.05 wide × 1.207 perpendicular, hence 1.34 vertically. The landing is 1.30 long × 1.72 high. Granite gives way to rock (P §84). The change exactly at base level is a guess. |
+| Panelled chamber | P §85 gives 3.91 north–south × 3.17 across, with centred doors. H gives 2.13 high and reports shorter lengths of 3.66 (Vyse) and 3.63 (M&R). I retained Petrie's length and your drawing's choice. |
+| Gates | P §85 gives three grooves at 63.9–75, 108.1–121.4 and 149.3–161.5 inches south of the doorway. Their widths are 0.282, 0.338 and 0.310. Total 4.102, normal opening 1.05 × 1.245. H pp. 49–51 gives depths 0.16–0.18, modelled at 0.17. M&R give 4.21 overall and a wider last groove. P's granite lintel is about 1.60 across × 0.38 high. |
+| Long passage | Vyse in H p. 57 gives 12.57 at 4° down, dropping 0.88. Width 1.05, height 1.806 at the chamber (P §§85–86), taken constant. |
+| Antechamber | P §86 gives 14.22 east–west × 3.87 × 4.87 high, doorway axis 3.16 from east. Opposed pilasters start 10.57 from east and project about 0.32. Width 1.05 follows the sum of the three divisions and H's two cubits. The model omits the western floor recess, small holes and ceiling irregularities. |
+| Blind passage | Sill 2.99 above floor, opening about 1.00 × 1.38 (P §86). H p. 61 gives 5.15 horizontal. P §89 quotes Vyse's 27°34′ and gives 1.03 × 1.245 normal to the incline. Width simplified to 1.05 throughout. Ending at +4.20 is an estimate based on P's approximate level. |
+| Floor descent | Begins 5.16 from east and runs **west** (P §86). Bore 0.90 × 0.904, taken perpendicular. M&R in H pp. 71–75 give 9.90 at 28°, then 1.17 falling 0.05, a 0.15 step and a 3.06 level approach about 1.38 × 2.02–2.06. I used 2.05 and treated the three lengths as consecutive. Granite facing simplified to full coverage under the sloping roof. |
+| Side room | Only the north doorway is shown, 0.91 × 1.20 (P §88 and H pp. 75–76). The 0.80 dark return is a visual shortcut. Six steps and the six niches beyond are omitted. |
+| Burial chamber | P §87 gives 6.60 north–south × 2.63, about 2.68 at the sides and 3.43 at the crown. The 1.38 entrance meets the south wall. Courses rounded to 0.70, 0.67, 0.68, 0.63. Nine opposing pairs of granite slabs with curved undersides, northern widths about 0.95 east and 0.75 west (H pp. 80–82, M&R plate 6). Other joint spacings and the circular arc through those heights are approximations. |
+
+**Sarcophagus.** Vyse's outside dimensions are 8 ft × 3 ft 1 in × 2 ft 11 in, or **2.4384 × 0.9398 × 0.8890** for the chest. [Perring's drawing and Vyse's table](https://menkaure.org/sarcophagus) support the panelled form. H pp. 85–87 records the west-wall find and disturbed paving. I placed it north–south against that wall, centre 1.82 from the north end. The precise original spot is unknown. The plain 0.175 lid, panel layout, polish and brown-black colour are guesses. Vyse called it basalt. The restored lid in the drawing is less certain than the chest. The loss aboard Beatrice in 1838 follows your site history.
+
+**Other guesses.** The floor passage axis is 1.75 south of the upper doorway, slightly north of the room midpoint. The slot slabs are shown raised to 1.58, with a nominal 1.40 height. I simplified the overhead works. The drums have 0.09 radius, the granite frame projects 0.084 and the jambs are 0.274 wide. The wall relief uses six bays per long wall and two per flank, about 1.97 tall and 0.056–0.071 deep. The chest has six bays per side and two per end, 0.739 tall and 0.016 deep. These are illustrative proportions. Ordinary joints, backing thicknesses, camera heights, bends, timing and figure positions are display choices.
+
+## Today: roads, city edge and other modern things
+
+Measured by eye in December 2026 from two pictures: the 3D model of the Giza Project at Harvard (giza.fas.harvard.edu/giza3d) and Esri World
+Imagery. Neither picture is shown on the site. The road centre lines lie within about 2 m of the pictures. The Sphinx road was moved about
+2 m north, to clear the edge of the model's quarry. Single houses, graves, trees, road widths and bus stops are guesses. Since 8 April 2025 cars and
+coaches are kept off the plateau and electric buses drive there (Ahram Online, 9 April 2025; State Information Service). The new
+visitor centre in the south-west lies outside the pictures and is not drawn.
