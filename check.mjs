@@ -264,10 +264,12 @@ const map = async (width, height, touch) => {
     // on foot: hidden names behind a building, and switching the time keeps the place; then the tour
     $('[data-go="11"]').click(); await till(() => $('[data-stand="11"]')); $('[data-stand="11"]').click(); await till(() => pins().length); $('[data-era="0"]').click();
     o.behind = await till(() => pins().includes('Khafre’s valley temple') && !pins().includes('Quarry') && !pins().includes('Khafre')); o.stay = $('#p3v').classList.contains('walk') && /valley temple/.test($('#p3t').textContent);
-    $('#p3j').click(); $('#p3tr').click(); o.tour = /^1 of 4/.test($('#p3t').textContent) && !$('#p3v').classList.contains('walk'); for (const n of [2, 3, 4]) { $('[data-tour]').click(); o.tour = o.tour && $('#p3t').textContent.startsWith(n + ' of 4'); } $('[data-tour]').click(); o.tour = o.tour && !$('[data-tour]');
+    $('#p3j').click(); $('#p3tr').click(); o.tour = /^1 of 7/.test($('#p3t').textContent) && !$('#p3v').classList.contains('walk'); for (const n of [2, 3, 4, 5, 6, 7]) { $('[data-tour]').click(); o.tour = o.tour && $('#p3t').textContent.startsWith(n + ' of 7') && !!$('.p3in') === n > 4; if (n > 4) o.tour = o.tour && await till(() => $('.p3in').dataset.u > 0); } $('[data-tour]').click(); o.tour = o.tour && !$('[data-tour]') && !$('.p3in');
+    // the crowd exists only in Today and is gone again afterwards
+    o.people = $('#p3b').hidden; $('[data-era="1"]').click(); await w(300); o.people = o.people && !$('#p3b').hidden; $('#p3b').click(); o.people = o.people && $('#p3b').ariaPressed === 'true' && /true size/.test($('#p3t').textContent); await w(300); $('[data-era="0"]').click(); o.people = o.people && $('#p3b').hidden && $('#p3b').ariaPressed === 'false';
     return o;
   });
-  say(r.names && r.menu && r.north && r.still && r.under && r.sun && r.stand && r.turn && r.today && !r.covered.length, what + ': names, underground, sun, standing, compass, today', JSON.stringify(r)); say(r.behind && r.stay && r.tour, what + ': names behind buildings, same place then and now, tour', JSON.stringify(r)); clean(p, what); await p.close();
+  say(r.names && r.menu && r.north && r.still && r.under && r.sun && r.stand && r.turn && r.today && !r.covered.length, what + ': names, underground, sun, standing, compass, today', JSON.stringify(r)); say(r.behind && r.stay && r.tour && r.people, what + ': names behind buildings, same place then and now, tour inside, tourists', JSON.stringify(r)); clean(p, what); await p.close();
 };
 // flying freely, on the map and in a film: the same keys, buttons and way out
 const flying = async (film, width, height, touch) => {

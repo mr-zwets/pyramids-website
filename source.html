@@ -79,6 +79,7 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}main[hidden]{di
 .sun .run{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px}.sun .go{margin:0;min-width:132px}.sun input{flex:1 1 220px;height:44px;margin:0;accent-color:var(--track);cursor:pointer}.sun output{font-weight:600;flex:0 1 290px}.lk{font:inherit;font-weight:600;border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 6px}
 .p3bar{padding:12px max(5vw,16px) 18px;background:var(--soft)}.p3bar #p3t{margin:0;min-height:44px;display:block;align-content:center;max-width:none}.p3bar .pickrow{margin-top:10px}#p3f{flex:0 1 330px;background:#fff8e6;color:#10262e;border-radius:8px;padding:10px 14px}#p3f[hidden]{display:none}#p3f p{margin:0 0 2px;font-size:15px}#p3f label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}#p3f input{width:22px;height:22px;flex:none;margin:0;accent-color:#0b5a75}.sunb[aria-expanded=true]{background:#10262e;color:#fff8e6}.brk{flex-basis:100%;height:0}.fine{font-size:15px}.p3top2{position:absolute;left:76px;top:14px;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 146px)}.seg{display:flex;border-radius:8px;overflow:hidden;background:#fff8e6}.seg button,.sunb{min-height:46px;border:0;padding:0 13px;background:#fff8e6;color:#10262e;font:600 16px/1 Figtree,system-ui,sans-serif;cursor:pointer;white-space:nowrap}.sunb[hidden]{display:none!important}.sunb{border-radius:8px;display:flex;align-items:center;gap:7px}.sunb svg{width:20px;height:20px;fill:#e2a21b;stroke:#e2a21b;stroke-width:2;stroke-linecap:round}.p3top2 button[aria-pressed=true]{background:#10262e;color:#fff8e6}.p3top2 button:focus-visible{outline-offset:-4px}
 .p3view .sun{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(760px,calc(100% - 28px));box-sizing:border-box;padding:10px 14px;border-radius:10px;background:#fff8e6;color:#10262e;z-index:2;--track:#0b5a75;--bg:#fff8e6}.p3view .sun[hidden]{display:none}.p3view .sun .pickrow{margin:0}.p3view .sun .run{margin-top:6px}.sunny .pad{bottom:calc(var(--sunh,140px) + 18px)}@media(max-width:640px){.p3view .sun{padding:8px 10px}.p3view .sun .pickrow button{padding:8px 9px;font-size:14px;flex:1 1 auto}.p3view .sun .run{gap:2px 10px}.p3view .sun output{flex:1 1 100%;font-size:14px}.sun input{flex:1 1 120px}.p3view [inert],.p3bar [inert]{opacity:.5}.seg button,.sunb{padding:0 10px;font-size:15px}}
+.p3in{position:absolute;inset:0;z-index:2;animation:p3in .7s}@keyframes p3in{from{opacity:0}}.p3view.in>:not(.p3in){visibility:hidden!important}@media(prefers-reduced-motion:reduce){.p3in{animation:none}}
 .p3top2{z-index:2}#p3j{display:flex;position:relative;width:46px;justify-content:center;padding:0}#p3j svg{fill:currentColor;stroke:none}.p3top2:has(#p3k [aria-pressed=true]) #p3j::after{content:"";position:absolute;right:5px;top:5px;width:9px;height:9px;border-radius:50%;background:#c4263a}#p3k{display:none}#p3k.on{display:grid;gap:6px;order:1}.p3top2 #p3k .sunb{padding:0 14px;font-size:16px}#p3k.on~#p3f{order:2}@media(max-width:380px){.p3top2 .seg button,.p3top2 .sunb{padding:0 8px;font-size:14px}}
 .places{list-style:none;padding:0;max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 36px}.places li{margin:0}.places p{margin:0}.places button{font:800 20px/1.2 Gabarito,system-ui,sans-serif;min-height:44px;padding:8px 0;border:0;background:none;color:inherit;text-align:left;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:26px 32px;margin-top:22px;align-items:end}figure{margin:0}figcaption{font-size:15px;margin-top:8px}
 .nav :focus-visible,.end :focus-visible,.end:focus-visible,.p3top2 :focus-visible,.walk #p3d:focus-visible{outline-color:currentColor}
@@ -432,10 +433,10 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}main[hidden]{di
 </main>
 <main id="plateau3d" hidden>
 <section class="p3top"><h1>The Giza plateau in 3D</h1><p id="p3e"><span>As it may have looked when all three pyramids were finished, around 2500 BC.</span><span class="off">As it looks today, simplified: most of the smooth skin and the water are gone, and there is a city next to it.</span></p></section>
-<span id="see-void"><!-- jump --></span><span id="see-gaps"><!-- jump --></span><span id="see-nile"><!-- jump --></span><span id="see-temple"><!-- jump --></span><span id="see-guards"><!-- jump --></span><div class="p3wrap"><div class="p3view" id="p3v"><canvas id="p3c" tabindex="0" role="application" aria-roledescription="3D view" aria-label="3D model of the Giza plateau with the three pyramids, temples, causeways, Sphinx, quarry, workers’ town and an arm of the Nile. Drag or use the arrow keys to turn, plus and minus to zoom. The same places are on the plain map on the first page."></canvas><button type="button" class="p3n" id="p3r" aria-label="Turn the view to north" title="Turn to north"><span id="p3n" aria-hidden="true"><b>N</b></span></button><div class="z"><button type="button" id="p3p" aria-label="Zoom in">+</button><button type="button" id="p3o" aria-label="Zoom out">−</button><button type="button" id="p3d" aria-pressed="false" aria-label="Stand on the ground: drag this figure onto the map, or press and tap a spot" title="Drag me onto the ground"><svg viewBox="0 0 24 32" aria-hidden="true"><circle cx="12" cy="5.2" r="4.2"/><path d="M9.5 11h5a4.5 4.5 0 0 1 4.5 4.5v4a1.8 1.8 0 0 1-2.5 1.7L16 29a2 2 0 0 1-2 1.9h-4A2 2 0 0 1 8 29l-.5-7.8A1.8 1.8 0 0 1 5 19.5v-4A4.5 4.5 0 0 1 9.5 11z"/></svg></button></div><div class="pad" id="p3pad" role="group" aria-label="Move"><button type="button" data-k="l" aria-label="Turn left">↶</button><button type="button" data-k="f" aria-label="Forward">↑</button><button type="button" data-k="r" aria-label="Turn right">↷</button><button type="button" class="ud" data-k="u" aria-label="Go up">Up</button><button type="button" data-k="b" aria-label="Back">↓</button><button type="button" class="ud" data-k="d" aria-label="Go down">Down</button></div><div class="p3top2"><div class="seg" role="group" aria-label="Then or now"><button type="button" data-era="0" aria-pressed="true">2500 BC</button><button type="button" data-era="1" aria-pressed="false">Today</button></div><button type="button" id="p3j" class="sunb" aria-expanded="false" aria-controls="p3k" aria-label="More options"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4" cy="12" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="20" cy="12" r="2.4"/></svg></button><div id="p3k"><button type="button" id="p3s" class="sunb" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M20 4l-3 3M7 17l-3 3"/></svg>Sun</button><button type="button" id="p3q" class="sunb" aria-expanded="false" aria-controls="p3f">What if?</button><button type="button" id="p3i" class="sunb" aria-pressed="false">See inside</button><button type="button" id="p3u" class="sunb" aria-pressed="false">Underground</button><button type="button" id="p3a" class="sunb" aria-pressed="false">Fly freely</button><button type="button" id="p3tr" class="sunb">Short tour</button></div><i class="brk"></i><div id="p3f" hidden><p>Ideas without proof. Try them:</p><label><input type="checkbox" id="p3fl"> The Sphinx had a lion’s head</label><label><input type="checkbox" id="p3fg"> The pyramids had golden tips</label><label><input type="checkbox" id="p3fr"> One straight ramp to the top (far too big)</label></div></div><div id="p3sun" class="sun" hidden><div class="pickrow" role="group" aria-label="Season"><button type="button" data-sea="1" aria-pressed="true">Midsummer</button><button type="button" data-sea="0" aria-pressed="false">Spring or autumn</button><button type="button" data-sea="-1" aria-pressed="false">Midwinter</button></div><div class="run"><button type="button" class="go" id="p3y">Play the day</button><input type="range" id="p3h" min="0" max="1000" value="300" aria-label="Time of day, from sunrise to sunset"><output id="p3z" for="p3h"></output></div></div><p id="p3m" role="status"></p></div>
+<span id="see-void"><!-- jump --></span><span id="see-gaps"><!-- jump --></span><span id="see-nile"><!-- jump --></span><span id="see-temple"><!-- jump --></span><span id="see-guards"><!-- jump --></span><div class="p3wrap"><div class="p3view" id="p3v"><canvas id="p3c" tabindex="0" role="application" aria-roledescription="3D view" aria-label="3D model of the Giza plateau with the three pyramids, temples, causeways, Sphinx, quarry, workers’ town and an arm of the Nile. Drag or use the arrow keys to turn, plus and minus to zoom. The same places are on the plain map on the first page."></canvas><button type="button" class="p3n" id="p3r" aria-label="Turn the view to north" title="Turn to north"><span id="p3n" aria-hidden="true"><b>N</b></span></button><div class="z"><button type="button" id="p3p" aria-label="Zoom in">+</button><button type="button" id="p3o" aria-label="Zoom out">−</button><button type="button" id="p3d" aria-pressed="false" aria-label="Stand on the ground: drag this figure onto the map, or press and tap a spot" title="Drag me onto the ground"><svg viewBox="0 0 24 32" aria-hidden="true"><circle cx="12" cy="5.2" r="4.2"/><path d="M9.5 11h5a4.5 4.5 0 0 1 4.5 4.5v4a1.8 1.8 0 0 1-2.5 1.7L16 29a2 2 0 0 1-2 1.9h-4A2 2 0 0 1 8 29l-.5-7.8A1.8 1.8 0 0 1 5 19.5v-4A4.5 4.5 0 0 1 9.5 11z"/></svg></button></div><div class="pad" id="p3pad" role="group" aria-label="Move"><button type="button" data-k="l" aria-label="Turn left">↶</button><button type="button" data-k="f" aria-label="Forward">↑</button><button type="button" data-k="r" aria-label="Turn right">↷</button><button type="button" class="ud" data-k="u" aria-label="Go up">Up</button><button type="button" data-k="b" aria-label="Back">↓</button><button type="button" class="ud" data-k="d" aria-label="Go down">Down</button></div><div class="p3top2"><div class="seg" role="group" aria-label="Then or now"><button type="button" data-era="0" aria-pressed="true">2500 BC</button><button type="button" data-era="1" aria-pressed="false">Today</button></div><button type="button" id="p3j" class="sunb" aria-expanded="false" aria-controls="p3k" aria-label="More options"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4" cy="12" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="20" cy="12" r="2.4"/></svg></button><div id="p3k"><button type="button" id="p3s" class="sunb" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M20 4l-3 3M7 17l-3 3"/></svg>Sun</button><button type="button" id="p3q" class="sunb" aria-expanded="false" aria-controls="p3f">What if?</button><button type="button" id="p3b" class="sunb" aria-pressed="false" hidden>Tourists</button><button type="button" id="p3i" class="sunb" aria-pressed="false">See inside</button><button type="button" id="p3u" class="sunb" aria-pressed="false">Underground</button><button type="button" id="p3a" class="sunb" aria-pressed="false">Fly freely</button><button type="button" id="p3tr" class="sunb">Short tour</button></div><i class="brk"></i><div id="p3f" hidden><p>Ideas without proof. Try them:</p><label><input type="checkbox" id="p3fl"> The Sphinx had a lion’s head</label><label><input type="checkbox" id="p3fg"> The pyramids had golden tips</label><label><input type="checkbox" id="p3fr"> One straight ramp to the top (far too big)</label></div></div><div id="p3sun" class="sun" hidden><div class="pickrow" role="group" aria-label="Season"><button type="button" data-sea="1" aria-pressed="true">Midsummer</button><button type="button" data-sea="0" aria-pressed="false">Spring or autumn</button><button type="button" data-sea="-1" aria-pressed="false">Midwinter</button></div><div class="run"><button type="button" class="go" id="p3y">Play the day</button><input type="range" id="p3h" min="0" max="1000" value="300" aria-label="Time of day, from sunrise to sunset"><output id="p3z" for="p3h"></output></div></div><p id="p3m" role="status"></p></div>
 <div class="p3bar"><p id="p3t" aria-live="polite">Tap a name to fly there.</p><div class="pickrow"><button type="button" id="p3g" aria-pressed="true">Names</button><button type="button" data-vw="all">Whole plateau</button><button type="button" data-vw="top">From above</button><button type="button" data-vw="nile">From the Nile</button><button type="button" data-vw="desert">From the desert</button></div>
-<p class="fine">Drag to turn. Click the map first to zoom by scrolling, or use + and −. Two fingers, or shift and drag, move the map. Drag the little figure onto the ground to stand there. The three dots open free flight, the sun, the ideas without proof, the inside of the pyramids and the underground.</p></div></div>
-<section class="band soft"><div class="in"><h2>All the places</h2><p>Choose one to fly to it.</p><ul class="places" id="p3l"></ul></div></section>
+<p class="fine">Drag to turn. Click the map first to zoom by scrolling, or use + and −. Two fingers, or shift and drag, move the map. Drag the little figure onto the ground to stand there. The three dots open the short tour, free flight, the sun, the ideas without proof, the inside of the pyramids, the underground and, in “Today”, the tourists.</p></div></div>
+<section class="band soft"><div class="in"><h2>All the places</h2><details class="more" style="max-width:none"><summary>Show the list</summary><p>Choose one to fly to it.</p><ul class="places" id="p3l"></ul></details></div></section>
 <section class="band" id="whygiza"><div class="in"><h2>Why Giza, and why three?</h2>
 <p><b>We know of no ancient text that says why Khufu chose this spot.</b> But it had a lot going for it.</p>
 <div class="cards"><article><h3>Solid rock</h3><p>The plateau is limestone, strong enough to carry a pyramid. Khufu’s father had trouble at Dahshur. In a passage of his Bent Pyramid, <a href="https://www.giftofgeology.co.uk/files/2018-Nile---Bent-Pyramid.pdf#page=6">one part has dropped 23 cm</a>. Weak foundations may have played a part, and that may have been a lesson.</p></article>
@@ -444,7 +445,7 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}main[hidden]{di
 <h3 style="margin-top:36px">Were there always going to be three?</h3>
 <p><b>Probably not, but some researchers think so.</b> Djedefre, the king after Khufu, built <a href="https://escholarship.org/content/qt67n4m4c4/qt67n4m4c4.pdf">at Abu Rawash</a>, to the north. Another huge pyramid was started <a href="https://en.wikipedia.org/wiki/Unfinished_Northern_Pyramid_of_Zawyet_El_Aryan">to the south, at Zawyet el-Aryan</a>, and never finished. Whose it was is disputed. And Menkaure’s builders seem to have changed their plan along the way.</p>
 <p><b>The other view:</b> the south-east corners of the three pyramids lie almost on one line. John Legon and Robin Cook each worked out <a href="https://www.gizapyramids.org/static/pdf%20library/cook_de31_1995.pdf">one plan for all three</a>. But a later king could see the older pyramids and simply carry on the line. No plan or text for all three has been found. Others think <a href="#views">Khufu planned the first two</a>.</p></div></section>
-<section class="band soft"><div class="in"><h2>What is measured, and what is a guess?</h2><ul><li><b>To scale:</b> the size and place of the three pyramids, and the length and place of the Sphinx. In “Today” the sides of Khufu’s and Menkaure’s pyramids are slightly hollow, as measured; that they are equally hollow on all four sides, and less so near the top, is a guess.</li><li><b>Roughly in the right place:</b> the stone roads, temples, small pyramids and quarry. The place and size of the tombs around Khufu’s pyramid and of the valley temples come from <a href="https://aeraweb.org/wp-content/uploads/2022/08/AERA_SettlementCemeteryGiza.pdf#page=12">a map by the archaeologists</a>, give or take about 10 metres; the heights are guesses. The streets, blocks and walls of the workers’ town and the Wall of the Crow follow <a href="https://aeraweb.org/wp-content/uploads/2022/08/AERA_SettlementCemeteryGiza.pdf#page=13">their map of the town</a>; roofs, heights and single houses are guesses. The buildings are simplified. Khafre’s valley temple follows its known plan, but its height and room sizes are guesses, and so is the size of the covered corridor on his stone road. Khufu’s temple follows the traces of its floor and pillars; its walls and roof are guesses. The Sphinx temple, Khafre’s temple and Menkaure’s two temples follow the archaeologists’ plans, but their heights, roofs and statues are guesses. Of Khufu’s valley temple only traces were found: its shape here is invented. A few small tombs are missing, and not all of them were there yet in 2500 BC. The lower half of Khufu’s road is known only in part: it lies under today’s houses.</li><li><b>Calculated:</b> the path of the sun over Giza around 2500 BC, by season. The hours are sun time: at 12:00 the sun is due south. “Today” uses the sun of today.</li><li><b>Sketch:</b> the course of the water and its banks, the plants, the boats and the colours. In “Today”, also the houses of the city, the depth of the gash in Menkaure’s pyramid, the worn walls and how much skin is left on Khafre’s pyramid. The heights of the ground come from satellite measurements of today’s surface, without the pyramids and houses: in 2500 BC it was partly different. (Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.) The outline of the bare rock at the northern edge, and the steps, blocks and exact edges of the quarry, are guesses. Its width, its length and its place in line with Khufu’s pyramid are not. The hollow around the Sphinx follows <a href="https://zenodo.org/records/1203621">a survey by Mark Lehner</a> for the heights of the floor and the walls; the exact line of the north wall and how sharp the rock edges were are guesses. </li><li><b>Under the ground:</b> only things we found a report of are drawn. Most positions and shapes there are rough, and the grave shafts are only a sample.</li><li><b>The rooms</b> are drawn through the stone, a little thicker than they are. The depths under Khafre’s and Menkaure’s pyramids can be a metre or two out.</li></ul></div></section>
+<section class="band soft"><div class="in"><h2>What is measured, and what is a guess?</h2><ul><li><b>To scale:</b> the size and place of the three pyramids, and the length and place of the Sphinx. In “Today” the sides of Khufu’s and Menkaure’s pyramids are slightly hollow, as measured; that they are equally hollow on all four sides, and less so near the top, is a guess.</li><li><b>Roughly in the right place:</b> the stone roads, temples, small pyramids and quarry. The place and size of the tombs around Khufu’s pyramid and of the valley temples come from <a href="https://aeraweb.org/wp-content/uploads/2022/08/AERA_SettlementCemeteryGiza.pdf#page=12">a map by the archaeologists</a>, give or take about 10 metres; the heights are guesses. The streets, blocks and walls of the workers’ town and the Wall of the Crow follow <a href="https://aeraweb.org/wp-content/uploads/2022/08/AERA_SettlementCemeteryGiza.pdf#page=13">their map of the town</a>; roofs, heights and single houses are guesses. The buildings are simplified. Khafre’s valley temple follows its known plan, but its height and room sizes are guesses, and so is the size of the covered corridor on his stone road. Khufu’s temple follows the traces of its floor and pillars; its walls and roof are guesses. The Sphinx temple, Khafre’s temple and Menkaure’s two temples follow the archaeologists’ plans, but their heights, roofs and statues are guesses. Of Khufu’s valley temple only traces were found: its shape here is invented. A few small tombs are missing, and not all of them were there yet in 2500 BC. The lower half of Khufu’s road is known only in part: it lies under today’s houses.</li><li><b>Calculated:</b> the path of the sun over Giza around 2500 BC, by season. The hours are sun time: at 12:00 the sun is due south. “Today” uses the sun of today.</li><li><b>Sketch:</b> the course of the water and its banks, the plants, the boats and the colours. In “Today”, also the walls of the tombs, the small tombs in the west, the houses of the city, the depth of the gash in Menkaure’s pyramid, the worn walls and how much skin is left on Khafre’s pyramid. The heights of the ground come from satellite measurements of today’s surface, without the pyramids and houses: in 2500 BC it was partly different. (Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.) The outline of the bare rock at the northern edge, and the steps, blocks and exact edges of the quarry, are guesses. Its width, its length and its place in line with Khufu’s pyramid are not. The hollow around the Sphinx follows <a href="https://zenodo.org/records/1203621">a survey by Mark Lehner</a> for the heights of the floor and the walls; the exact line of the north wall and how sharp the rock edges were are guesses. </li><li><b>Under the ground:</b> only things we found a report of are drawn. Most positions and shapes there are rough, and the grave shafts are only a sample.</li><li><b>The rooms</b> are drawn through the stone, a little thicker than they are. The depths under Khafre’s and Menkaure’s pyramids can be a metre or two out.</li></ul></div></section>
 <section class="band" id="sphinxhead"><div class="in"><h2>Why is the Sphinx’s head so small?</h2><p><b>Nobody knows for sure.</b> The head really is small for such a long body. That is not a mistake in our model.</p><div class="cards"><article><h3>Perhaps it was cut again</h3><p>The geologist Colin Reader points out that <a href="https://www.dailygrail.com/?p=7123">the head is less worn than the body</a>, although it stuck out of the sand for much longer. He thinks it was cut again later, into a king’s head. In a newer book he says it was first <a href="https://the-past.com/review/books/rewriting-the-history-of-the-great-sphinx/">a lion goddess, Mafdet</a>. He thinks the Sphinx is a few hundred years older than usually said, not thousands. <a href="#views">More about its age</a></p></article><article><h3>Perhaps it was always a king</h3><p>This is the usual view: <a href="https://www.worldhistory.org/article/236/the-mystery-of-the-great-sphinx/">a lion’s body with the king’s own face</a>. The head is of harder stone, so it wears more slowly. Later repairs may also have changed its shape. The archaeologist Mark Lehner says <a href="https://zenodo.org/records/1203621">the body may have been made extra long</a>, because a large crack runs through the rock. So perhaps the body is too long, rather than the head too small.</p></article></div><p>We found no direct proof of a lion’s head, such as an old picture or text. You can see it with “What if?” on the map. Its shape there is our own drawing.</p></div></section>
 <section class="band soft" id="sphinx2"><div class="in"><h2>Was there a second Sphinx? And were there obelisks?</h2>
 <p><b>There is no good evidence for a second Great Sphinx.</b> There were probably four much smaller ones, or lions, and there were small obelisks by some tombs.</p>
@@ -2648,6 +2649,134 @@ el('v3i').onclick=()=>near(.8);el('v3o').onclick=()=>near(1.25);new ResizeObserv
 const linked=()=>{if(/[#&]3d=(\w+)(?:@([\d.]+))?/.test(location.hash)){const k=RegExp.$1,z=+RegExp.$2;if(D.p[k]){open3d(k);if(z)load().then(()=>setTimeout(()=>{run=false;setRun(false);t=z*D.p[k].y;kick()},60))}}};linked();addEventListener('hashchange',()=>setTimeout(linked));
 //@end
 //@part walk
+// The stone, the lamp and the scale figure of the walks inside.
+const makeStone = (T,scene) => {
+  const sides=[-1,1];
+  // Batch faces in world space. Sloping blocks shear vertically along z.
+  const xyz=[], normals=[], uv=[], sizes=[], colors=[];
+  const box=new T.BoxGeometry(1,1,1);
+  let variation=1;
+  function block(x,y,depth,w,h,d,tone=1,stone=0,slope=0) {
+    variation=variation*16807%2147483647; tone*=.93+.13*variation/2147483647;
+    const {position,normal,uv:tex}=box.attributes;
+    for(let i=0;i<36;i++) {
+      const j=box.index.getX(i), dz=d*position.getZ(j);
+      xyz.push(x+w*position.getX(j),y+h*position.getY(j)-dz*slope,depth+dz);
+      const nx=normal.getX(j), ny=normal.getY(j);
+      normals.push(nx,ny,normal.getZ(j)+ny*slope);
+      uv.push(tex.getX(j),tex.getY(j));
+      sizes.push(nx ? d:w,ny ? d:h);
+      colors.push(stone,tone);
+    }
+  }
+  // Simple scale figures, merged into the same vertex stream.
+  function person(x,y,z,west=false) {
+    const ball=new T.SphereGeometry(1,12,8), p=ball.attributes.position;
+    function part(a,b,c,w,h,d,shade) {
+      for(const j of ball.index.array) {
+        const X=p.getX(j),Y=p.getY(j),Z=p.getZ(j);
+        if(west) {
+          xyz.push(x-c-d*Z,y+b+h*Y,z+a+w*X);
+          normals.push(-Z/d,Y/h,X/w);
+        } else {
+          xyz.push(x+a+w*X,y+b+h*Y,z+c+d*Z);
+          normals.push(X/w,Y/h,Z/d);
+        }
+        uv.push(.5,.5); sizes.push(1,1); colors.push(2,shade);
+      }
+    }
+    part(0,1.53,0,.088,.12,.099,.54);
+    part(0,1.42,0,.062,.1,.06,.55);
+    part(0,1.17,0,.183,.258,.113,1);
+    part(0,.91,0,.156,.211,.107,.87);
+    for(const i of sides) {
+      part(.088*i,.48,0,.071,.39,.083,.69);
+      part(.088*i,.054,-.032,.066,.054,.121,.46);
+      part(.19*i,1.17,0,.055,.194,.065,.93);
+      part(.205*i,.93,-.016,.043,.175,.05,.62);
+    }
+    ball.dispose();
+  }
+
+  // Triangle vertices carry face coordinates in metres.
+  function triangle(points,tex,w,h,stone,tone) {
+    const [a,b,c]=points.map(p=>new T.Vector3(...p));
+    const n=b.sub(a).cross(c.sub(a)).normalize();
+    for(let i=0;i<3;i++) {
+      xyz.push(...points[i]);
+      normals.push(n.x,n.y,n.z);
+      uv.push(tex[i][0]/w,tex[i][1]/h);
+      sizes.push(w,h);
+      colors.push(stone,tone);
+    }
+  }
+
+  function finish(effects,figure='K.x>1.5') {
+    box.dispose();
+    // Repeatable, layered mineral grain. R carries limestone, G granite.
+    let seed=79;
+    function random() { seed=seed*16807%2147483647; return seed/2147483647; }
+    const tile=document.createElement('canvas'), N=512;
+    tile.width=tile.height=N;
+    const ctx=tile.getContext('2d'), pixels=ctx.createImageData(N,N);
+    for(let n=4;n<=N;n*=2) {
+      const field=Array.from({length:n*n},random);
+      const get=(x,y)=>field[(x%n)+(y%n)*n];
+      for(let i=0;i<N*N;i++) {
+        const x=i%N*n/N,y=Math.floor(i/N)*n/N,X=Math.floor(x),Y=Math.floor(y);
+        const mix=(a,b,f)=>a+(b-a)*f;
+        const v=mix(mix(get(X,Y),get(X+1,Y),x-X),mix(get(X,Y+1),get(X+1,Y+1),x-X),y-Y)-.5;
+        const p=4*i;
+        if(n===4) pixels.data[p]=pixels.data[p+1]=128;
+        pixels.data[p]+=v*(n>=128?44:25);
+        pixels.data[p+1]+=v*(n>=128?107:19);
+        pixels.data[p+3]=255;
+      }
+    }
+    ctx.putImageData(pixels,0,0);
+    const map=new T.CanvasTexture(tile);
+    map.wrapS=map.wrapT=T.RepeatWrapping;
+    const geo=new T.BufferGeometry();
+    function attr(name,data,size=3) { geo.setAttribute(name,new T.Float32BufferAttribute(data,size)); }
+    attr('position',xyz); attr('normal',normals); attr('uv',uv,2);
+    attr('extent',sizes,2); attr('kind',colors,2);
+    const mat=new T.ShaderMaterial({
+      uniforms:{grain:{value:map}}, extensions:{derivatives:true},
+      vertexShader:`
+      attribute vec2 extent,kind;
+      varying vec3 P,N; varying vec2 U,S,K;
+      void main(){
+        P=position; N=normalize(normal); U=uv*extent; S=extent; K=kind;
+        gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);
+      }`,
+      fragmentShader:`
+      uniform sampler2D grain;
+      varying vec3 P,N; varying vec2 U,S,K;
+      void main(){
+        vec2 st=U*.68+fract(K.y*vec2(17.,31.));
+        vec2 rock=texture2D(grain,st).rg-.5;
+        float dust=texture2D(grain,st*.28).r-.5;
+        vec3 base=mix(vec3(.84,.753,.62)*(1.+rock.r*.55+dust*.42),
+          vec3(.61,.42,.35)*(1.+rock.g*.83+dust*.34)+rock.g*.095,min(1.,K.x));
+        if(${figure}) base=vec3(.76,.71,.62);
+        vec2 edge=min(U,S-U);
+        float e=min(edge.x,edge.y)+rock.r*.008;
+        float aa=max(.002,fwidth(e));
+        float seam=1.-.7*(1.-smoothstep(.002,.006+aa,e))*.012/(.012+aa);
+        seam*=.89+.11*smoothstep(.0,.055,e);
+        vec3 L=cameraPosition+vec3(-.14,-.19,0.)-P;
+        float r=length(L), diffuse=max(0.,dot(N,L/r));
+        float lamp=(.40+.51*diffuse)/(1.+.126*r*r);
+        vec3 light=vec3(.38,.389,.405)*(.98+.17*N.y-.12*N.x)+vec3(1.,.916,.788)*lamp;
+        if(${figure}) light*=.96+.27*N.z;
+${effects}        gl_FragColor=vec4(base*light*K.y*seam,1.);
+      }`
+    });
+    scene.add(new T.Mesh(geo,mat));
+    return () => { geo.dispose(); mat.dispose(); map.dispose(); };
+  }
+  return {block,person,triangle,finish};
+};
 // A walk inside Khufu's pyramid at eye height. Sizes after Petrie's survey; the light and the grain of the stone are our choice.
 const makeWalk = (canvas, T) => {
   const renderer = new T.WebGLRenderer({canvas, antialias:true});
@@ -2689,24 +2818,10 @@ const makeWalk = (canvas, T) => {
     camera.rotation.set(tilt+pitch,-1.95*turn+yaw,0,'YXZ');
   }
 
-  // Batch faces in world space. Sloping blocks shear vertically along z.
-  const xyz=[], normals=[], uv=[], sizes=[], colors=[];
-  const box=new T.BoxGeometry(1,1,1);
-  let variation=1;
+  const stonework=makeStone(T,scene);
   let slope=0, stone=0;
   function block(x,y,depth,w,h,d,tone=1) {
-    variation=variation*16807%2147483647; tone*=.93+.13*variation/2147483647;
-    const {position,normal,uv:tex}=box.attributes;
-    for(let i=0;i<36;i++) {
-      const j=box.index.getX(i), dz=d*position.getZ(j);
-      xyz.push(x+w*position.getX(j),y+h*position.getY(j)-dz*slope,depth+dz);
-      const nx=normal.getX(j), ny=normal.getY(j);
-      normals.push(nx,ny,normal.getZ(j)+ny*slope);
-      uv.push(tex.getX(j),tex.getY(j));
-      sizes.push(nx ? d:w,ny ? d:h);
-      colors.push(stone,tone);
-    }
-
+    stonework.block(x,y,depth,w,h,d,tone,stone,slope);
   }
   const sides=[-1,1];
   function run(from,to,height,width,grand=false) {
@@ -2783,89 +2898,10 @@ const makeWalk = (canvas, T) => {
     chest(0,.625,side*1.065,.676,.85,.15);
   }
 
-  box.dispose();
-  // Simple scale figures, merged into the same vertex stream.
-  function person(x,y,z) {
-    const ball=new T.SphereGeometry(1,12,8), p=ball.attributes.position;
-    function part(a,b,c,w,h,d,shade) {
-      for(const j of ball.index.array) {
-        const X=p.getX(j),Y=p.getY(j),Z=p.getZ(j);
-        xyz.push(x+a+w*X,y+b+h*Y,z+c+d*Z);
-        normals.push(X/w,Y/h,Z/d);
-        uv.push(.5,.5); sizes.push(1,1); colors.push(2,shade);
-      }
-    }
-    part(0,1.53,0,.088,.12,.099,.54);
-    part(0,1.42,0,.062,.1,.06,.55);
-    part(0,1.17,0,.183,.258,.113,1);
-    part(0,.91,0,.156,.211,.107,.87);
-    for(const i of sides) {
-      part(.088*i,.48,0,.071,.39,.083,.69);
-      part(.088*i,.054,-.032,.066,.054,.121,.46);
-      part(.19*i,1.17,0,.055,.194,.065,.93);
-      part(.205*i,.93,-.016,.043,.175,.05,.62);
-    }
-    ball.dispose();
-  }
+  const {person}=stonework;
   person(-.76,floor(44.6)+.6,z(44.6));
   person(7.5,43,north-1.05);
-  // Repeatable, layered mineral grain. R carries limestone, G granite.
-  let seed=79;
-  function random() { seed=seed*16807%2147483647; return seed/2147483647; }
-  const tile=document.createElement('canvas'), N=512;
-  tile.width=tile.height=N;
-  const ctx=tile.getContext('2d'), pixels=ctx.createImageData(N,N);
-  for(let n=4;n<=N;n*=2) {
-    const field=Array.from({length:n*n},random);
-    const get=(x,y)=>field[(x%n)+(y%n)*n];
-    for(let i=0;i<N*N;i++) {
-      const x=i%N*n/N,y=Math.floor(i/N)*n/N,X=Math.floor(x),Y=Math.floor(y);
-      const mix=(a,b,f)=>a+(b-a)*f;
-      const v=mix(mix(get(X,Y),get(X+1,Y),x-X),mix(get(X,Y+1),get(X+1,Y+1),x-X),y-Y)-.5;
-      const p=4*i;
-      if(n===4) pixels.data[p]=pixels.data[p+1]=128;
-      pixels.data[p]+=v*(n>=128?44:25);
-      pixels.data[p+1]+=v*(n>=128?107:19);
-      pixels.data[p+3]=255;
-    }
-  }
-  ctx.putImageData(pixels,0,0);
-  const map=new T.CanvasTexture(tile);
-  map.wrapS=map.wrapT=T.RepeatWrapping;
-  const geo=new T.BufferGeometry();
-  function attr(name,data,size=3) { geo.setAttribute(name,new T.Float32BufferAttribute(data,size)); }
-  attr('position',xyz); attr('normal',normals); attr('uv',uv,2);
-  attr('extent',sizes,2); attr('kind',colors,2);
-  const mat=new T.ShaderMaterial({
-    uniforms:{grain:{value:map}}, extensions:{derivatives:true},
-    vertexShader:`
-      attribute vec2 extent,kind;
-      varying vec3 P,N; varying vec2 U,S,K;
-      void main(){
-        P=position; N=normalize(normal); U=uv*extent; S=extent; K=kind;
-        gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);
-      }`,
-    fragmentShader:`
-      uniform sampler2D grain;
-      varying vec3 P,N; varying vec2 U,S,K;
-      void main(){
-        vec2 st=U*.68+fract(K.y*vec2(17.,31.));
-        vec2 rock=texture2D(grain,st).rg-.5;
-        float dust=texture2D(grain,st*.28).r-.5;
-        vec3 base=mix(vec3(.84,.753,.62)*(1.+rock.r*.55+dust*.42),
-          vec3(.61,.42,.35)*(1.+rock.g*.83+dust*.34)+rock.g*.095,min(1.,K.x));
-        if(K.x>1.5) base=vec3(.76,.71,.62);
-        vec2 edge=min(U,S-U);
-        float e=min(edge.x,edge.y)+rock.r*.008;
-        float aa=max(.002,fwidth(e));
-        float seam=1.-.7*(1.-smoothstep(.002,.006+aa,e))*.012/(.012+aa);
-        seam*=.89+.11*smoothstep(.0,.055,e);
-        vec3 L=cameraPosition+vec3(-.14,-.19,0.)-P;
-        float r=length(L), diffuse=max(0.,dot(N,L/r));
-        float lamp=(.40+.51*diffuse)/(1.+.126*r*r);
-        vec3 light=vec3(.38,.389,.405)*(.98+.17*N.y-.12*N.x)+vec3(1.,.916,.788)*lamp;
-        if(K.x>1.5) light*=.96+.27*N.z;
-        if(P.z<${z(gallery)} && P.z>${z(step)}){
+  const release=stonework.finish(`        if(P.z<${z(gallery)} && P.z>${z(step)}){
           float above=P.y-42.1+(P.z+ ${-z(step)})*${Math.tan(g)};
           float foot=length(P.xz-vec2(-.76,${z(44.6)}));
           light*=1.-.5*exp(-5.*foot-10.*abs(above-.6));
@@ -2879,10 +2915,7 @@ const makeWalk = (canvas, T) => {
           light*=1.-.6*exp(-6.*length(P.xz-vec2(7.05,${north}-1.05))-7.*abs(P.y-43.));
           if(q.x<.34 && q.y<.995 && P.y<44.04) light*=.52;
         }
-        gl_FragColor=vec4(base*light*K.y*seam,1.);
-      }`
-  });
-  scene.add(new T.Mesh(geo,mat));
+`);
   function resize(w,h) {
     renderer.setPixelRatio(Math.min(1.6,window.devicePixelRatio||1));
     renderer.setSize(w,h,false);
@@ -2897,9 +2930,230 @@ const makeWalk = (canvas, T) => {
       yaw=Math.min(.85,Math.max(-.85,yaw+dyaw));
       pitch=Math.min(.55,Math.max(-.55,pitch+dpitch)); set(position);
     },
-    dispose() { geo.dispose(); mat.dispose(); map.dispose(); renderer.dispose(); }
+    dispose() { release(); renderer.dispose(); }
   };
 };
+//@end
+//@part khafre
+// Khafre, about 2500 BC. Metres after Petrie, ch. 9. Load stone.js first.
+const makeKhafre = (canvas,T) => {
+  const renderer=new T.WebGLRenderer({canvas,antialias:true});
+  const scene=new T.Scene(), camera=new T.PerspectiveCamera(76,1,.025,120);
+  const {block,person,triangle,finish}=makeStone(T,scene);
+  // +x west, +z north. Origin on the sill, at approximately ground level.
+  const east=-3.165, west=east+14.17, depth=4.97, mid=-depth/2;
+  const wall=5.24, rise=.97; // Vyse as quoted by Petrie
+  const angle=(25+55/60)*Math.PI/180, low=1.2/Math.cos(angle);
+  const level=60, start=6, door=start+level;
+  // A quarter circle keeps the eye moving along the line of sight.
+  const radius=1.65, bend=door-mid-radius, length=bend+radius*Math.PI/2;
+  const foot=level, gate=foot-.65, back=gate-.38, end=back-1.07;
+  const clamp=t=>Math.max(0,Math.min(1,t));
+  function ease(t) { t=clamp(t); return t*t*(3-2*t); }
+  const floor=s=>Math.max(0,start-s)*Math.sin(angle);
+  const turn=s=>Math.max(0,s-bend)/radius;
+  const north=s=>s<bend ? foot+(start-s)*(s<start ? Math.cos(angle):1)
+    : mid+radius*(1-Math.sin(turn(s)));
+  const stops=[[0,'Upper Entrance Passage'],[start+.25,'Portcullis'],
+    [start+4,'Level Passage'],[length,'Burial Chamber']]
+    .map(([s,name])=>({u:s/length,name}));
+  function info(u) {
+    const s=clamp(u)*length, z=north(s);
+    const room=s<start ? 0 : z>=back ? 1 : s<door ? 2 : 3;
+    const roll=Math.sqrt(Math.max(0,.18**2-(z-foot+.23)**2));
+    const head=room===0 ? low : room===1 ? (z<=gate ? 1.53:1.8-roll) :
+      room===2 ? 1.8 : wall+rise*(-z)/(-mid);
+    return {room,place:stops[room].name,headroom_m:head,
+      width_m:room===3 ? 14.17 : z>=0 && z<.35 ? 1.03 : 1.05,
+      height_above_ground_m:floor(s),stoop:head<1.65,
+      distance_from_entrance_m:32-start+s};
+  }
+  let position=0,yaw=0,pitch=0;
+  function set(u) {
+    position=clamp(u);
+    const s=position*length, z=north(s);
+    const heading=turn(s);
+    const eye=.94+.45*ease((back+.55-z)/1.9)+.18*ease(-z/1.1);
+    camera.position.set(radius*(1-Math.cos(heading)),floor(s)+eye,z);
+    const tilt=-angle*(1-ease((s-start+2)/2))+.14*ease(heading*2/Math.PI);
+    camera.rotation.set(tilt+pitch,-heading+yaw,0,'YXZ');
+  }
+
+  const sides=[-1,1];
+  // Kinds 0 limestone, 1 granite, 2 figure, 3 plaster, 4 polished granite,
+  // 5 red-filled granite joints, 6 bedrock.
+  function run(from,to,stone) {
+    const slope=from>=foot ? -Math.tan(angle):0;
+    const h=slope ? low:1.8;
+    const n=Math.ceil((to-from)/1.65), d=(to-from)/n;
+    for(let i=0;i<n;i++) {
+      const z=from+(i+.5)*d, y=(foot-z)*slope;
+      function lay(x,b,w,height,kind) {
+        block(x,y+b+height/2,z,w,height,d,1,kind,slope);
+      }
+      lay(0,-.25,1.05,.25,stone===3 ? 6:stone);
+      lay(0,h,1.05,slope ? 1.8-low:.25,stone);
+      for(const side of sides) {
+        const courses=stone===3 ? 1:2;
+        for(let j=0;j<courses;j++)
+          lay(side*.675,j*h/courses,.3,h/courses,stone);
+      }
+    }
+  }
+  // Show the rest of the incline behind the starting eye.
+  run(foot,foot+32*Math.cos(angle),5);
+  run(gate,foot,1);
+  run(end,back,1);
+  run(37,end,3);
+  run(18,37,0);
+  run(.35,18,3);
+  // Raised slab and open side grooves. Lift and spacing are conjectural.
+  const slot=(gate+back)/2;
+  block(0,-.125,slot,1.55,.25,.38,1,1);
+  for(const side of sides) block(side*.80,.765,slot,.05,1.53,.38,.72,1);
+  block(0,2.48,slot,1.55,1.9,.38,.84,1);
+
+  // Four corners in outward winding order.
+  function face(a,b,c,d,kind,tone=1) {
+    const dist=(p,q)=>Math.hypot(...p.map((x,i)=>x-q[i]));
+    const w=dist(a,b), h=dist(a,d);
+    triangle([a,b,c],[[0,0],[w,0],[w,h]],w,h,kind,tone);
+    triangle([a,c,d],[[0,0],[w,h],[0,h]],w,h,kind,tone);
+  }
+  // Narrow the last 35 cm to the surveyed door opening.
+  face([-.515,0,0],[-.515,0,.35],[.515,0,.35],[.515,0,0],0);
+  face([-.515,1.8,.35],[-.515,1.8,0],[.515,1.8,0],[.515,1.8,.35],0);
+  for(const side of sides) {
+    const x=side*.515, a=side>0 ? 0:.35, b=.35-a;
+    face([x,0,a],[x,0,b],[x,1.8,b],[x,1.8,a],0);
+    const l=side*.52-.005, r=l+.01;
+    face([l,0,.35],[r,0,.35],[r,1.8,.35],[l,1.8,.35],0);
+  }
+  // Half-round roll. Use one continuous texture across the curved surface.
+  function arc(x,i) {
+    const a=i*Math.PI/24;
+    return [x,1.8-.18*Math.sin(a),foot-.23-.18*Math.cos(a)];
+  }
+  for(let i=0;i<24;i++) {
+    const a=arc(-.525,i), b=arc(.525,i), c=arc(.525,i+1), d=arc(-.525,i+1);
+    const v=i/24, t=(i+1)/24;
+    triangle([a,b,c],[[0,v],[1.05,v],[1.05,t]],1.05,1,1,.89);
+    triangle([a,c,d],[[0,v],[1.05,t],[0,t]],1.05,1,1,.89);
+  }
+
+  // Continuous plaster across the wall subdivisions. Recesses have real
+  // reveals and backs. Take 5.04 as the offset to the nearer jamb.
+  for(const side of sides) {
+    const z=mid+side*depth/2, inside=z+side*.24;
+    function panel(l,r,b,h,Z=z,tone=1) {
+      if(side>0) [l,r]=[r,l];
+      face([l,b,Z],[r,b,Z],[r,h,Z],[l,h,Z],3,tone);
+    }
+    const l=east+5.04, r=l+.28, b=wall-(side>0 ? 1.37:1.4), h=b+.22;
+    if(side>0) {
+      panel(east,-.515,0,1.8);
+      panel(.515,west,0,1.8);
+    } else panel(east,west,0,1.8);
+    panel(east,west,1.8,b);
+    panel(east,l,b,h);
+    panel(r,west,b,h);
+    panel(east,west,h,wall);
+    panel(l,r,b,h,inside,.25);
+    const near=Math.min(z,inside), far=Math.max(z,inside);
+    face([l,b,near],[l,h,near],[l,h,far],[l,b,far],3,.57);
+    face([r,b,far],[r,h,far],[r,h,near],[r,b,near],3,.57);
+    face([l,b,near],[l,b,far],[r,b,far],[r,b,near],3,.72);
+    face([l,h,far],[l,h,near],[r,h,near],[r,h,far],3,.43);
+  }
+  for(const side of sides) {
+    const x=side>0 ? west:east, a=side>0 ? -depth:0, b=side>0 ? 0:-depth;
+    face([x,0,a],[x,0,b],[x,wall,b],[x,wall,a],3);
+    triangle([[x,wall,a],[x,wall,b],[x,wall+rise,mid]],
+      [[0,0],[depth,0],[depth/2,rise]],depth,rise,3,1);
+    const w=14.17/10;
+    for(let i=0;i<10;i++)
+      block(east+(i+.5)*w,wall+rise/2+.3,mid+side*depth/4,w,.6,depth/2,
+        1,0,side*rise*2/depth);
+  }
+
+  // Split the 1 cm discrepancy between the two end clearances.
+  const right=west-1.09, left=right-1.07, cx=(left+right)/2;
+  const cz=mid+.095, south=cz-1.315, northEnd=cz+1.315;
+  const granite=left-1;
+  function pave(l,r,a,b,kind) {
+    const h=kind===1 ? 1.1:.32;
+    block((l+r)/2,-h/2,(a+b)/2,r-l,h,b-a,1,kind);
+  }
+  pave(east,east+2.2,-depth,0,6);
+  const w=(granite-east-2.2)/5;
+  for(let i=0;i<5;i++) for(let j=0;j<3;j++) {
+    const x=east+2.2+i*w;
+    pave(x,x+w,-depth+j*depth/3,-depth+(j+1)*depth/3,0);
+  }
+  for(const [a,b] of [[-depth,south],[south,northEnd],[northEnd,0]]) {
+    pave(granite,left,a,b,1);
+    pave(right,west,a,b,1);
+    if(a!==south) pave(left,right,a,b,1);
+  }
+  block(cx,-.485,cz,1.07,.97,2.63,1,4);
+  block(cx,.115,cz,1.07,.23,2.63,1,4);
+  person(7,0,-4,true);
+
+  const release=finish(`
+        if((K.x>2.5 && K.x<3.5) || K.x>5.5) {
+          // World coordinates keep the plaster continuous around openings.
+          vec2 p=abs(N.x)>.5 ? P.zy : abs(N.y)>.5 ? P.xz : P.xy;
+          vec2 g=texture2D(grain,p*.48).rg-.5;
+          float cloud=texture2D(grain,p*.13).r-.5;
+          base=K.x<3.5 ? vec3(.93,.862,.736)*(1.+.32*g.r+.12*g.g+.41*cloud)
+                       : vec3(.76,.664,.54)*(1.+.65*g.r+.52*cloud);
+          seam=P.z>.35 ? 1./K.y : 1.;
+        }
+        if(K.x>4.5 && K.x<5.5)
+          base=mix(vec3(.67,.218,.12),base,smoothstep(.002,.013+aa,e));
+        if(K.x>3.5 && K.x<4.5) {
+          float sheen=pow(max(0.,dot(N,normalize(L/r+vec3(0.,1.,0.)))),18.);
+          base=vec3(.245,.181,.16)*(1.+rock.g*.93+dust*.3)+.19*sheen;
+        }
+        if(P.z<=0.) {
+          vec2 corner=min(vec2(P.x+3.165,P.z+4.97),vec2(11.005-P.x,-P.z));
+          float roof=5.24+.97*(1.-abs(P.z+2.485)/2.485);
+          float rim=min(P.y,roof-P.y);
+          float shade=exp(-5.*(corner.x+corner.y))
+                     +exp(-5.*(min(corner.x,corner.y)+rim));
+          light*=1.-.33*shade;
+          vec2 q=abs(P.xz-vec2(${cx},${cz}));
+          float dist=length(max(q-vec2(.535,1.315),0.));
+          light*=1.-.58*exp(-7.*dist-14.*abs(P.y));
+          light*=1.-.60*exp(-6.*length(P.xz-vec2(7.,-4.))-7.*abs(P.y));
+          light*=1.-.19*exp(-9.*abs(P.z+2.485)-6.*abs(roof-P.y));
+          light+=vec3(.12,.098,.072)*smoothstep(0.,8.,P.x);
+        } else {
+          float bottom=max(0.,P.z-60.)*${Math.tan(angle)};
+          float top=P.z>60. ? ${low}:1.8;
+          float edgeY=min(abs(P.y-bottom),abs(P.y-bottom-top));
+          light*=1.-.31*exp(-9.*abs(abs(P.x)-.525)-8.*edgeY);
+        }
+`,'K.x>1.5 && K.x<2.5');
+  function resize(w,h) {
+    renderer.setPixelRatio(Math.min(1.6,window.devicePixelRatio||1));
+    renderer.setSize(w,h,false);
+    camera.aspect=w/h;
+    camera.fov=Math.min(98,Math.max(62,74-14*Math.log2(w/h)));
+    camera.updateProjectionMatrix();
+  }
+  resize(canvas.clientWidth||300,canvas.clientHeight||150);
+  set(0);
+  return {set,resize,stops,length,info,render:()=>renderer.render(scene,camera),
+    look(dyaw,dpitch) {
+      yaw=Math.min(.85,Math.max(-.85,yaw+dyaw));
+      pitch=Math.min(.55,Math.max(-.55,pitch+dpitch)); set(position);
+    },
+    dispose() { release(); renderer.dispose(); }
+  };
+};
+//@end
+//@part stroll
 {const g=i=>document.getElementById(i),box=g('w3d'),cv=g('w3c'),bar=g('w3y'),play=g('w3b'),steps=g('w3k'),TIME=52;let K=null,u=0,run=false,last=0,pend=false,drag=null;
  const NAME=['The low passage','The Grand Gallery','The great step','The room with the slabs','The last passage','The King’s Chamber'],
  SAY=['Bend down. The way up is about 1.3 metres high, narrow and steep, for 39 metres.','Then it opens: a hall 47 metres long and 8.6 metres high. The walls close in step by step.','A step as high as a table, then you must bend down again.','One granite slab still hangs here. Three more could be let down to close the way.','One more low passage, only 1.1 metres high. Then you can stand up again.','Red granite all around. The coffin is empty, and there is no text on the walls.'];
@@ -2916,6 +3170,522 @@ const makeWalk = (canvas, T) => {
  cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!drag||!K)return;K.look((e.clientX-drag[0])*.004,(e.clientY-drag[1])*.004);drag=[e.clientX,e.clientY];kick()};cv.onpointerup=cv.onpointercancel=()=>drag=null;
  cv.onkeydown=e=>{const d={ArrowLeft:[.08,0],ArrowRight:[-.08,0],ArrowUp:[0,.06],ArrowDown:[0,-.06]}[e.key];if(d&&K){e.preventDefault();K.look(...d);kick()}};
  g('w3x').onclick=()=>box.close();box.onclose=()=>{run=false};addEventListener('resize',kick);document.querySelectorAll('[data-walk]').forEach(b=>b.onclick=open)}
+//@end
+//@part tourists
+// Give the map's solid() just the rectangles touching this 16 m square.
+// Build this index only when switching on, after the Today build has finished.
+function touristSolid(solid,boxes){
+ const cells=new Map(),empty=[],cell=x=>Math.floor(x/16);
+ for(const q of boxes){
+  for(let i=cell(q[0]-q[2]);i<=cell(q[0]+q[2]);i++)
+   for(let j=cell(q[1]-q[3]);j<=cell(q[1]+q[3]);j++){
+    const k=i*512+j;
+    if(!cells.has(k))cells.set(k,[]);
+    cells.get(k).push(q)
+   }
+ }
+ return (e,n)=>solid(e,n,cells.get(cell(e)*512+cell(n))||empty)
+}
+
+function makeTourists(THREE,{V,hgt,floorAt,solid,rnd}){
+ const group=new THREE.Group(),people=[],parties=[],PI=Math.PI;
+ let seed=67219;
+ const rand=()=>rnd(seed++),pick=a=>a[Math.floor(rand()*a.length)],
+ shirts=[0xf4eee2,0xfaf7ef,0xe2e6e5,0xd1ad84,0x263953,0x416e97,0xa7cfe0,0x38766d,0x302d33,0xc35339,0xecac3d,0x8e3545,0xcc9099,0x665382],
+ pants=[0x26354a,0x403b37,0x242427,0x56748c,0xaa906c,0xd1c4ab],
+ skins=[0x744533,0x94593a,0xb5774d,0xc88c65,0xe2ab81,0xf0c6a5],
+ hair=[0x281e1c,0x352724,0x5c4231,0xafa598,0xb48954],
+ hats=[0xead6ac,0xf5eddb,0xbba77d,0x273b56,0xaf4737];
+ // Headings clockwise from world +z towards +x. Coordinates here are east, north.
+ const bearing=(x,y)=>Math.atan2(x,-y);
+ function person(e,n,a,path=null,guide=false){
+  const skin=pick(skins),shirt=pick(shirts),leg=pick(pants),hat=rand(),coat=rand()<.16;
+  people.push({e,n,a,path,guide,skin,shirt,leg,coat,hair:pick(hair),hat:pick(hats),
+   style:hat<.2?1:hat<.35?2:hat<.45?3:0,pack:rand()<.32,photo:!guide&&rand()<.27,
+   tall:.925+.15*rand(),wide:.87+.26*rand(),phase:rand()*2*PI,look:.06+.42*rand()})
+ }
+ // A party shares one clock. Preserve the spacing through stops and turns.
+ // Store the walking surface at half-metre intervals, including both ends.
+ function trail(e,n,party,target){
+  const {dx,dn,steps,length}=party,ys=new Float32Array(steps+1);
+  for(let i=0;i<=steps;i++){
+   const d=i*length/steps,x=e+dx*d,y=n+dn*d;
+   if(solid(x,y))return;
+   ys[i]=floorAt(x,y);
+   if(!Number.isFinite(ys[i])||i&&Math.abs(ys[i]-ys[i-1])>.19)return
+  }
+  person(e,n,bearing(target[0]-e-dx*length/2,target[1]-n-dn*length/2)+(rand()-.5)*.8,{party,ys})
+ }
+ // Parallel strings of families and friends along a surveyed or sketched line.
+ function walk(e,n,x,y,sections,lanes,target){
+  const L=Math.hypot(x-e,y-n),dx=(x-e)/L,dn=(y-n)/L,span=L/sections;
+  for(let j=0;j<lanes;j++)for(let i=0;i<sections;i++){
+   const length=span-4.8-rand()*1.5,steps=Math.ceil(length*2),time=length/(1.06+.27*rand()),
+    half=time+3+rand()*7,party={dx,dn,length,steps,time,half,offset:rand()*2*half,a:bearing(dx,dn),d:0,turn:0,rest:0,gait:0};
+   parties.push(party);
+   const count=2+Math.floor(rand()*4);
+   for(let k=0;k<count;k++){
+    const u=i*span+.8+Math.floor(k/2)*1.23+rand()*.32,v=(j-(lanes-1)/2)*2.65+(k%2-.5)*1.06+rand()*.23;
+    trail(e+dx*u-dn*v,n+dn*u+dx*v,party,target)
+   }
+  }
+ }
+ // Small knots of sightseers. Occasional larger groups gathered around a guide.
+ function gather(e,n,x,y,num,target,guided=false){
+  for(let j=0;j<num;j++){
+   const t=(j+.5)/num,u=e+t*(x-e)+(rand()-.5)*1.4,v=n+t*(y-n)+(rand()-.5)*1.4,
+    a=bearing(target[0]-u,target[1]-v),guide=guided&&j%3===1,
+    size=guide?13:3+Math.floor(rand()*7);
+   for(let i=0;i<size;i++){
+    const leader=guide&&!i,b=a+(guide?0:Math.sin(j*51)*.65)+((guide?i-1:i)%6-2.5)*.49+(rand()-.5)*.1,
+     r=leader?0:(i<(guide?7:6)?2.12:3.26)+rand()*.28,
+     p=u-Math.sin(b)*r,q=v+Math.cos(b)*r;
+    if(!solid(p,q)&&Number.isFinite(floorAt(p,q)))
+     person(p,q,leader?a+PI:guide?b:a+(rand()-.5)*1.15,null,leader)
+   }
+  }
+ }
+ const K=[7,115],F=[-334,-247],M=[-574,-685],S=[338,-433];
+ // Khufu. Keep clear of the boat pits and leave room at the west road.
+ gather(-107,119.7,107,119.7,24,K,true);
+ gather(-46,126,56,126,11,K,true);
+ gather(-27,134,35,134,7,K);
+ walk(-110,142,113,142,11,3,K);
+ walk(-111,130,-55,130,3,2,K);walk(64,130,113,130,3,2,K);
+ walk(-125,-117,-125,118,11,2,K);
+ walk(121,113,121,-113,10,2,K);
+ walk(-114,-123,114,-123,10,2,K);
+ gather(-103,-129,102,-129,13,[0,0]);
+ // Khafre and Menkaure.
+ gather(-430,-241,-239,-241,21,F,true);
+ walk(-435,-232,-225,-232,10,3,F);
+ walk(-218,-242,-218,-313,4,2,F);
+ walk(-448,-249,-448,-452,8,1,F);
+ gather(-627,-679,-534,-679,10,M,true);
+ walk(-632,-671,-514,-671,6,2,M);
+ // Khafre's raised causeway. The south lookout over the Sphinx is on
+ // the road itself, well above the enclosure floor. Stumps flank its last bays.
+ const axis=e=>-363-(e+110)*113/461;
+ walk(-105,axis(-105),241,axis(241),14,2,S);
+ walk(243,axis(243)-1.4,308,axis(308)-1.4,5,1,S);
+ walk(315,axis(315),349,axis(349),3,1,S);
+ for(let i=0;i<60;i++){
+  const e=246+i*1.1,n=axis(e)+2.58+rand()*.53;
+  if(!solid(e,n))person(e,n,bearing(S[0]-e,S[1]-n))
+ }
+ walk(419,-503,419,-418,5,3,S);
+ gather(428,-496,428,-418,8,S,true);
+ // Shoulders picked from the supplied image. The map has no asphalt layer.
+ walk(-129,109,-129,-154,12,1,K);
+ walk(-144,-157,-396,-146,11,2,F);
+ walk(-87,-206,4,-217,5,2,K);
+ gather(-92,-230,-67,-264,4,K,true);
+ gather(-126,-219,-93,-219,4,F);
+ walk(-43,185,-91,152,3,2,K);
+ // Approximate desert viewpoint, outside the photograph.
+ gather(-883,-985,-798,-1034,9,M,true);
+ walk(-787,-987,-729,-930,4,1,M);
+
+ const countOnFoot=people.length;
+ let seatedCount=0;
+ for(const p of people)p.y=p.path?p.path.ys[0]:floorAt(p.e,p.n);
+ // One shared material. Scale a unit solid in its own axes, pitch, then turn.
+ const material=new THREE.MeshLambertMaterial(),color=new THREE.Color(),batches=[];
+ function batch(g,n,dynamic=false){
+  const m=new THREE.InstancedMesh(g,material,n);
+  m.count=0;m.frustumCulled=false;m.castShadow=m.receiveShadow=true;
+  m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(3*n),3);
+  if(dynamic){
+   m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+   m.instanceColor.setUsage(THREE.DynamicDrawUsage);
+   batches.push(m)
+  }
+  group.add(m);return m
+ }
+ const box=()=>new THREE.BoxGeometry(),round=()=>new THREE.CylinderGeometry(.5,.5,1,8),
+  props=batch(box(),750),wheel=batch(round().rotateZ(PI/2),108);
+ // Shared rings from bottom to top. Single poles and a welded seam keep
+ // normals continuous. The optional third coordinate sweeps a ring back.
+ function profile(sides,rings){
+  const pos=[0,-.5,0],idx=[];
+  for(const [y,r,z=0] of rings){
+   const start=pos.length/3;
+   for(let j=0;j<sides;j++){
+    const t=j*2*PI/sides,i=start+j,k=start+(j+1)%sides;
+    pos.push(r*Math.sin(t),y,z+r*Math.cos(t));
+    if(start===1)idx.push(0,k,i);
+    else idx.push(i-sides,k-sides,i,i,k-sides,k)
+   }
+  }
+  const top=pos.length/3;
+  pos.push(0,.5,0);
+  for(let j=0;j<sides;j++)idx.push(top-sides+j,top-sides+(j+1)%sides,top);
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  g.setIndex(idx);g.computeVertexNormals();return g
+ }
+ const oval=[[-.45,.23],[-.25,.44],[0,.5],[.25,.44],[.46,.21]],
+  taper=[[-.42,.36],[.25,.5],[.455,.345]],
+  shoulders=[[-.46,.48],[-.2,.43],[.19,.5],[.37,.49],[.46,.38]],
+  crown=[[-.48,.5],[.15,.47],[.38,.38],[.47,.24]],
+  brim=[[-.22,.49],[.22,.49]],
+  stock=batch(profile(6,oval),1200),rider=batch(profile(8,shoulders),21),
+  sunhat=batch(profile(10,crown),21),rim=batch(profile(10,brim),21),
+  body=batch(profile(5,[[-.43,.41],[.41,.5]]),countOnFoot*17,true),
+  detail=batch(box(),countOnFoot*8,true),
+  limb=batch(profile(6,taper),countOnFoot*8,true),
+  torso=batch(profile(8,shoulders),countOnFoot,true),
+  head=batch(profile(10,[[-.42,.24],[-.21,.43],[.06,.5],[.3,.44],[.45,.25]]),countOnFoot,true),
+  cap=batch(profile(8,oval),countOnFoot,true),
+  drape=batch(profile(8,[[-.44,.36,-.09],[-.31,.5,-.06],[.06,.43],[.29,.43],[.42,.32]]),countOnFoot,true),
+  hatTop=batch(profile(10,crown),countOnFoot,true),hatEdge=batch(profile(10,brim),countOnFoot,true),
+  small=batch(profile(6,[[-.32,.4],[.05,.5],[.36,.35]]),countOnFoot*11,true);
+ // A single tapered silhouette in the distance, darker below the waist.
+ const g=new THREE.CylinderGeometry(.49,.29,1,4,1,false,PI/4),rgb=[];
+ for(let i=0;i<g.attributes.position.count;i++){
+  const v=g.attributes.position.getY(i)>0?1:.32;rgb.push(v,v,v)
+ }
+ g.setAttribute('color',new THREE.Float32BufferAttribute(rgb,3));
+ const far=batch(g,countOnFoot,true);
+ far.material=material.clone();far.material.vertexColors=true;
+ let X,Y,Z,s,c,H,B;
+ function frame(e,n,y,a,h=1,b=1){
+  X=e;Y=y;Z=-n;s=Math.sin(a);c=Math.cos(a);H=h;B=b
+ }
+ function part(m,tint,x,y,z,w,h,d,pitch=0,roll=0){
+  const i=m.count++,a=m.instanceMatrix.array,k=i*16,u=Math.sin(pitch),v=Math.cos(pitch);
+  x*=B;y*=H;z*=H;w*=B;h*=H;d*=H;
+  a[k]=c*w;a[k+1]=0;a[k+2]=-s*w;
+  a[k+4]=s*u*h;a[k+5]=v*h;a[k+6]=c*u*h;
+  // Roll in the arm plane before pitch, keeping the basis orthogonal.
+  if(roll){
+   const l=Math.sin(roll),m=Math.cos(roll);
+   a[k]=(c*m+s*u*l)*w;a[k+1]=v*l*w;a[k+2]=(c*u*l-s*m)*w;
+   a[k+4]=(s*u*m-c*l)*h;a[k+5]=v*m*h;a[k+6]=(c*u*m+s*l)*h
+  }
+  a[k+8]=s*v*d;a[k+9]=-u*d;a[k+10]=c*v*d;
+  a[k+12]=X+c*x+s*z;a[k+13]=Y+y;a[k+14]=Z-s*x+c*z;a[k+15]=1;
+  color.setHex(tint).toArray(m.instanceColor.array,i*3)
+ }
+ const rubber=0x252326,glass=0x273c48,silver=0xb6b8af,wood=0x623c2b,ivory=0xeee8da;
+ // Local +z is the front. Park in two ranks by the bend below Khufu.
+ function coach(e,n,a){
+  const y=floorAt(e,n),paint=pick([0x367383,0xb85e3f,0x405586,0xb19c70]);
+  frame(e,n,y,a);
+  part(props,ivory,0,1.96,0,2.52,2.92,12);
+  part(props,paint,0,.92,0,2.55,.65,12.02);
+  part(props,glass,0,2.47,0,2.56,1.43,12.04);
+  part(props,glass,0,1.93,6.03,2.38,1.5,.04);
+  part(props,ivory,0,3.54,-1,1.88,.24,4.2);
+  for(const side of [-1,1]){
+   for(let j=-5;j<=5;j+=2)part(props,ivory,side*1.29,2.47,j,.035,1.43,.07);
+   for(const z of [-3.4,3.7]){
+    const x=1.19*side,b=floorAt(e+c*x+s*z,n+s*x-c*z)-y+.5;
+    part(wheel,rubber,x,b,z,.28,1,1);
+    part(wheel,silver,1.34*side,b,z,.05,.59,.59)
+   }
+   part(props,0xffefb5,side*.95,.83,6.04,.42,.18,.04);
+   part(props,0xa5342b,side,1,-6.04,.24,.52,.04)
+  }
+  part(props,glass,1.29,1.59,5.08,.06,2.24,1.04)
+ }
+ for(let i=0;i<6;i++){
+  coach(-118+4*i,-242,.06);
+  coach(-116+4*i,-258,PI+.12)
+ }
+ function seated(y,z,cart=false){
+  seatedCount++;
+  const shirt=pick(shirts),skin=pick(skins),leg=pick(pants);
+  part(rider,shirt,0,y+.28,z,.44,.65,.3);
+  part(stock,skin,0,y+.57,z,.14,.19,.15);
+  part(stock,skin,0,y+.736,z,.21,.26,.24);
+  part(rim,ivory,0,y+.808,z,.38,.026,.39);
+  part(sunhat,ivory,0,y+.865,z,.23,.14,.25);
+  for(const j of [-1,1]){
+   const knee=cart?.22:.397;
+   part(stock,leg,(.13+knee)*.5*j,y-.13,z+.14,.19,cart?.52:.6,.2,-.72,j*(cart?.23:.61));
+   part(stock,leg,knee*j,y-.46,z+.21,.14,.49,.15,.37);
+   part(stock,rubber,knee*j,y-.66,z+.18,.14,.13,.26);
+   part(stock,shirt,.205*j,y+.38,z+.09,.15,.435,.16,-.56);
+   part(stock,skin,.21*j,y+.285,z+.345,.115,.455,.12,1.25);
+   part(stock,skin,.21*j,y+.34,z+.52,.1,.15,.105,1.25)
+  }
+ }
+ // Waiting mounts and drivers. One hump on the dromedaries.
+ function mount(e,n,a,camel,cart=false){
+  const coat=pick(camel?[0xc09661,0xaf794a,0xd7b482]:[0x70412b,0x46342e,0xd4c9b6,0x93492b]),
+   back=camel?1.52:1.26,neck=camel?1.19:.89,blanket=pick([0x994236,0x37536c,0x9b713a]);
+  frame(e,n,floorAt(e,n),a);
+  part(stock,coat,0,back,0,.76,1.92,.84,PI/2);
+  part(stock,coat,0,back+.3,.95,.43,neck+.2,.44,camel?.44:.64);
+  const nose=camel?1.31:1.33,top=back+(camel?.84:.68);
+  part(stock,coat,0,top,nose,.32,.68,.37,camel?1.81:2.24);
+  part(stock,wood,0,top-.08,nose+.12,.31,.066,.35,camel?1.81:2.24);
+  if(!camel)part(stock,wood,0,back+.4,.79,.19,.83,.21,.64);
+  part(stock,wood,0,back-.28,-.84,.12,1.05,.15,.23);
+  for(const j of [-1,1]){
+   part(stock,rubber,.139*j,top+.085,nose-.035,.032,.039,.045);
+   part(stock,coat,.093*j,top+.16,nose-.105,.075,.19,.09);
+   for(const end of [-1,1]){
+    const x=j*.21,z=end*.61+j*.086,b=floorAt(e+c*x+s*z,n+s*x-c*z)-Y;
+    part(stock,coat,x,back-.35,z,.25,.84,.27,end*.15);
+    part(stock,coat,x,(back-.47+b)/2,z,.13,back-.53-b,.15);
+    part(stock,wood,x,b+.065,z,.14,.13,.2)
+   }
+  }
+  if(camel)part(stock,coat,0,back+.4,-.14,.49,.5,.56);
+  part(stock,blanket,0,back+.34,0,.79,.21,.88);
+  if(!cart)seated(back+(camel?.6:.42),camel?-.12:0);
+  else{
+   for(const j of [-1,1]){
+    part(props,wood,.5*j,.95,-1.34,.075,.09,3.2);
+    part(wheel,rubber,.86*j,.54,-3.05,.12,1.08,1.08);
+    part(wheel,blanket,.86*j,.54,-3.05,.13,.89,.89);
+    part(props,wood,.69*j,1.69,-3.55,.06,1.69,.06)
+   }
+   part(props,wood,0,.85,-3,1.52,.23,1.8);
+   part(props,blanket,0,1.14,-3.05,1.45,.42,1.34);
+   part(props,blanket,0,2.52,-3.15,1.61,.12,1.36);
+   seated(1.35,-2.53,true)
+  }
+ }
+ for(let i=0;i<3;i++)mount(-362+8*i,-209,.25,false,true);
+ for(let i=0;i<18;i++){
+  const west=i<10;
+  mount(west?-673-3*i:-817-4*(i-10),west?-708-5*i:-954-2*(i-10),1.9+rand()*1.5,i%3!==1)
+ }
+ function draw(p,t,near,walk,rest,close){
+  const skin=p.skin,shirt=p.shirt,leg=p.leg,
+   stride=walk*.38*Math.sin(t*5.45+p.phase),tilt=-p.look*rest,
+   shot=p.photo?rest:0,point=p.guide ? .81+.16*Math.sin(.82*t+p.phase):0;
+  if(!near){
+   part(body,leg,0,.42,0,.31,.84,.21);
+   part(body,shirt,0,1.1,0,.48,.73,.28);
+   part(body,p.style?p.hat:skin,0,1.57,0,.23,.27,.25);
+   return
+  }
+  // Lower the hips at full stride so the shoes still reach the ground.
+  Y-=H*.79*(1-Math.cos(stride));
+  const arm=close?limb:body,cloth=close?torso:body,joint=close?small:body;
+  if(p.coat)part(cloth,shirt,0,1.005,0,.477,.903,.35);
+  else part(cloth,shirt,0,1.12,0,.43,.665,.29);
+  if(p.pack)part(close?small:detail,leg,0,1.16,-.176,.32,.45,.19,.08);
+  part(joint,skin,0,1.45,0,.14,.2,.15);
+  // Face, hairline and hat all pivot about the centre of the skull.
+  const u=Math.sin(tilt),v=Math.cos(tilt),wrap=p.style===3;
+  part(close?head:body,skin,0,1.58,0,.202,.253,.225,tilt);
+  part(close?cap:body,wrap?p.hat:p.hair,0,1.58+.048*v+.028*u,.048*u-.028*v,
+   .223,.177,.23,tilt-.51);
+  if(close){
+   part(small,skin,0,1.58-.014*v-.107*u,.107*v-.014*u,.038,.057,.047,tilt);
+   for(let j=-1;j<=1;j+=2){
+    part(small,rubber,j*.04,1.58+.013*v-.101*u,.101*v+.013*u,.019,.014,.013,tilt);
+    if(!wrap)part(small,skin,j*.098,1.58-.01*v,-.01*u,.032,.06,.036,tilt)
+   }
+  }
+  if(wrap||(!p.style&&p.phase<1.3))
+   part(close?drape:body,wrap?p.hat:p.hair,0,1.477,-.09,wrap?.253:.222,.33,.15,.23);
+  if(p.style===1||p.style===2){
+   const sun=p.style===1,bill=sun?.005:.06;
+   part(close?hatTop:body,p.hat,0,1.58+.109*v+.009*u,.109*u-.009*v,.239,.14,.263,tilt);
+   part(close?hatEdge:body,p.hat,0,1.58+.064*v-bill*u,.064*u+bill*v,sun?.38:.212,.024,sun?.39:.303,tilt)
+  }
+  for(let j=-1;j<=1;j+=2){
+   const x=j*.103,k=j*stride,v=Math.cos(k),u=Math.sin(k);
+   part(arm,leg,x,.84-.208*v,-.208*u,.18,.51,.197,k);
+   part(arm,leg,x,.84-.594*v,-.594*u,.146,.46,.165,k);
+   part(close?small:detail,rubber,x,.84-.79*v,.045-.79*u,.15,.113,.265,k);
+   // Both arms share the same pitch during a shot. Aim the forearm
+   // from elbow to grip, compensating for individual width and height.
+   const lift=j===1?point:0,r=-k*.78-shot*.98-lift*1.35,
+    f=r-.16-shot*1.29-lift*.73,ax=(.207-.024*shot)*j,
+    ey=1.36-.306*Math.cos(r),ez=-.306*Math.sin(r),
+    reach=.293-.015*shot,inset=j*.097*shot,wx=ax-inset,
+    wy=ey-reach*Math.cos(f),wz=ez-reach*Math.sin(f),
+    roll=shot?Math.atan2(-inset*B,reach*H):0;
+   part(arm,shirt,ax,(1.36+ey)/2,ez/2,.156,.413,.16,r);
+   part(arm,p.coat?shirt:skin,(ax+wx)/2,(ey+wy)/2,(ez+wz)/2,.109,reach/Math.cos(roll)+.086,.118,f,roll);
+   part(joint,skin,wx,wy,wz,.095,.138,.093,f,roll);
+   if(j===1&&shot>.01)
+    part(detail,rubber,wx-.086*shot,wy,wz+.018,.18*shot,.093*shot,.019,tilt)
+  }
+ }
+ const smooth=x=>x*x*(3-2*x),angle=(a,b,t)=>a+t*Math.atan2(Math.sin(b-a),Math.cos(b-a));
+ function update(seconds,camera){
+  const eye=camera.position;
+  for(let j=0;j<batches.length;j++)batches[j].count=0;
+  for(let j=0;j<parties.length;j++){
+   const q=parties[j],t=(seconds+q.offset)%(2*q.half),back=t>=q.half,u=t%q.half,
+    f=Math.min(1,u/q.time);
+   q.d=back?1-f:f;
+   q.gait=smooth(Math.max(0,Math.min(1,u*3,(q.time-u)*3)));
+   q.turn=q.a+(back?PI:0);
+   q.rest=smooth(Math.max(0,Math.min(1,(u-q.time)*1.25,(q.half-u)*1.25)));
+   if(q.half-u<.8)q.turn+=PI
+  }
+  for(let i=0;i<people.length;i++){
+   const p=people[i],path=p.path;
+   let e=p.e,n=p.n,y=p.y,rest=1,walk=0;
+   if(path){
+    const q=path.party,d=q.d*q.length,v=q.d*q.steps,k=Math.min(q.steps-1,v|0);
+    e+=q.dx*d;n+=q.dn*d;y=path.ys[k]+(v-k)*(path.ys[k+1]-path.ys[k]);
+    rest=q.rest;walk=seconds===0?0:q.gait
+   }
+   const dx=e-eye.x,dz=n+eye.z,dy=y+.86-eye.y,dist=dx*dx+dy*dy+dz*dz;
+   if(dist>180*180){
+    frame(e,n,y,0,p.tall,p.wide);
+    part(far,p.shirt,0,.84,0,.606,1.68,.54)
+   }else{
+    const a=path?angle(path.party.turn,p.a,rest):p.a;
+    // Distance to the vertical figure, so eye height does not dilute
+    // the clearance. Shrink about the feet as the visitor approaches.
+    let scale=1;
+    if(dist<9){
+     const gap=Math.max(0,y-eye.y,eye.y-y-1.72*p.tall),
+      d=Math.sqrt(dx*dx+dz*dz+gap*gap);
+     if(d<=.64)continue;
+     if(d<1.45)scale=smooth((d-.64)/.81)
+    }
+    frame(e,n,y,a,p.tall*scale,p.wide*scale);
+    draw(p,seconds,dist<60*60,walk,rest,dist<25*25)
+   }
+  }
+  for(let j=0;j<batches.length;j++){
+   const m=batches[j];
+   m.instanceMatrix.updateRange.count=m.count*16;
+   m.instanceColor.updateRange.count=m.count*3;
+   m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=!!m.count
+  }
+ }
+ function dispose(){
+  if(group.parent)group.parent.remove(group);
+  for(const m of group.children){m.dispose();m.geometry.dispose()}
+  far.material.dispose();material.dispose();group.clear()
+ }
+ return {group,update,count:countOnFoot+seatedCount,dispose}
+}
+//@end
+//@part tombs
+// Present-day Khufu cemeteries. Only the incoming list is from the excavators' map.
+function khufuTombs(tombs,{C,core,lam,put,rnd,hgt,contact,SOL}){
+ const plots=tombs.slice();
+ // Additional distinct outlines picked by eye in satellite.jpg, in image pixels.
+ // Approximate centres and visible extents, not surveyed or identified burials.
+ const outlines=[
+  [21,297,12,30],[48,321,11,23],[94,320,12,24],[94,348,12,18],[131,360,12,23],
+  [230,389,17,14],[243,395,6,18],[243,425,8,22],
+  [327,393,10,24],[310,424,10,23],[327,423,10,23],
+  [326,452,10,23],[343,451,10,23],[361,451,10,23],
+  [310,483,9,22],[342,481,10,20],
+  [349,259,15,28],[362,297,12,26],[362,330,11,20],[411,337,10,24],
+  [444,331,11,21],[461,361,10,18],[461,393,11,22],[462,476,10,20],
+  [161,424,9,12],[197,436,13,25],[160,479,16,13],[160,496,16,13],[161,516,13,17],
+  [549,604,10,26],[564,611,12,24],[632,600,10,19],[794,658,11,30],
+  [880,630,17,18],[284,544,9,21],[114,354,11,17],[145,442,8,18],
+  [764,647,10,26],[778,666,11,21]
+ ];
+ for(const [x,y,w,d] of outlines)plots.push([x-634,446-y,w,d]);
+ const large=plots.length;
+ // Patches of closely spaced plots, bounded by lanes, open sand and the roads.
+ // Left, top, right, bottom in the same picture. Individual subdivisions are guesses.
+ const patches=[
+  [1,151,82,224],[5,226,137,264],[1,264,151,346],[1,346,141,378],
+  [3,378,57,407],[69,376,114,393],[141,280,174,368],[178,277,197,370],
+  [196,343,294,369],[233,201,304,231],[248,230,317,261],[250,262,294,342],
+  [353,217,423,277],[362,277,427,318],[433,244,485,316],[427,319,482,372],
+  [368,345,427,379],[450,373,483,538],[365,390,438,457],[340,465,410,565],
+  [279,525,437,566],[123,403,205,458],[135,457,175,526],[175,456,239,479],
+  [55,404,103,431],[537,621,605,641],[617,614,666,640],[741,628,790,680],
+  [866,613,915,650],[1010,439,1045,551]
+ ];
+ let seed=731;
+ const roll=()=>rnd(seed++);
+ for(const [left,top,right,bottom] of patches){
+  for(let x=left;x+4<right;){
+   const w=3.6+roll()*3;
+   for(let y=top+roll()*4;y+5<bottom;){
+    const d=4.5+roll()*5,e=x+w/2-634,n=446-y-d/2;
+    if(x+w<=right&&y+d<=bottom&&roll()>.09&&
+     !plots.some(([a,b,u,v])=>Math.abs(a-e)<(u+w)/2+1.35&&Math.abs(b-n)<(v+d)/2+1.35))
+     plots.push([e,n,w,d]);
+    y+=d+1.5+roll()*.8
+   }
+   x+=w+1.5+roll()*1.1
+  }
+ }
+
+ // One batch of battered limestone walls. The existing sand shows through the
+ // open centres. Sink both skirts below grade so they meet the sloping terrain.
+ const pos=[],uv=[],col=[],stone=C('#ecdfbd'),dust=C('#d3b071');
+ const vertex=(p,u,v,k)=>{
+  pos.push(p[0],p[1],p[2]);uv.push(u,v);
+  const c=p[3];col.push(c.r*k,c.g*k,c.b*k)
+ };
+ const face=(a,b,c,d,cap,light)=>{
+  const axis=Math.abs(a[0]-b[0])>Math.abs(a[2]-b[2])?0:2;
+  const add=(p,k)=>cap?vertex(p,p[0]/10,p[2]/5,k):
+   vertex(p,p[axis]/10,p[1]/4,k);
+  add(a,light);add(c,1);add(b,light);
+  add(a,light);add(d,1);add(c,1)
+ };
+ plots.forEach(([e,n,w,d],i)=>{
+  const small=i>=large,thick=small?.52+roll()*.28:Math.min(w,d)*.07+.65,
+   height=small?.42+roll()*.68:1.05+roll()*1.6+Math.min(w,25)*.052,
+   nx=small?1:Math.max(3,Math.ceil(w/4)),nz=small?2:Math.max(3,Math.ceil(d/4)),
+   broken=Math.floor(roll()*4),ring=[],
+   tint=stone.clone().lerp(dust,.12+roll()*.52).multiplyScalar(.84+.16*roll());
+  // Clockwise in plan, starting at the NW corner. Drop a corner and
+  // occasional stretches almost to sand, leaving higher shoulders beside them.
+  for(let side=0;side<4;side++){
+   const steps=side%2?nz:nx;
+   const stops=Array.from({length:steps},(_,j)=>j/steps);
+   if(!small){
+    // Short, steep breaks either side of the lost corner.
+    if(side===broken)stops.splice(1,0,.4/steps);
+    if((side+1)%4===broken)stops.push(1-.4/steps)
+   }
+   for(const at of stops){
+    const t=2*at-1,u=[t,1,-t,-1][side],v=[-1,t,1,-t][side],
+     chip=side===broken&&!at||roll()<(small?.08:.11),
+     h=height*(chip?.06+roll()*.12:.62+roll()*.45),
+     wear=thick*(chip?.35:.08+roll()*.13),inner=thick*(.74+.2*roll()),
+     point=(r,y)=>{
+      const x=e+u*(w/2-r),z=-n+v*(d/2-r);
+      return [x,hgt(x,-z)+y,z,tint]
+     };
+    ring.push([point(0,-.8),point(wear,h),point(inner,h*(.78+.23*roll())),point(thick,-.55)])
+   }
+  }
+  for(let j=0;j<ring.length;j++){
+   const [a,b,c,f]=ring[j],[A,B,D,F]=ring[(j+1)%ring.length];
+   face(a,A,B,b,false,.47);face(b,B,D,c,true,.96);face(F,f,c,D,false,.32)
+  }
+  // Remnants of higher cores. Their survival and heights are illustrative.
+  // Leave a strip of sand between the core and the inner foot of the wall.
+  if(!small&&w>=7&&d>=14&&roll()<.24){
+   const a=(w/2-thick)*.74,b=Math.min(13,(d/2-thick)*.69),
+    top=height*(1.02+.32*roll()),z0=-n+(d/2-thick-b)*(roll()-.5),
+    rock=C('#dfc494'),foot=[],crest=[];
+   for(const [u,v] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
+    const x=e+a*u,z=z0+b*v,X=e+a*u*(.68+.21*roll()),Z=z0+b*v*(.75+.19*roll());
+    foot.push([x,hgt(x,-z)-.7,z,rock]);
+    crest.push([X,hgt(X,-Z)+top*(.74+.28*roll()),Z,rock])
+   }
+   for(let j=0;j<4;j++){
+    const k=(j+1)%4;
+    face(foot[j],foot[k],crest[k],crest[j],false,.51)
+   }
+   face(...crest,true,1)
+  }
+  contact(e,n,w,d,small?.65:1.5);
+  SOL.push([e,n,w/2+.32,d/2+.32])
+ });
+ const g=new THREE.BufferGeometry();
+ for(const [key,data,size] of [['position',pos,3],['uv',uv,2],['color',col,3]])
+  g.setAttribute(key,new THREE.Float32BufferAttribute(data,size));
+ g.computeVertexNormals();
+ put(g,lam(0xffffff,{vertexColors:true,map:core.map}))
+}
 //@end
 //@part map
 // ---- the plateau in 3D: x is east, y is up, z is south; metres from the centre of Khufu's pyramid
@@ -4965,7 +5735,8 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
  const many=(list,m)=>{const q=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),m,list.length),d=new THREE.Object3D();list.forEach((a,i)=>{const [e,n,w,l,h]=a,g=gh(e,n),lo=Math.min(g-2,...[-1,0,1].flatMap(u=>[-1,0,1].map(v=>gh(e+u*w/2,n+v*l/2)-.5)));d.position.copy(V(e,n,(g+h+lo)/2));d.scale.set(w,g+h-lo,l);d.updateMatrix();q.setMatrixAt(i,d.matrix)});q.castShadow=q.receiveShadow=true;q.frustumCulled=false;B.add(q);for(const a of list)SOL.push([a[0],a[1],a[2]/2+.7,a[3]/2+.7])};
  // tombs round Khufu's pyramid: place and size measured from the excavators' map, heights are a guess
  const tombs=[[-703,304,10,23],[-723,300,9,21],[-671,291,7,20],[-651,279,10,14],[-694,264,13,32],[-611,264,13,23],[-674,256,12,23],[-624,255,10,23],[-783,237,8,17],[-678,226,10,27],[-223,218,23,11],[-213,197,10,18],[-647,195,7,18],[-560,188,10,23],[-544,188,8,21],[-413,154,43,88],[-516,163,12,27],[-329,165,10,20],[-558,160,9,24],[-542,161,8,23],[-574,158,9,24],[-309,153,11,32],[-291,148,8,23],[-226,144,7,23],[-168,143,25,15],[-521,123,15,37],[-473,133,8,19],[-258,131,8,21],[-327,123,10,37],[-557,130,7,21],[-572,128,7,20],[-309,119,10,25],[-210,116,8,21],[-240,113,8,23],[-611,110,10,26],[-561,102,11,23],[-491,109,11,8],[-255,101,8,20],[-592,100,10,23],[-270,88,11,31],[-206,86,8,18],[-221,82,11,26],[-238,82,7,24],[-190,82,7,19],[-293,57,7,21],[-276,58,7,20],[-187,63,7,8],[-343,55,7,21],[-328,55,7,21],[-359,54,7,21],[-376,53,9,19],[-474,54,7,7],[-188,22,13,54],[-413,23,22,50],[-292,29,7,21],[-275,29,7,21],[-223,26,12,22],[-207,31,9,11],[-342,25,7,21],[-374,24,7,20],[-358,24,7,21],[-241,19,7,22],[-257,12,7,18],[-325,-3,7,20],[-222,-3,11,21],[-340,-5,7,20],[-357,-5,7,20],[-390,-6,7,21],[-373,-6,7,21],[-239,-11,8,19],[-257,-20,8,20],[-187,-21,9,7],[-274,-28,7,20],[-205,-38,11,38],[-222,-31,10,21],[-550,-31,8,18],[-307,-33,7,20],[-340,-36,7,21],[-356,-37,8,21],[-238,-40,10,21],[-585,-45,12,20],[-255,-50,8,19],[-187,-51,12,11],[-290,-60,7,20],[-306,-61,7,20],[-323,-62,7,20],[-366,-62,7,16],[-337,-77,8,44],[-354,-63,7,15],[-237,-69,11,23],[-216,-88,18,40],[-427,-75,22,10],[-187,-75,19,8],[-570,-78,7,14],[-290,-89,8,21],[-305,-92,7,19],[-321,-93,8,19],[-238,-100,8,17],[-195,-100,7,15],[-254,-105,7,18],[359,12,16,38],[336,10,14,35],[244,-52,15,80],[266,-53,16,80],[290,-53,16,80],[313,-53,15,80],[351,-62,44,97],[243,-134,15,64],[267,-134,16,64],[289,-114,11,23],[313,-135,15,64],[384,-140,15,34],[361,-148,14,49],[338,-158,15,64],[289,-149,12,35],[385,-180,15,34],[312,-197,14,49],[288,-198,15,50],[362,-200,15,34],[338,-215,15,34],[368,-240,15,32],[312,-248,14,35],[345,-257,14,32],[132,-158,12,32],[155,-158,14,32],[84,-159,13,32],[109,-159,15,32],[32,-159,15,32],[-99,-160,14,32],[-47,-160,13,32],[-20,-160,13,32],[56,-154,11,13],[11,-165,9,21],[58,-179,14,29],[191,-193,10,23],[206,-194,10,23],[174,-196,10,23],[230,-207,8,14]];
- many(tombs.map(([e,n,w,l],i)=>[e,n,w,l,(now?.6:1)*(w>30?8:w>14?6:4.2)+i*7%4*.3]),lime);
+ if(now)khufuTombs(tombs,{C,core,lam,put,rnd,hgt,contact,SOL});
+ else many(tombs.map(([e,n,w,l],i)=>[e,n,w,l,(w>30?8:w>14?6:4.2)+i*7%4*.3]),lime);
  // Central Field. Fourth Dynasty sample, then later infill. Leave the quarry blocks clear.
  {const sites=[[146,468],[164,471,1],[190,474],[150,500,1],[173,505],[202,514],[226,526,1],[158,538],[183,546,1],[146,572],[169,582],[207,570,1],[237,562]],
   later=[[180,465],[207,482,1],[188,503],[137,520],[163,518],[195,534],[244,513],[210,544,1],[143,549],[167,560],[187,570],[223,575],[236,591],[149,596,1],[191,601],[218,600]];
@@ -5613,13 +6384,13 @@ const mk3=()=>{const r=new THREE.WebGLRenderer({canvas:cw,antialias:true});r.set
   {const n0=[];for(let i=0;i<48;i++)n0.push([-440+i%6*50+4,80-(i/6|0)*27]);for(let i=0;i<24;i++)n0.push([262+i%4*46+5,80-(i/4|0)*38]);const a=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),pc,n0.length),b=new THREE.InstancedMesh(new THREE.BoxGeometry(3.4,2.2,3.4),rc3,n0.length),d=new THREE.Object3D();n0.forEach(([e,n],i)=>{const h=6+rnd(i+20)*12,g=gh(e,n);d.position.copy(V(e,n,g-h/2));d.scale.set(1.6,h,1.6);d.updateMatrix();a.setMatrixAt(i,d.matrix);d.position.copy(V(e+1.5,n,g-h));d.scale.set(1,1,1);d.updateMatrix();b.setMatrixAt(i,d.matrix)});for(const q of [a,b]){q.frustumCulled=false;q.renderOrder=q===a?5:6;UG.add(q)}}
   {const e=-480,n=0,g=gh(e,n);room(e,n,g-2.5,3,14,2,un);room(e+4,n-5.5,g-2.5,8,3,2,un);room(e+2,n,g-8,9,9,3,un)}
   {const P=[[-190,215],[-205,190],[-200,165],[-222,146],[-235,122]];for(let i=1;i<P.length;i++)tube([...P[i-1],gh(-190,215)+2],[...P[i],gh(-190,215)+2-i*.6],4,un)}}
- return{r,s,cam,IN,UG,sun,hemi,disc,era,...era(now),sky0:s.background.clone()}};
+ return{rnd,r,s,cam,IN,UG,sun,hemi,disc,era,...era(now),sky0:s.background.clone()}};
 const setIn=v=>{inner=v;el('p3i').setAttribute('aria-pressed',v);if(!W)return;W.IN.visible=v;W.skins.forEach(q=>{if(q.isLine)q.visible=v;else{q.material.opacity=v?.3:1;q.material.depthWrite=!v;q.castShadow=!v}});kick3()};
-const NOW={0:['138.5 m high now. Almost all of the smooth white skin is gone, so you see the rough steps of the layers under it. The small square to the southeast marks the base of G1-d.'],1:['136.4 m high now. Part of the smooth skin is still there, on about the top third. Low lines in the sand mark the long rooms to the west. Only the base of G2-a is shown to the south.'],2:['61 m high now. The gash in the north side is usually blamed on a sultan who tried to pull the pyramid down in 1196. At most seven layers of the red granite skin are left, best around the entrance. Where else they survive, and the fallen blocks, are drawn roughly.'],3:['The nose and the beard are gone, and the lower part of the headcloth has broken off. The soft rock of the body has worn into bands, and the paws are covered with repair stones. Chisel marks <a href="https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza">suggest that someone broke off the nose on purpose</a>. Nobody knows for sure who, or when.'],4:['Sand partly fills the quarry. Later generations added more tombs in the Central Field to the east. Their places are guesses.'],5:['Dug out by archaeologists since the late 1980s. Only the lower parts of the walls are left; here they are low lines in the sand. The football field beside it is on their map too.'],6:['Houses stand where the water once came. The Nile itself now runs more than 7 km to the east.','City of Giza','The city'],7:['All three have lost most of their smooth skin.'],8:['The pits are empty now. The pits are drawn roughly. The first boat is in the Grand Egyptian Museum, where the second is being rebuilt.'],9:['Only part of the dark basalt floor is left, and the holes where the pillars stood. Which slabs are left is drawn roughly. The stone road was largely destroyed when the village was built.'],10:['The line of the stone road can still be followed.'],11:['Still well preserved, with its granite pillars.'],12:['Little can be seen above the sand.'],13:['Its two steps are still easy to see. Only low walls remain of the houses to the east. Their layout is a guess.'],14:['The rows of tombs can still be seen.'],15:['The rows of tombs can still be seen.'],16:['Many of the tombs have been dug out since 1990. Their layout here is a guess.'],17:['It still stands right in front of the paws, but as a ruin: worn walls, and holes in the rock floor where the granite pillars stood.'],25:['It still stands, half buried in sand, and the gate has been dug free. Its western end disappears under a modern cemetery. The cemetery outline is a guess.'],26:['Only the huge blocks of the core are left; some weigh hundreds of tonnes. Which blocks still stand where is drawn roughly.'],27:['The large limestone blocks of the core are left; the mud brick and the plaster are gone. Which blocks still stand where is drawn roughly.']};
+const NOW={0:['138.5 m high now. Almost all of the smooth white skin is gone, so you see the rough steps of the layers under it. The small square to the southeast marks the base of G1-d.'],1:['136.4 m high now. Part of the smooth skin is still there, on about the top third. Low lines in the sand mark the long rooms to the west. Only the base of G2-a is shown to the south.'],2:['61 m high now. The gash in the north side is usually blamed on a sultan who tried to pull the pyramid down in 1196. At most seven layers of the red granite skin are left, best around the entrance. Where else they survive, and the fallen blocks, are drawn roughly.'],3:['The nose and the beard are gone, and the lower part of the headcloth has broken off. The soft rock of the body has worn into bands, and the paws are covered with repair stones. Chisel marks <a href="https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza">suggest that someone broke off the nose on purpose</a>. Nobody knows for sure who, or when.'],4:['Sand partly fills the quarry. Later generations added more tombs in the Central Field to the east. Their places are guesses.'],5:['Dug out by archaeologists since the late 1980s. Only the lower parts of the walls are left; here they are low lines in the sand. The football field beside it is on their map too.'],6:['This is Giza, a city of its own. Cairo, the capital, begins across the Nile, more than 7 km to the east. The two have grown together. The houses stand where the water once came.','City of Giza','City of Giza'],7:['All three have lost most of their smooth skin.'],8:['The pits are empty now. The pits are drawn roughly. The first boat is in the Grand Egyptian Museum, where the second is being rebuilt.'],9:['Only part of the dark basalt floor is left, and the holes where the pillars stood. Which slabs are left is drawn roughly. The stone road was largely destroyed when the village was built.'],10:['The line of the stone road can still be followed.'],11:['Still well preserved, with its granite pillars.'],12:['Little can be seen above the sand.'],13:['Its two steps are still easy to see. Only low walls remain of the houses to the east. Their layout is a guess.'],14:['You can still walk between the rows, but the tombs are worn down and full of sand. The large ones follow the archaeologists’ map. The hundreds of small ones are placed by eye from a satellite picture; how each one looks is a guess.'],15:['The rows can still be seen. The tombs are worn down and full of sand. The large ones follow the archaeologists’ map; how each wall looks is a guess.'],16:['Many of the tombs have been dug out since 1990. Their layout here is a guess.'],17:['It still stands right in front of the paws, but as a ruin: worn walls, and holes in the rock floor where the granite pillars stood.'],25:['It still stands, half buried in sand, and the gate has been dug free. Its western end disappears under a modern cemetery. The cemetery outline is a guess.'],26:['Only the huge blocks of the core are left; some weigh hundreds of tonnes. Which blocks still stand where is drawn roughly.'],27:['The large limestone blocks of the core are left; the mud brick and the plaster are gone. Which blocks still stand where is drawn roughly.']};
 const place=i=>{const q=PL[i],m=now&&NOW[i];return m?[m[1]||q[5],m[0]]:[q[5],q[6]]};
 const listing=()=>{el('p3l').innerHTML=PL.map((q,i)=>`<li><button type="button" data-go="${i}">${place(i)[0]}</button><p>${place(i)[1]}</p></li>`).join('');pins.forEach((b,i)=>{b.textContent=now&&NOW[i]?.[2]||PL[i][0];b.w=0})};
 const say=i=>{info.innerHTML=`<b>${place(i)[0]}.</b> ${place(i)[1]}`+(i===6||PL[i][8]||walk?'':` <button type="button" class="lk" data-stand="${i}">Stand here</button>`)};let cur=null;
-const setEra=v=>{if(!W||v===now)return;const at=walk&&[walk.e,walk.n,walk.y,walk.p,walk.fov],sky=air,was=cur,on=document.activeElement;openIf(false);el('p3q').hidden=v;leave();Object.assign(W,W.era(v));el('p3v').querySelectorAll('[data-era]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.era==='1')===v));[...el('p3e').children].forEach((q,i)=>q.classList.toggle('off',i!==+v));info.textContent='Tap a name to fly there.';listing();setIn(inner);dig();light();
+const setEra=v=>{if(!W||v===now)return;const at=walk&&[walk.e,walk.n,walk.y,walk.p,walk.fov],sky=air,was=cur,on=document.activeElement;openIf(false);el('p3q').hidden=v;el('p3b').hidden=!v;leave();setTourists(false);Object.assign(W,W.era(v));el('p3v').querySelectorAll('[data-era]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.era==='1')===v));[...el('p3e').children].forEach((q,i)=>q.classList.toggle('off',i!==+v));info.textContent='Tap a name to fly there.';listing();setIn(inner);dig();light();
  if(at){stand(at[0],at[1],at[2]);walk.p=at[3];walk.fov=at[4];on?.focus?.({preventScroll:true})}
  if(sky){take(sky);on?.focus?.({preventScroll:true})}
  if(was!=null)say(was);cur=was;kick3()};
@@ -5680,8 +6451,24 @@ const ledges=(e,n)=>e>-474&&e<-206&&n>-488&&n<-182||e>-420&&e<410&&n>40&&n<370||
  around=(e,n)=>e>225&&e<440&&n>valleyN-26&&n<-360,
  rockEdge=(e,n)=>around(e,n)&&W.wi.valleyFloor(e,n)==null&&W.wi.edges.some(([a,b])=>{const x=b[0]-a[0],y=b[1]-a[1],t=Math.max(0,Math.min(1,((e-a[0])*x+(n-a[1])*y)/(x*x+y*y)));return Math.hypot(e-a[0]-x*t,n-a[1]-y*t)<.79}),
  inRiver=(e,n)=>!now&&(basin(e,n)>0||e>410&&shore(e,n)<28)&&W.hgt(e,n)<=waterH+.015&&W.wi.valleyFloor(e,n)==null,
- solid=(e,n)=>W.wi.scarp(e,n)||W.wi.khufuRoad?.(e,n,true)||valleySolid(e,n)||ledges(e,n)&&[[.75,0],[-.75,0],[0,.75],[0,-.75]].some(([x,y])=>Math.abs(W.hgt(e+x,n+y)-W.hgt(e,n))>1.1)||rockEdge(e,n)||W.SOL.some(q=>Math.abs(e-q[0])<q[2]&&Math.abs(n-q[1])<q[3])||inRiver(e,n)||e<-1400||e>1600||n>900||n<-1600;
+ solid=(e,n,boxes=W.SOL)=>W.wi.scarp(e,n)||W.wi.khufuRoad?.(e,n,true)||valleySolid(e,n)||ledges(e,n)&&[[.75,0],[-.75,0],[0,.75],[0,-.75]].some(([x,y])=>Math.abs(W.hgt(e+x,n+y)-W.hgt(e,n))>1.1)||rockEdge(e,n)||boxes.some(q=>Math.abs(e-q[0])<q[2]&&Math.abs(n-q[1])<q[3])||inRiver(e,n)||e<-1400||e>1600||n>900||n<-1600;
 const floorAt=(e,n)=>{const y=W.wi.menkaureFloor?.(e,n)??W.wi.upperFloor(e,n)??W.wi.khufuFloor(e,n)??W.wi.khufuRoad?.(e,n)??W.wi.valleyFloor(e,n)??W.wi.sphinxFloor(e,n);if(y!=null)return y;let h=W.hgt(e,n);for(const P of W.ROADS){if(P[0][0]===172||P[0][0]===587)continue;const a=P[0],b=P[P.length-1],L=(b[0]-a[0])**2+(b[1]-a[1])**2,k=((e-a[0])*(b[0]-a[0])+(n-a[1])*(b[1]-a[1]))/L;if(k<0||k>1)continue;if(Math.hypot(e-a[0]-k*(b[0]-a[0]),n-a[1]-k*(b[1]-a[1]))<(around(e,n)?4.5:4.6)){const i=Math.min(P.length-2,Math.floor(k*(P.length-1))),u=k*(P.length-1)-i;h=Math.max(h,P[i][2]*(1-u)+P[i+1][2]*u)}}return h};
+// People on a busy day, only in Today. They move only while the map is on the screen.
+let tourists=null,touristStart=0,onScreen=true;new IntersectionObserver(q=>{onScreen=q.at(-1).isIntersecting;if(onScreen&&tourists)kick3()}).observe(cw);
+const setTourists=on=>{
+ if(!W||!now||!!on===!!tourists)return;
+ if(on){
+  tourists=makeTourists(THREE,{V,hgt:W.hgt,floorAt,solid:touristSolid(solid,W.SOL),rnd:W.rnd});
+  W.B.add(tourists.group);
+  touristStart=performance.now()
+ }else{
+  tourists.dispose();
+  tourists=null
+ }
+ el('p3b').setAttribute('aria-pressed',!!on);
+ kick3()
+};
+el('p3b').onclick=()=>{const on=!tourists;setTourists(on);if(!walk&&!air){cur=null;if(on)flyTo(V(5,118,4),Math.PI-.55,.24,210*Math.min(1.25,wide()));info.innerHTML=on?'<b>Tourists on a busy day.</b> About 1,900 people at once, at their true size, with their guides, camels and coaches. How many there are, and where, is our guess.':'Tap a name to fly there.'}};
 const nearMenkaure=(e,n)=>e>-509&&e<-434&&n>-756&&n<-697||
  !now&&(e>184&&e<260&&n>-768&&n<-712||e>=-437&&e<=187&&Math.abs(n+728+(e+437)/48)<7);
 const underMenkaure=(e,n)=>!now&&W.wi.menkaureFloor?.(e,n)!=null&&
@@ -5710,7 +6497,7 @@ const land=()=>{if(!air)return;air=null;held.clear();delete cw.dataset.eye;box.c
  under4=q=>under?-90:Math.max(gh(q.x,-q.z),now?-99:waterH),
  soar=()=>{const q=air.at;q.x=Math.max(-2200,Math.min(2200,q.x));q.z=Math.max(-1800,Math.min(2400,q.z));q.y=Math.max(under4(q)+1.6,Math.min(1600,q.y));const h=q.y-Math.max(gh(q.x,-q.z),waterH),d=ahead(air);
   dist3=1.25**Math.round(Math.log(Math.max(260,Math.min(1400,h/Math.max(.12,-d.y))))/Math.log(1.25));tg.copy(q).addScaledVector(d,dist3);yaw3=air.y;pit3=-air.p;cw.dataset.eye=[q.x,-q.z,q.y,air.y,+!!air.on].map(v=>v.toFixed(2)).join();return h};
-const leave=()=>{if(air){const q=air,e=Math.max(-900,Math.min(950,tg.x)),n=Math.max(-1200,Math.min(450,-tg.z));land();cur=null;info.textContent='Tap a name to fly there.';return flyTo(V(e,n,gh(e,n)),q.y,Math.max(.15,Math.min(1.5,-q.p)),dist3)}if(!walk)return;cur=null;tg.copy(V(walk.e,walk.n,0));yaw3=walk.y;pit3=.45;dist3=700;walk=null;held.clear();box.classList.remove('walk');el('p3d').title='Drag me onto the ground';el('p3d').setAttribute('aria-label','Stand on the ground: drag this figure onto the map, or press and tap a spot');setArm(false);info.textContent='Tap a name to fly there.';light();kick3()};
+const leave=()=>{outside();if(air){const q=air,e=Math.max(-900,Math.min(950,tg.x)),n=Math.max(-1200,Math.min(450,-tg.z));land();cur=null;info.textContent='Tap a name to fly there.';return flyTo(V(e,n,gh(e,n)),q.y,Math.max(.15,Math.min(1.5,-q.p)),dist3)}if(!walk)return;cur=null;tg.copy(V(walk.e,walk.n,0));yaw3=walk.y;pit3=.45;dist3=700;walk=null;held.clear();box.classList.remove('walk');el('p3d').title='Drag me onto the ground';el('p3d').setAttribute('aria-label','Stand on the ground: drag this figure onto the map, or press and tap a spot');setArm(false);info.textContent='Tap a name to fly there.';light();kick3()};
 const hit=(x,y)=>{const r=cw.getBoundingClientRect(),q=new THREE.Raycaster();q.setFromCamera({x:(x-r.left)/r.width*2-1,y:1-(y-r.top)/r.height*2},W.cam);const h=q.intersectObjects([W.ground,W.wi.foot.at(-1),...W.wi.approach,W.wi.road]).find(a=>{
   const e=a.point.x,n=-a.point.z;
   if(a.object===W.ground)return true;
@@ -5721,14 +6508,31 @@ const standBy=i=>{put4(i);cur=i};
 const put4=i=>{
  if(PL[i][0]==='Sphinx temple'){stand(410,-428.75,Math.PI/2);return}
  if(i===3&&W){const aspect=cw.clientWidth/cw.clientHeight;stand(363.4,-408,aspect<1?2.61:2.48);walk.p=.215;walk.fov=Math.max(51,Math.min(85,360/Math.PI*Math.atan((aspect<1?.60:.74)/aspect)));return}const q=PL[i],r=i<3?KP[i][2]*2.1:i===3?75:q[4]*(cw.clientWidth<cw.clientHeight?.4:.22),e=q[1]+r*.72,n=q[2]-r*.69,[a,b]=free(e,n);stand(a,b,Math.atan2(-(q[1]-a),q[2]-b))};
-// four stops from the water up to a pyramid
+// from the water up to Khafre's pyramid, then inside, then Khufu's rooms
 const TOUR=[[11,'The temple by the valley','This is where the king’s buildings began. His body may have been brought here, but no text from Giza tells how the funeral went.'],
 [10,'The closed road','It climbs about 495 metres to the pyramid. In 2500 BC it had walls and a roof, so people could walk from one temple to the other out of sight.'],
 [26,'The temple beside the pyramid','Offerings were made to the dead king here. Around the open court there are places for twelve large statues.'],
-[1,'The pyramid','The burial room lies low in it, with a stone coffin. The way in is on the north side, not through the temple.']];
+[1,'Khafre’s pyramid','The burial room lies low in it, almost at the level of the ground. The way in is on the north side, not through the temple.','Go inside'],
+[()=>makeKhafre,'Khafre’s burial room','A low passage leads down to one plain room, cut in the rock. The stone coffin is sunk into the floor, so you mainly see its lid.','On to Khufu',0,q=>1,16],
+[()=>makeWalk,'Khufu’s Grand Gallery','His rooms are different: high up in the pyramid. This hall is 47 metres long and 8.6 metres high. What it was for is not fully known.','Next stop',q=>q[1].u-.03,q=>q[2].u,15],
+[()=>makeWalk,'The King’s Chamber','Built of red granite, about 43 metres above the ground. The coffin is empty and has no lid. There is no text on the walls.','',q=>q[2].u,q=>1,14]];
+// inside: the room has its own canvas over the map, and is cleared away when you leave
+let room=null;
+const outside=()=>{if(!room)return;const q=room;room=null;box.classList.remove('in');q.K.dispose();(q.cv.getContext('webgl2')||q.cv.getContext('webgl'))?.getExtension('WEBGL_lose_context')?.loseContext();q.cv.remove();kick3()},
+ inside3=(make,from,to,sec)=>{
+  if(room?.make!==make){leave();const cv=document.createElement('canvas');cv.className='p3in';cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label','3D view inside the pyramid. Drag or use the arrow keys to look around.');box.append(cv);
+   let K;try{K=make(cv,THREE)}catch(e){console.error(e);cv.remove();return false}
+   const q=room={make,cv,K,u:0};box.classList.add('in');let d=null;
+   cv.onpointerdown=e=>{d=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!d)return;K.look((e.clientX-d[0])*.004,(e.clientY-d[1])*.004);d=[e.clientX,e.clientY];q.kick()};cv.onpointerup=cv.onpointercancel=()=>d=null;
+   cv.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();return tour(TOUR.length)}const m={ArrowLeft:[.08,0],ArrowRight:[-.08,0],ArrowUp:[0,.06],ArrowDown:[0,-.06]}[e.key];if(m){e.preventDefault();K.look(...m);q.kick()}};
+   let on=false;q.kick=()=>{if(!on){on=true;requestAnimationFrame(q.draw)}};
+   q.draw=ms=>{on=false;if(room!==q)return;const w=cv.clientWidth,h=cv.clientHeight;if(w!==q.w||h!==q.h)K.resize(q.w=w,q.h=h);
+    q.k=Math.min(1,q.k+Math.max(0,Math.min(.1,(ms-q.last)/1000))/q.sec);q.last=ms;q.u=q.a+(q.b-q.a)*sm(0,1,q.k);K.set(q.u);K.render();cv.dataset.u=q.u.toFixed(3);if(q.k<1)q.kick()};
+   new ResizeObserver(()=>q.kick()).observe(cv)}
+  const q=room,at=v=>typeof v==='function'?v(q.K.stops):v;Object.assign(q,{a:at(from),b:at(to),k:still?1:0,sec,last:performance.now()});q.K.look(-9,-9);q.K.look(.85,.55);q.kick();return true};
 const tour=k=>{if(!W)return;if(k>=TOUR.length){leave();cur=null;info.textContent='Tap a name to fly there.';return flyTo(...VW.all())}
- const [i,t,x]=TOUR[k];if(k===0){setEra(false);if(under)setUnder(false)}goTo(i);
- info.innerHTML=`<b>${k+1} of ${TOUR.length}. ${t}.</b> ${x} <button type="button" class="lk" data-tour="${k+1}">${k+1<TOUR.length?'Next stop':'Back to the whole map'}</button>`};
+ const [i,t,x,go,...way]=TOUR[k];if(k===0){setEra(false);if(under)setUnder(false)}if(typeof i!=='function')goTo(i);else if(!inside3(i(),...way))return tour(TOUR.length);
+ info.innerHTML=`<b>${k+1} of ${TOUR.length}. ${t}.</b> ${x} <button type="button" class="lk" data-tour="${k+1}">${k+1<TOUR.length?go||'Next stop':'Back to the whole map'}</button>`+(typeof i==='function'&&k+1<TOUR.length?` <button type="button" class="lk" data-tour="${TOUR.length}">Leave</button>`:'')};
 el('p3a').onclick=()=>{if(air)leave();else if(W)take(flier(W.cam))};
 el('p3tr').onclick=()=>{more3(false);tour(0)};
 info.addEventListener('click',e=>{if(e.target.closest('[data-land]')){leave();return cw.focus({preventScroll:true})}const t=e.target.closest('[data-tour]');if(t){tour(+t.dataset.tour);info.querySelector('[data-tour]')?.focus({preventScroll:true});return}const b=e.target.closest('[data-stand]');if(b)standBy(+b.dataset.stand)});
@@ -5781,7 +6585,9 @@ const look=c=>{
   // a building may stand in front of its own name
   veil.hid[i]=d<z-(i<3?40:q[4]*.19)&&Math.hypot(q[1]-walk.e,q[2]-walk.n)>q[4]*.3})};
 const top2=document.querySelector('.p3top2');const paint=()=>{const w=cw.clientWidth,h=cw.clientHeight;if(!w)return;if(W.w!==w||W.h!==h){W.w=w;W.h=h;W.r.setSize(w,h,false);W.cam.aspect=w/h;W.cam.updateProjectionMatrix()}
- const h4=air&&soar(),c=W.cam,F=walk?walk.fov:38,N=air?Math.max(.5,Math.min(8,h4*.04)):walk?(nearMenkaure(walk.e,walk.n)||nearUpper(walk.e,walk.n)||nearKhufuTemple(walk.e,walk.n)||nearCrow(walk.e,walk.n)?.035:byKhafre(walk.e,walk.n)||nearTemples(walk.e,walk.n)?.14:.5):8;if(c.fov!==F||c.near!==N){c.fov=F;c.near=N;c.updateProjectionMatrix()}if(walk){const y=floorAt(walk.e,walk.n)+1.75;walk.h=walk.h==null||nearMenkaure(walk.e,walk.n)||nearKhufuTemple(walk.e,walk.n)||nearCrow(walk.e,walk.n)||around(walk.e,walk.n)||ledges(walk.e,walk.n)||byKhafre(walk.e,walk.n)?y:walk.h+(y-walk.h)*.35;if(Math.abs(y-walk.h)>.02)kick3();else walk.h=y;c.position.copy(V(walk.e,walk.n,walk.h));c.lookAt(c.position.x-Math.sin(walk.y)*Math.cos(walk.p),c.position.y+Math.sin(walk.p),c.position.z-Math.cos(walk.y)*Math.cos(walk.p))}else if(air)aim(c,air);else{c.position.set(tg.x+Math.sin(yaw3)*Math.cos(pit3)*dist3,tg.y+Math.sin(pit3)*dist3,tg.z+Math.cos(yaw3)*Math.cos(pit3)*dist3);c.position.y=Math.max(c.position.y,gh(c.position.x,-c.position.z)+12, -21-Math.hypot(Math.max(0,Math.abs(c.position.x-562)-94),Math.max(0,Math.abs(c.position.z-785)-14)));c.lookAt(tg)}{const f=W.s.fog;f.near=walk?2000:Math.max(2000,dist3*1.4);f.far=f.near+3200}shadows();W.r.render(W.s,c);needle.style.transform=`rotate(${walk?walk.y:yaw3}rad)`;
+ const h4=air&&soar(),c=W.cam,F=walk?walk.fov:38,N=air?Math.max(.5,Math.min(8,h4*.04)):walk?(nearMenkaure(walk.e,walk.n)||nearUpper(walk.e,walk.n)||nearKhufuTemple(walk.e,walk.n)||nearCrow(walk.e,walk.n)?.035:byKhafre(walk.e,walk.n)||nearTemples(walk.e,walk.n)?.14:.5):8;if(c.fov!==F||c.near!==N){c.fov=F;c.near=N;c.updateProjectionMatrix()}if(walk){const y=floorAt(walk.e,walk.n)+1.75;walk.h=walk.h==null||nearMenkaure(walk.e,walk.n)||nearKhufuTemple(walk.e,walk.n)||nearCrow(walk.e,walk.n)||around(walk.e,walk.n)||ledges(walk.e,walk.n)||byKhafre(walk.e,walk.n)?y:walk.h+(y-walk.h)*.35;if(Math.abs(y-walk.h)>.02)kick3();else walk.h=y;c.position.copy(V(walk.e,walk.n,walk.h));c.lookAt(c.position.x-Math.sin(walk.y)*Math.cos(walk.p),c.position.y+Math.sin(walk.p),c.position.z-Math.cos(walk.y)*Math.cos(walk.p))}else if(air)aim(c,air);else{c.position.set(tg.x+Math.sin(yaw3)*Math.cos(pit3)*dist3,tg.y+Math.sin(pit3)*dist3,tg.z+Math.cos(yaw3)*Math.cos(pit3)*dist3);c.position.y=Math.max(c.position.y,gh(c.position.x,-c.position.z)+12, -21-Math.hypot(Math.max(0,Math.abs(c.position.x-562)-94),Math.max(0,Math.abs(c.position.z-785)-14)));c.lookAt(tg)}{const f=W.s.fog;f.near=walk?2000:Math.max(2000,dist3*1.4);f.far=f.near+3200}shadows();
+ if(tourists)tourists.update(still?0:(performance.now()-touristStart)/1000,c);
+ W.r.render(W.s,c);needle.style.transform=`rotate(${walk?walk.y:yaw3}rad)`;
  // under a roof no names: they would shine through the walls
  const roofed=walk&&(underMenkaure(walk.e,walk.n)||!now&&W.wi.khufuRoad?.(walk.e,walk.n)!=null||(()=>{const e=walk.e,n=walk.n,[d,t,L]=onKhafre(e,n);return e>valleyE+3&&e<valleyE+44&&Math.abs(n-valleyN)<17||!now&&(d>=0&&d<L*1.04&&Math.abs(t)<2.4||nearUpper(e,n)&&(e< -181.4||e> -162.6||n< -370.4||n> -336.6))})());
  const used=[[w-70,0,w,180],[0,0,w<460?w-70:590,top2.getBoundingClientRect().bottom-cw.getBoundingClientRect().top+4],...(sunOn&&!el('p3sun').hidden?[[0,h-el('p3sun').offsetHeight-14,w,h]]:[]),...(walk||air?[[0,h-130,190,h]]:[])];
@@ -5804,7 +6610,7 @@ const pace=ms=>{const g=ms-prev3;prev3=ms;
  clearTimeout(back3);if(res<1)back3=setTimeout(()=>{sharp(1);kick3()},300)};
 const step=ms=>{pd=false;if(!W||pg.hidden)return;pace(ms);if(fly){fly.k=Math.min(1,fly.k+Math.max(0,Math.min(.12,(ms-last3)/1000))/1.3);last3=ms;const k=sm(0,1,fly.k),{a,b}=fly;tg.copy(a[0]).lerp(b[0],k);[yaw3,pit3,dist3]=[1,2,3].map(i=>a[i]+(b[i]-a[i])*k);if(fly.k>=1)fly=null}
  const gone=(ms-last4)/1000,dt=Math.max(0,Math.min(.1,gone));last4=ms;const go=walk||air,on=air&&glide(air,held,Math.min(.25,Math.max(0,gone)),air.at.y-Math.max(gh(air.at.x,-air.at.z),waterH),still);if(go?.north){const d=Math.atan2(Math.sin(go.y),Math.cos(go.y));go.y=Math.abs(d)<.004?0:d*Math.exp(-6*dt);go.north=go.y!==0}if(walk){for(const k of held)if(k!=='run'){walk.north=false;move(k,dt)}if(walk.to){const d=Math.hypot(walk.to[0]-walk.e,walk.to[1]-walk.n),q=Math.min(1,Math.max(60,d*2)*dt/Math.max(d,.01));if(!stride(walk.e+(walk.to[0]-walk.e)*q,walk.n+(walk.to[1]-walk.n)*q)||q>=1||d<.5){walk.to=null;tell()}}}
- if(playing){part=Math.min(1,part+dt/14);el('p3h').value=part*1000;if(part>=1)setPlay(false)}if(playing||walk)light();paint();if(fly||playing||on||air?.north||walk&&(held.size||walk.to||walk.north))kick3()};
+ if(playing){part=Math.min(1,part+dt/14);el('p3h').value=part*1000;if(part>=1)setPlay(false)}if(playing||walk)light();paint();if(tourists&&onScreen&&!still||fly||playing||on||air?.north||walk&&(held.size||walk.to||walk.north))kick3()};
 const kick3=()=>{if(!pd){pd=true;requestAnimationFrame(step)}};
 const ctl=v=>document.querySelectorAll('#p3v .z,#p3r,.p3top2,#p3sun,.p3bar .pickrow').forEach(q=>q.inert=!v),start3=()=>{if(W||busy)return kick3();busy=true;note.textContent='Loading the plateau…';load().then(()=>{tg=new THREE.Vector3();W=mk3();[tg,yaw3,pit3,dist3]=VW.all();note.textContent='';ctl(true);dig();setIn(inner);light();kick3();asked()}).catch(()=>{note.textContent='The 3D view did not load. Check your connection and open this page again. The map on the first page shows the same places.'}).finally(()=>busy=false)};
 const f3=new Map();let gap=0,mid=null,tap=null;cw.onpointerdown=e=>{cw.setPointerCapture(e.pointerId);f3.set(e.pointerId,[e.clientX,e.clientY]);gap=0;mid=null;fly=null;if(walk||air)(walk||air).north=false;tap=[e.clientX,e.clientY,e.timeStamp]};cw.onpointerup=e=>{f3.delete(e.pointerId);gap=0;mid=null;if(W&&(arm||walk)&&tap&&Math.hypot(e.clientX-tap[0],e.clientY-tap[1])<7&&(arm||e.timeStamp-tap[2]<450)){const h=hit(e.clientX,e.clientY);if(arm){if(h)stand(...h);else info.textContent='That is the sky. Tap a spot on the ground.'}else if(h&&Math.hypot(h[0]-walk.e,h[1]-walk.n)<900){walk.to=free(...h);last4=performance.now();kick3()}}};cw.onpointercancel=e=>{f3.delete(e.pointerId);gap=0;mid=null};cw.oncontextmenu=e=>e.preventDefault();
@@ -5815,7 +6621,7 @@ el('p3p').onclick=()=>W&&near3(.75);el('p3o').onclick=()=>W&&near3(1.33);new Res
 ctl(false);cw.addEventListener('webglcontextlost',e=>{e.preventDefault();note.textContent='The 3D view stopped. If it does not come back, reload the page.'});cw.addEventListener('webglcontextrestored',()=>{note.textContent='';setTimeout(kick3,50)});
 document.addEventListener('pageshown',()=>{if(!pg.hidden)start3()});
 //@test
-window.p3test=(i,v,o={})=>{if(i==='res')return[res,low3];if(i==='hid')return PL.filter((q,i)=>veil.hid[i]).map(q=>q[0]);if(o.now)setEra(true);if(o.lion)el('p3fl').click();if(o.gold)el('p3fg').click();if(o.ramp){el('p3fr').click();fly.k=1}if(o.panel)openIf(true);if(o.under)el('p3u').click();if(o.under)fly.k=1;if(i==='pos')return walk&&[walk.e,walk.n,walk.y].map(q=>+q.toFixed(1));if(o.sun){season=o.sun[0];part=o.sun[1];setSun(true)}if(o.by!=null){standBy(o.by);if(o.p)walk.p=o.p;return}if(o.at){stand(...o.at);if(o.p!=null)walk.p=o.p;return}if(v)setIn(true);if(typeof i==='string')[tg,yaw3,pit3,dist3]=VW[i]();else if(i>=0){goTo(i);fly.k=1}kick3()}
+window.p3test=(i,v,o={})=>{if(i==='res')return[res,low3];if(i==='hid')return PL.filter((q,i)=>veil.hid[i]).map(q=>q[0]);if(o.now)setEra(true);if(o.lion)el('p3fl').click();if(o.gold)el('p3fg').click();if(o.ramp){el('p3fr').click();fly.k=1}if(o.panel)openIf(true);if(o.people)el('p3b').click();if(o.under)el('p3u').click();if(o.under)fly.k=1;if(i==='pos')return walk&&[walk.e,walk.n,walk.y].map(q=>+q.toFixed(1));if(o.sun){season=o.sun[0];part=o.sun[1];setSun(true)}if(o.by!=null){standBy(o.by);if(o.p)walk.p=o.p;return}if(o.at){stand(...o.at);if(o.p!=null)walk.p=o.p;return}if(v)setIn(true);if(typeof i==='string')[tg,yaw3,pit3,dist3]=VW[i]();else if(i>=0){goTo(i);fly.k=1}kick3()}
 //@endtest
 }
 //@end

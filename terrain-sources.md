@@ -129,3 +129,10 @@ Guesses: the same hollow on all four sides, less near the top. The finished pyra
 - North corridor: about 9 m long, 2 by 2 m ([Nature Communications 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC9981702/)).
 - Menkaure's two gaps: 1.4 and 1.13 m behind the face, 1 m high by 1.5 m wide and 0.9 by 0.7 m, behind a polished area of about 4 by 6 m ([Technical University of Munich](https://www.tum.de/en/news-and-events/all-news/press-releases/details/detection-of-air-filled-anomalies-in-menkaure-pyramid-could-indicate-new-entrance)). Height above the ground and distance between them: guess.
 - Menkaure's causeway had an arched, vaulted roof, and his valley temple three building phases in mud brick ([AERA annual report 2024](https://aeraweb.org/wp-content/uploads/2025/03/AERA_2024.pdf#page=6)). Height of the arch: guess.
+
+## The cemeteries beside Khufu's pyramid, today
+
+The large tombs (the list `tombs` in `source.html`) are measured from the excavators' map. In December 2026 they were compared with a
+satellite picture (Esri World Imagery, about 1 m per pixel): 115 of 138 match within about 12 m, none is clearly off by more, two show no
+rim, 12 are too unclear to tell and 9 lie outside the picture. The 39 extra outlines and about 830 small plots of "Today" are read
+from that picture by eye. They are not surveyed, and single small plots, heights and damage are guesses.
