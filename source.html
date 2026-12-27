@@ -6608,9 +6608,10 @@ const put4=i=>{
 const TOUR=[[11,'The temple by the valley','This is where the king’s buildings began. His body may have been brought here, but no text from Giza tells how the funeral went.'],
 [10,'The closed road','It climbs about 495 metres to the pyramid. In 2500 BC it had walls and a roof, so people could walk from one temple to the other out of sight.'],
 [26,'The temple beside the pyramid','Offerings were made to the dead king here. Around the open court there are places for twelve large statues.'],
-[1,'Khafre’s pyramid','The burial room lies low in it, almost at the level of the ground. The way in is on the north side, not through the temple.','Go inside'],
-[()=>makeKhafre,'Khafre’s burial room','A low passage leads down to one plain room, cut in the rock. The stone coffin is sunk into the floor, so you mainly see its lid.','On to Khufu',0,q=>1,16],
-[()=>makeWalk,'Khufu’s Grand Gallery','His rooms are different: high up in the pyramid. This hall is 47 metres long and 8.6 metres high. What it was for is not fully known.','Next',q=>q[1].u-.03,q=>q[2].u,15],
+[1,'Khafre’s pyramid','The burial room lies low in it, almost at the level of the ground. The way in is here on the north side, not through the temple.','Go inside',Math.PI-.5],
+[()=>makeKhafre,'Khafre’s burial room','A low passage leads down to one plain room, cut in the rock. The stone coffin is sunk into the floor, so you mainly see its lid.','Back outside',0,q=>1,16],
+[0,'Khufu’s pyramid','The largest of the three. Here too the way in is on the north side, about 17 metres up. But then a passage climbs to rooms high in the stone.','Go inside',Math.PI-.5],
+[()=>makeWalk,'Khufu’s Grand Gallery','At the top of the climbing passage the space opens up. This hall is 47 metres long and 8.6 metres high. What it was for is not fully known.','Next',q=>q[1].u-.03,q=>q[2].u,15],
 [()=>makeWalk,'The King’s Chamber','Built of red granite, about 43 metres above the ground. The coffin is empty and has no lid. There is no text on the walls.','',q=>q[2].u,q=>1,14]];
 // inside: the room has its own canvas over the map, and is cleared away when you leave
 let room=null;
@@ -6627,7 +6628,7 @@ const outside=()=>{if(!room)return;const q=room;room=null;box.querySelector('.si
    new ResizeObserver(()=>q.kick()).observe(cv)}
   const q=room,at=v=>typeof v==='function'?v(q.K.stops):v;Object.assign(q,{a:at(from),b:at(to),k:still?1:0,sec,last:performance.now()});q.K.look(-9,-9);q.K.look(.85,.55);q.kick();return true};
 const tour=k=>{if(!W)return;if(k>=TOUR.length){leave();cur=null;info.textContent='Tap a name to fly there.';return flyTo(...VW.all())}
- const [i,t,x,go,...way]=TOUR[k];if(k===0){setEra(false);if(under)setUnder(false)}if(typeof i!=='function')goTo(i);else if(!inside3(i(),...way))return tour(TOUR.length);
+ const [i,t,x,go,...way]=TOUR[k];if(k===0){setEra(false);if(under)setUnder(false)}if(typeof i!=='function'){goTo(i);if(way.length){const q=PL[i];flyTo(V(q[1],q[2],gh(q[1],q[2])-q[3]*.05),way[0],.34,q[4]*1.2)}}else if(!inside3(i(),...way))return tour(TOUR.length);
  const last=k+1===TOUR.length;info.innerHTML=`<span data-ontour><b>Short tour,</b> stop ${k+1} of ${TOUR.length}.</span>`;
  card.innerHTML=`<p aria-live="polite"><b>${k+1} of ${TOUR.length}. ${t}.</b> ${x}</p><div>${last?'':`<button type="button" data-tour="${TOUR.length}">Leave</button>`}<button type="button" class="on" data-tour="${k+1}">${last?'Back to the whole map':go||'Next'}</button></div>`;card.hidden=false;kick3()};
 // the text and the buttons lie on the map; any other message below the map ends the tour
@@ -6701,8 +6702,10 @@ const top2=document.querySelector('.p3top2');const paint=()=>{const w=cw.clientW
  if(walk&&tags&&!roofed&&!under)look(c);
  // the giant ramp always says that it fails
  {const on=!!(W.wi.ramp?.visible&&!now&&!roofed),v=on&&V(0,-820,76.9).project(c),x=on&&(v.x+1)/2*w,y=on&&(1-v.y)/2*h,bw=failed.offsetWidth,ok=on&&v.z<1&&x>bw/2+2&&x<w-bw/2-2&&y>70&&y<h-4;failed.style.visibility=ok?'visible':'hidden';if(ok){used.push([x-bw/2,y-34,x+bw/2,y]);failed.style.transform=`translate(${x-bw/2}px,${y-34}px)`}}
+ // from the air: no names of places that lie behind one of the three big pyramids
+ const behind=(e,n,z)=>{const o=c.position;return KP.some(([x,y,b,H,g])=>{for(let k=.02;k<.99;k+=.02){const f=1-(o.y+(z-o.y)*k-g)/H;if(f>0&&f<=1&&Math.abs(o.x+(e-o.x)*k-x)<b*f&&Math.abs(-o.z+(n+o.z)*k-y)<b*f)return true}return false})};
  // the place you chose gets its name first
- const pin=(q,i)=>{const b=pins[i],v=V(q[1],q[2],(i<3?KP[i][4]:gh(q[1],q[2]))+q[3]).project(c),x=(v.x+1)/2*w,y=(1-v.y)/2*h,bw=b.w||(b.w=b.offsetWidth||q[0].length*8+20),R=[x-bw/2,y-34,x+bw/2,y];const ok=tags&&!roofed&&v.z<1&&(walk?Math.hypot(q[1]-walk.e,q[2]-walk.n)<(q[7]?1500:260):q[8]===2?inner&&!under&&dist3<(q[2]>0?650:260):q[8]?under&&dist3<2600:q[7]&&(!under||i<4)||dist3<900&&!under)&&(!q[8]||q[8]===2&&!walk||under)&&!(walk&&!under&&veil.hid[i])&&R[0]>2&&R[2]<w-2&&R[1]>2&&y<h-2&&!used.some(u=>R[0]<u[2]+3&&R[2]>u[0]-3&&R[1]<u[3]+3&&R[3]>u[1]-3);b.style.visibility=ok?'visible':'hidden';if(ok){used.push(R);b.style.transform=`translate(${x-bw/2}px,${y-34}px)`}};
+ const pin=(q,i)=>{const b=pins[i],v=V(q[1],q[2],(i<3?KP[i][4]:gh(q[1],q[2]))+q[3]).project(c),x=(v.x+1)/2*w,y=(1-v.y)/2*h,bw=b.w||(b.w=b.offsetWidth||q[0].length*8+20),R=[x-bw/2,y-34,x+bw/2,y];const ok=tags&&!roofed&&v.z<1&&(walk?Math.hypot(q[1]-walk.e,q[2]-walk.n)<(q[7]?1500:260):q[8]===2?inner&&!under&&dist3<(q[2]>0?650:260):q[8]?under&&dist3<2600:q[7]&&(!under||i<4)||dist3<900&&!under)&&(!q[8]||q[8]===2&&!walk||under)&&!(walk&&!under&&veil.hid[i])&&R[0]>2&&(walk||inner||under||i<3||!behind(q[1],q[2],gh(q[1],q[2])+q[3]))&&R[2]<w-2&&R[1]>2&&y<h-2&&!used.some(u=>R[0]<u[2]+3&&R[2]>u[0]-3&&R[1]<u[3]+3&&R[3]>u[1]-3);b.style.visibility=ok?'visible':'hidden';if(ok){used.push(R);b.style.transform=`translate(${x-bw/2}px,${y-34}px)`}};
  if(cur!=null)pin(PL[cur],cur);PL.forEach((q,i)=>{if(i!==cur)pin(q,i)})};
 // Slow devices: draw fewer pixels while moving, and the full picture again as soon as it is still.
 let res=1,low3=1,prev3=0,mean3=20,run3=0,back3=0;
