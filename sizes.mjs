@@ -2,14 +2,21 @@
 // Why: our quarry was once 235 m long instead of about 400, and 100 m too far east. Every text was right, so nobody saw it.
 import {join} from 'node:path';
 import {readFile} from 'node:fs/promises';
+import {createRequire} from 'node:module';
 
 const src = await readFile(join(import.meta.dirname, 'source.html'), 'utf8');
 const cut = (from, to) => { const i = src.indexOf(from), j = src.indexOf(to, i); if (i < 0 || j < 0) throw new Error('sizes.mjs cannot find: ' + from); return src.slice(i, j); };
 const run = (code, out) => new Function(`${code};return ${out}`)();
 const span = a => Math.max(...a) - Math.min(...a), mid = a => (Math.max(...a) + Math.min(...a)) / 2;
 
-const land = run('let now=false;' + cut("const GA='0123", 'let now=false,under=false'), '{gb,gh,pit,KP}');
-const places = run('const valleyE=360,valleyN=-491;' + cut('PL=[', '\n// ground heights').replace(/;\s*$/, '').replace(/^/, 'const '), 'Object.fromEntries(PL.map(q=>[q[0],q]))');
+const shared = cut('//@part land', '//@end'), land = run('let now=false;' + shared + cut('const KP=[[0,0,115.2', 'let now=false,under=false'), '{gb,gh,pit,KP,shore}');
+// the road of the granite in the films, from the water to the plateau
+const THREE = createRequire(import.meta.url)('./static/assets/three-r128.min.js');
+const trunk = new Function('THREE', shared + cut('const SITE=', 'const harbour=o=>{') + 'return trunk')(THREE);
+const roads = [trunk(true), trunk(false)], steep = Math.max(...roads.flatMap(t => t.slice(1).map((q, i) => (q.y - t[i].y) / (q.s - t[i].s)))) * 100;
+const quay = roads[0].find(q => q.s >= 7.9);
+const crew = Math.max(...[...src.matchAll(/about (\d+) people pull 60 tonnes/g)].map(m => +m[1]));
+const places = run('const valleyE=360,valleyN=-491;' + cut('PL=[', '\nconst KP=[').replace(/;\s*$/, '').replace(/^/, 'const '), 'Object.fromEntries(PL.map(q=>[q[0],q]))');
 const deep = []; for (let e = -200; e <= 260; e += 2) for (let n = -860; n <= -340; n += 2) { const d = land.pit(e, n, land.gb(e, n)); if (d > 1) deep.push([e, n, d]); }
 const row = deep.filter(q => q[1] === -500).map(q => q[0]), ns = deep.map(q => q[1]);
 const film = run(cut('const rimQ=', 'const quarry='), 'rimQ');
@@ -27,6 +34,11 @@ const rows = [
   ['Khafre: metres west of Khufu', -khafre[0], 334, 2, petrie], ['Khafre: metres south of Khufu', -khafre[1], 354, 2, petrie],
   ['Menkaure: side', menkaure[2] * 2, 105.5, 1, petrie], ['Menkaure: height', menkaure[3], 65.5, 1.5, petrie],
   ['Menkaure: metres west of Khufu', -menkaure[0], 574, 2, petrie], ['Menkaure: metres south of Khufu', -menkaure[1], 739, 2, petrie],
+  ['Films: quay, metres from the edge of the water', land.shore(quay.x, -quay.z), 0, 6, 'the water of our 3D map'],
+  ['Films: boat at the quay, metres out on the water', -land.shore(roads[0][0].x, -roads[0][0].z), 14, 4, 'half the width of the boat and more'],
+  ['Films: landing, metres east of Khufu', quay.x, 440, 25, 'basin after Lehner 2020, p. 198-201'], ['Films: landing, metres south of Khufu', quay.z, 425, 25, 'basin after Lehner 2020, p. 198-201'],
+  ['Films: start of the road above the water', roads[0][0].y + 46, 1, .5, 'our choice'], ['Films: steepest part of the road (%)', steep, 12, .5, 'the text says about 530 people'],
+  ['Films: people on that slope', crew, Math.round(60000 * 9.81 * (.225 * Math.cos(Math.atan(.12)) + Math.sin(Math.atan(.12))) / 380), 10, 'rule of our simulator'],
   ['Quarry, 3D map: width', span(row), 230, 25, lehner], ['Quarry, 3D map: middle, east of Khufu', mid(row), 0, 15, lehner],
   ['Quarry, 3D map: north end', -Math.max(...ns), 390, 25, lehner], ['Quarry, 3D map: south end of the cut', -Math.min(...ns), 725, 45, lehner],
   ['Quarry, 3D map: label', places.Quarry[1], 0, 40, lehner],

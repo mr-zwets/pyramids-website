@@ -625,7 +625,7 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}main[hidden]{di
 <dialog class="v3" id="v3d" aria-labelledby="v3h"><div class="top"><label for="v3p"><span id="v3h">Building the pyramid</span><select id="v3p"></select></label><button type="button" id="v3x">Close</button></div>
 <div class="view"><canvas id="v3c" tabindex="0" role="application" aria-roledescription="3D view" aria-label="3D view of the pyramid under construction. Drag or use the arrow keys to turn it, plus and minus to zoom."></canvas><div class="z"><button type="button" id="v3i" aria-label="Zoom in">+</button><button type="button" id="v3o" aria-label="Zoom out">−</button></div><div class="views"><button type="button" id="v3f" aria-pressed="false">Follow a block</button><button type="button" id="v3g" aria-pressed="false">Follow the granite</button><button type="button" id="v3a" aria-pressed="false">Fly freely</button></div><div class="pad" id="v3pad" role="group" aria-label="Move"><button type="button" data-k="l" aria-label="Turn left">↶</button><button type="button" data-k="f" aria-label="Forward">↑</button><button type="button" data-k="r" aria-label="Turn right">↷</button><button type="button" class="ud" data-k="u" aria-label="Go up">Up</button><button type="button" data-k="b" aria-label="Back">↓</button><button type="button" class="ud" data-k="d" aria-label="Go down">Down</button></div><p id="v3u" data-keys hidden></p><p id="v3m" role="status"></p><div id="v3w" hidden></div></div>
 <div class="bot"><div class="v3l"><p id="v3n"></p><p id="v3p2"></p></div><p id="v3s"></p><div class="run"><button type="button" id="v3b">Play</button><input type="range" id="v3y" min="0" max="2000" value="0" aria-label="Year of construction"></div><div id="v3k" role="group" aria-label="Stages"></div>
-<p class="fine"><b>Only Khufu’s pyramid is counted.</b> <button type="button" class="aslink" id="v3q" aria-expanded="false" aria-controls="v3w">What about the rest?</button> <span id="v3t">Drag to turn. The timing of the layers comes from our model. The ramps are simplified, and crews are drawn larger than life, with only some of the people who pull the granite. “Follow the granite” shows them at true size; there the unloading, the sand and the levers are guesses. The white skin was really laid with each layer; here it appears when it is smoothed at the end. We know where the quarry was. Its exact shape, the order of digging, the harbour and the boats are guesses.</span></p></div></dialog>
+<p class="fine"><b>Only Khufu’s pyramid is counted.</b> <button type="button" class="aslink" id="v3q" aria-expanded="false" aria-controls="v3w">What about the rest?</button> <span id="v3t">Drag to turn. The timing of the layers comes from our model. The ramps are simplified, and crews are drawn larger than life, with only some of the people who pull the granite. “Follow the granite” shows them at true size; there the unloading, the sand and the levers are guesses. The white skin was really laid with each layer; here it appears when it is smoothed at the end. We know where the quarry was. Its exact shape and the order of digging are guesses. The water is the same as on our 3D map. The landing follows a <a href="https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Egypt-Libya/GizehPorts-Lehner2020.pdf">reconstruction by Mark Lehner (2020)</a>; the exact spot, the road and the boats are guesses.</span></p></div></dialog>
 <dialog class="v3" id="w3d" aria-labelledby="w3h"><div class="top"><b id="w3h">Inside Khufu’s pyramid</b><button type="button" id="w3x">Close</button></div>
 <div class="view"><canvas id="w3c" tabindex="0" role="application" aria-roledescription="3D view" aria-label="3D view from inside the pyramid, at eye height. Drag or use the arrow keys to look around."></canvas><p id="w3m" role="status"></p></div>
 <div class="bot"><div class="v3l"><p id="w3n"></p><p id="w3p"></p></div><p id="w3s"></p><div class="run"><button type="button" id="w3b">Walk</button><input type="range" id="w3y" min="0" max="1000" value="0" aria-label="How far you have walked"></div><div id="w3k" role="group" aria-label="Places"></div>
@@ -939,6 +939,35 @@ const glide=(q,held,dt,high,jump)=>{const k=a=>+held.has(a),f=k('f')-k('b'),side
  const to=ahead(q).multiplyScalar(f);to.x+=Math.cos(q.y)*side;to.z-=Math.sin(q.y)*side;to.y+=k('u')-k('d');q.v.lerp(to.multiplyScalar(s),m);q.w+=(turn*1.3-q.w)*m;if(turn)q.north=false;
  if(!f&&!side&&q.v.length()<.4&&!k('u')&&!k('d'))q.v.set(0,0,0);if(!turn&&Math.abs(q.w)<.01)q.w=0;q.at.addScaledVector(q.v,dt);q.y+=q.w*dt;return q.on=held.size>0||q.w!==0||q.v.length()>0};
 //@end
+//@part land
+// One ground and one river for the 3D map and for the building films. East and north in metres from the middle of Khufu's pyramid.
+// ground heights in metres from the base of Khufu's pyramid (about 60 m above sea level), every 50 m from west to east, row by row from north to south.
+// Copernicus satellite heights of today's ground, without pyramids and houses; around the Sphinx from the survey. See terrain-sources.md
+const GA='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%()*+,-./:;=?@',GH=[...'VSRPMJIGEB9656533323321113444643111222222222222VTPOLJHECA9765333332221112223443101222222222222PPNMKIGEBA9754444433321112222332211122222222222NNNLIIGFDBB964545445642222222222232122222222222OMMJGGFDCBAA86544569B73333223222333222222222222MLKIGFEDBA988754458CFC4444433222333322222222222LJIIIHGEB987875558BFKJ6455432222343322222222222LJGFGGFDB988765669EJOPD767642222332111222222222LJGFFEDCBA9876679CINSTMC99A64333210001122222222KJIIGCCCBAAA7778CGMSWYWSMGGFB754201001122222222IJHHFCCCBA99889BEHOWcbZXUPMIA853200000012222222GIIHDCCCB98889CIJJOVcbXVROMHA862111100001222222GHGFDCCCA9879DLTURQWdaVRONMHA764323210001222222HGFEEDCBA989ENWacaXZbXTQONMLIB76641111001222222FEDDDDCBA9BHQYcfgfeddZVVVUQPPNJD965210001222222EDDEDCBBBEMUadfhiihggfdeedZWVVVRLB6432101322222FECCDCBCHQXbefhijjiihklhhfdbZYYYXPF876333432222FGEDDDFKSZdeghijkkklklojigedaaaaaZVLB8454442222GHFEFIMUadfgijkmmmnnmmmkjhfdcaaaabaWPJC75542222FEEGKNSYegiknppqrrqqpoomkifeecabbcZYWUOG8652222FGILNQWeiloswyyyxxutrqpnljgffebadeaZYWRJ9642222ILNPRUckqw$))(%$!ywusrpomkhgfecccbaZZYSI9632222NORWcgnw(,/.,+*($zwutrqonlifedccbaZZYXSG7532222WUYejp!,...-,,+*%!yvtqpnmkhecccdbZXXWUQD6422222cdhnv#+.-------,(#yvsnlkjihedcbaZYWUTRND6422222gjq!,...-,,,,,,*%!yvtqnkjihedcaZXWTRPOLC6532222ov$,.///.,+***)%#zyvtspljijgebZXWTQNLJGA7542222#+--./:;:.+)()%#zywusrqmjjjigcYUROLHEB765322222-.-./:;=;/,*((#zxwvtrqokjijhfaWTPLHC65543222222----/:;;:/.+)(!yvutrpoljihigdYTPNKFC53321222222,---.////..,*(!wusrqoljjiiheZURNLIEB63321222222++,--..--,,,*%!wtqpomkiihgfdVPOMJIEA63222222222)*+,,,+++**)($!xuqonljhgfedbSKIHFFB730243333322(*,-,*)((%%$#!ywtromligedcbaSIFEDA8422444223322*-..,)$$#!!zxwvtsrpmkjfdbZXVQJGEB96233434322222-..-.*!yyxwvutsrqpokkkhdaXURNIHFC95344434310012/.-,,)!xwutsrqponmkiihdbZXUPLGGGFB8667755300001.-,**%!!zuqponllkihghcXVXWSMIFEFEB77AKJA7400001/-,+($!!yvrnljihhggfeaVSTURLIFDCA868GRTJC610001/-,*(%%$zwtqmigfedcbaYXUTTRNKHGDB98AGNUQG810001.-,+)*)((#xurnifdcbaZXWVUTRQOLMLHFFGJNSSK930001..-,++***)$xtsogdcaZYWVUUUUTSRSTRPONNQRTOC40000-.-,,,,++*$zwuqkgecbZXWVVWZYXXXWUSSRQQQSPG82000-.-,-.-+**($zwsokihgdbaZacedbcdZURQPQQSSQH72000--.--.,+*)))%zvrpomjighjkkjhgkmdURPNORUSRJ94101,-...-++*)%%)(xutrolllorrqonnpohWRPMNSWURIA4211,,-.-+++*)(#!#xvtrpponoqqpppookdVRONNSVURKE6421,,--,+*))((!yxvtrqqqqonoonnonmhaURPOOPSTRNIB732,,,-,+*))$#zyyxvtsrrqonnmlmnmljaURPQSUTTRPKC842,++,,,++*($$#!xvtsrqponmlkjjhhgaVSSVZaVSQQKB742++,,---,+*($!ywutsrqqpnmljjjihfdaWWZbbYTPLGA731*++,----++(#zyxvvtsrrqonlkkmnmjfcaaZXZXQMHDA722+++,,,--,*%#!!zxwutssrpnmmmllnmhdbYWTSPMIFB8522*++,,,--+*%##!ywwvttusponmmljijifaWSPNLJFC96521**+,----,*%$#!ywutsssrqpmkjiheeecWROKIHGBA75631'].map(q=>GA.indexOf(q)*1.15385-44),GW=47,GN=55,
+gb=(e,n)=>{const x=Math.max(0,Math.min(GW-1.001,(e+1500)/50)),y=Math.max(0,Math.min(GN-1.001,(1000-n)/50)),i=x|0,j=y|0,c=t=>[(1-t)**3/6,(3*t**3-6*t*t+4)/6,(-3*t**3+3*t*t+3*t+1)/6,t**3/6],a=c(x-i),b=c(y-j);let h=0;for(let r=0;r<4;r++)for(let s=0;s<4;s++)h+=a[s]*b[r]*GH[Math.max(0,Math.min(GN-1,j+r-1))*GW+Math.max(0,Math.min(GW-1,i+s-1))];return h},
+sm=(a,b,v)=>{const q=Math.max(0,Math.min(1,(v-a)/(b-a)));return q*q*(3-2*q)},
+river=n=>n>-400?645+(n+400)*.13+Math.max(0,n+250)*.42:n>-640?645+(-400-n)*.33:725+(-640-n)*1.6,
+waterH=-46,// Flood peak, sketched around the boat track. Distances positive on land.
+reach=n=>1+.7*(1-sm(-800,-560,n)),
+bankWidth=(n,side)=>reach(n)*(53+6*Math.sin(.023*n+side)+4*Math.cos(.049*n-2*side)+1.3*Math.sin(.083*n+side)),
+shore=(e,n)=>{const x=e-river(n);const d=(Math.abs(x)-bankWidth(n,Math.sign(x)))/reach(n);
+ if(x>=0||e<390||n< -600||n>430)return d;
+ // Suggested waterfronts after Lehner. Round the corners and break up the mud banks.
+ const pool=(a,b,w,h,r)=>{
+  const u=Math.abs(e-a)-w+r,v=Math.abs(n-b)-h+r;
+  return Math.hypot(Math.max(0,u),Math.max(0,v))+Math.min(0,Math.max(u,v))-r
+ };
+ const cut=n<0?Math.min(pool(500,-467,61,83,34),pool(610,-458+.13*(e-560),89,25,20)):pool(943,312,65,58,32);
+ return Math.min(d,cut+1.6*Math.sin(.11*n+.04*e)+1.2*Math.cos(.09*e-.05*n))},
+// the ground h with the banks and the green plain at the time of the pyramids
+banks=(e,n,h)=>{
+ if(e<396)return h;
+ const bay=sm(-595,-555,n)*sm(-340,-380,n);
+ if(e<530&&!bay)return h;
+ const d=shore(e,n),beach=waterH+d*(.035+.08*sm(4,36,-d))/(1+Math.max(0,d-20)*.012);
+ const plain=Math.max(bay*sm(405,432,e),sm(530,565,e-Math.max(0,-640-n)*1.1)),town=sm(740,775,-n)*(1-sm(750,790,e));
+ return h+(beach-h)*(1-sm(34,108,d))*plain*(1-town)};
+//@end
 //@part building
 {const D={"t":[2.67,4.91,7.0,8.94,10.75,12.44,14.01,15.49,16.97,18.83,20.53,22.11,23.59,24.96,26.27,27.58,28.89,31.18,33.14,34.97,36.67,38.52,40.04,41.52,43.0,44.84,46.56,48.16,49.65,51.03,52.32,53.52,54.65,56.28,57.81,59.23,60.72,62.28,63.73,65.09,66.35,67.52,68.63,69.73,71.08,72.59,74.0,75.31,76.72,78.2,79.59,80.88,82.08,83.42,84.88,86.24,87.5,88.68,89.99,91.42,92.75,93.99,95.14,96.25,97.35,98.45,99.56,100.66,101.76,102.87,103.97,105.24,106.59,107.85,109.15,110.48,111.72,112.88,113.98,115.09,116.19,117.29,118.4,119.5,120.6,121.71,123.05,124.3,125.47,126.71,128.0,129.21,130.34,131.44,132.54,133.65,134.75,135.85,136.96,138.06,139.73,141.59,143.32,144.96,146.59],"all":[1.49,2.67,3.81,4.91,5.97,7.0,7.99,8.94,9.86,10.75,11.61,12.44,13.24,14.01,14.75,15.49,16.23,16.97,17.93,18.83,19.69,20.53,21.33,22.11,22.86,23.59,24.29,24.96,25.61,26.27,26.92,27.58,28.23,28.89,30.15,31.18,32.18,33.14,34.07,34.97,35.83,36.67,37.47,38.52,39.29,40.04,40.78,41.52,42.26,43.0,43.94,44.84,45.72,46.56,47.37,48.16,48.92,49.65,50.35,51.03,51.69,52.32,52.93,53.52,54.09,54.65,55.48,56.28,57.06,57.81,58.53,59.23,59.9,60.72,61.52,62.28,63.02,63.73,64.42,65.09,65.73,66.35,66.94,67.52,68.07,68.63,69.18,69.73,70.28,71.08,71.85,72.59,73.31,74.0,74.67,75.31,75.93,76.72,77.47,78.2,78.91,79.59,80.25,80.88,81.49,82.08,82.65,83.42,84.16,84.88,85.57,86.24,86.88,87.5,88.1,88.68,89.24,89.99,90.72,91.42,92.1,92.75,93.38,93.99,94.58,95.14,95.69,96.25,96.8,97.35,97.9,98.45,99.01,99.56,100.11,100.66,101.21,101.76,102.32,102.87,103.42,103.97,104.52,105.24,105.92,106.59,107.23,107.85,108.44,109.15,109.82,110.48,111.11,111.72,112.31,112.88,113.43,113.98,114.53,115.09,115.64,116.19,116.74,117.29,117.84,118.4,118.95,119.5,120.05,120.6,121.16,121.71,122.39,123.05,123.69,124.3,124.9,125.47,126.02,126.71,127.37,128.0,128.62,129.21,129.78,130.34,130.89,131.44,131.99,132.54,133.1,133.65,134.2,134.75,135.3,135.85,136.41,136.96,137.51,138.06,138.75,139.73,140.67,141.59,142.47,143.32,144.14,144.96,145.77,146.59],"p":{"outside":{"y":30.13,"h":0.41,"e":[0.92,1.44,1.93,2.38,2.79,3.17,3.63,4.17,4.7,5.35,5.94,6.49,6.98,7.44,7.88,8.3,8.73,9.46,10.08,10.64,11.16,11.72,12.17,12.61,13.04,13.77,14.14,14.49,14.82,15.26,15.57,15.87,16.24,16.56,16.86,17.24,17.53,17.93,18.21,18.55,18.79,19.02,19.45,19.67,19.92,20.19,20.44,20.65,20.85,21.05,21.23,21.41,21.58,21.75,21.92,22.08,22.23,22.38,22.52,22.66,22.8,22.92,23.04,23.16,23.27,23.38,23.49,23.59,23.69,23.79,24.22,24.45,24.66,24.86,25.06,25.24,25.4,25.56,25.71,25.85,25.98,26.1,26.22,26.33,26.43,26.53,26.62,26.7,26.77,26.84,26.9,26.96,27.01,27.05,27.09,27.83,28.16,28.44,28.67,28.85,28.99,29.07,29.11,29.13,29.13]},"inside":{"y":43.67,"h":0.55,"e":[0.7,1.01,1.35,1.66,1.95,2.22,2.54,2.92,3.28,3.74,4.15,4.53,4.88,5.2,5.5,5.8,6.09,6.61,7.03,7.43,7.81,8.22,8.57,8.92,9.27,9.68,10.07,10.44,10.79,12.33,13.41,14.46,15.53,16.58,17.59,18.65,19.6,20.61,21.51,22.44,23.27,24.08,25.03,25.79,26.56,27.31,28.03,28.72,29.39,30.05,30.68,31.28,31.86,32.43,32.98,33.51,34.01,34.5,34.97,35.42,35.86,36.27,36.67,37.05,37.41,37.76,38.1,38.42,38.73,39.03,39.32,39.59,39.85,40.1,40.33,40.55,40.76,40.95,41.13,41.3,41.46,41.6,41.74,41.87,41.99,42.1,42.21,42.3,42.38,42.46,42.53,42.59,42.64,42.68,42.72,42.76,42.79,42.81,42.83,42.85,42.87,42.89,42.91,42.91,42.91]},"edge":{"y":35.77,"h":0.24,"e":[0.91,1.42,1.88,2.3,2.68,3.02,3.44,3.93,4.41,5.0,5.52,6.0,6.43,6.82,7.18,7.54,7.89,8.49,8.98,9.42,9.81,10.23,10.57,10.88,11.19,11.56,11.89,12.19,12.46,12.74,12.94,13.13,13.37,13.58,13.8,14.06,14.25,14.53,14.7,14.94,15.09,15.24,15.55,15.69,15.85,16.02,16.17,16.31,16.46,16.62,16.76,16.88,17.0,17.13,17.85,18.63,19.37,20.08,20.77,21.45,22.09,22.7,23.28,23.83,24.35,24.86,25.35,25.81,26.26,26.69,27.11,27.51,27.89,28.25,28.59,28.91,29.21,29.48,29.74,29.99,30.21,30.43,30.62,30.81,30.98,31.14,31.29,31.43,31.55,31.66,31.75,31.84,31.91,31.98,32.04,32.09,32.13,32.17,32.22,32.75,32.89,32.97,33.01,33.03,33.03]},"riders":{"y":29.61,"h":0.46,"e":[0.68,1.07,1.36,1.6,1.81,1.97,2.17,2.41,2.63,2.92,3.17,3.41,3.62,3.82,4.01,4.19,4.38,4.69,4.97,5.23,5.49,5.76,6.0,6.23,6.47,7.42,7.76,8.1,8.44,8.85,9.18,9.5,9.9,10.24,10.57,10.98,11.3,11.71,12.03,12.41,12.72,13.03,13.54,13.84,14.14,14.85,14.95,15.04,15.14,15.23,15.31,15.4,15.47,15.55,15.63,16.46,17.02,17.55,18.07,18.58,19.06,19.51,19.94,20.35,20.75,21.14,21.5,21.86,22.2,22.52,22.84,23.14,23.43,23.7,23.95,24.19,24.42,24.62,24.82,25.0,25.17,25.33,25.48,25.62,25.75,25.87,25.99,26.09,26.18,26.26,26.33,26.4,26.45,26.5,26.55,26.58,26.62,26.65,27.17,27.32,27.42,27.48,27.52,27.53,27.53]},"steep":{"y":20.84,"h":1.22,"e":[1.53,1.8,2.05,2.27,2.48,2.68,2.93,3.22,3.5,3.83,4.12,4.4,4.67,4.91,5.15,5.38,5.6,5.93,6.21,6.47,6.71,6.96,7.18,7.39,7.6,7.83,8.04,8.24,8.43,8.73,8.89,9.05,9.29,9.48,9.65,9.91,10.08,10.35,10.51,10.74,10.88,11.01,11.35,11.48,11.62,11.78,11.92,12.06,12.2,12.35,12.49,12.6,12.72,12.83,12.95,13.06,13.17,13.28,13.39,13.5,13.6,13.71,13.81,13.91,14.01,14.1,14.2,14.3,14.82,15.05,15.27,15.49,15.7,15.9,16.08,16.26,16.42,16.57,16.7,16.83,16.96,17.07,17.18,17.28,17.37,17.46,17.54,17.61,17.67,17.73,17.78,17.86,17.93,17.98,18.03,18.08,18.11,18.15,18.18,18.25,18.74,18.82,18.86,18.88,18.88]},"rubble":{"y":23.37,"h":0.64,"e":[0.86,1.35,1.71,2.01,2.27,2.47,2.7,2.98,3.21,3.49,3.73,3.96,4.16,4.34,4.52,4.69,4.86,5.14,5.38,5.59,5.78,5.99,6.15,6.31,6.46,6.65,6.82,6.98,7.13,7.39,7.53,7.66,7.87,8.04,8.2,8.45,8.61,8.86,9.02,9.24,9.82,10.04,10.45,10.65,10.86,11.07,11.26,11.45,11.63,11.81,11.98,12.15,12.3,12.46,12.61,12.75,12.88,13.01,13.14,13.26,13.38,13.49,13.6,13.7,13.79,13.89,13.98,14.06,14.15,14.22,14.66,15.04,15.41,15.75,16.08,16.38,16.67,16.93,17.17,17.4,17.62,17.83,18.02,18.19,18.36,18.51,18.65,18.78,18.9,19.0,19.09,19.17,19.24,19.31,19.36,19.41,19.45,19.49,19.53,19.61,20.09,20.16,20.2,20.21,20.22]},"leaning":{"y":26.1,"h":0.94,"e":[1.13,1.44,1.83,2.15,2.46,2.73,3.07,3.46,3.84,4.32,4.74,5.14,5.5,5.83,6.14,6.44,6.75,7.27,7.71,8.11,8.48,8.87,9.19,9.5,9.8,10.18,10.52,10.83,11.12,11.48,11.72,11.94,12.26,12.55,12.83,13.2,13.48,13.87,14.15,14.5,15.04,15.23,15.61,15.79,15.97,16.15,16.32,16.49,16.65,16.81,16.97,17.12,17.26,17.41,17.55,17.69,18.25,18.45,18.64,18.84,19.01,19.18,19.34,19.5,19.64,19.78,19.92,20.05,20.17,20.29,20.4,20.51,20.62,20.72,20.82,20.91,20.99,21.06,21.14,21.2,21.26,21.32,21.38,21.43,21.78,21.93,22.06,22.18,22.29,22.39,22.48,22.56,22.62,22.68,22.74,22.78,22.82,22.85,22.9,23.43,23.57,23.65,23.7,23.71,23.71]},"ledge":{"y":27.97,"h":0.53,"e":[0.91,1.43,1.9,2.33,2.72,3.08,3.52,4.03,4.53,5.14,5.7,6.2,6.66,7.08,7.47,7.86,8.24,8.89,9.43,9.92,10.37,10.84,11.23,11.59,11.95,12.39,12.78,13.14,13.47,13.85,14.09,14.32,14.62,14.92,15.2,15.56,15.83,16.21,16.48,16.81,17.45,17.73,18.2,18.47,18.74,19.0,19.26,19.5,19.74,19.97,20.2,20.41,20.61,20.81,21.01,21.2,21.37,21.54,21.71,21.87,22.03,22.18,22.32,22.45,22.58,22.7,22.82,22.94,23.05,23.16,23.26,23.36,23.46,23.55,23.63,24.19,24.38,24.55,24.72,24.87,25.02,25.15,25.28,25.39,25.51,25.61,25.71,25.79,25.87,25.95,26.01,26.07,26.12,26.17,26.21,26.24,26.27,26.3,26.32,26.35,26.37,26.81,26.85,26.86,26.87]},"channel":{"y":35.89,"h":0.99,"e":[1.14,1.44,1.83,2.16,2.46,2.74,3.08,3.47,3.86,4.33,4.76,5.16,5.52,5.86,6.17,6.48,6.79,7.32,7.76,8.17,8.54,8.94,9.27,9.58,9.89,10.27,10.62,10.94,11.24,11.59,11.82,12.04,12.33,12.61,12.87,13.22,13.48,13.85,14.1,14.43,15.41,16.02,16.81,17.37,17.95,18.53,19.07,19.6,20.11,20.61,21.09,21.54,21.98,22.4,22.83,23.22,23.6,23.96,24.31,24.66,24.99,25.29,25.59,25.87,26.13,26.39,26.64,26.88,27.11,27.33,27.54,27.74,27.94,28.12,28.3,28.46,28.61,28.75,28.88,29.0,29.12,29.23,29.33,29.43,29.51,29.79,29.86,29.98,30.08,30.18,30.26,30.33,30.4,30.45,30.5,30.54,30.58,30.62,31.1,31.28,31.42,31.5,31.55,31.56,31.56]},"roads":{"y":33.71,"h":0.26,"e":[0.91,1.42,1.8,2.11,2.38,2.58,2.82,3.11,3.39,3.74,4.04,4.32,4.57,4.8,5.01,5.22,5.43,5.78,6.06,6.32,6.55,6.8,6.99,7.18,7.36,7.57,7.77,7.94,8.1,8.5,8.63,8.76,9.07,9.23,9.38,9.73,9.87,10.23,10.36,10.67,10.79,10.9,11.45,11.54,11.63,11.72,11.8,11.88,11.96,12.04,12.43,12.57,12.7,13.74,14.57,15.35,16.09,16.8,17.5,18.17,18.81,19.42,20.0,20.55,21.08,21.59,22.07,22.54,22.99,23.42,23.84,24.24,24.62,24.98,25.32,25.65,25.94,26.22,26.48,26.72,26.95,27.16,27.36,27.55,27.72,27.88,28.03,28.16,28.28,28.39,28.49,28.58,28.65,28.72,28.78,28.83,28.87,28.91,28.96,29.49,29.63,29.71,29.75,29.77,29.77]},"two":{"y":33.21,"h":1.42,"e":[1.81,2.15,2.46,2.76,3.03,3.29,3.61,4.06,4.57,5.2,5.76,6.27,6.74,7.17,7.57,7.97,8.36,9.03,9.59,10.1,10.56,11.06,11.46,11.84,12.22,12.68,13.1,13.48,13.83,14.19,14.45,14.72,15.04,15.33,15.66,15.97,16.27,16.63,16.89,17.2,17.4,17.63,18.02,18.21,18.41,18.62,18.82,19.0,19.19,19.6,19.82,20.01,20.2,20.39,20.61,20.8,20.98,21.14,21.32,21.51,21.69,21.85,22.0,22.14,22.27,22.41,22.54,22.67,22.8,22.92,23.04,23.16,23.29,23.42,23.54,23.66,23.78,23.89,24.0,24.1,24.2,24.31,24.41,24.51,24.61,24.71,25.63,26.15,26.61,27.24,27.99,28.65,29.23,29.75,30.2,30.59,30.92,31.2,31.42,31.61,31.75,31.83,31.87,31.89,31.89]},"hide":{"y":17.98,"h":0.32,"e":[0.91,1.42,1.8,2.11,2.38,2.64,2.95,3.31,3.67,4.1,4.49,4.84,5.15,5.44,5.71,5.98,6.23,6.67,7.03,7.36,7.65,7.96,8.21,8.44,8.67,8.94,9.18,9.41,9.6,9.82,9.95,10.09,10.28,10.43,10.59,10.78,10.9,11.11,11.23,11.39,11.5,11.6,11.83,11.93,12.04,12.15,12.26,12.35,12.45,12.56,12.65,12.74,12.82,12.91,13.0,13.3,13.4,13.5,13.6,13.69,13.78,13.87,13.96,14.04,14.12,14.2,14.28,14.36,14.43,14.5,14.57,14.63,14.7,14.76,14.81,14.87,14.92,14.97,15.02,15.06,15.1,15.14,15.4,15.47,15.54,15.6,15.66,15.71,15.76,15.8,15.84,15.88,15.91,15.94,15.96,15.98,16.0,16.64,16.71,16.77,16.83,16.87,16.91,16.93,16.93]}}},H=146.6,B=115.2,hw=z=>B*(1-z/H),RP={"steep":{"ramps":[[0,25.8,101.2,0.2275,0.1,"solid"]],"roads":[["channel",101.2,138.1,0,0.155,[[0,6.4],[128,4.2]],"mid"],["track",138.1,146,0,1,1,2.4,1]],"say":[[0,"Everything goes up the steep ramp"],[101.2,"One open road winds on"],[138.1,"Levers lift the last stones"]]},"rubble":{"ramps":[[0,34.1,65.1,0.18,0.75,"ramp"]],"roads":[["channel",65.1,138.1,0,0.145,[[0,12.8],[103.4,4.2]],"mid"],["track",138.1,146,0,1,1,2.4,1],["track",138.1,146,1,1,1,2.4,1],["track",138.1,146,2,1,1,2.4,1],["track",138.1,146,3,1,1,2.4,1]],"say":[[0,"A wide ramp of rubble and clay"],[65.1,"One open road winds on"],[103.4,"The road narrows to one lane"],[138.1,"Levers lift the last stones"]]},"leaning":{"ramps":[[0,39.2,65.1,0.22,0.1,"solid"]],"roads":[["lean",65.1,86.2,0,0.14,18,"mid"],["channel",86.2,137,1,0.12,[[0,6.6],[119.5,4.2]],"mid"],["track",137,146,0,1,1,2.4,1],["track",137,146,1,1,1,2.4,1],["track",137,146,2,1,1,2.4,1],["track",137,146,3,1,1,2.4,1]],"say":[[0,"A straight stone ramp"],[65.1,"A rubble ramp leans on two sides"],[86.2,"One open road winds on"],[137,"Levers lift the last stones"]]},"ledge":{"ramps":[[0,39.2,65.1,0.22,0.1,"solid"]],"roads":[["zig",65.1,109.1,0,0.13,4.4],["zig",65.1,109.1,1,0.13,4.4],["zig",65.1,109.1,2,0.13,4.4],["zig",65.1,109.1,3,0.13,4.4],["ledge",109.1,139.7,0,0.14,4.4],["track",139.7,146,0,1,1,2.4,1],["track",139.7,146,1,1,1,2.4,1],["track",139.7,146,2,1,1,2.4,1],["track",139.7,146,3,1,1,2.4,1]],"say":[[0,"A steep stone ramp"],[65.1,"Narrow ramps zigzag up each side"],[109.1,"One ramp wraps round the top"],[139.7,"Levers lift the last stones"]],"end":"The ramps come down, from the top down."},"hide":{"ramps":[],"roads":[["track",0,84.9,0,3.4,9,2.6],["track",84.9,117.8,0,3.4,7,2.6],["track",117.8,135.3,0,3.4,4,2.6],["track",0,84.9,1,3.4,9,2.6],["track",84.9,117.8,1,3.4,7,2.6],["track",117.8,135.3,1,3.4,4,2.6],["track",0,84.9,2,3.4,9,2.6],["track",84.9,117.8,2,3.4,7,2.6],["track",117.8,135.3,2,3.4,4,2.6],["track",0,84.9,3,3.4,9,2.6],["track",84.9,117.8,3,3.4,7,2.6],["track",117.8,135.3,3,3.4,4,2.6],["track",135.3,146,0,1,1,2.4,1],["track",135.3,146,1,1,1,2.4,1],["track",135.3,146,2,1,1,2.4,1],["track",135.3,146,3,1,1,2.4,1]],"say":[[0,"Cushions lift blocks up all four sides"],[84.9,"Fewer stairs fit as the sides get shorter"],[135.3,"Levers lift the last stones"]],"end":"The cushion stairs are cleared away."},"outside":{"ramps":[[22,41.4,43,0.12,0.1,"solid"],[-36,19,65,0.2,0.1,"solid"]],"roads":[["ledge",43,132.5,0,0.12,[[0,15],[102.9,6]],"mid"],["track",132.5,146,0,1,1,2.4,1],["track",132.5,146,1,1,1,2.4,1],["track",132.5,146,2,1,1,2.4,1],["track",132.5,146,3,1,1,2.4,1]],"say":[[0,"A wide ramp, and a steeper one for granite"],[43,"One ramp wraps round the pyramid"],[132.5,"Levers lift the last stones"]],"main":0,"end":"The ramps come down, from the top down."},"inside":{"ramps":[[0,17.5,49.6,0.085,0.1,"solid"]],"roads":[["tunnel",0,138,1,0.07,4.4]],"say":[[0,"An outside ramp for the lowest 50 metres"],[49.6,"Blocks climb a tunnel behind the faces"]],"gone":50.2,"long":1,"end":"The tunnel, drawn in red, stays hidden inside."},"edge":{"ramps":[],"roads":[["channel",0,137,0,0.12,[[0,7.2],[84.2,4.2]]],["channel",0,84.2,1,0.12,7.2],["channel",0,84.2,2,0.12,7.2],["channel",0,84.2,3,0.12,7.2],["track",137,146,0,1,1,2.4,1]],"say":[[0,"Blocks climb four open roads, one from each corner"],[84.2,"One narrow road is left"],[137,"Levers lift the last stones"]],"end":"The open roads are filled, from the top down."},"riders":{"ramps":[[0,34.2,43,0.094,0.1,"solid"]],"roads":[["track",1,71.1,0,5.6,8,3.4],["track",1,71.1,1,5.6,8,3.4],["channel",71.1,135.9,0,0.105,[[0,6.4],[84.9,4.2]]],["channel",71.1,84.9,1,0.105,6.4],["channel",71.1,84.9,2,0.105,6.4],["channel",71.1,84.9,3,0.105,6.4],["track",135.9,146,0,1,1,2.4,1]],"say":[[0,"An outside ramp for the lowest 43 metres"],[43,"People ride down, blocks go up"],[71.1,"Four open roads take over"],[84.9,"One narrow road is left"],[135.9,"Levers lift the last stones"]],"gone":43.6,"long":1},"channel":{"ramps":[[0,26.6,65.1,0.115,0.1,"solid"]],"roads":[["channel",0,136.4,1,0.115,[[0,8.1],[120.6,5.4],[123.1,4.2]]],["track",136.4,146,1,1,1,2.4,1],["track",136.4,146,3,1,1,2.4,1]],"say":[[0,"A straight stone ramp"],[65.1,"The ramp goes, one open road takes over"],[123.1,"The road narrows to one lane"],[136.4,"Levers lift the last stones"]],"gone":65.6,"long":1},"roads":{"ramps":[],"roads":[["channel",0,137,0,0.12,[[0,14],[82.1,4.2]]],["channel",0,78.2,2,0.12,14],["track",137,146,0,1,1,2.4,1],["track",137,146,1,1,1,2.4,1],["track",137,146,2,1,1,2.4,1],["track",137,146,3,1,1,2.4,1]],"say":[[0,"Two wide open roads"],[78.2,"One road is left"],[82.1,"The road narrows to one lane"],[137,"Levers lift the last stones"]],"end":"The open roads are filled, from the top down."},"two":{"ramps":[[-33,17,68.1,0.24,0.1,"solid"],[0,17,121.7,0.285,0.1,"solid"]],"roads":[["track",121.7,146,0,1,1,2.4,1]],"say":[[0,"The first ramp carries the stone"],[68.1,"The second ramp takes over"],[121.7,"Levers lift the last stones"]],"gone":68.6,"stay":1,"end":"The last ramp comes down."}};
 const el=q=>document.getElementById(q),dlg=el('v3d'),cv=el('v3c'),pick=el('v3p'),yr=el('v3y'),say=el('v3s'),now=el('v3n'),play=el('v3b'),steps=el('v3k'),msg=el('v3m');
@@ -1172,8 +1201,19 @@ const masonry=(m,kind,x=0,width=1)=>{
  };
  return m
 };
+// The granite's landing: the north-west corner of the basin south-east of the pyramid. The track follows the way up that Lehner (2020) draws; its exact line is a guess.
+const SITE={x:454,z:425};
+const trunk=ramp=>{
+ const c=new THREE.CatmullRomCurve3([[SITE.x,SITE.z],[438,425],[424,414],[400,384],[370,355],[332,322],[290,291],
+  ...ramp?[[245,267],[200,257],[160,257],[128,258]]:[[245,252],[205,213],[172,178],[150,154]]].map(([x,z])=>new THREE.Vector3(x,0,z)));
+ c.arcLengthDivisions=600;c.updateArcLengths();const L=c.getLength(),n=Math.ceil(L/3),out=[];
+ // Level on the slip, one even climb, level again on the plateau.
+ const a=17,b=L-5,deck=waterH+.95,y=s=>{let h=0;for(let k=-4;k<=4;k++)h+=sm1((s+k*2.2-a)/(b-a));return deck+(-.31-deck)*h/9};
+ for(let i=0;i<=n;i++){const u=i/n,p=c.getPointAt(u),t=c.getTangentAt(u);out.push({x:p.x,z:p.z,y:y(u*L),s:u*L,dx:t.x,dz:t.z})}
+ return out};
+const sm1=t=>Math.max(0,Math.min(1,t));
 const harbour=o=>{
- const V=THREE.Vector3,water=-40,clamp=t=>Math.max(0,Math.min(1,t));
+ const V=THREE.Vector3,water=waterH,clamp=t=>Math.max(0,Math.min(1,t));
  const smooth=t=>t*t*(3-2*t);
  // Bake each rigid assembly into one vertex-coloured mesh.
  const batch=parts=>{
@@ -1204,58 +1244,44 @@ const harbour=o=>{
   const sail=()=>{const g=new THREE.PlaneGeometry(1,13.5,6,6),p=g.attributes.position;for(let i=0;i<p.count;i++){const v=p.getY(i)/13.5+.5,u=p.getX(i);p.setXYZ(i,1.3+1.1*Math.cos(u*Math.PI)*Math.sin(v*Math.PI),2.6+v*13.5,-u*(6.2+2.2*v))}g.computeVertexNormals();
    return[...hull(25,3.3,1.2,.8,2.2,wood,reed),pole([2,.8,-2.1],[1.4,17,-.25],.2,dark2),pole([2,.8,2.1],[1.4,17,.25],.2,dark2),...[5,8,11,14].map(y=>{const z=2.1-1.85*(y-.8)/16.2;return pole([1.8,y,-z],[1.8,y,z],.1,dark2)}),
     [g,linen],pole([1.4,16.2,-4.5],[1.4,16.2,4.5],.15,dark2),pole([1.4,2.6,-3.4],[1.4,2.6,3.4],.14,dark2),pole([1.4,16.8,0],[11,2.2,0],.06,dark2),pole([1.4,16.8,0],[-11,2.2,0],.06,dark2),box(-5.5,2.1,0,4.6,2,3.4,reed),...steer(-9.6,1.6,1.7,2)]};
- // The bank strips cover the edges of the lowered river bed.
- const land=[],bend=z=>13*Math.sin(z/235)+5*Math.sin(z/89);
- const lane=[],face=(a,b,c,d,col,to=land)=>to.push([new THREE.BufferGeometry().setFromPoints(
-  [a,b,c,a,c,d].map(p=>new V(...p))),col]);
- const bank=z=>{
-  const b=bend(z),inlet=smooth(clamp((Math.abs(z-60)-44)/50));
-  const l=588+(26+b)*inlet,r=767+b;
-  return [[570,-37.99,z],[l-8,Math.abs(z-60)<=30?-37.99:-37.86,z],[l,-40,z],[l+5,-40,z],
-   [r-6,-40,z],[r,-40,z],[r+7,-37.8,z],[810,-37.99,z]]
- };
- const colours=[0x929858,0x697f42,0x579b91,0x468d91,0x579b91,0x798c46,0x98a05c];
- let prev;
- for(let z=-1500;z<=1500;z+=15){
-  const row=bank(z);
-  if(prev)for(let j=0;j<7;j++){
-   const tone=new THREE.Color(colours[j]).multiplyScalar(1+Math.sin(z*1.73+j)*(j>=2&&j<=4?.012:.07));
-   face(prev[j],row[j],row[j+1],prev[j+1],tone)
+ // The water of the map: river, canal and the basin where the Sphinx was cut later.
+ {
+  const pos=[],rgb=[],deep=new THREE.Color(0x2f7f93),shoal=new THREE.Color(0x63a7a4);
+  const xs=Array.from({length:46},(_,i)=>420+i*16),zs=Array.from({length:181},(_,i)=>-1480+i*16);
+  for(const x of xs)for(const z of zs){
+   const q=[[x,z],[x,z+16],[x+16,z+16],[x+16,z]];
+   if(!q.some(([a,b])=>shore(a,-b)<14))continue;
+   for(const k of [0,1,2,0,2,3]){
+    const [a,b]=q[k],t=deep.clone().lerp(shoal,sm(-34,2,shore(a,-b))).multiplyScalar(1+.025*Math.sin(a*.31+b*.17));
+    pos.push(a,water,b);rgb.push(t.r,t.g,t.b)
+   }
   }
-  prev=row
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute('color',new THREE.Float32BufferAttribute(rgb,3));
+  g.computeVertexNormals();
+  const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true}));
+  m.receiveShadow=true;o.G.add(m)
  }
- // Short streaks of reflected sky break up the still surface near the landing.
- for(let i=1;i<=220;i++){
-  const z=-90+(i*137.53)%380,x=622+bend(z)+(i*47.83)%133;
-  const w=.5+1.6*Math.sin(i)**2;
-  face([x-.12,-39.98,z],[x,-39.98,z+w],[x+.12,-39.98,z],[x,-39.98,z-w],0x64a3a2)
- }
+ const land=[],lane=[],face=(a,b,c,d,col,to=land)=>to.push([new THREE.BufferGeometry().setFromPoints(
+  [a,b,c,a,c,d].map(p=>new V(...p))),col]);
  // Limestone courses either side of the landing, with a recessed earth slip.
  for(const s of [-1,1]){
-  land.push(box(584,-39.25,60+s*15,10,2.7,22,0xc3a372));
-  for(let i=0;i<11;i++)for(let j=0;j<3;j++)
-   land.push(box(589,-39.99+j*.85,60+s*(5+i*2),2,.83,1.98,
+  land.push(box(SITE.x-14.4,water+.75,SITE.z+s*13,10,2.7,18,0xc3a372));
+  for(let i=0;i<9;i++)for(let j=0;j<5;j++)
+   land.push(box(SITE.x-9.4,water-1.69+j*.85,SITE.z+s*(5+i*2),2,.83,1.98,
     [0xd2b480,0xc7a779,0xdbc18f][(i+j*2)%3]))
  }
- const grade=x=>-.4-37.6*smooth(clamp((x-330)/240));
- // Match the straight spans between quarry grid columns.
- const height=x=>{
-  if(x>580)return -37.93-1.17*clamp((x-580)/10.4);
-  const a=330+15*Math.floor((x-330)/15);
-  return grade(a)+(grade(a+15)-grade(a))*(x-a)/15+.07
- };
- const path=(x,w)=>[x,height(x),60+w];
- const road=[];
- for(let x=330;x<=570;x+=15)road.push(x);
- road.push(580,590.35);
- for(let i=1;i<road.length;i++){
-  const a=road[i-1],b=road[i];
+ const way0=o.trunk;
+ for(let i=1;i<way0.length;i++){
+  const [a,b]=[way0[i-1],way0[i]],edge=(p,w)=>[p.x-p.dz*w,p.y,p.z+p.dx*w];
+  if(a.s<7.9)continue;
   for(const [u,v,c] of [[-4,-3,0xd4ae79],[-3,3,0xc69762],[3,4,0xd4ae79]])
-   face(path(a,u),path(a,v),path(b,v),path(b,u),c,lane)
+   face(edge(a,u),edge(a,v),edge(b,v),edge(b,u),c,lane);
+  if(a.s<20)for(const s of [-1,1])face(edge(a,s*4),edge(b,s*4),[...edge(b,s*4).slice(0,1),water-2,edge(b,s*4)[2]],[...edge(a,s*4).slice(0,1),water-2,edge(a,s*4)[2]],0xa37a50)
  }
- for(const s of [-1,1])face(path(580,s*4),path(590.35,s*4),[590.35,-40,60+s*4],[580,-40,60+s*4],0xa37a50);
- face(path(590.35,-4),path(590.35,4),[590.35,-40,64],[590.35,-40,56],0xa37a50);
- batch(land);const shore=batch(lane);shore.material.transparent=true;
+ {const p=way0.find(q=>q.s>=7.9),x=p.x,z=p.z;face([x,p.y,z-4],[x,p.y,z+4],[x,water-2,z+4],[x,water-2,z-4],0xa37a50)}
+ batch(land);const shoreLane=batch(lane);shoreLane.material.transparent=true;
 
  const person=(x,y,z,lean=0)=>{
   const p=(u,v,w)=>[x+u,y+v,z+w],skin=0x8c4c30;
@@ -1281,7 +1307,7 @@ const harbour=o=>{
   pole([-1.3,.96,s*1.2],[1.3,.96,s*1.2],.055,dark2)])));
  const traces=batch([-1,1].map(s=>pole([4,.25,s*.72],[6.7,.96,s*1.2],.055,dark2)));
  // From the edge of the plateau the road goes round to the foot of the ramp in use.
- const QUAY=598.4,EDGE=QUAY-330,N=90,strip=[-4,-3,3,4],ribbon=new THREE.BufferGeometry(),rows=(N+1)*strip.length;
+ const EDGE=o.trunk.at(-1).s,N=90,strip=[-4,-3,3,4],ribbon=new THREE.BufferGeometry(),rows=(N+1)*strip.length;
  const spot=new THREE.Float32BufferAttribute(new Float32Array(rows*3),3),tint=new THREE.Float32BufferAttribute(new Float32Array(rows*4),4),faces=[];
  for(let i=0;i<N;i++)for(let j=0;j<3;j++){const a=i*4+j;faces.push(a,a+1,a+4,a+1,a+5,a+4)}
  ribbon.setIndex(faces);ribbon.setAttribute('position',spot);ribbon.setAttribute('color',tint);
@@ -1293,7 +1319,7 @@ const harbour=o=>{
  // pts: [x,z] from the plateau's edge to the foot; grade: slope of the ramp there, 0 if the block stops in front.
  o.inland=(pts,grade)=>{
   const id=pts.join()+grade;if(id===was)return;was=id;
-  const c=new THREE.CatmullRomCurve3([[330,60],...pts].map(([x,z])=>new V(x,-.31,z)));
+  const c=new THREE.CatmullRomCurve3([[o.trunk.at(-1).x,o.trunk.at(-1).z],...pts].map(([x,z])=>new V(x,-.31,z)));
   c.arcLengthDivisions=400;c.updateArcLengths();
   const length=c.getLength(),d=new V();way={c,length,grade};
   for(let i=0;i<=N;i++){
@@ -1309,7 +1335,10 @@ const harbour=o=>{
   spot.needsUpdate=tint.needsUpdate=true
  };
  const on=s=>{
-  if(s<=EDGE)return new V(QUAY-s,height(QUAY-s),60);
+  if(s<=EDGE){
+   const q=o.trunk,i=Math.max(1,Math.min(q.length-1,Math.ceil(s/(EDGE/(o.trunk.length-1))))),a=q[i-1],b=q[i],f=(s-a.s)/(b.s-a.s);
+   return new V(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f+.05,a.z+(b.z-a.z)*f)
+  }
   const q=s-EDGE,p=way.c.getPointAt(Math.min(1,q/way.length)),over=q-way.length;
   p.y+=.62*smooth(clamp(1+over/14));
   if(over>0){p.z-=over;p.y+=over*way.grade}
@@ -1320,22 +1349,24 @@ const harbour=o=>{
   m.position.copy(on(s));
   m.rotation.set(0,Math.atan2(a.z-b.z,b.x-a.x),Math.atan2(b.y-a.y,Math.hypot(b.x-a.x,b.z-a.z)),'YXZ')
  };
- o.cargo=load;o.road={on,len:()=>EDGE+way.length,show(a){shore.visible=inner.visible=a>.01;shore.material.opacity=inner.material.opacity=a;cv.dataset.lane=a>.01?1:''}};
- o.harbourView=[new V(690,-23,108),new V(595,-24,74)];
+ o.cargo=load;o.road={on,len:()=>EDGE+way.length,show(a){shoreLane.visible=inner.visible=a>.01;shoreLane.material.opacity=inner.material.opacity=a;cv.dataset.lane=a>.01?1:''}};
+ // One calm view of water, road and pyramid.
+ o.harbourView=[new V(800,250,850),new V(265,-35,235)];
+ // From the river through the canal into the basin, then alongside with the bow to the north.
+ const berth=new THREE.CatmullRomCurve3([[680,560],[655,486],[610,464],[560,462],[514,466],[478,460],[459,444],[SITE.x,SITE.z]].map(([x,z])=>new V(x,water,z)));
  o.harbour=(k,clock)=>{
   sails.forEach((m,i)=>{
-   const z=(clock*1.6+1470+640*i)%2900-1450;
-   m.position.set(706+i*25+bend(z),water,z);
-   m.rotation.y=Math.atan2(-2,bend(z+1)-bend(z-1))
+   const z=(clock*1.6+1470+640*i)%2700-1350,x=z=>river(-z)+(i*2-1)*11;
+   m.position.set(x(z),water,z);
+   m.rotation.y=Math.atan2(-2,x(z+1)-x(z-1))
   });
   barge.visible=load.visible=k>=0;
   traces.visible=k>=.55;
   ranks.forEach(m=>m.visible=traces.visible);
  // Ease alongside, aligning the bow with the quay before unloading.
-  const t=clamp(k/.55),z=60+225*(1-t)*(1-t*t);
-  const u=clamp((z-60)/110),x=598.4+71*u*u*u*(10-15*u+6*u*u);
+  const t=1-(1-clamp(k/.55))**2,b0=berth.getPointAt(t),b1=berth.getTangentAt(t),{x,z}=b0;
   barge.position.set(x,water,z);
-  barge.rotation.y=Math.atan2(1,-71/110*30*u*u*(1-u)*(1-u));
+  barge.rotation.y=Math.atan2(-b1.z,b1.x);
   if(k<.55){
    [traces,...ranks].forEach(m=>{m.position.set(0,0,0);m.rotation.set(0,0,0,'YXZ')});
    load.scale.setScalar(1);load.position.set(x,water+.9,z);
@@ -1344,14 +1375,14 @@ const harbour=o=>{
   }
   // On a ramp the pullers are already climbing when the block reaches the foot. Elsewhere they stop at the wall.
   const last=EDGE+way.length-(way.grade?0:43);
-  const along=k<.65?23.4*smooth(clamp((k-.55)/.1)):23.4+(last-23.4)*smooth(clamp((k-.65)/.35));
+  const along=k<.65?23.4*smooth(clamp((k-.55)/.1)):23.4+(last-23.4)*smooth(clamp((k-.65)/.33));
   // True to size at the quay, then as large as the other crews.
   const big=1+.6*smooth(clamp((along-60)/240));
   for(const m of [load,traces,...ranks])m.scale.setScalar(big);
   place(load,along);place(traces,along);
   ranks.forEach((m,i)=>place(m,along+(8+2.6*i)*big))
  };
- o.inland([[230,66],[143,112],[117,112]],0);
+ o.inland([[139,139],[124,121],[117,112]],0);
  o.harbour(-1,0)
 };
 const make=()=>{const c=R.c,G=new THREE.Group(),p=D.p[key],down=new THREE.Plane(new THREE.Vector3(0,-1,0),0),mat=(col,o={})=>new THREE.MeshLambertMaterial({color:c[col],side:THREE.DoubleSide,clipShadows:!!o.clippingPlanes,...o}),add=(g,m)=>{const q=new THREE.Mesh(g,m);q.castShadow=q.receiveShadow=true;G.add(q);return q};
@@ -1360,7 +1391,7 @@ const make=()=>{const c=R.c,G=new THREE.Group(),p=D.p[key],down=new THREE.Plane(
  back.color.lerp(c.stone,.32);
  const stair=mat('road',{clippingPlanes:[down]}),lanes=[];
  masonry(stair,key==='hide'?'stairs':'boarding');
- const o={G,down,hid:down.clone(),ramps:[],ways:[],grow:[],cuts:[]};
+ const o={G,trunk:trunk(!/^(hide|edge|roads|riders)$/.test(key)),down,hid:down.clone(),ramps:[],ways:[],grow:[],cuts:[]};
  const plan=RP[key],gone=plan.gone;
  const register=(kind,z0,z1,f,width,pts)=>{
   const start=plan.ramps.length&&(z0===0||kind==='track'&&key==='riders')?plan.ramps[0][2]:z0;
@@ -1551,25 +1582,42 @@ const quarry=(o,map)=>{
  const noise=(i,j)=>Math.sin(i*134.7+j*81.3)*Math.cos(i*13.8-j*47);
  const range=(x,n,step)=>Array.from({length:n},(_,i)=>x+i*step);
  const unit=t=>Math.max(0,Math.min(1,t));
- const xs=[-5000,...range(-1200,19,50),-220,-160,...range(-120,49,5),145,180,215,250,300,...range(330,17,15),580,800,810,...range(850,8,50),5000];
- const zs=[-5000,...range(-1200,21,50),-150,-125,0,125,200,300,360,...range(385,81,5),810,...range(850,10,50),5000];
+ const xs=[-5000,...range(-1200,19,50),-220,-160,...range(-120,49,5),145,180,215,...range(230,42,15),...range(860,8,50),5000];
+ const zs=[-5000,...range(-1200,42,25),-150,-125,...range(-100,9,25),...range(125,17,15),375,...range(385,81,5),810,...range(850,10,50),5000];
  // Low ground continues past the southeast outlet.
  const valley=(x,z)=>28*unit((z-705)/70)*unit((x+65-(z-785)*.55)/65)*
   unit((260-x)/145)*unit((1150-z)/180);
+ // The map's ground. Its narrow step north of the basin is spread over a wider slope on this coarser grid.
+ const east=(x,z)=>{
+  const at=x=>banks(x,-z,gb(x,-z)),h=at(x);
+  if(x<=440||x>=640||z>=388)return h;
+  const a=at(440),t=(x-440)/200;
+  return h+(a+(at(640)-a)*t-h)*sm(388,350,z)*sm(20,50,shore(x,-z))
+ };
  const point=(x,z)=>{
-  if(x>=330){
-   const u=Math.min(1,(x-330)/240);
-   return [x,x>=580&&x<=800?-42:-.4-37.6*u*u*(3-2*u),z]
+  const f=Math.min(1,Math.max(0,Math.abs(x)-145,-z-145,z-805)/270)*(x<=145?1:Math.min(1,Math.max(0,330-x)/115,Math.max(0,(Math.abs(z)-125)/100)));
+  let y=-.4-valley(x,z)+f*(5*Math.sin(x*.0074+z*.0031)+3.5*Math.cos(z*.0088-x*.0036)+1.4*Math.sin(x*.017-z*.013));
+  // East of the building site the ground is the map's.
+  if(x>140)y+=(east(x,z)-y)*sm(140,290,x);
+  if(x>100&&x<480&&z>120&&z<460){
+   // Cut and fill under the granite's road, and deep water at the quay.
+   let d=1e9,q;for(const p of o.trunk){const e=(p.x-x)**2+(p.z-z)**2;if(e<d){d=e;q=p}}
+   d=Math.sqrt(d);y+=(q.y-.35-y)*(1-sm(17,46,d))*(q.s<14?0:1);
+   if(x>SITE.x-10&&x<SITE.x+26)y+=Math.min(0,waterH-3.2-y)*sm(40,24,Math.abs(z-SITE.z))
   }
-  const f=Math.min(1,Math.max(0,Math.abs(x)-145,-z-145,z-805)/270)*(x<=145?1:Math.min(1,(330-x)/115,Math.max(0,(Math.abs(z)-125)/100)));
-  return [x,-.4-valley(x,z)+f*(5*Math.sin(x*.0074+z*.0031)+3.5*Math.cos(z*.0088-x*.0036)+1.4*Math.sin(x*.017-z*.013)),z]
+  return [x,y,z]
  };
  const grid=xs.map(x=>zs.map(z=>point(x,z)));
  for(let i=1;i<xs.length;i++)for(let j=1;j<zs.length;j++){
   const x=xs[i],z=zs[j];
   if(x>-120&&x<=120&&z>385&&z<=785)continue;
   const a=grid[i-1][j-1],b=grid[i-1][j],c=grid[i][j],d=grid[i][j-1];
-  quad(a,b,c,d,1+.006*noise(i,j))
+  quad(a,b,c,d,1+.006*noise(i,j));
+  // the green plain along the water, and darker mud at its edge
+  if(x>400)[a,b,c,a,c,d].forEach((p,k)=>{
+   const e=shore(p[0],-p[2]),g=sm(-34,-40,p[1])*sm(3,16,e)*sm(400,470,p[0]),m=1-.3*sm(12,2,e),t=rgb.length-18+k*3;
+   rgb[t]*=m*(1-.42*g);rgb[t+1]*=m*(1-.17*g);rgb[t+2]*=m*(1-.42*g)
+  })
  }
  // Reserve each approach at full reach, including battered sides,
  // flanking lanes and a turning apron. Cell walls close the exposed edges.
@@ -1699,19 +1747,19 @@ const quarry=(o,map)=>{
    const M=Math.max(...east.map(q=>foot(q)));
    const e=Math.max(...east.map(q=>q.x+q.W/2+20));
    const bend=Math.max(170,M+25);
-   const pts=[[230,66],[155,96],[128,130]];
-   if(M>290)pts.push([e+18,245],[e,Math.min(345,M-20)]);
+   const pts=[[Math.max(e+4,104),258]];
+   if(M>290)pts.push([e,Math.min(345,M-20)]);
    if(M>405)pts.push([e,M-25]);
    pts.push([e,bend-12],[(e+x)/2,bend],[x,bend-9],[x,F]);
    return o.inland(pts,r.gr)
   }
   const w=o.ways.filter(q=>q.z0<2&&q.kind!=='lever'&&deck<=q.until),has=(k,f)=>w.some(q=>q.kind===k&&q.f===f);
   cv.dataset.road=w[0]?.kind||'';
-  if(has('track',1))return o.inland([[230,50],[160,8],[119,0]],0);
-  if(has('channel',1)||has('tunnel',1))return o.inland([[230,66],[158,98],[139,130],[122,142],[111,130],[111,117]],0);
-  if(has('channel',2))return o.inland([[240,46],[172,-40],[150,-94],[134,-110],[117,-111]],0);
-  if(has('channel',0))return o.inland([[230,66],[158,98],[138,135],[95,158],[0,165],[-88,165],[-111,148],[-111,117]],0);
-  o.inland([[230,66],[158,98],[138,135],[95,156],[25,158],[2,138],[0,119]],0)
+  if(has('track',1))return o.inland([[141,134],[143,108],[142,40],[136,8],[119,0]],0);
+  if(has('channel',1)||has('tunnel',1))return o.inland([[138,144],[122,142],[112,131],[111,117]],0);
+  if(has('channel',2))return o.inland([[142,134],[145,105],[146,-60],[142,-96],[131,-109],[117,-111]],0);
+  if(has('channel',0))return o.inland([[136,148],[95,160],[0,165],[-88,165],[-111,148],[-111,117]],0);
+  o.inland([[136,148],[95,157],[25,158],[2,138],[0,119]],0)
  };
  o.approach=deck=>{
   const standing=q=>q.m.visible&&!q.granite&&deck>q.start;
@@ -2335,9 +2383,9 @@ const scenes=(o,W)=>{
  move=(a,b,k,n,files)=>v=>{const [f,pull]=heave(v,k),s=a+(b-a)*f;o.stride.value=(s-a)*3.2;const at=lay(s,.5,side&&s>m.lip-1);crew(s,n,files,pull);return at},
  files=Math.max(4,Math.min(ropes,Math.floor(wide/.86))),up=m.foot+16,about=x=>'about '+Math.round(x/10)*10,V=vec4;
  const L=[
-  {n:'By boat',d:9,c:'Granite from Aswan: 60 tonnes in our model, a high estimate. The boat is a guess.',boat:v=>.16+.389*v,go(){o.T.beam.visible=o.T.sled.visible=false;o.cargo.visible=true;return V(0,0,0)},eye(v){const f=sm4(v/.75),[a,b]=o.harbourView;return[a.clone().lerp(V(704,-19,150),f),b.clone().lerp(V(612,-35,88),f)]}},
-  {n:'Ashore',d:10,c:'They drag it ashore on a sledge. How they really unloaded it is not known.',go:move(3,24,9,348,8),v:[-2.45,.3,96,14]},
-  {n:'The road',d:10,c:'On level ground about 350 people can pull it, in short heaves.',go:move(m.foot*.62,m.foot*.62+24,9,348,8),v:[2.5,.26,84,10]}];
+  {n:'By boat',d:9,c:'Granite from Aswan enters a basin near the later Sphinx. The landing is a guess.',boat:v=>.25+.299*v,go(){o.T.beam.visible=o.T.sled.visible=false;o.cargo.visible=true;return V(0,0,0)},eye(v){const f=sm4(v/.75);return[V(640,14,590).lerp(V(535,-22,505),f),V(395,-40,390).lerp(V(462,-42,432),f)]}},
+  {n:'Ashore',d:10,c:'They drag it ashore on a sledge. How they really unloaded it is not known.',go:move(3,24,9,530,8),v:[-2.45,.3,96,14]},
+  {n:'The road',d:10,c:'Uphill to the plateau: about 530 people pull 60 tonnes, in short heaves.',go:move(190,214,9,530,8),v:[2.5,.26,84,10]}];
  if(kind==='hide')L.push({n:'On cushions',d:16,c:'Invented: cushions of ox hide lift it bit by bit. We know of no test.',v:[0,.2,46,0],go(v){
    const st=v*3,i=Math.min(2,Math.floor(st)),f=st-i,rise=Math.min(1,f/.72),five=Math.min(5,rise*5),h5=(Math.floor(five)+sm4((five%1)/.7))/5*1.4,slide=sm4((f-.74)/.24),h=8.4+i*1.4+Math.min(1.4,h5),x=hw(8.4+i*1.4)+1.3-1.1*slide;
    o.T.sled.visible=false;const b=o.T.beam;b.visible=true;b.position.set(x,h+.35+BEAM[1]/2,Z4);b.rotation.set(0,0,0);
@@ -2485,7 +2533,7 @@ const frame=(o,deck,asp)=>{if(R.tale&&!R.air){if(R.tale.view)frame4(R.cam,asp);c
  // ease while the film runs, jump when somebody pulls the slider
  const v=R.view,k=v&&run?.07:1;R.view=v?v.map((q,i)=>q+(g[i]-q)*k):g;const e=R.view,y=Math.max(e[1]+dir[1]*e[3],4);
  c.near=f?1:5;c.updateProjectionMatrix();c.position.set(e[0]+dir[0]*e[3],y,e[2]+dir[2]*e[3]);
- const to=new THREE.Vector3(e[0],e[1],e[2]),q=R.dock||0;if(q&&o.harbourView){c.position.lerp(o.harbourView[0],q);to.lerp(o.harbourView[1],q)}c.lookAt(to);
+ const to=new THREE.Vector3(e[0],e[1],e[2]),q=R.dock||0;if(q){const [a,b]=o.harbourView;c.position.lerp(b.clone().add(a.clone().sub(b).multiplyScalar(Math.pow(1/Math.min(1,asp),.75))),q);to.lerp(b,q)}c.lookAt(to);
  // read by check.mjs
  cv.dataset.teams=o.load?.count??0;cv.dataset.near=f?1:'';if(!f&&!run&&zoom===1&&!q){c.updateMatrixWorld();const q=new THREE.Vector3();cv.dataset.out=FIT.filter(v=>{q.set(...v).project(c);return Math.abs(q.x)>1.01||Math.abs(q.y)>1.01}).length}};
 const ease=(a,b,x)=>{const q=Math.max(0,Math.min(1,(x-a)/(b-a)));return q*q*(3-2*q)};
@@ -2495,7 +2543,8 @@ const draw=()=>{if(!R)return;const o=R.o,p=D.p[key],end=p.e[p.e.length-1],deck=d
  const g=(t-timeAt(43))/(p.y*.17)+1;R.granite=!R.tale&&g>0&&g<1&&!fin?g:-1;
  // The road from the quay is only there while the granite comes in.
  o.road.show(R.tale?1:fin?0:ease(.4,.55,g)*(1-ease(1.04,1.15,g)));
- R.dock=R.held||R.near||R.granite<0?0:ease(0,.16,g)*(1-ease(.66,.8,g));
+ // One view from the boat to the ramp: out before it comes, back when the stone has arrived.
+ R.dock=R.held||R.near||R.tale||fin?0:ease(-.2,.06,g)*(1-ease(.98,1.25,g));
  let n=0;while(n<D.all.length&&D.all[n]<=deck+.01)n++;o.box.count=fin?D.all.length:Math.min(D.all.length,n+(deck>0?1:0));o.box.visible=o.box.count>0&&fin<1;
  o.down.constant=fin?left:deck+.05;o.up.constant=-left;o.hid.constant=fin?H:deck+.05;o.skin.visible=fin>0;
  for(const r of o.ramps){let z=deck>r.start?Math.min(r.to,deck):r.start?Math.max(0,r.start-(r.start-deck)*2.5):0;if(fin)z=Math.min(z,left);if(o.gone&&t>o.gone&&r!==o.keep&&!(RP[key].stay&&o.ramps.indexOf(r)>=RP[key].stay))z=Math.max(0,r.to*(1-(t-o.gone)/(p.y*.08)));r.z=z;r.m.visible=z>.6;if(z>.6)r.w.set(z,r.gr)}
@@ -2523,7 +2572,7 @@ const draw=()=>{if(!R)return;const o=R.o,p=D.p[key],end=p.e[p.e.length-1],deck=d
  const share=deck>H-.5?100:Math.min(99,Math.round(100*(1-(1-deck/H)**3))),i=R.st.reduce((a,q,j)=>(j===R.st.length-1?fin>0:t>=q[0]-.005)?j:a,0);yr.value=Math.round(t*100);yr.setAttribute('aria-valuetext',`Year ${t.toFixed(1)} of ${p.y.toFixed(1)}`);
  now.textContent=`Year ${t.toFixed(1)} of ${p.y.toFixed(1)}`;const line=fin?(fin>=1?'Finished. ':'')+(RP[key].end||'The ramps come down and crews fill the open roads.'):
  t<Math.max(p.h,p.y*.055)?'Crews level the base and cut a room underground.':
- R.dock>.3?'Granite arrives by boat from Aswan.':R.granite>.65?(o.ramps.some(r=>r.z>.6)?(key==='outside'?'The granite goes round to its own ramp.':'The granite goes round to the ramp.'):key==='hide'?'The granite goes to the cushion stairs.':'The granite goes to the foot of the road.'):
+ R.granite>=0&&R.granite<=.6?'Granite arrives by boat. The landing place is a guess.':R.granite>.6&&R.granite<=.86?'Crews drag the granite uphill to the pyramid.':R.granite>.86?(o.ramps.some(r=>r.z>.6)?(key==='outside'?'The granite goes round to its own ramp.':'The granite goes round to the ramp.'):key==='hide'?'The granite goes to the cushion stairs.':'The granite goes to the foot of the road.'):
  R.wide>.5?'The quarry opens. The work areas are our guess.':
  deck>=48.7&&deck<63?(deck<55?'Granite beams roof the King’s Chamber.':'More beams roof the low rooms above the chamber.'):
  deck>=(o.tip?132:116)?(o.tip?'Our guess is that levers helped set the capstone.':'How the capstone reached the top is unknown.'):R.st[i][1]+'.';
@@ -2866,28 +2915,10 @@ const pg=el('plateau3d'),cw=el('p3c'),box=el('p3v'),info=el('p3t'),note=el('p3m'
 ['Big Void',7,22,62,380,'Big Void','A space at least 30 metres long above the Grand Gallery, <a href="https://doi.org/10.1038/nature24647">found with cosmic rays in 2017</a>. Nobody has been inside. Its exact place, shape and slope are not known, so the orange block is only a sketch.',0,2],
 ['North corridor',0,94,25,230,'North corridor','About 9 metres long and 2 by 2 metres wide, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9981702/">measured in 2023</a>, behind the stones above the entrance. Only a small camera has looked in. What it was for is not known.',0,2],
 ['Menkaure’s gaps',-525.8,-739,6,120,'Two gaps in Menkaure’s pyramid','Two small spaces with air, <a href="https://www.tum.de/en/news-and-events/all-news/press-releases/details/detection-of-air-filled-anomalies-in-menkaure-pyramid-could-indicate-new-entrance">found in 2025</a>, 1.4 and 1.1 metres behind the polished granite on the east side. The largest is 1.5 metres wide and 1 metre high. They may belong to a second entrance, but that is not proven. How high up they are drawn is a guess.',0,2]];
-// ground heights in metres from the base of Khufu's pyramid (about 60 m above sea level), every 50 m from west to east, row by row from north to south.
-// Copernicus satellite heights of today's ground, without pyramids and houses; around the Sphinx from the survey. See terrain-sources.md
-const GA='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%()*+,-./:;=?@',GH=[...'VSRPMJIGEB9656533323321113444643111222222222222VTPOLJHECA9765333332221112223443101222222222222PPNMKIGEBA9754444433321112222332211122222222222NNNLIIGFDBB964545445642222222222232122222222222OMMJGGFDCBAA86544569B73333223222333222222222222MLKIGFEDBA988754458CFC4444433222333322222222222LJIIIHGEB987875558BFKJ6455432222343322222222222LJGFGGFDB988765669EJOPD767642222332111222222222LJGFFEDCBA9876679CINSTMC99A64333210001122222222KJIIGCCCBAAA7778CGMSWYWSMGGFB754201001122222222IJHHFCCCBA99889BEHOWcbZXUPMIA853200000012222222GIIHDCCCB98889CIJJOVcbXVROMHA862111100001222222GHGFDCCCA9879DLTURQWdaVRONMHA764323210001222222HGFEEDCBA989ENWacaXZbXTQONMLIB76641111001222222FEDDDDCBA9BHQYcfgfeddZVVVUQPPNJD965210001222222EDDEDCBBBEMUadfhiihggfdeedZWVVVRLB6432101322222FECCDCBCHQXbefhijjiihklhhfdbZYYYXPF876333432222FGEDDDFKSZdeghijkkklklojigedaaaaaZVLB8454442222GHFEFIMUadfgijkmmmnnmmmkjhfdcaaaabaWPJC75542222FEEGKNSYegiknppqrrqqpoomkifeecabbcZYWUOG8652222FGILNQWeiloswyyyxxutrqpnljgffebadeaZYWRJ9642222ILNPRUckqw$))(%$!ywusrpomkhgfecccbaZZYSI9632222NORWcgnw(,/.,+*($zwutrqonlifedccbaZZYXSG7532222WUYejp!,...-,,+*%!yvtqpnmkhecccdbZXXWUQD6422222cdhnv#+.-------,(#yvsnlkjihedcbaZYWUTRND6422222gjq!,...-,,,,,,*%!yvtqnkjihedcaZXWTRPOLC6532222ov$,.///.,+***)%#zyvtspljijgebZXWTQNLJGA7542222#+--./:;:.+)()%#zywusrqmjjjigcYUROLHEB765322222-.-./:;=;/,*((#zxwvtrqokjijhfaWTPLHC65543222222----/:;;:/.+)(!yvutrpoljihigdYTPNKFC53321222222,---.////..,*(!wusrqoljjiiheZURNLIEB63321222222++,--..--,,,*%!wtqpomkiihgfdVPOMJIEA63222222222)*+,,,+++**)($!xuqonljhgfedbSKIHFFB730243333322(*,-,*)((%%$#!ywtromligedcbaSIFEDA8422444223322*-..,)$$#!!zxwvtsrpmkjfdbZXVQJGEB96233434322222-..-.*!yyxwvutsrqpokkkhdaXURNIHFC95344434310012/.-,,)!xwutsrqponmkiihdbZXUPLGGGFB8667755300001.-,**%!!zuqponllkihghcXVXWSMIFEFEB77AKJA7400001/-,+($!!yvrnljihhggfeaVSTURLIFDCA868GRTJC610001/-,*(%%$zwtqmigfedcbaYXUTTRNKHGDB98AGNUQG810001.-,+)*)((#xurnifdcbaZXWVUTRQOLMLHFFGJNSSK930001..-,++***)$xtsogdcaZYWVUUUUTSRSTRPONNQRTOC40000-.-,,,,++*$zwuqkgecbZXWVVWZYXXXWUSSRQQQSPG82000-.-,-.-+**($zwsokihgdbaZacedbcdZURQPQQSSQH72000--.--.,+*)))%zvrpomjighjkkjhgkmdURPNORUSRJ94101,-...-++*)%%)(xutrolllorrqonnpohWRPMNSWURIA4211,,-.-+++*)(#!#xvtrpponoqqpppookdVRONNSVURKE6421,,--,+*))((!yxvtrqqqqonoonnonmhaURPOOPSTRNIB732,,,-,+*))$#zyyxvtsrrqonnmlmnmljaURPQSUTTRPKC842,++,,,++*($$#!xvtsrqponmlkjjhhgaVSSVZaVSQQKB742++,,---,+*($!ywutsrqqpnmljjjihfdaWWZbbYTPLGA731*++,----++(#zyxvvtsrrqonlkkmnmjfcaaZXZXQMHDA722+++,,,--,*%#!!zxwutssrpnmmmllnmhdbYWTSPMIFB8522*++,,,--+*%##!ywwvttusponmmljijifaWSPNLJFC96521**+,----,*%$#!ywutsssrqpmkjiheeecWROKIHGBA75631'].map(q=>GA.indexOf(q)*1.15385-44),GW=47,GN=55,
-gb=(e,n)=>{const x=Math.max(0,Math.min(GW-1.001,(e+1500)/50)),y=Math.max(0,Math.min(GN-1.001,(1000-n)/50)),i=x|0,j=y|0,c=t=>[(1-t)**3/6,(3*t**3-6*t*t+4)/6,(-3*t**3+3*t*t+3*t+1)/6,t**3/6],a=c(x-i),b=c(y-j);let h=0;for(let r=0;r<4;r++)for(let s=0;s<4;s++)h+=a[s]*b[r]*GH[Math.max(0,Math.min(GN-1,j+r-1))*GW+Math.max(0,Math.min(GW-1,i+s-1))];return h},
-KP=[[0,0,115.2,146.6,0],[-334,-354,107.6,143.5,10],[-574,-739,52.75,65.5,13]],
-sm=(a,b,v)=>{const q=Math.max(0,Math.min(1,(v-a)/(b-a)));return q*q*(3-2*q)},
-river=n=>n>-400?645+(n+400)*.13+Math.max(0,n+250)*.42:n>-640?645+(-400-n)*.33:725+(-640-n)*1.6,
-waterH=-46,khFloor=waterH+.5,
+const KP=[[0,0,115.2,146.6,0],[-334,-354,107.6,143.5,10],[-574,-739,52.75,65.5,13]],
+khFloor=waterH+.5,
 // Conjectural flood basin east of the houses, on the 12 m terrain grid.
 basin=(e,n)=>Math.min(e-312,408-e,-620-n,n+728),
-// Flood peak, sketched around the boat track. Distances positive on land.
-reach=n=>1+.7*(1-sm(-800,-560,n)),
-bankWidth=(n,side)=>reach(n)*(53+6*Math.sin(.023*n+side)+4*Math.cos(.049*n-2*side)+1.3*Math.sin(.083*n+side)),
-shore=(e,n)=>{const x=e-river(n);const d=(Math.abs(x)-bankWidth(n,Math.sign(x)))/reach(n);
- if(x>=0||e<390||n< -600||n>430)return d;
- // Suggested waterfronts after Lehner. Round the corners and break up the mud banks.
- const pool=(a,b,w,h,r)=>{
-  const u=Math.abs(e-a)-w+r,v=Math.abs(n-b)-h+r;
-  return Math.hypot(Math.max(0,u),Math.max(0,v))+Math.min(0,Math.max(u,v))-r
- };
- const cut=n<0?Math.min(pool(500,-467,61,83,34),pool(610,-458+.13*(e-560),89,25,20)):pool(943,312,65,58,32);
- return Math.min(d,cut+1.6*Math.sin(.11*n+.04*e)+1.2*Math.cos(.09*e-.05*n))},
 // Khufu's main quarry, after Lehner (1985, 2008): its sides in line with the pyramid's, at least 400 m long,
 // a cliff in the west, Khentkaus' rock at the south-east corner, open to the wadi in the south. The exact line is a guess.
 qw=z=>-113+30*sm(540,720,z)+2.4*Math.sin(z*.045)+1.3*Math.sin(z*.13),
@@ -2907,12 +2938,7 @@ gh=(e,n)=>{let h=gb(e,n);for(const k of KP){const d=Math.max(Math.abs(e-k[0]),Ma
   // Lehner 2020, p. 196. Two benches at 16.03 and 14.90 m asl.
   return step<12?h+(-43.97-h)*step/12:-43.97-1.13*sm(17,19,step)-3.5*sm(24,32,step)
  }
- if(e<396)return h;
- const bay=sm(-595,-555,n)*sm(-340,-380,n);
- if(e<530&&!bay)return h;
- const d=shore(e,n),beach=waterH+d*(.035+.08*sm(4,36,-d))/(1+Math.max(0,d-20)*.012);
- const plain=Math.max(bay*sm(405,432,e),sm(530,565,e-Math.max(0,-640-n)*1.1)),town=sm(740,775,-n)*(1-sm(750,790,e));
- h+=(beach-h)*(1-sm(34,108,d))*plain*(1-town);
+ h=banks(e,n,h);
  // Dry terrace beneath Khufu's valley temple.
  return h+(khFloor-.12-h)*sm(65,39,Math.abs(n-300))*sm(780,804,e)*sm(878,864,e)};
 let now=false,under=false,W=null,busy=false,inner=false,tags=true,yaw3=.72,pit3=.5,dist3=1500,tg=null,fly=null,pd=false;
