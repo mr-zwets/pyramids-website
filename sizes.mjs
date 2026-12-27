@@ -37,6 +37,7 @@ const rows = [
   ['Tomb of Khentkaus: metres east of Khufu', places['Tomb of Khentkaus'][1], 115, 15, 'AERA map'],
   ['Khufu’s eastern boat pits: length', Math.max(...pits.map(q => q[2])), 54, 2, 'survey of the boat pits'],
   ['Pyramid G1-d: side', small[0][2] * 2, 21.75, .5, 'Wikipedia, Pyramid G1-d'], ['Pyramid G1-d: height', small[0][3], 13.8, .5, 'Wikipedia, Pyramid G1-d'],
+  ['Menkaure’s two step pyramids: side', +src.match(/let a=([\d.]+),low=0/)[1] * 2, 31.24, .2, 'Wikipedia, Pyramid G3-b'], ['Menkaure’s two step pyramids: height', +src.match(/:\[5\.3,10\.6,15\.9,([\d.]+)\]/)[1], 21.2, .3, 'Wikipedia, Pyramid G3-c'],
   ['Pyramid G2-a: side', small[1][2] * 2, 20.4, 1, 'AERA plan'], ['Pyramid G2-a: metres south of Khufu', -small[1][1], 498, 4, 'AERA plan'],
   ['Flood water in 2500 BC, metres below Khufu’s base', -(+src.match(/waterH=(-[\d.]+)/)[1]), 46, .6, 'Lehner 2020'],
   ['Walk: Grand Gallery length', walk.gallery, 46.7, .5, petrie], ['Walk: Grand Gallery slope', walk.rise, 26.3, .3, petrie], ['Walk: room with the slabs', walk.ante, 2.95, .05, petrie],
