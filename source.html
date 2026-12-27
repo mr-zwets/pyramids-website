@@ -79,7 +79,7 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}main[hidden]{di
 .sun .run{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px}.sun .go{margin:0;min-width:132px}.sun input{flex:1 1 220px;height:44px;margin:0;accent-color:var(--track);cursor:pointer}.sun output{font-weight:600;flex:0 1 290px}.lk{font:inherit;font-weight:600;border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 6px}
 .p3bar{padding:12px max(5vw,16px) 18px;background:var(--soft)}.p3bar #p3t{margin:0;min-height:44px;display:block;align-content:center;max-width:none}.p3bar .pickrow{margin-top:10px}#p3f{flex:0 1 330px;background:#fff8e6;color:#10262e;border-radius:8px;padding:10px 14px}#p3f[hidden]{display:none}#p3f p{margin:0 0 2px;font-size:15px}#p3f label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}#p3f input{width:22px;height:22px;flex:none;margin:0;accent-color:#0b5a75}.sunb[aria-expanded=true]{background:#10262e;color:#fff8e6}.brk{flex-basis:100%;height:0}.fine{font-size:15px}.p3top2{position:absolute;left:76px;top:14px;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 146px)}.seg{display:flex;border-radius:8px;overflow:hidden;background:#fff8e6}.seg button,.sunb{min-height:46px;border:0;padding:0 13px;background:#fff8e6;color:#10262e;font:600 16px/1 Figtree,system-ui,sans-serif;cursor:pointer;white-space:nowrap}.sunb[hidden]{display:none!important}.sunb{border-radius:8px;display:flex;align-items:center;gap:7px}.sunb svg{width:20px;height:20px;fill:#e2a21b;stroke:#e2a21b;stroke-width:2;stroke-linecap:round}.p3top2 button[aria-pressed=true]{background:#10262e;color:#fff8e6}.p3top2 button:focus-visible{outline-offset:-4px}
 .p3view .sun{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(760px,calc(100% - 28px));box-sizing:border-box;padding:10px 14px;border-radius:10px;background:#fff8e6;color:#10262e;z-index:2;--track:#0b5a75;--bg:#fff8e6}.p3view .sun[hidden]{display:none}.p3view .sun .pickrow{margin:0}.p3view .sun .run{margin-top:6px}.sunny .pad{bottom:calc(var(--sunh,140px) + 18px)}@media(max-width:640px){.p3view .sun{padding:8px 10px}.p3view .sun .pickrow button{padding:8px 9px;font-size:14px;flex:1 1 auto}.p3view .sun .run{gap:2px 10px}.p3view .sun output{flex:1 1 100%;font-size:14px}.sun input{flex:1 1 120px}.p3view [inert],.p3bar [inert]{opacity:.5}.seg button,.sunb{padding:0 10px;font-size:15px}}
-.p3in{position:absolute;inset:0;z-index:2;animation:p3in .7s}@keyframes p3in{from{opacity:0}}.p3view.in>:not(.p3in){visibility:hidden!important}@media(prefers-reduced-motion:reduce){.p3in{animation:none}}
+.p3in{position:absolute;inset:0;z-index:2;animation:p3in .7s}@keyframes p3in{from{opacity:0}}.p3view.in>:not(.p3in,.sidev,.p3tour){visibility:hidden!important}.sidev{position:absolute;left:14px;top:14px;z-index:3;width:min(230px,44%);border-radius:10px;overflow:hidden;background:#d9eff5;pointer-events:none}.sidev svg{display:block;width:100%}.sidev text{font:600 17px Figtree,system-ui,sans-serif;fill:#10262e}.p3tour{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;width:min(640px,calc(100% - 28px));box-sizing:border-box;padding:12px 14px;border-radius:10px;background:#fff8e6;color:#10262e}.p3tour[hidden]{display:none}.p3tour p{margin:0 0 10px;max-width:none}.p3tour div{display:flex;justify-content:space-between;gap:10px}.p3tour button{min-height:46px;padding:0 16px;border:0;border-radius:8px;background:#eadfc4;color:#10262e;font:600 16px Figtree,system-ui,sans-serif;cursor:pointer}.p3tour .on{background:#0b5a75;color:#fff;margin-left:auto}@media(max-width:640px){.p3tour{padding:10px 12px}.p3tour p{font-size:16px;line-height:1.4}}@media(prefers-reduced-motion:reduce){.p3in{animation:none}}
 .p3top2{z-index:2}#p3j{display:flex;position:relative;width:46px;justify-content:center;padding:0}#p3j svg{fill:currentColor;stroke:none}.p3top2:has(#p3k [aria-pressed=true]) #p3j::after{content:"";position:absolute;right:5px;top:5px;width:9px;height:9px;border-radius:50%;background:#c4263a}#p3k{display:none}#p3k.on{display:grid;gap:6px;order:1}.p3top2 #p3k .sunb{padding:0 14px;font-size:16px}#p3k.on~#p3f{order:2}@media(max-width:380px){.p3top2 .seg button,.p3top2 .sunb{padding:0 8px;font-size:14px}}
 .places{list-style:none;padding:0;max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 36px}.places li{margin:0}.places p{margin:0}.places button{font:800 20px/1.2 Gabarito,system-ui,sans-serif;min-height:44px;padding:8px 0;border:0;background:none;color:inherit;text-align:left;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:26px 32px;margin-top:22px;align-items:end}figure{margin:0}figcaption{font-size:15px;margin-top:8px}
 .nav :focus-visible,.end :focus-visible,.end:focus-visible,.p3top2 :focus-visible,.walk #p3d:focus-visible{outline-color:currentColor}
@@ -2777,6 +2777,15 @@ ${effects}        gl_FragColor=vec4(base*light*K.y*seam,1.);
   }
   return {block,person,triangle,finish};
 };
+// The small side view in the corner: the pyramid cut through from south to north, with a dot where you are.
+const sideView=(box,khafre)=>{
+ const [b,h]=khafre?[107.6,143.5]:[115.2,146.6],ln=(p,w=3)=>`<polyline points="${p.map(q=>q[0]+','+-q[1]).join(' ')}" fill="none" stroke="#10262e" stroke-width="${w}"/>`,rm=(x,z,w,d)=>`<rect x="${x}" y="${-z-d}" width="${w}" height="${d}" fill="#10262e"/>`,
+ rooms=khafre?ln([[97.3,13.8],[63.7,-2.5],[6,-2.5]])+ln([[116.4,0],[88.2,-12.5],[72.6,-12.5],[45.3,-3]])+rm(78,-14.5,4,4)+rm(.5,-3.5,6.5,8)
+ :ln([[101.8,17],[7.8,-29.8],[-9,-29.8]])+rm(-10,-32,9,5)+ln([[76.7,4.5],[41.4,21.8],[2,22.3]])+rm(-3,21,6,6.5)+`<polygon points="41.4,-21.8 -.5,-42.4 -.5,-50.5 41.4,-30" fill="#10262e"/>`+ln([[-.5,43.5],[-9,43.5]])+rm(-13.7,42.5,6,6.5);
+ const el=document.createElement('div');el.className='sidev';el.innerHTML=`<svg viewBox="-122 -154 244 192" role="img" aria-label="Side view of the pyramid, south on the left. The dot shows where you are."><rect x="-122" y="0" width="244" height="38" fill="#b9955f"/><polygon points="${-b},0 0,${-h} ${b},0" fill="#e3c48d"/>${rooms}<g><path d="M0 0L32-14V14Z" fill="#c4263a" opacity=".6"/><circle r="7" fill="#c4263a" stroke="#fff" stroke-width="2.5"/></g><text x="-117" y="32">South</text><text x="117" y="32" text-anchor="end">North</text></svg>`;box.append(el);
+ const g=el.querySelector('g'),ray=g.firstChild;
+ return K=>{const [x,z,dx,dz]=K.where();g.setAttribute('transform',`translate(${x.toFixed(1)} ${(-z).toFixed(1)})`);ray.setAttribute('transform',`rotate(${(Math.atan2(-dz,dx)*180/Math.PI).toFixed(1)}) scale(${Math.hypot(dx,dz).toFixed(2)} 1)`)};
+};
 // A walk inside Khufu's pyramid at eye height. Sizes after Petrie's survey; the light and the grain of the stone are our choice.
 const makeWalk = (canvas, T) => {
   const renderer = new T.WebGLRenderer({canvas, antialias:true});
@@ -2925,7 +2934,10 @@ const makeWalk = (canvas, T) => {
   }
   resize(canvas.clientWidth||300,canvas.clientHeight||150);
   set(0);
-  return {set,resize,stops,length,info,render:()=>renderer.render(scene,camera),
+  const aim=new T.Vector3();
+  // the eye in the side view: metres north of the centre, metres above the base, and the line of sight
+  const where=()=>{camera.getWorldDirection(aim);return [camera.position.z+76.4,camera.position.y,aim.z,aim.y]};
+  return {where,set,resize,stops,length,info,render:()=>renderer.render(scene,camera),
     look(dyaw,dpitch) {
       yaw=Math.min(.85,Math.max(-.85,yaw+dyaw));
       pitch=Math.min(.55,Math.max(-.55,pitch+dpitch)); set(position);
@@ -3144,7 +3156,10 @@ const makeKhafre = (canvas,T) => {
   }
   resize(canvas.clientWidth||300,canvas.clientHeight||150);
   set(0);
-  return {set,resize,stops,length,info,render:()=>renderer.render(scene,camera),
+  const aim=new T.Vector3();
+  // the eye in the side view: metres north of the centre, metres above the base, and the line of sight
+  const where=()=>{camera.getWorldDirection(aim);return [camera.position.z+6.2,camera.position.y-2.5,aim.z,aim.y]};
+  return {where,set,resize,stops,length,info,render:()=>renderer.render(scene,camera),
     look(dyaw,dpitch) {
       yaw=Math.min(.85,Math.max(-.85,yaw+dyaw));
       pitch=Math.min(.55,Math.max(-.55,pitch+dpitch)); set(position);
@@ -3154,16 +3169,16 @@ const makeKhafre = (canvas,T) => {
 };
 //@end
 //@part stroll
-{const g=i=>document.getElementById(i),box=g('w3d'),cv=g('w3c'),bar=g('w3y'),play=g('w3b'),steps=g('w3k'),TIME=52;let K=null,u=0,run=false,last=0,pend=false,drag=null;
+{const g=i=>document.getElementById(i),box=g('w3d'),cv=g('w3c'),bar=g('w3y'),play=g('w3b'),steps=g('w3k'),TIME=52;let K=null,side=null,u=0,run=false,last=0,pend=false,drag=null;
  const NAME=['The low passage','The Grand Gallery','The great step','The room with the slabs','The last passage','The King’s Chamber'],
  SAY=['Bend down. The way up is about 1.3 metres high, narrow and steep, for 39 metres.','Then it opens: a hall 47 metres long and 8.6 metres high. The walls close in step by step.','A step as high as a table, then you must bend down again.','One granite slab still hangs here. Three more could be let down to close the way.','One more low passage, only 1.1 metres high. Then you can stand up again.','Red granite all around. The coffin is empty, and there is no text on the walls.'];
  const kick=()=>{if(!pend){pend=true;requestAnimationFrame(loop)}};
  const loop=ms=>{pend=false;if(!box.open||!K)return;const dt=Math.max(0,Math.min(.1,(ms-last)/1000));last=ms;if(run){u=Math.min(1,u+dt/TIME);if(u>=1)set(false)}
-  const w=cv.clientWidth,h=cv.clientHeight;if(w!==K.w||h!==K.h)K.resize(K.w=w,K.h=h);K.set(u);K.render();const q=K.info(u),i=q.room;
+  const w=cv.clientWidth,h=cv.clientHeight;if(w!==K.w||h!==K.h)K.resize(K.w=w,K.h=h);K.set(u);K.render();side(K);const q=K.info(u),i=q.room;
   bar.value=Math.round(u*1000);bar.setAttribute('aria-valuetext',NAME[i]);if(g('w3n').textContent!==NAME[i]){g('w3n').textContent=NAME[i];g('w3s').textContent=SAY[i];[...steps.children].forEach((b,j)=>b.setAttribute('aria-current',j===i?'step':'false'))}
   g('w3p').textContent=`${q.headroom_m.toFixed(1)} m high, ${Math.round(q.height_above_ground_m)} m above the ground`;cv.dataset.u=u.toFixed(3);if(run)kick()};
  const set=v=>{run=v;play.textContent=v?'Pause':u>=1?'Walk again':'Walk';last=performance.now();kick()};
- const open=()=>{g('w3m').textContent='Loading the 3D view…';box.showModal();load().then(()=>{K??=makeWalk(cv,THREE);g('w3m').textContent='';u=0;K.look(-9,-9);K.look(.85,.55);g('w3n').textContent='';set(!still)}).catch(e=>{console.error(e);g('w3m').textContent='The 3D view did not load. Check your connection, then close this and try again.'})};
+ const open=()=>{g('w3m').textContent='Loading the 3D view…';box.showModal();load().then(()=>{K??=makeWalk(cv,THREE);side??=sideView(cv.parentNode);g('w3m').textContent='';u=0;K.look(-9,-9);K.look(.85,.55);g('w3n').textContent='';set(!still)}).catch(e=>{console.error(e);g('w3m').textContent='The 3D view did not load. Check your connection, then close this and try again.'})};
  steps.innerHTML=NAME.map((q,i)=>`<button type="button" aria-label="${i+1}. ${q}">${i+1}<span>. ${q}</span></button>`).join('');
  steps.onclick=e=>{const b=e.target.closest('button');if(b&&K){u=K.stops[[...steps.children].indexOf(b)].u;set(run)}};
  play.onclick=()=>{if(!K)return;if(!run&&u>=1)u=0;set(!run)};bar.oninput=()=>{if(!K)return;u=bar.value/1000;set(false)};
@@ -6514,28 +6529,34 @@ const TOUR=[[11,'The temple by the valley','This is where the king’s buildings
 [26,'The temple beside the pyramid','Offerings were made to the dead king here. Around the open court there are places for twelve large statues.'],
 [1,'Khafre’s pyramid','The burial room lies low in it, almost at the level of the ground. The way in is on the north side, not through the temple.','Go inside'],
 [()=>makeKhafre,'Khafre’s burial room','A low passage leads down to one plain room, cut in the rock. The stone coffin is sunk into the floor, so you mainly see its lid.','On to Khufu',0,q=>1,16],
-[()=>makeWalk,'Khufu’s Grand Gallery','His rooms are different: high up in the pyramid. This hall is 47 metres long and 8.6 metres high. What it was for is not fully known.','Next stop',q=>q[1].u-.03,q=>q[2].u,15],
+[()=>makeWalk,'Khufu’s Grand Gallery','His rooms are different: high up in the pyramid. This hall is 47 metres long and 8.6 metres high. What it was for is not fully known.','Next',q=>q[1].u-.03,q=>q[2].u,15],
 [()=>makeWalk,'The King’s Chamber','Built of red granite, about 43 metres above the ground. The coffin is empty and has no lid. There is no text on the walls.','',q=>q[2].u,q=>1,14]];
 // inside: the room has its own canvas over the map, and is cleared away when you leave
 let room=null;
-const outside=()=>{if(!room)return;const q=room;room=null;box.classList.remove('in');q.K.dispose();(q.cv.getContext('webgl2')||q.cv.getContext('webgl'))?.getExtension('WEBGL_lose_context')?.loseContext();q.cv.remove();kick3()},
+const outside=()=>{if(!room)return;const q=room;room=null;box.querySelector('.sidev')?.remove();box.classList.remove('in');q.K.dispose();(q.cv.getContext('webgl2')||q.cv.getContext('webgl'))?.getExtension('WEBGL_lose_context')?.loseContext();q.cv.remove();kick3()},
  inside3=(make,from,to,sec)=>{
   if(room?.make!==make){leave();const cv=document.createElement('canvas');cv.className='p3in';cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label','3D view inside the pyramid. Drag or use the arrow keys to look around.');box.append(cv);
    let K;try{K=make(cv,THREE)}catch(e){console.error(e);cv.remove();return false}
-   const q=room={make,cv,K,u:0};box.classList.add('in');let d=null;
+   const q=room={make,cv,K,u:0,side:sideView(box,make===makeKhafre)};box.classList.add('in');let d=null;
    cv.onpointerdown=e=>{d=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!d)return;K.look((e.clientX-d[0])*.004,(e.clientY-d[1])*.004);d=[e.clientX,e.clientY];q.kick()};cv.onpointerup=cv.onpointercancel=()=>d=null;
    cv.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();return tour(TOUR.length)}const m={ArrowLeft:[.08,0],ArrowRight:[-.08,0],ArrowUp:[0,.06],ArrowDown:[0,-.06]}[e.key];if(m){e.preventDefault();K.look(...m);q.kick()}};
    let on=false;q.kick=()=>{if(!on){on=true;requestAnimationFrame(q.draw)}};
    q.draw=ms=>{on=false;if(room!==q)return;const w=cv.clientWidth,h=cv.clientHeight;if(w!==q.w||h!==q.h)K.resize(q.w=w,q.h=h);
-    q.k=Math.min(1,q.k+Math.max(0,Math.min(.1,(ms-q.last)/1000))/q.sec);q.last=ms;q.u=q.a+(q.b-q.a)*sm(0,1,q.k);K.set(q.u);K.render();cv.dataset.u=q.u.toFixed(3);if(q.k<1)q.kick()};
+    q.k=Math.min(1,q.k+Math.max(0,Math.min(.1,(ms-q.last)/1000))/q.sec);q.last=ms;q.u=q.a+(q.b-q.a)*sm(0,1,q.k);K.set(q.u);K.render();q.side(K);cv.dataset.u=q.u.toFixed(3);if(q.k<1)q.kick()};
    new ResizeObserver(()=>q.kick()).observe(cv)}
   const q=room,at=v=>typeof v==='function'?v(q.K.stops):v;Object.assign(q,{a:at(from),b:at(to),k:still?1:0,sec,last:performance.now()});q.K.look(-9,-9);q.K.look(.85,.55);q.kick();return true};
 const tour=k=>{if(!W)return;if(k>=TOUR.length){leave();cur=null;info.textContent='Tap a name to fly there.';return flyTo(...VW.all())}
  const [i,t,x,go,...way]=TOUR[k];if(k===0){setEra(false);if(under)setUnder(false)}if(typeof i!=='function')goTo(i);else if(!inside3(i(),...way))return tour(TOUR.length);
- info.innerHTML=`<b>${k+1} of ${TOUR.length}. ${t}.</b> ${x} <button type="button" class="lk" data-tour="${k+1}">${k+1<TOUR.length?go||'Next stop':'Back to the whole map'}</button>`+(typeof i==='function'&&k+1<TOUR.length?` <button type="button" class="lk" data-tour="${TOUR.length}">Leave</button>`:'')};
+ const last=k+1===TOUR.length;info.innerHTML=`<span data-ontour><b>Short tour,</b> stop ${k+1} of ${TOUR.length}.</span>`;
+ card.innerHTML=`<p aria-live="polite"><b>${k+1} of ${TOUR.length}. ${t}.</b> ${x}</p><div>${last?'':`<button type="button" data-tour="${TOUR.length}">Leave</button>`}<button type="button" class="on" data-tour="${k+1}">${last?'Back to the whole map':go||'Next'}</button></div>`;card.hidden=false;kick3()};
+// the text and the buttons lie on the map; any other message below the map ends the tour
+const card=document.createElement('div');card.className='p3tour';card.hidden=true;box.append(card);
+new MutationObserver(()=>{if(!card.hidden&&!info.querySelector('[data-ontour]')){card.hidden=true;card.innerHTML='';kick3()}}).observe(info,{childList:true});
+card.onclick=e=>{const t=e.target.closest('[data-tour]');if(!t)return;tour(+t.dataset.tour);(card.querySelector('.on')||cw).focus({preventScroll:true})};
+card.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();tour(TOUR.length);cw.focus({preventScroll:true})}};
 el('p3a').onclick=()=>{if(air)leave();else if(W)take(flier(W.cam))};
-el('p3tr').onclick=()=>{more3(false);tour(0)};
-info.addEventListener('click',e=>{if(e.target.closest('[data-land]')){leave();return cw.focus({preventScroll:true})}const t=e.target.closest('[data-tour]');if(t){tour(+t.dataset.tour);info.querySelector('[data-tour]')?.focus({preventScroll:true});return}const b=e.target.closest('[data-stand]');if(b)standBy(+b.dataset.stand)});
+el('p3tr').onclick=()=>{more3(false);if(sunOn)setSun(false);tour(0);card.querySelector('.on')?.focus({preventScroll:true})};
+info.addEventListener('click',e=>{if(e.target.closest('[data-land]')){leave();return cw.focus({preventScroll:true})}const b=e.target.closest('[data-stand]');if(b)standBy(+b.dataset.stand)});
 {const m=el('p3d');let d=null,g=null;m.onpointerdown=e=>{m.setPointerCapture(e.pointerId);d=[e.clientX,e.clientY];g=null};m.onpointermove=e=>{if(!d)return;if(!g&&Math.hypot(e.clientX-d[0],e.clientY-d[1])>8){g=m.cloneNode(true);g.removeAttribute('id');g.className='ghost';box.append(g)}if(g){const r=box.getBoundingClientRect();g.style.transform=`translate(${e.clientX-r.left-23}px,${e.clientY-r.top-44}px)`}};
  m.onpointerup=e=>{if(g){g.remove();const h=W&&hit(e.clientX,e.clientY);if(h)stand(...h);else info.textContent='Drop the figure on the ground, not in the sky.'}d=null};m.onpointercancel=()=>{g?.remove();d=g=null};m.onclick=e=>{if(g){g=null;return}if(walk)leave();else if(e.detail===0)standBy(1);else if(arm){setArm(false);info.textContent='Tap a name to fly there.'}else setArm(true)}}
 el('p3pad').querySelectorAll('button').forEach(b=>{const k=b.dataset.k,on=e=>{e.preventDefault();held.add(k);last4=performance.now();kick3();try{b.setPointerCapture(e.pointerId)}catch{}},off=()=>{held.delete(k);if(walk)tell()};b.onmousedown=e=>e.preventDefault();b.onpointerdown=on;b.onpointerup=b.onpointercancel=b.onlostpointercapture=off;b.oncontextmenu=e=>e.preventDefault();b.onclick=e=>{if(e.detail===0&&walk){move(k,.6);tell();kick3()}else if(e.detail===0&&air){held.add(k);last4=performance.now();kick3();requestAnimationFrame(()=>setTimeout(off,400))}}});
@@ -6590,7 +6611,7 @@ const top2=document.querySelector('.p3top2');const paint=()=>{const w=cw.clientW
  W.r.render(W.s,c);needle.style.transform=`rotate(${walk?walk.y:yaw3}rad)`;
  // under a roof no names: they would shine through the walls
  const roofed=walk&&(underMenkaure(walk.e,walk.n)||!now&&W.wi.khufuRoad?.(walk.e,walk.n)!=null||(()=>{const e=walk.e,n=walk.n,[d,t,L]=onKhafre(e,n);return e>valleyE+3&&e<valleyE+44&&Math.abs(n-valleyN)<17||!now&&(d>=0&&d<L*1.04&&Math.abs(t)<2.4||nearUpper(e,n)&&(e< -181.4||e> -162.6||n< -370.4||n> -336.6))})());
- const used=[[w-70,0,w,180],[0,0,w<460?w-70:590,top2.getBoundingClientRect().bottom-cw.getBoundingClientRect().top+4],...(sunOn&&!el('p3sun').hidden?[[0,h-el('p3sun').offsetHeight-14,w,h]]:[]),...(walk||air?[[0,h-130,190,h]]:[])];
+ const used=[[w-70,0,w,180],[0,0,w<460?w-70:590,top2.getBoundingClientRect().bottom-cw.getBoundingClientRect().top+4],...(sunOn&&!el('p3sun').hidden?[[0,h-el('p3sun').offsetHeight-14,w,h]]:[]),...(card.hidden?[]:[[card.offsetLeft-card.offsetWidth/2,h-card.offsetHeight-14,card.offsetLeft+card.offsetWidth/2,h]]),...(walk||air?[[0,h-130,190,h]]:[])];
  if(walk&&new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse)).intersectsBox(new THREE.Box3(V(328,-426,-32),V(346,-440,-18)))){
   let behind=0;const R=[Infinity,Infinity,-Infinity,-Infinity];for(const e of [328,346])for(const n of [-440,-426])for(const z of [-32,-18]){
   const v=V(e,n,z).project(c);if(v.z>=1||v.z< -1){behind++;continue}const x=(1+v.x)*w/2,y=(1-v.y)*h/2;
