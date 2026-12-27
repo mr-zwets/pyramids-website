@@ -172,3 +172,8 @@ around Khufu's entrance and the exact shape of the slanting blocks are guesses.
 
 The football field beside the workers' town was [removed to dig under it](https://aeraweb.org/field-season-2022-the-soccer-field-starts-to-reveal-its-secrets/)
 around 2022. The squares of the dig are drawn at random.
+
+## Central Field (the tombs between Khafre's causeway, the Sphinx and Khentkaus)
+
+- **Today:** 43 larger outlines, 153 small plots, 10 shaft openings and 12 short rock ledges, placed by eye from a satellite picture of about 1 metre per pixel. The match was tested on the Sphinx temple and the tomb of Khentkaus (2 to 4 metres off). Heights, wall thickness, breaks, entrances and the division of the dense patches are guesses; some dark spots may be shadows and not shafts.
+- **2500 BC:** left empty on purpose. There were early tombs here, but we could not tie the places we used to draw to dated tombs. Khafre's children's tombs in the quarry cliff stay.
