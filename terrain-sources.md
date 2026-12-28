@@ -220,3 +220,19 @@ around 2022. The squares of the dig are drawn at random.
 - The openings of the Queen's Chamber, Grand Gallery and King's Chamber in the growing layers follow Petrie's measurements. The sloping roof blocks above the granite, the doorway for the sand, the levers, the counterweight track, the crews on the quarry road and the rubble going back into the quarry are illustrations.
 - In "Human counterweights" 42 people (about 3.1 tonnes at 75 kg) ride down against one block of 2.5 tonnes. That is only the balance of weights; friction would ask for more.
 - In "Ramp inside" the tunnel stops at about 120 m, because higher up it would get steeper than 10%. The building time does not include that change.
+
+## Review round 4 (28 December 2026)
+
+Three fresh reviewers (facts, films, map) reported 69 points. Sources used for the repairs:
+
+- Ways into the courts: Hawass 1987 (dissertation), pp. 32-33 (Khufu), 156 (Khafre), 255-256 (Menkaure): the court was reached through the upper temple. The exact opening in Khufu's temple is a guess.
+- Khafre's walls: Hawass pp. 159-160; we draw 3.4 m (inner) and 7.5 m (outer). The low wall around G2-a follows the complex plan, item 10; outline and height are guesses.
+- Limestone courts: Hawass pp. 32-33; AERA annual report 2024-25, pp. 46-48. The pattern of the slabs and the patches that survive are guesses.
+- Khufu's west casing: Dash, AERAGRAM 16.1: 30 survey points over 49.4 m around the middle of the west side, two damaged stones in the east. The shape of each stone is a guess.
+- Southern boat pits: Abubakr and Mustafa, pp. 8-9: blocks 1.80 m high on ledges 1.90 m below the rim, filled level. The western pit follows the eastern one.
+- Boat pit south of Khufu's temple: Hawass p. 59: 51.5 by 7 m, about 8 m deep.
+- Today: the cemetery wall near Khentkaus from now-wide.jpg; rails and stored cover stones at the southern pits after AERA 2024-25, figs. 5-7 (places approximate).
+- Underground: entrances of G1-a and of Menkaure's three small pyramids: Hawass pp. 38, 260, 270, 274; lengths and slopes are guesses.
+- Films: a weight of 80 tonnes only balances a beam of 60 tonnes on these slopes. With a friction of 0.2 about 270 kN is still missing, some 720 people at 375 N each in short heaves.
+
+Left out: the walled road from Menkaure's temple to his small pyramids (Hawass pp. 259-260), because it does not fit our plan of the walls; the length of Khafre's road (495 m is the published length, ours is about 477 m).

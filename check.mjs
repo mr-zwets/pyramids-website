@@ -217,9 +217,11 @@ const ramp = async () => {
 };
 // "Follow the granite": every plan has its own slow film of one beam, with as many people as the simulator asks for
 const CREW = {steep: 882, rubble: 781, leaning: 723, ledge: 723, two: 886, channel: 523, outside: 662, roads: 530, edge: 530, riders: 492, inside: 478, hide: 72};
+// Not from the simulator: our own sum for the extra pull beside the 80 tonne weight, 273 kN at a friction of 0.2 and 375 N each, in 16 files of 46
+const HEAVE = 736;
 const granite = async (width, height, list) => {
   const p = await chrome.page({width, height, touch: width < 600}); await p.open(site.url + 'simulations/');
-  const r = await p.run(async (list, crew) => {
+  const r = await p.run(async (list, crew, HEAVE) => {
     const $ = i => document.getElementById(i), w = ms => new Promise(ok => setTimeout(ok, ms)), q = $('v3c').dataset, bad = [], till = async f => { for (let i = 0; i < 300; i++) { if (f()) return true; await w(30); } return false; };
     const pull = async v => { $('v3y').value = v; $('v3y').dispatchEvent(new Event('input')); };
     document.querySelector('[data-v3]').click(); await till(() => q.year);
@@ -235,7 +237,7 @@ const granite = async (width, height, list) => {
       const steps = [...$('v3k').children]; let most = 0; if (steps.length < 7) bad.push(`${k}: ${steps.length} scenes`);
       for (const [i, b] of steps.entries()) {
         b.click(); if (!await till(() => q.tale === String(i + 1))) { bad.push(`${k}: scene ${i + 1} does not come`); continue; }
-        if (i > 2) most = Math.max(most, +q.people); if ($('v3s').textContent.length > 84 || $('v3s').scrollHeight > $('v3s').offsetHeight + 1) bad.push('long text: ' + $('v3s').textContent); if (view.offsetHeight !== h) bad.push(`${k} ${i + 1}: the window shifts`);
+        if (k === 'riders' && /Counterweight/.test(b.textContent)) { if (+q.people !== HEAVE) bad.push(`${k}: ${q.people} people beside the counterweight`); } else if (i > 2) most = Math.max(most, +q.people); if ($('v3s').textContent.length > 84 || $('v3s').scrollHeight > $('v3s').offsetHeight + 1) bad.push('long text: ' + $('v3s').textContent); if (view.offsetHeight !== h) bad.push(`${k} ${i + 1}: the window shifts`);
       }
       if (most !== crew[k]) bad.push(`${k}: ${most} people`);
     }
@@ -243,7 +245,7 @@ const granite = async (width, height, list) => {
     $('v3g').click(); if (!await till(() => !q.tale && q.year === year)) bad.push(`back at ${q.year} instead of ${year}`); if ($('v3c').hidden) bad.push('broken');
     if (new Set([...document.querySelectorAll('.v3 .views button')].map(b => Math.round(b.getBoundingClientRect().top))).size > 2) bad.push('buttons in more than two rows');
     return bad;
-  }, list, CREW);
+  }, list, CREW, HEAVE);
   say(!r.length, `the granite ${width}: ${list.join(', ')}`, r.join(' | ')); clean(p, 'the granite'); await p.close();
 };
 const plans = async part => {
