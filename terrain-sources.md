@@ -250,3 +250,14 @@ Three fresh reviewers: facts, building films, map. Taken over on the map:
 Taken over in the text: Rosell Roig's 4 minutes are per active ramp ([his paper](https://arxiv.org/abs/2511.06112), "applied per active ramp", with 4, then 2, then 1 ramp); the date of the ivory Khufu is disputed ([overview](https://en.wikipedia.org/wiki/Khufu_Statuette)).
 
 Left as it was: the 43 granite beams. One survey can be read as 44; we could not settle it, so the text says "some 43".
+
+## Review round 6 (28 December 2026)
+
+Two fresh reviewers: facts starting from outside sources, and the map and films tested as a program.
+
+- **Height of Khufu today:** 137.9 m, all steps measured in 2015, and only 18 stones of layer 202 are left: [Kawae 2024, pp. 241-242](https://journal.unesa.ac.id/index.php/jpips/article/view/31997). The single stone of layer 203 is gone from the model. The 203 layers are Petrie's count of the 1880s.
+- **Gash in Menkaure:** the same paper measures 22.4 m high and 2.5 to 5.7 m wide. Ours is a guess of about that size.
+- **Rosell Roig's ramps:** 16, 8, 4, 2 and 1, at first twelve up and four down. Our comparison uses the same five steps.
+- **G1-b and G1-c:** the passages in Underground now start in the doorways that are drawn.
+- **Modern graves:** solid, with the paths between the rows free.
+- **Films:** a sledge rests on the crest instead of sinking into it; the riders' blocks stop at the edge once the building is higher than their tracks.
