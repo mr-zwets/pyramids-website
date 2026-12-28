@@ -85,9 +85,9 @@ const js = {
   quiz: part('quiz'),
   stone: part('stone'),
   questions: '',
-  map: `{${LIB}${part('fly')}${part('land')}const el=q=>document.getElementById(q);let loading=null;\n${one(/\n(const still=.*)\n/, 'still')}\n${load}\n${swap(css, 'dlg.append(p)', 'document.body.append(p)')}\n${part('walk')}${part('khafre')}${part('menkaure')}${part('west')}${part('east')}${part('details')}${part('works')}${part('tourists')}${part('today')}${part('central')}${part('tombs')}${map}}\n${part('keys')}`,
+  map: `{${LIB}${part('fly')}${part('land')}const el=q=>document.getElementById(q);let loading=null;\n${one(/\n(const still=.*)\n/, 'still')}\n${load}\n${swap(css, 'dlg.append(p)', 'document.body.append(p)')}\n${part('walk')}${part('khafre')}${part('menkaure')}${part('west')}${part('east')}${part('details')}${part('works')}${part('access')}${part('tourists')}${part('today')}${part('central')}${part('tombs')}${map}}\n${part('keys')}`,
   building: part('corner') + part('sliders'),
-  simulations: `{${LIB}${part('fly')}${part('land')}const H=146.6,B=115.2,hw=z=>B*(1-z/H);\n${one(/\n(const prow=.*)\n/, 'prow')}\n${part('charts')}${building}}\n}\n`,
+  simulations: `{${LIB}${part('fly')}${part('land')}const H=146.6,B=115.2,hw=z=>B*(1-z/H);\n${one(/\n(const prow=.*)\n/, 'prow')}\n${part('charts')}${part('films')}${building}}\n}\n`,
 };
 
 

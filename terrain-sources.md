@@ -203,3 +203,20 @@ around 2022. The squares of the dig are drawn at random.
 - **Sphinx temple:** the northwest corner lacks its third course, three big blocks were left on the way, building waste lies inside; pillars and statues were in place: [AERA](https://aeraweb.org/khafres-monuments/) and AERAGRAM 5/2, pp. 12-13. Heights, joints and the place of the loose blocks are guesses.
 - **Basin:** 26.6 m across, two benches at 16.03 and 14.90 m, a northern wall 2.6 to 3.15 m thick, a ramp and stairs: [AERAGRAM 15](https://aeraweb.org/wp-content/uploads/2022/08/aeragram15_1-2.pdf), pp. 2-5. Its southern end and the link with the river are unknown.
 - **Two tombs left out in 2500 BC** (numbers 32 and 40 in the list): most likely G 5280 and G 5270, both Fifth Dynasty ([Digital Giza](https://giza.fas.harvard.edu/sites/567/full/)). The dates are firm, the match with our rectangles is likely. Others may be later too, but could not be tied to a rectangle.
+
+## Review round 3 (28 December 2026): ways in, pits, entrances
+
+- **Enclosure walls** now stop a walker. The gaps beside the upper temples are our guess; no gate was surveyed there.
+- **Queens' chapels:** stairs, doors and walls are illustrative; the rock outline at the northern one (16.65 by 5.70 m) is from Hawass 1987, p. 39. Low north entrances at the second and third pyramid: Hawass, pp. 40-42; their size is estimated.
+- **Row of queens' pyramids not moved:** the aerial picture puts them 8 to 14 m further west, but the three differ too much and the high ruins lean in the picture. Hawass puts the southern one a few metres east of the others, as we have it.
+- **Boat pits** are real holes now. Southern pits: 31.15 by 2.60 by 5.35 m ([Abubakr and Mustafa](https://gizamedia.rc.fas.harvard.edu/documents/abubakr_fs_ricke.pdf#page=9)), the western one 3.5 m deep ([Waseda](https://www.waseda.jp/top/news/6207)) with 40 rows of cover stones ([report, p. 8](https://www.egyptpro.sci.waseda.ac.jp/pdf%20files/JES18/5%20solar%20Boat.pdf#page=8)). The other pits get 4 m as a guess.
+- **Khafre's upper entrance:** 11.5 m up ([study, p. 2](https://www.nature.com/articles/s40494-026-03091-5_reference.pdf#page=2)); the outer doorway is lost. **Menkaure's entrance:** 4.20 m up, Petrie, section 84.
+- **Khufu's lowest smooth stones** on the north side: slope after Petrie, section 25, height after his first layer. Which stones are left is drawn roughly.
+- **Modern stairs** at Khufu (to the robbers' tunnel) and Menkaure (wood): known from descriptions; steps, rails and landings are guesses.
+- **Khentkaus' tomb:** entrance in the southeast, inner room and six stores after [Hamilton](https://www.scribd.com/document/686878072/Khentkawes-Tomb-Giza-A-Laymans-Guide), pp. 43-48 and 68-75; exact places, heights and depth are guesses. The lane to the basin is 1.6 m wide (AERAGRAM 15, p. 3).
+
+## The building films
+
+- The openings of the Queen's Chamber, Grand Gallery and King's Chamber in the growing layers follow Petrie's measurements. The sloping roof blocks above the granite, the doorway for the sand, the levers, the counterweight track, the crews on the quarry road and the rubble going back into the quarry are illustrations.
+- In "Human counterweights" 42 people (about 3.1 tonnes at 75 kg) ride down against one block of 2.5 tonnes. That is only the balance of weights; friction would ask for more.
+- In "Ramp inside" the tunnel stops at about 120 m, because higher up it would get steeper than 10%. The building time does not include that change.
