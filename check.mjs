@@ -228,12 +228,15 @@ const granite = async (width, height, list) => {
     // the usual film: the road from the quay is only there while the granite comes in
     for (const [f, on] of [[.05, ''], [.9, '']]) { await pull(Math.round($('v3y').max * f)); await till(() => q.year === $('v3y').value); if (q.lane !== on) bad.push(`road at ${f}`); }
     let seen = false; for (let f = .1; f < .6 && !seen; f += .02) { await pull(Math.round($('v3y').max * f)); await till(() => q.year === $('v3y').value); seen = q.lane === '1'; } if (!seen) bad.push('the road never comes');
-    const year = $('v3y').value, view = document.querySelector('.v3 .view'); let h;
+    const year = $('v3y').value, share = year / $('v3y').max, view = document.querySelector('.v3 .view'); let h;
     $('v3g').click(); if (!await till(() => q.tale)) return ['does not start'];
     for (const k of list) {
       $('v3p').value = k; $('v3p').dispatchEvent(new Event('change')); await till(() => q.film === k && q.tale === '1'); $('v3b').textContent === 'Pause' && $('v3b').click();
       // the window is as high as in the usual film of the same plan
-      $('v3g').click(); await till(() => !q.tale); h = view.offsetHeight; $('v3g').click(); await till(() => q.tale === '1'); $('v3b').textContent === 'Pause' && $('v3b').click();
+      $('v3g').click(); await till(() => !q.tale); h = view.offsetHeight;
+      // a plan with another length comes back at the same share of the work, never past its end
+      if (!await till(() => Math.abs(q.year / $('v3y').max - share) < .005)) bad.push(`${k}: back at ${q.year} of ${$('v3y').max}, not at ${share.toFixed(2)}`);
+      $('v3g').click(); await till(() => q.tale === '1'); $('v3b').textContent === 'Pause' && $('v3b').click();
       const steps = [...$('v3k').children]; let most = 0; if (steps.length < 7) bad.push(`${k}: ${steps.length} scenes`);
       for (const [i, b] of steps.entries()) {
         b.click(); if (!await till(() => q.tale === String(i + 1))) { bad.push(`${k}: scene ${i + 1} does not come`); continue; }
@@ -241,7 +244,7 @@ const granite = async (width, height, list) => {
       }
       if (most !== crew[k]) bad.push(`${k}: ${most} people`);
     }
-    if (list[0] !== 'steep') { $('v3p').value = 'steep'; $('v3p').dispatchEvent(new Event('change')); await till(() => q.film === 'steep' && q.tale === '1'); }
+    if (list.at(-1) !== 'steep') { $('v3p').value = 'steep'; $('v3p').dispatchEvent(new Event('change')); await till(() => q.film === 'steep' && q.tale === '1'); }
     $('v3g').click(); if (!await till(() => !q.tale && q.year === year)) bad.push(`back at ${q.year} instead of ${year}`); if ($('v3c').hidden) bad.push('broken');
     if (new Set([...document.querySelectorAll('.v3 .views button')].map(b => Math.round(b.getBoundingClientRect().top))).size > 2) bad.push('buttons in more than two rows');
     return bad;

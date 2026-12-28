@@ -236,3 +236,17 @@ Three fresh reviewers (facts, films, map) reported 69 points. Sources used for t
 - Films: a weight of 80 tonnes only balances a beam of 60 tonnes on these slopes. With a friction of 0.2 about 270 kN is still missing, some 720 people at 375 N each in short heaves.
 
 Left out: the walled road from Menkaure's temple to his small pyramids (Hawass pp. 259-260), because it does not fit our plan of the walls; the length of Khafre's road (495 m is the published length, ours is about 477 m).
+
+## Review round 5 (28 December 2026)
+
+Three fresh reviewers: facts, building films, map. Taken over on the map:
+
+- **Khufu, descending passage:** one straight line at about 26.5° in both eras. The way in shown Today lies on that line where the outer stones are gone, about 13 m up, below the slanting blocks. The passage now runs on level for its last 8.8 m to the underground room. Source: [Great Pyramid, descending passage](https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza#Descending_Passage).
+- **Khufu, robbers' tunnel (Today only) and well shaft:** drawn in See inside. The tunnel runs level from the present entrance and turns east to the foot of the ascending passage. The bends of the well shaft are simplified; its two ends are not.
+- **North corridor:** behind the slanting blocks, 7.2 m east of the middle, where it was measured. It stood on the middle line before.
+- **Modern cemetery south of the Sphinx:** an older version still lay inside the newer one and closed it off. Removed. The gate on the west side is a guess.
+- **Queens' pyramids G1-b and G1-c:** short sloping passages in Underground, like the others. Lengths and slopes are indications. Khafre's small pyramid and others are still left out; the caption says so.
+
+Taken over in the text: Rosell Roig's 4 minutes are per active ramp ([his paper](https://arxiv.org/abs/2511.06112), "applied per active ramp", with 4, then 2, then 1 ramp); the date of the ivory Khufu is disputed ([overview](https://en.wikipedia.org/wiki/Khufu_Statuette)).
+
+Left as it was: the 43 granite beams. One survey can be read as 44; we could not settle it, so the text says "some 43".
